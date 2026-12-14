@@ -300,7 +300,15 @@ def blatt_quellen(wb: Workbook, eintraege: list[dict]) -> None:
         cnt.value = f'=IF(G{r}="","–",COUNTIF(Bildglossar!${key_col}$5:${key_col}${gl_letzte},G{r}))'
         cnt.alignment = Alignment(horizontal="center", vertical="top")
         ergebnis = str(werte[4])
-        farbe = "E2F0D9" if ergebnis.startswith("genutzt") else ("FCE4D6" if ergebnis.startswith("nicht") else "FFF2CC")
+        # grün = genutzt, gelb = genutzt mit Vorbehalt (rechtlich klären) oder offen, rot = nicht genutzt
+        if "Vorbehalt" in ergebnis:
+            farbe = "FFF2CC"
+        elif ergebnis.startswith("genutzt"):
+            farbe = "E2F0D9"
+        elif ergebnis.startswith("nicht"):
+            farbe = "FCE4D6"
+        else:
+            farbe = "FFF2CC"
         ws.cell(row=r, column=5).fill = PatternFill("solid", fgColor=farbe)
         ws.row_dimensions[r].height = max(30, 12.75 * (len(str(werte[5])) // 80 + 1) + 6)
     r += 1

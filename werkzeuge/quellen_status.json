@@ -1,0 +1,167 @@
+{
+  "NIH ChestX-ray14": {
+    "ergebnis": "genutzt",
+    "begruendung": "NIH Clinical Center, FAQ_CHESTXRAY.pdf, Frage Q04: „The usage of the data set is unrestricted. But you should provide the link to our original download site, acknowledge the NIH Clinical Center and provide a citation to our CVPR 2017 paper.“ Die Befund-Labels sind per Text-Mining entstanden und verrauscht; ausgewählt wurden nur Bilder mit klar sichtbarem Befund.",
+    "quelle_key": "NIH-CXR14"
+  },
+  "Kermany: OCT und Kinder-Röntgen-Thorax (Version 2)": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Mendeley Data, Version 2 (doi:10.17632/rscbjbr9sj.2, Feld „data_licence“). Version 3 (nur Forschung) wurde nicht verwendet. Bilder mit eingebrannter Study-ID ausgeschlossen.",
+    "quelle_key": "Kermany"
+  },
+  "FracAtlas": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Datenartikel (Sci Data 10:521, 2023, Abschnitt „Usage Notes“) und figshare-Beschreibung (Artikel 22363012, Version 7: „licensed under a CC-BY 4.0 license“); das Lizenzfeld auf figshare ist leer. Bilder mit Klinik-Logo, Untersuchungstext oder angeschnittenem Gesicht ausgeschlossen.",
+    "quelle_key": "FracAtlas"
+  },
+  "PAD-UFES-20": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Mendeley Data (doi:10.17632/zr7vgbcyr2.1, Feld „data_licence“). Aufnahmen von Gesicht, Ohr und Lippen ausgeschlossen.",
+    "quelle_key": "PAD-UFES-20"
+  },
+  "SCIN (Google)": {
+    "ergebnis": "genutzt",
+    "begruendung": "SCIN Data Use License (github.com/google-research-datasets/scin, Datei LICENSE): Abschnitt 2(a)(1) erlaubt Vervielfältigen, Weitergeben und Bearbeiten ohne Beschränkung auf nicht-kommerzielle Zwecke. Pflichten nach 3(a): Namensnennung, Änderungen kennzeichnen, Lizenz-Link; 3(b): keine Re-Identifizierung; Persönlichkeitsrechte sind nicht mitlizenziert (2(b)(1)). Bilder mit Gesichtern ausgeschlossen, daher keine Akne und keine seborrhoische Dermatitis.",
+    "quelle_key": "SCIN"
+  },
+  "ISIC Archive": {
+    "ergebnis": "genutzt (Lizenz je Bild geprüft)",
+    "begruendung": "Lizenz jedes Bildes über die ISIC-API geprüft (Feld „copyright_license“): 15 × CC0, 5 × CC BY 4.0. Bilder unter CC BY-NC sowie Bilder mit eingebranntem Datum oder Namensfeld ausgeschlossen.",
+    "quelle_key": "ISIC"
+  },
+  "CAMELYON16/17": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC0: CAMELYON16/license.txt („CAMELYON16 data set is available under CC0.“) und Datenartikel GigaScience 7(6) giy065 (2018). Ausschnitte aus den Ganzschnitten tumor_082 und normal_108.",
+    "quelle_key": "CAMELYON"
+  },
+  "NCT-CRC-HE-100K": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Zenodo (doi:10.5281/zenodo.1214456, Lizenzfeld cc-by-4.0). Alle 9 Gewebeklassen; Kacheln sind Macenko-farbnormalisiert.",
+    "quelle_key": "NCT-CRC"
+  },
+  "PBC Blutzellen (Acevedo)": {
+    "ergebnis": "genutzt mit Vorbehalt – Lizenz klären",
+    "begruendung": "Mendeley Data nennt CC BY 4.0 (doi:10.17632/snkd93bnjr.1). Der Datenartikel (Data in Brief 30:105474, 2020) schreibt jedoch: „This dataset is intended to be used for research and educational purposes only.“ Vor kommerzieller Nutzung rechtlich klären; Hinweis steht in jedem Bildeintrag.",
+    "quelle_key": "PBC"
+  },
+  "HyperKvasir": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0: license.txt im OSF-Projekt (osf.io/mh9sj) und Datenartikel Sci Data 7:283 (2020). Klassen Hämorrhoiden und angefärbte, angehobene Polypen entfallen, weil alle Kandidaten ein eingeblendetes Datum zeigten.",
+    "quelle_key": "HyperKvasir"
+  },
+  "Servier Medical Art": {
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Website (Fußzeile, Seite „How to cite“, Nutzungsbedingungen Abschnitt 3). Laut FAQ in E-Learning und Apps erlaubt, „as long as it's not marketed as a standalone image library or collection“. Seiteninhalte (Texte, Layout, Datenbank) sind nicht CC BY, ihr automatisierter Abruf ist untersagt; das Skript lädt deshalb nur die Bilddateien. Marken und Logos von Servier sind ausgenommen.",
+    "quelle_key": "Servier"
+  },
+  "OpenStax Anatomy & Physiology 2e": {
+    "ergebnis": "genutzt mit Vorbehalt – Lizenzwechsel",
+    "begruendung": "ACHTUNG: Das Buch steht seit 19.03.2026 unter CC BY-NC-SA 4.0 (GitHub openstax/osbooks-anatomy-physiology, Commit fdfa6e2). Die Abbildungen stammen aus dem letzten CC-BY-4.0-Stand (Commit b0058a7 vom 11.03.2026, LICENSE „Attribution 4.0 International“); jede Datei per Git-Prüfsumme gegen diesen Stand abgeglichen. CC BY 4.0 ist unwiderruflich (Abschnitte 2(a)(1) und 6(c)); vor kommerzieller Nutzung kurz rechtlich bestätigen lassen. Abbildungen mit Fremdrechte-Vermerk ausgeschlossen.",
+    "quelle_key": "OpenStax"
+  },
+  "NIH BioArt Source": {
+    "ergebnis": "genutzt",
+    "begruendung": "Nur Einträge mit „Licensing: Public Domain“ (Sammlung NIAID Visual & Medical Arts). Nutzungsbedingungen Abschnitt 2: „free for any use, including educational, research, informational, and commercial purposes“; Quellenangabe laut FAQ erwünscht, nicht Pflicht. CC-BY-Einträge (Human Reference Atlas) nicht genutzt.",
+    "quelle_key": "BioArt"
+  },
+  "GRAZPEDWRI-DX": {
+    "ergebnis": "genutzt – Lizenz geklärt (CC BY 4.0)",
+    "begruendung": "Auf figshare ist kein Lizenzfeld gesetzt, der Datenartikel (Sci Data 9:222, 2022, Abschnitt „Usage Notes“) stellt den Datensatz aber ausdrücklich unter CC BY 4.0: „The dataset is made freely available for any purpose … licensed under a Creative Commons ‚Attribution 4.0 International‘ license“. Pflicht: keine Re-Identifizierung.",
+    "quelle_key": "GRAZPEDWRI-DX"
+  },
+  "Montgomery- und Shenzhen-Tuberkulose-Röntgen (NLM)": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Die NLM-ReadMe zum Datensatz bittet ausdrücklich: „Please do not share the data set outside of your research group/organization“. Eine Weitergabe in einer kommerziellen App ist damit nicht gedeckt.",
+    "quelle_key": ""
+  },
+  "The POCUS Atlas": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Keine offene Lizenz für die Clips auffindbar; Nutzung nur mit schriftlicher Erlaubnis der Betreiber.",
+    "quelle_key": ""
+  },
+  "BUSI (Brust-Ultraschall)": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Der Datenartikel (Data in Brief 28:104863, 2020) nennt keine Datenlizenz, nur einen Downloadlink der Universität Kairo. Ohne ausdrückliche Lizenz nicht nutzbar.",
+    "quelle_key": ""
+  },
+  "BIMCV-COVID19": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "BIMCV-COVID19 Research Use Agreement: nur Forschung, Verkauf verboten, nicht-akademische Nutzung nur nach Einzelgenehmigung.",
+    "quelle_key": ""
+  },
+  "IDRiD": {
+    "ergebnis": "offen – nur mit Anmeldung ladbar",
+    "begruendung": "Lizenz laut Ausgangsliste CC BY 4.0. Der Datensatz liegt bei IEEE DataPort und ist nur nach Anmeldung herunterladbar, deshalb hier nicht automatisiert geladen. Mit eigenem Konto manuell nachholbar.",
+    "quelle_key": ""
+  },
+  "PadChest": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Nur Forschung, Verkauf verboten; andere Nutzung nur auf Anfrage); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "CheXpert (Stanford)": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Stanford-Forschungsvereinbarung, nur nicht-kommerziell); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "MIMIC-CXR": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Nur nach Freischaltung (Kurs und Nutzungsvertrag) auf PhysioNet); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "RSNA Intracranial Hemorrhage": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Nur nicht-kommerziell); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "RSNA Intracranial Aneurysm": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Nur nicht-kommerziell); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "EchoNet-Dynamic": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Stanford-Forschungsvereinbarung, nicht-kommerziell); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "EchoNet-LVH": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Forschungsvereinbarung, keine abgeleiteten Werke); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "CAMUS": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (CC BY-NC-SA 4.0); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "Radiopaedia": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (CC BY-NC-SA 3.0); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "ICBHI Respiratory Sound Database": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Nur für Forschung frei); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "MedPix (NLM)": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Lizenz unklar; laut Bibliotheksführern Erlaubnis für kommerzielle Nutzung nötig); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "HAM10000 (ISIC 2018)": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (CC BY-NC 4.0); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "DermNet": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (Bilder mit Wasserzeichen: CC BY-NC-ND 3.0); nicht weiter geprüft.",
+    "quelle_key": ""
+  },
+  "Fitzpatrick17k": {
+    "ergebnis": "nicht genutzt",
+    "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (CC BY-NC-SA 3.0); nicht weiter geprüft.",
+    "quelle_key": ""
+  }
+}
