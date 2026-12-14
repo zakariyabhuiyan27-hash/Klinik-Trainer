@@ -74,20 +74,29 @@ STAGE = kt.staging_dir(KEY)
 INTERN = STAGE / "_intern"
 
 
-def listing(klasse: str) -> list[dict]:
-    """Erste Seite (100 Einträge) des OSF-Ordners einer Klasse, zwischengespeichert in raw/."""
-    cache = RAW / f"listing_{klasse}.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
+def listing(klasse: str, seiten: int = 1) -> list[dict]:
+    """Die ersten ``seiten`` Listing-Seiten (je 100 Einträge) des OSF-Ordners einer Klasse,
+    zwischengespeichert in raw/ (Seite 1: listing_<klasse>.json, weitere: listing_<klasse>_p<n>.json)."""
     _, fid = KLASSEN[klasse]
-    d = kt.get_json(API.format(fid=fid), params={"page[size]": 100})
-    items = [{"name": it["attributes"]["name"], "size": it["attributes"]["size"],
-              "md5": it["attributes"]["extra"]["hashes"]["md5"],
-              "download": it["links"]["download"],
-              "path": it["attributes"]["materialized_path"],
-              "total_in_class": d["links"]["meta"]["total"]}
-             for it in d["data"] if it["attributes"]["kind"] == "file"]
-    cache.write_text(json.dumps(items, indent=1))
+    items = []
+    for seite in range(1, seiten + 1):
+        if items and len(items) >= items[0]["total_in_class"]:
+            break                       # keine weitere Seite vorhanden
+        cache = RAW / (f"listing_{klasse}.json" if seite == 1 else f"listing_{klasse}_p{seite}.json")
+        if cache.exists():
+            items += json.loads(cache.read_text())
+            continue
+        d = kt.get_json(API.format(fid=fid), params={"page[size]": 100, "page": seite})
+        part = [{"name": it["attributes"]["name"], "size": it["attributes"]["size"],
+                 "md5": it["attributes"]["extra"]["hashes"]["md5"],
+                 "download": it["links"]["download"],
+                 "path": it["attributes"]["materialized_path"],
+                 "total_in_class": d["links"]["meta"]["total"]}
+                for it in d["data"] if it["attributes"]["kind"] == "file"]
+        cache.write_text(json.dumps(part, indent=1))
+        items += part
+        if not d["links"].get("next"):
+            break
     return items
 
 
@@ -115,6 +124,62 @@ def kandidaten():
         print(klasse, len(paths), "Kandidaten; Klasse gesamt:", items[0]["total_in_class"], flush=True)
 
 
+# --------------------------------------------------------------------------- Overlay-Text
+# Viele Koloskopie-Bilder enthalten eingeblendete Untersuchungsdaten (Datum, Uhrzeit, leere
+# Felder ID/Name/Sex/Age/D.O.B.). Solche Bilder werden NICHT verwendet (Persönlichkeitsrechte).
+# Vorfilter: Zahl der Bildzeilen im linken Bilddrittel mit vielen scharfen Hell-Dunkel-Sprüngen
+# (Schriftstriche). Endgültig entscheidet die Sichtprüfung jedes gewählten Bilds.
+def text_zeilen(path: Path, x1=0.30, y0=0.08, y1=0.70, thr=45, min_edges=10) -> int:
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    im = im.resize((640, max(1, round(h * 640.0 / w))), Image.BILINEAR)
+    a = np.asarray(im).astype(float)
+    H, W, _ = a.shape
+    L = a.mean(2)[int(H * y0): int(H * y1), : int(W * x1)]
+    gx = np.abs(np.diff(L, axis=1))
+    e = (gx > thr) & (np.maximum(L[:, 1:], L[:, :-1]) > 140)
+    return int(((e.sum(1)) >= min_edges).sum())
+
+
+# Klassen, in denen die erste Stichprobe (fast) nur Bilder mit eingeblendetem Datum enthielt:
+# weitere Kandidaten laden (Anzahl; kleine Klassen vollständig) und nur textfreie sichten.
+ERWEITERN = {"polyps": 48, "cecum": 36, "retroflex-rectum": 36, "dyed-lifted-polyps": 48,
+             "dyed-resection-margins": 48, "ulcerative-colitis-grade-1": 48,
+             "ulcerative-colitis-grade-0-1": 35, "ulcerative-colitis-grade-1-2": 11,
+             "ulcerative-colitis-grade-2-3": 28, "ulcerative-colitis-grade-2": 24,
+             "ulcerative-colitis-grade-3": 24}
+
+
+def erweitern():
+    import time
+    for klasse, n in ERWEITERN.items():
+        _, fid = KLASSEN[klasse]
+        seiten = 1 + n // 25          # genug Namen für eine Zufallsauswahl
+        items = listing(klasse, seiten)
+        vorhanden = {p.name for p in (RAW / klasse).glob("*.jpg")}
+        ziel = min(items[0]["total_in_class"], N_KANDIDATEN.get(klasse, N_STANDARD) + n)
+        rest = [it for it in items if it["name"] not in vorhanden]
+        # idempotent: nur nachladen, solange das Ziel (Erstauswahl + n) nicht erreicht ist
+        wahl = random.Random(f"kt2-{klasse}").sample(rest, max(0, min(ziel - len(vorhanden), len(rest))))
+        for it in wahl:
+            dest = RAW / klasse / it["name"]
+            kt.download(it["download"], dest)
+            if md5(dest) != it["md5"]:
+                dest.unlink()
+                raise RuntimeError(f"MD5 stimmt nicht: {it['name']}")
+            time.sleep(0.2)
+        sauber = []
+        for p in sorted((RAW / klasse).glob("*.jpg")):
+            if text_zeilen(p) <= 2:
+                sauber.append(p)
+        if sauber:
+            kt.contact_sheet(sauber[:24], INTERN / f"ks2_{klasse}.jpg", cols=6, cell=300,
+                             labels=[f"{i}: {p.name[:13]}" for i, p in enumerate(sauber[:24])])
+        print(klasse, "geladen:", len(list((RAW / klasse).glob('*.jpg'))), "textfrei:", len(sauber), flush=True)
+
+
 # --------------------------------------------------------------------------- Auswahl
 # Wird nach der visuellen Sichtung befüllt (siehe finalisieren()).
 AUSWAHL: list[dict] = []
@@ -126,6 +191,6 @@ def finalisieren():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["kandidaten", "finalisieren"])
+    ap.add_argument("schritt", choices=["kandidaten", "erweitern", "finalisieren"])
     a = ap.parse_args()
-    {"kandidaten": kandidaten, "finalisieren": finalisieren}[a.schritt]()
+    {"kandidaten": kandidaten, "erweitern": erweitern, "finalisieren": finalisieren}[a.schritt]()

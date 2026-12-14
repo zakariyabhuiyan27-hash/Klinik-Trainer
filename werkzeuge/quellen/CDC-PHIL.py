@@ -1,0 +1,719 @@
+#!/usr/bin/env python3
+"""CDC Public Health Image Library (PHIL) – kuratierte Auswahl klassischer Infektions-Blickdiagnosen.
+
+Quelle: https://wwwn.cdc.gov/phil/ (phil.cdc.gov leitet dorthin um).
+
+Ablauf
+------
+1. ``--suchen BEGRIFF [BEGRIFF ...]``: Schnellsuche (ASP.NET-Formular ``QuickSearch.aspx``, nur „Photos“),
+   Umschalten auf die Ergebnisansicht „Full“ (zeigt Bildunterschriften), Kandidaten mit Caption nach
+   ``raw/CDC-PHIL/suche/<begriff>.json``; Vorschaubilder (``<id>_lores.jpg``, 700 px) und Kontaktbögen nach
+   ``staging/CDC-PHIL/_intern/``. Nur zur Vorauswahl.
+2. Ohne Argumente: für jede Bild-ID in ``AUSWAHL``
+   - Detailseite ``Details.aspx?pid=<id>`` laden und die Lizenz **dieses Bildes** prüfen
+     (Feld „Copyright Restrictions“, ``lblCopyRight``). Akzeptiert wird nur der Gemeinfrei-Text
+     („Permission is not required for public domain images …“); Bilder mit „This image is copyright
+     protected …“ oder mit Copyright-/Fremdrechte-Hinweisen in der Caption werden verworfen.
+   - Hochauflösende Originaldatei ``PHIL_Images/<id>/<id>.tif`` (Link „Click here for hi-resolution image“)
+     nach ``raw/CDC-PHIL/`` laden, in RGB umwandeln, ggf. auf 2048 px (längste Seite) verkleinern und als
+     JPEG (Qualität 92) nach ``staging/CDC-PHIL/`` schreiben.
+   - Manifest-Eintrag (deutsche Texte aus ``AUSWAHL``) über ``kt.Manifest("CDC-PHIL").add``.
+
+Hinweis zur Lizenzprüfung (Stand Dezember 2026): Die PHIL-Detailseiten verwenden für gemeinfreie Bilder
+nicht mehr den früheren Wortlaut „None - This image is in the public domain and thus free of any copyright
+restrictions“, sondern „Permission is not required for public domain images, however, these images are
+provided by CDC …“. Urheberrechtlich geschützte Bilder tragen dagegen „This image is copyright protected …“.
+Das Feld ist bildspezifisch (geprüft an IDs 25327, 22523, 14384, 5290, 5269 = geschützt).
+Laut PHIL-FAQ zeigt genau dieses Feld an, ob ein Bild gemeinfrei oder geschützt ist.
+
+Aufruf: ``python3 -I /home/user/Klinik-Trainer/werkzeuge/quellen/CDC-PHIL.py [--suchen ...]``
+"""
+import sys; sys.path.insert(0, "/home/user/Klinik-Trainer/werkzeuge"); import kt_common as kt  # noqa: E401,E702
+
+import html
+import json
+import re
+import time
+from pathlib import Path
+
+from PIL import Image
+
+KEY = "CDC-PHIL"
+BASE = "https://wwwn.cdc.gov/phil/"
+RAW = kt.raw_dir(KEY)
+STAGING = kt.staging_dir(KEY)
+INTERN = STAGING / "_intern"
+
+PD_MARKER = "Permission is not required for public domain images"
+CR_MARKER = "copyright protected"
+VERDAECHTIG = re.compile(r"copyright|property of|with permission|permission of|courtesy of .*journal|©",
+                         re.I)
+
+
+# --------------------------------------------------------------------------- HTTP-Helfer
+def _sess():
+    return kt._sess()
+
+
+def _hidden(t: str) -> dict:
+    """Versteckte ASP.NET-Formularfelder (__VIEWSTATE, __EVENTVALIDATION …)."""
+    return {m.group(1): html.unescape(m.group(2)) for m in
+            re.finditer(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', t)}
+
+
+def _text(fragment: str) -> str:
+    fragment = re.sub(r"<br\s*/?>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def _post(url, data):
+    for attempt in range(4):
+        try:
+            r = _sess().post(url, data=data, timeout=120)
+            r.raise_for_status()
+            return r
+        except Exception:  # noqa: BLE001
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"POST fehlgeschlagen: {url}")
+
+
+def _get(url):
+    for attempt in range(4):
+        try:
+            r = _sess().get(url, timeout=120)
+            r.raise_for_status()
+            return r
+        except Exception:  # noqa: BLE001
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"GET fehlgeschlagen: {url}")
+
+
+# --------------------------------------------------------------------------- Suche (Vorauswahl)
+QS = "ctl00$contentArea2$ucQuickSearch$"
+
+
+def _parse_full_view(t: str) -> list[dict]:
+    """Ergebniszeilen der Ansicht „Full“: ID, Caption, Datum, Content Provider, Photo Credit."""
+    out = []
+    for blk in t.split('<td class="attribute-label">ID#</td>')[1:]:
+        vals = re.findall(r'<td class="attribute-label">([^<]+)</td>\s*<td[^>]*class="attribute-value">(.*?)</td>',
+                          '<td class="attribute-label">ID#</td>' + blk, re.S)
+        d = {k.strip(): _text(v) for k, v in vals}
+        if d.get("ID#"):
+            out.append({"id": int(d["ID#"]), "caption": d.get("Description", "").replace("Caption: ", "", 1),
+                        "datum": d.get("Creation Date", ""), "provider": d.get("Content Provider", ""),
+                        "credit": d.get("Photo Credit", "")})
+    return out
+
+
+def suche(begriff: str, seiten: int = 2) -> list[dict]:
+    """Schnellsuche (nur Fotos) -> Ergebnisansicht „Full“ -> bis zu ``seiten`` Ergebnisseiten."""
+    r = _get(BASE + "QuickSearch.aspx")
+    d = _hidden(r.text)
+    d.update({QS + "txtQuickKeywords": begriff, QS + "bntSearch": "Search",
+              QS + "chkTypes$chkTypes_0": "Photo"})
+    r = _post(BASE + "QuickSearch.aspx", d)
+    m = re.search(r"__doPostBack\(&#39;([^&]*hlViewTypes)&#39;", r.text)
+    if not m:
+        return []
+    d = _hidden(r.text)
+    d.update({"__EVENTTARGET": m.group(1), "__EVENTARGUMENT": ""})
+    r = _post(r.url, d)
+    d = _hidden(r.text)
+    d.update({QS + "ucDisplayImages1$btnFull.x": "5", QS + "ucDisplayImages1$btnFull.y": "5",
+              QS + "txtQuickKeywords": begriff, QS + "chkTypes$chkTypes_0": "Photo"})
+    r = _post(r.url, d)
+    treffer = _parse_full_view(r.text)
+    for seite in range(2, seiten + 1):
+        # Blättern in der Ansicht „Full“: __doPostBack('...$gvFull', 'Page$<n>')
+        m = re.search(r"__doPostBack\(&#39;([^&]+gvFull)&#39;,&#39;Page\$%d&#39;\)" % seite, r.text)
+        if not m:
+            break
+        d = _hidden(r.text)
+        d.update({"__EVENTTARGET": m.group(1), "__EVENTARGUMENT": f"Page${seite}"})
+        r = _post(r.url, d)
+        treffer += _parse_full_view(r.text)
+        time.sleep(1)
+    return treffer
+
+
+def suchen(begriffe: list[str], seiten: int = 2):
+    """Kandidatenlisten + Vorschau-Kontaktbögen (nur intern)."""
+    (RAW / "suche").mkdir(parents=True, exist_ok=True)
+    for b in begriffe:
+        res = suche(b, seiten)
+        (RAW / "suche" / f"{kt.slug(b)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        paths, labels = [], []
+        for e in res:
+            p = RAW / "lores" / f"{e['id']}_lores.jpg"
+            try:
+                kt.download(f"{BASE}PHIL_Images/{e['id']}/{e['id']}_lores.jpg", p)
+                paths.append(p)
+                labels.append(f"{e['id']} {e['provider'][:30]}")
+            except Exception as ex:  # noqa: BLE001
+                print("Vorschau fehlt", e["id"], ex)
+        if paths:
+            kt.contact_sheet(paths, INTERN / f"suche_{kt.slug(b)}.jpg", cols=4, cell=360, labels=labels)
+        print(f"{b}: {len(res)} Treffer")
+        for e in res:
+            print(f"  {e['id']:>6} | {e['datum'][:10]:10} | {e['provider'][:40]:40} | {e['caption'][:230]}")
+        time.sleep(1)
+
+
+# --------------------------------------------------------------------------- Detailseite + Lizenz
+def details(pid: int) -> dict:
+    t = _get(f"{BASE}Details.aspx?pid={pid}").text
+
+    def span(sid):
+        m = re.search(r'<span id="%s"[^>]*>(.*?)</span>\s*</td>' % sid, t, re.S)
+        return _text(m.group(1)) if m else ""
+
+    hires = re.search(r'id="hlHighResDownload"[^>]*>([^<]*)<', t)
+    # Vorschaubild-URL der Detailseite; die hochauflösende TIFF-Datei liegt im selben Ordner
+    # (teils PHIL_Images/<id>/, teils PHIL_Images/<datum>/<hash>/)
+    lores = re.search(r'id="imgURL2"[^>]*src="([^"]+)"', t)
+    lores_url = re.sub(r"(?<!:)/{2,}", "/", lores.group(1)) if lores else ""
+    return {"id": span("lblID"), "caption": span("lblDesc"), "provider": span("lblContprov"),
+            "datum": span("lblCretDt"), "credit": span("lblPhotoCredit"), "copyright": span("lblCopyRight"),
+            "hires": hires.group(1).strip() if hires else "", "lores_url": lores_url,
+            "tif_url": lores_url.replace("_lores.jpg", ".tif") if lores_url else "",
+            "detail_url": f"{BASE}Details.aspx?pid={pid}"}
+
+
+def lizenz_ok(d: dict) -> tuple[bool, str]:
+    cr = d.get("copyright", "")
+    if not cr.startswith(PD_MARKER):
+        return False, f"Copyright-Feld nicht gemeinfrei: {cr[:80]!r}"
+    if CR_MARKER in cr.lower():
+        return False, "als copyright protected markiert"
+    if VERDAECHTIG.search(d.get("caption", "")) or VERDAECHTIG.search(d.get("provider", "")):
+        return False, "Caption/Provider erwähnt Copyright/Fremdrechte"
+    return True, "ok"
+
+
+# --------------------------------------------------------------------------- Aufbereitung
+def hires_laden(d: dict) -> Path:
+    return kt.download(d["tif_url"], RAW / "hires" / f"{d['id']}.tif", timeout=300)
+
+
+def als_jpeg(src: Path, dst: Path, crop=None) -> tuple[Path, str]:
+    """TIFF -> RGB-JPEG (Q92), längste Seite max. 2048 px. Gibt Pfad + Bearbeitungsnotiz zurück."""
+    Image.MAX_IMAGE_PIXELS = 400_000_000
+    with Image.open(src) as im:
+        im.load()
+        w0, h0 = im.size
+        mode0 = im.mode
+        notiz = [f"Original-TIFF {w0}×{h0} px ({mode0}) in RGB-JPEG (Qualität 92) umgewandelt"]
+        if mode0 in ("RGBA", "LA"):
+            a_min, a_max = im.getchannel("A").getextrema()
+            if a_min == 255:
+                notiz.append("Alphakanal (vollständig deckend, ohne Bildinhalt) entfernt")
+            else:   # teiltransparent -> auf Weiß legen (kam in der Auswahl nicht vor)
+                bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+                im = Image.alpha_composite(bg, im.convert("RGBA"))
+                notiz.append("teiltransparente Bereiche auf weißen Hintergrund gelegt")
+        im = im.convert("RGB")
+        if crop:
+            im = im.crop(crop)
+            notiz.append(f"Bildausschnitt {crop[2]-crop[0]}×{crop[3]-crop[1]} px (x={crop[0]}, y={crop[1]})")
+        im2 = kt.fit_max(im, 2048)
+        if im2.size != im.size:
+            notiz.append(f"auf {im2.size[0]}×{im2.size[1]} px verkleinert")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        im2.save(dst, "JPEG", quality=92, optimize=True)
+    return dst, "; ".join(notiz)
+
+
+def vorbereiten(pid: int, crop=None) -> dict:
+    """Lizenz der Einzeldatei prüfen, Original-TIFF laden, Staging-JPEG erzeugen."""
+    d = details(pid)
+    ok, grund = lizenz_ok(d)
+    d["lizenz_ok"], d["lizenz_grund"] = ok, grund
+    if not ok:
+        print(f"PHIL {pid}: VERWORFEN – {grund}")
+        return d
+    tif = hires_laden(d)
+    dst = STAGING / f"PHIL-{pid}.jpg"
+    dst, notiz = als_jpeg(tif, dst, crop)
+    d["staging"], d["bearbeitung"] = str(dst), notiz
+    (RAW / "details").mkdir(parents=True, exist_ok=True)
+    (RAW / "details" / f"{pid}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    return d
+
+
+# Jede Zeile: PHIL-ID + deutsche Glossartexte. Beschreibungen beruhen auf der visuellen Sichtung der
+# vorbereiteten Bilder (KI-Sichtung) und den Angaben der PHIL-Detailseite.
+AUSWAHL: list[dict] = [
+    dict(pid=9875, jahr="2007", historisch=False,
+         fachgebiet="Infektiologie; Dermatologie; Allgemeinmedizin",
+         modalitaet="Klinisches Farbfoto (Nahaufnahme der Haut)", modalitaet_kurz="Hautfoto",
+         koerperregion="Oberarm, Rückseite", befund_kurz="Erythema-migrans",
+         titel="Erythema migrans (Lyme-Borreliose) am Oberarm",
+         diagnose="Erythema migrans bei Lyme-Borreliose (Borrelia burgdorferi) nach Zeckenstich",
+         beschreibung=(
+             "Klinisches Farbfoto der Rückseite des Oberarms einer erwachsenen Frau im Hochformat. "
+             "In der Bildmitte ein großes, ovales Erythem mit Zielscheibenmuster (bull's eye): kräftig rotes, "
+             "unscharf begrenztes Zentrum an der Stelle des Zeckenstichs, darum eine blassere, fast hautfarbene "
+             "Zone und außen ein breiter rosaroter Ring, der nicht überall gleich kräftig ausgeprägt ist. "
+             "Bläschen, Krusten oder Schuppung sind nicht zu erkennen, die übrige Haut ist unauffällig. "
+             "Am unteren Bildrand blaues Untersuchungshemd, links dunkler Hintergrund; kein Gesicht im Bild."),
+         lernhinweise=(
+             "Erythema migrans ist eine Blickdiagnose des Frühstadiums der Lyme-Borreliose (typisch ≥ 5 cm, "
+             "zentrifugal wandernd, Tage bis Wochen nach dem Stich) und wird ohne Serologie antibiotisch behandelt "
+             "(z. B. Doxycyclin). Abgrenzen: lokale Stichreaktion (< 5 cm, innerhalb von 48 h), Erysipel, "
+             "Tinea corporis (schuppender Rand)."),
+         patient="weiblich, erwachsen (Alter unbekannt)", extra=""),
+    dict(pid=3168, jahr="1958", historisch=True,
+         fachgebiet="Infektiologie; Pädiatrie; Dermatologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme der Haut)", modalitaet_kurz="Hautfoto",
+         koerperregion="Abdomen (Bauchhaut)", befund_kurz="Masern-Exanthem",
+         titel="Masernexanthem am Bauch (3. Exanthemtag)",
+         diagnose="Masern (Morbilli) – makulopapulöses Exanthem am 3. Tag",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1958) der Bauchhaut drei Tage nach Beginn des Masernexanthems, "
+             "Querformat, Nahaufnahme. Dicht stehende, kleine rötliche Makulae und Papeln, die stellenweise zu "
+             "größeren, unregelmäßig begrenzten Flecken konfluieren (grobfleckig-makulopapulöses, morbilliformes "
+             "Exanthem); dazwischen Inseln normal gefärbter Haut. Am linken Bildrand im unteren Drittel ist der "
+             "Nabel angeschnitten. Bläschen, Pusteln oder Krusten fehlen. Aufnahme aus dem New York "
+             "Hospital–Cornell Medical Center."),
+         lernhinweise=(
+             "Das Masernexanthem beginnt am 3.–5. Krankheitstag hinter den Ohren/im Gesicht, breitet sich "
+             "kraniokaudal aus und konfluiert; voraus gehen hohes Fieber, Konjunktivitis, Schnupfen, Husten und "
+             "Koplik-Flecken. DD: Röteln (feinfleckig, nicht konfluierend), Exanthema subitum, Scharlach, "
+             "Arzneimittelexanthem; Meldepflicht schon bei Verdacht."),
+         patient="unbekannt", extra=""),
+    dict(pid=6111, jahr="1958", historisch=True,
+         fachgebiet="Infektiologie; Pädiatrie; Mund-Kiefer-Gesichtschirurgie/HNO",
+         modalitaet="Klinisches Farbfoto der Mundhöhle (historisches Diapositiv)", modalitaet_kurz="Mundhoehle-Foto",
+         koerperregion="Mundhöhle, Wangenschleimhaut", befund_kurz="Koplik-Flecken",
+         titel="Koplik-Flecken an der Wangenschleimhaut (Masern, präeruptiv)",
+         diagnose="Masern – Koplik-Flecken am 3. präeruptiven Tag",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1958) mit Blick in die geöffnete Mundhöhle auf die "
+             "Wangenschleimhaut am dritten Tag vor Ausbruch des Masernexanthems. Die Wange wird rechts im Bild mit "
+             "einem durchsichtigen Spatel abgehalten; links die Zunge, in der Mitte Backenzähne (einer mit dunkler "
+             "kariöser Läsion), oben und unten die Lippen. Die Wangenschleimhaut ist gerötet und zeigt zahlreiche "
+             "kleine, hellrote Flecken, auf denen vereinzelt winzige weißliche Pünktchen zu erkennen sind; "
+             "daneben feucht glänzende Lichtreflexe des Speichels. Die klassischen kalkspritzerartigen weißen "
+             "Punkte sind in dieser Aufnahme nur zart ausgeprägt; kein Gesicht über die Lippen hinaus im Bild."),
+         lernhinweise=(
+             "Koplik-Flecken sind pathognomonisch für Masern und erscheinen 1–2 Tage vor dem Exanthem an der "
+             "Wangenschleimhaut gegenüber den Molaren (weiße Pünktchen auf rotem Grund, nicht abwischbar). "
+             "DD: Soor (abwischbare Beläge), Aphthen, Fordyce-Drüsen."),
+         patient="unbekannt",
+         extra="Befund fein: weiße Pünktchen nur bei Vergrößerung erkennbar; kariöser Zahn als Nebenbefund."),
+    dict(pid=712, jahr="1978", historisch=True,
+         fachgebiet="Infektiologie; Pädiatrie; Dermatologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rücken, rechte Flanke und Gesäß (Kleinkind)", befund_kurz="Roeteln-Exanthem",
+         titel="Rötelnexanthem am Rücken eines Kleinkindes",
+         diagnose="Röteln (Rubella) – Exanthem",
+         beschreibung=(
+             "Klinisches Farbfoto (1978) des Rumpfes eines sitzenden Kleinkindes von rechts hinten (Rücken, "
+             "rechte Flanke, rechter Arm angeschnitten, unten Gesäß), Hochformat. Über die gesamte sichtbare Haut "
+             "verteilt kleine, blass- bis hellrote Makulae und flache Papeln, überwiegend einzeln stehend und "
+             "nicht konfluierend; über der rechten Flanke und dem unteren Rücken dichter stehend mit flächiger "
+             "Rötung. Keine Bläschen, Pusteln oder Krusten. Weiße Unterlage; kein Gesicht im Bild."),
+         lernhinweise=(
+             "Das Rötelnexanthem ist feinfleckig, hellrot und konfluiert meist nicht (anders als Masern); "
+             "typisch sind nuchale und retroaurikuläre Lymphknotenschwellungen und ein milder Verlauf. "
+             "Klinisch nicht sicher von anderen Virusexanthemen abzugrenzen – Labordiagnostik, v. a. wegen der "
+             "Rötelnembryopathie bei Infektion in der Schwangerschaft."),
+         patient="Kleinkind, Geschlecht unbekannt", extra=""),
+    dict(pid=25240, jahr="1962", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rücken und Flanke, Schulter-Nacken-Bereich", befund_kurz="Varizellen-Erwachsene",
+         titel="Varizellen (Windpocken) am Rücken einer Erwachsenen, Tag 6",
+         diagnose="Varizellen (Windpocken) am 6. Krankheitstag, Varizella-Zoster-Virus",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1962) des Rückens und der Flanke einer auf der Seite liegenden "
+             "erwachsenen Frau mit dunkler Hautfarbe am 6. Krankheitstag; das blaue Hemd ist heruntergezogen, "
+             "weiße Unterlage. Über Nacken/Schulter, Rücken und Flanke verstreut zahlreiche Effloreszenzen "
+             "verschiedener Stadien nebeneinander: kleine Papeln, einzelne weißliche Bläschen und vor allem "
+             "dunkle, teils von einem hellen Hof umgebene Krusten. Die Läsionen sind locker und relativ "
+             "gleichmäßig verteilt, ohne dermatombezogene Anordnung. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Typisch für Varizellen ist der „Sternenhimmel“: Papeln, Bläschen und Krusten gleichzeitig, "
+             "stammbetont, mit Befall von Kopfhaut und Schleimhäuten. Abgrenzung zu Pocken/Mpox (Läsionen im "
+             "gleichen Stadium, zentrifugal) und zum dermatomgebundenen Zoster; Erwachsene haben ein höheres "
+             "Risiko für eine Varizellenpneumonie."),
+         patient="weiblich, erwachsen (Alter unbekannt)", extra=""),
+    dict(pid=21507, jahr="1966", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Neurologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rumpf (Dermatome Th10–Th11)", befund_kurz="Herpes-zoster-Th10-Th11",
+         titel="Herpes zoster im Bereich der Dermatome Th10–Th11",
+         diagnose="Herpes zoster (Gürtelrose), Varizella-Zoster-Virus, Dermatome Th10–Th11",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1966) eines Ausschnitts der Rumpfhaut im Hochformat. "
+             "Gruppiert stehende, teils konfluierende rötlich-livide Papeln und Bläschen auf gerötetem Grund, "
+             "angeordnet in einem quer bis leicht schräg verlaufenden, bandförmigen Areal, das laut "
+             "Originalbeschreibung den Dermatomen Th10–Th11 entspricht. Oberhalb und unterhalb des Bandes ist die "
+             "Haut unauffällig. Keine Orientierungsmarken; kein Gesicht im Bild."),
+         lernhinweise=(
+             "Herpes zoster: einseitige, dermatombezogene Gruppen von Bläschen auf gerötetem Grund, die die "
+             "Mittellinie nicht überschreiten; oft gehen Schmerzen oder Parästhesien voraus. Frühe antivirale "
+             "Therapie (innerhalb von 72 h) und Schmerztherapie; bei mehreren Dermatomen oder Dissemination an "
+             "Immunsuppression denken."),
+         patient="unbekannt", extra="Originalbeschreibung nennt den Ausschlag „maculopapular“; vgl. PHIL 21505 (Detailaufnahme)."),
+    dict(pid=12763, jahr="1997", historisch=False,
+         fachgebiet="Infektiologie; Tropenmedizin; Dermatologie",
+         modalitaet="Klinisches Farbfoto (Feldaufnahme bei Ausbruchsuntersuchung)", modalitaet_kurz="Hautfoto",
+         koerperregion="Handrücken und Unterarme beidseits", befund_kurz="Mpox-Haende",
+         titel="Mpox-Exanthem an beiden Handrücken (Abheilungsphase)",
+         diagnose="Mpox (Affenpocken), Orthopoxvirus – Exanthem im Abheilungsstadium",
+         beschreibung=(
+             "Klinisches Farbfoto (1997) aus einer Ausbruchsuntersuchung in der Demokratischen Republik Kongo: "
+             "Handrücken beider Hände und distale Unterarme einer Person mit dunkler Hautfarbe, die Hände werden "
+             "vor den Körper gehalten; im Hintergrund Rumpf mit heller Kleidung und Erdboden. Auf Handrücken, "
+             "Fingern und Unterarmen zahlreiche, ähnlich große, erhabene Papeln und Pusteln, teils mit zentraler "
+             "Delle (Nabelung) oder Krusten, überwiegend im gleichen Entwicklungsstadium. Laut Datensatz "
+             "Abheilungsstadium. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Mpox: Läsionen durchlaufen weitgehend synchron die Stadien Makula–Papel–Vesikel–Pustel–Kruste, "
+             "häufig mit Handflächen-/Fußsohlenbefall und ausgeprägter Lymphadenopathie (Unterschied zu Pocken). "
+             "DD Varizellen (Läsionen verschiedener Stadien nebeneinander); seit 2022 weltweite Ausbrüche, oft mit "
+             "genitaler/perianaler Lokalisation."),
+         patient="unbekannt (Ausbruchsuntersuchung DR Kongo, 1997)", extra=""),
+    dict(pid=15381, jahr="1977", historisch=True,
+         fachgebiet="Dermatologie; Infektiologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme)", modalitaet_kurz="Hautfoto",
+         koerperregion="Handrücken, Interdigitalfalte zwischen Zeige- und Mittelfinger", befund_kurz="Skabies-Interdigital",
+         titel="Skabies in der Fingerzwischenfalte",
+         diagnose="Skabies (Krätze), Sarcoptes scabiei var. hominis",
+         beschreibung=(
+             "Klinisches Farbfoto (1977), Nahaufnahme des Handrückens einer Person mit dunkler Hautfarbe, "
+             "fokussiert auf die Zwischenfingerfalte zwischen Zeige- und Mittelfinger (Hochformat, Finger nach "
+             "unten). In der Interdigitalfalte und angrenzend kleine, teils hautfarbene, teils dunklere Papeln mit "
+             "feinen Krusten bzw. Kratzspuren. Typische Milbengänge sind auf dem Foto nicht sicher abgrenzbar; "
+             "der Befund ist insgesamt dezent. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Skabies: stark juckende, nachts betonte Papeln und Gänge an Prädilektionsstellen "
+             "(Fingerzwischenräume, Handgelenkbeugen, Axillen, Mamillen, Genitale); Nachweis per Dermatoskopie "
+             "(Delta-Zeichen) oder Milbennachweis. Kontaktpersonen mitbehandeln; auf dunkler Haut ist das "
+             "Erythem oft kaum sichtbar."),
+         patient="unbekannt", extra="Befund dezent, eher als Lokalisationsbeispiel geeignet."),
+    dict(pid=22843, jahr="1964", historisch=True,
+         fachgebiet="Dermatologie; Infektiologie (Mykologie)",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
+         koerperregion="Linke Schulter/Oberarm", befund_kurz="Tinea-corporis",
+         titel="Tinea corporis (Trichophyton rubrum) an der linken Schulter",
+         diagnose="Tinea corporis durch Trichophyton rubrum",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1964) der linken Schulter in vorderer Schrägansicht bei einer "
+             "Person mit dunkler Hautfarbe (laut Datensatz aus Neuguinea), Hochformat. Große, scharf begrenzte, "
+             "bogig-polyzyklische Plaque über Schulter und proximalem Oberarm mit erhabenem, weißlich "
+             "schuppendem Randsaum und etwas dunklerem, weitgehend schuppenfreiem Zentrum. Die angrenzende Haut "
+             "ist unauffällig. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Tinea corporis: randbetonte, zentrifugal wachsende, schuppende Herde mit zentraler Abheilung "
+             "(„Ringelflechte“); Sicherung durch Nativpräparat (KOH) und Kultur vom Rand. DD: nummuläres Ekzem, "
+             "Psoriasis, Erythema migrans (keine Schuppung), Granuloma anulare; Steroide verschleiern das Bild "
+             "(Tinea incognita)."),
+         patient="unbekannt", extra=""),
+    dict(pid=32409, jahr="1972", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie/Venerologie; Urologie",
+         modalitaet="Klinisches Schwarz-Weiß-Foto (historisch)", modalitaet_kurz="Hautfoto",
+         koerperregion="Penis, äußeres Präputium", befund_kurz="Syphilis-Primaeraffekt",
+         titel="Primäraffekt (Ulcus durum) am Präputium",
+         diagnose="Primäre Syphilis – Primäraffekt (Ulcus durum), Treponema pallidum",
+         beschreibung=(
+             "Historisches Schwarz-Weiß-Foto (1972), Nahaufnahme des Penis, der mit den Fingern gehalten wird; "
+             "unten die Oberschenkel. Auf der Außenseite der Vorhaut ein rundlich-ovales, laut Datensatz "
+             "1 × 1,5 cm großes Ulkus mit leicht erhabenem, wallartigem Rand und dunklem, glattem Grund; die "
+             "umgebende Haut zeigt keine weiteren Läsionen. Die Aufnahme entstand fünf Tage nach Beginn der "
+             "Penicillintherapie; Dunkelfeldmikroskopie positiv, Serologie zu diesem Zeitpunkt negativ. "
+             "Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Primäraffekt: meist solitäres, schmerzloses, derbes Ulkus mit sauberem Grund etwa 3 Wochen nach "
+             "Infektion, dazu indolente Leistenlymphknoten. In der Frühphase kann die Serologie noch negativ sein "
+             "– Erregernachweis (Dunkelfeld/PCR) und Kontrollserologie; DD Herpes genitalis (schmerzhafte "
+             "gruppierte Erosionen), Ulcus molle (schmerzhaft, weich)."),
+         patient="männlich, Alter unbekannt", extra="Genitalbefund – in der App ggf. als sensibler Inhalt kennzeichnen."),
+    dict(pid=16975, jahr="1973", historisch=True,
+         fachgebiet="Dermatologie/Venerologie; Infektiologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme)", modalitaet_kurz="Hautfoto",
+         koerperregion="Handflächen beidseits", befund_kurz="Syphilis-II-Palmar",
+         titel="Palmare Syphilide bei Syphilis II",
+         diagnose="Sekundäre Syphilis – papulöse palmare Syphilide",
+         beschreibung=(
+             "Klinisches Farbfoto (1973), Nahaufnahme beider Handflächen nebeneinander mit den Fingern zum "
+             "oberen Bildrand. Über Handteller und Fingerbeugeseiten verteilt zahlreiche runde bis ovale, "
+             "rötlich-braune („kupferfarbene“), leicht erhabene Flecken und Papeln, teils mit feiner, "
+             "randständiger Schuppenkrause (Collerette). Die Beugefalten sind deutlich sichtbar, die Haut "
+             "dazwischen unauffällig. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Palmoplantare Syphilide sind ein Leitbefund der Syphilis II (Wochen nach dem Primäraffekt), oft mit "
+             "generalisiertem Exanthem, Condylomata lata, Plaques muqueuses und Lymphadenopathie; die Serologie ist "
+             "in diesem Stadium praktisch immer positiv. DD: Psoriasis palmaris, Erythema multiforme, "
+             "dyshidrotisches Ekzem."),
+         patient="unbekannt", extra=""),
+    dict(pid=3508, jahr="1971", historisch=True,
+         fachgebiet="Dermatologie/Venerologie; Infektiologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
+         koerperregion="Fußsohlen beidseits", befund_kurz="Syphilis-II-Plantar",
+         titel="Plantare papulosquamöse Syphilide bei Syphilis II",
+         diagnose="Sekundäre Syphilis – papulosquamöse plantare Syphilide",
+         beschreibung=(
+             "Klinisches Farbfoto (1971) beider Fußsohlen von plantar, die Füße liegen auf einer weißen Unterlage. "
+             "Auf beiden Sohlen zahlreiche unregelmäßig verteilte, runde bis ovale, bräunliche, teils leicht "
+             "erhabene Flecken und Papeln mit feiner Schuppung (papulosquamöse Syphilide), verteilt über "
+             "Zehenballen, Fußgewölbe und Ferse. Die Hautfarbe der Sohlen ist sonst hell-gelblich, ohne "
+             "Bläschen oder Pusteln. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Bräunlich-schuppende Herde an Fußsohlen und Handflächen bei Exanthem sollten immer an Syphilis II "
+             "denken lassen – serologische Abklärung (TPPA/TPHA, VDRL/RPR) plus HIV-Test. DD: Psoriasis plantaris, "
+             "Tinea pedis, Keratoderma blennorrhagicum bei reaktiver Arthritis."),
+         patient="unbekannt", extra=""),
+    dict(pid=1941, jahr="", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Tropenmedizin",
+         modalitaet="Klinisches Farbfoto (älteres Diapositiv, Aufnahmejahr unbekannt)", modalitaet_kurz="Hautfoto",
+         koerperregion="Unterschenkel", befund_kurz="Hautdiphtherie-Ulkus",
+         titel="Hautdiphtherie: Ulkus am Unterschenkel",
+         diagnose="Hautdiphtherie (Corynebacterium diphtheriae) – Ulkus",
+         beschreibung=(
+             "Klinisches Farbfoto eines behaarten Unterschenkels im Querformat (Aufnahmejahr unbekannt). In der "
+             "Bildmitte ein rundliches, wie ausgestanzt wirkendes Ulkus mit dunkel-rotbraunem, belegtem Grund und "
+             "breitem, erhabenem, rosa-rotem Randwall; am äußeren Rand abgelöste, weißliche Epidermis "
+             "(Schuppenkrause). Die umgebende Haut zeigt keine ausgedehnte Rötung. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Hautdiphtherie zeigt sich als chronisches, scharf begrenztes, „ausgestanztes“ Ulkus mit grau-braunem "
+             "Belag, oft bei Reiserückkehrenden, Obdachlosen oder Geflüchteten und häufig mit Staphylokokken/"
+             "Streptokokken koinfiziert. Abstrich mit Kultur und Toxinnachweis; Impfstatus und Kontaktpersonen "
+             "prüfen, Meldepflicht."),
+         patient="unbekannt", extra=""),
+    dict(pid=26960, jahr="", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Tropenmedizin",
+         modalitaet="Klinisches Farbfoto (älteres Diapositiv, Aufnahmejahr unbekannt)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rumpf/Schulter (laut Datensatz Brust, Ansicht von vorn)", befund_kurz="Lepra-tuberkuloid",
+         titel="Tuberkuloide Lepra: große zirzinäre Hautherde am Rumpf",
+         diagnose="Lepra (Mycobacterium leprae), tuberkuloide Form – zirzinäre Hautläsion",
+         beschreibung=(
+             "Klinisches Farbfoto (Aufnahmejahr unbekannt) der Rumpfhaut mit angeschnittener Schulter und "
+             "herabhängendem Arm rechts im Bild; laut Datensatz vordere Brustwand. Großflächige, bogig-"
+             "girlandenförmige (zirzinäre) Herde mit schmalem, erhabenem, rötlichem Randwall und hellerem Zentrum, "
+             "die große Hautfelder landkartenartig umgrenzen. Links und rechts schwarze Bildränder (Dia-Rahmen). "
+             "Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Tuberkuloide Lepra: wenige, scharf begrenzte erythematöse oder hypopigmentierte Herde mit erhabenem "
+             "Rand und Sensibilitätsverlust; verdickte periphere Nerven tasten. Diagnose klinisch plus "
+             "Abstrich/Biopsie (paucibazillär, säurefeste Stäbchen spärlich); DD Tinea corporis, Granuloma "
+             "anulare, Sarkoidose."),
+         patient="unbekannt", extra="Schwarze Dia-Ränder des Originals belassen."),
+    dict(pid=1962, jahr="", historisch=True,
+         fachgebiet="Infektiologie; Pädiatrie; Reisemedizin",
+         modalitaet="Klinisches Farbfoto (älteres Diapositiv, Aufnahmejahr unbekannt)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rechte Hand, Handgelenk und Unterarm (Kind)", befund_kurz="Rocky-Mountain-Fleckfieber",
+         titel="Exanthem bei Rocky-Mountain-Fleckfieber an Hand und Unterarm",
+         diagnose="Rocky-Mountain-Fleckfieber (Rickettsia rickettsii) – makulöses/petechiales Exanthem",
+         beschreibung=(
+             "Klinisches Farbfoto (Aufnahmejahr unbekannt) der rechten Hand (zur Faust geschlossen), des "
+             "Handgelenks und des Unterarms eines Kindes von dorsal, Querformat. Auf Handrücken, Fingern, "
+             "Handgelenk und Unterarm zahlreiche kleine, rote bis rot-violette, nicht erhabene Flecken "
+             "(makulöses, teils petechiales Exanthem), am Unterarm dichter stehend und fleckig konfluierend. "
+             "Am oberen Bildrand eine weitere Extremität mit geripptem Stoffbündchen. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Rocky-Mountain-Fleckfieber (Zeckenübertragung, Amerika): Exanthem beginnt an Handgelenken und "
+             "Knöcheln, breitet sich zentripetal aus, befällt Handflächen/Fußsohlen und wird petechial. Bei Fieber "
+             "nach Zeckenstich sofort empirisch Doxycyclin – auch bei Kindern; DD Meningokokkensepsis, Masern, "
+             "andere Rickettsiosen."),
+         patient="Kind, Geschlecht und Alter unbekannt", extra=""),
+    dict(pid=2033, jahr="1962", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Arbeitsmedizin",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme)", modalitaet_kurz="Hautfoto",
+         koerperregion="Unterarm", befund_kurz="Hautmilzbrand-Eschar",
+         titel="Hautmilzbrand: schwarzer Schorf (Eschar) am Unterarm",
+         diagnose="Hautmilzbrand (Bacillus anthracis) – Eschar",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1962), Nahaufnahme der Haut eines Unterarms. Zentral ein "
+             "rundlich-unregelmäßiger, schwarz-grauer, trockener Schorf (Eschar) mit leicht erhabenem Rand, "
+             "umgeben von einem schmalen Saum kleiner Krusten und einer rötlich-bräunlichen, ödematös wirkenden "
+             "Umgebungsreaktion. Die übrige Haut ist unauffällig. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Hautmilzbrand: aus einer juckenden Papel entsteht über ein Bläschen ein schmerzloses Ulkus mit "
+             "schwarzem Eschar und ausgeprägtem Ödem (griech. anthrax = Kohle); Risiko bei Tierhaar-/"
+             "Fellverarbeitung, Landwirtschaft und Heroininjektion. DD: Ekthyma, Spinnenbiss, Tularämie, "
+             "Rickettsien-Eschar; Meldepflicht."),
+         patient="unbekannt", extra=""),
+    dict(pid=1669, jahr="", historisch=False,
+         fachgebiet="Infektiologie; Parasitologie/Entomologie; Allgemeinmedizin",
+         modalitaet="Makrofoto eines Krankheitsüberträgers (Vektor)", modalitaet_kurz="Makrofoto-Vektor",
+         koerperregion="nicht zutreffend (Zecke)", befund_kurz="Ixodes-scapularis",
+         titel="Schildzecke Ixodes scapularis (adultes Weibchen)",
+         diagnose="Ixodes scapularis (Black-legged tick), Vektor von Borrelia burgdorferi",
+         beschreibung=(
+             "Makrofoto einer adulten weiblichen Schildzecke (Ixodes scapularis) in Rückenansicht auf einem "
+             "grünen Grashalm vor blauem Hintergrund, Querformat. Gut zu erkennen sind das kleine, dunkle "
+             "Rückenschild (Scutum) im vorderen Körperdrittel, der nicht bedeckte, rotbraune Hinterleib "
+             "(Alloscutum), die nach vorn gerichteten, langen Mundwerkzeuge (Capitulum) und vier dunkle Beinpaare. "
+             "Die Zecke ist nicht vollgesogen."),
+         lernhinweise=(
+             "Ixodes-Zecken (in Europa v. a. I. ricinus) übertragen Borrelien, Anaplasmen, Babesien und das "
+             "FSME-Virus; Nymphen werden oft übersehen. Zecke rasch hautnah mit Pinzette entfernen – das "
+             "Borrelien-Übertragungsrisiko steigt mit der Saugdauer; danach Stichstelle wochenlang auf ein "
+             "Erythema migrans beobachten."),
+         patient="kein Patient (Zecke)", extra="Keine Patientendaten (Tieraufnahme)."),
+    dict(pid=9534, jahr="2007", historisch=False,
+         fachgebiet="Tropenmedizin; Infektiologie; Entomologie",
+         modalitaet="Makrofoto eines Krankheitsüberträgers (Vektor)", modalitaet_kurz="Makrofoto-Vektor",
+         koerperregion="nicht zutreffend (Stechmücke auf menschlicher Haut)", befund_kurz="Aedes-aegypti",
+         titel="Gelbfiebermücke Aedes aegypti beim Blutsaugen",
+         diagnose="Aedes aegypti (Weibchen), Vektor von Dengue-, Zika-, Chikungunya- und Gelbfiebervirus",
+         beschreibung=(
+             "Makrofoto (2007) einer weiblichen Gelbfiebermücke (Aedes aegypti, Laborstamm LVP-IB12) beim "
+             "Blutsaugen auf menschlicher Haut, Ansicht von links schräg vorn, Querformat. Erkennbar sind die "
+             "weißen, leierförmigen Schuppenzeichnungen auf dem dunklen Thoraxrücken, die schwarz-weiß "
+             "geringelten Beine und der rot durchschimmernde, blutgefüllte Hinterleib; der Stechrüssel steckt in "
+             "der Haut. Hintergrund unscharf grün."),
+         lernhinweise=(
+             "Aedes aegypti (und die Tigermücke Ae. albopictus) überträgt Dengue-, Zika-, Chikungunya- und "
+             "Gelbfiebervirus; die Mücken stechen tagsüber. Erkennungsmerkmal von Ae. aegypti ist die "
+             "Leierzeichnung, von Ae. albopictus ein einzelner weißer Mittelstreifen; Expositionsprophylaxe auch "
+             "am Tag."),
+         patient="kein Patient (Stechmücke)", extra="Keine Patientendaten (Insektenaufnahme)."),
+    dict(pid=17696, jahr="2014", historisch=False,
+         fachgebiet="Tropenmedizin; Infektiologie; Entomologie",
+         modalitaet="Makrofoto eines Krankheitsüberträgers (Vektor)", modalitaet_kurz="Makrofoto-Vektor",
+         koerperregion="nicht zutreffend (Stechmücke auf menschlicher Haut)", befund_kurz="Anopheles-gambiae",
+         titel="Malariamücke Anopheles gambiae beim Blutsaugen",
+         diagnose="Anopheles gambiae (Weibchen), Vektor der Malaria",
+         beschreibung=(
+             "Makrofoto (2014) einer weiblichen Anopheles-gambiae-Mücke in Seitenansicht beim Blutsaugen auf der "
+             "Haut des Fotografen, Querformat. Der Stechrüssel steckt in der Haut und ist rot gefüllt, neben ihm "
+             "die langen Palpen; der Hinterleib ist durch die Blutmahlzeit prall gefüllt und leuchtend rot, aus "
+             "der Hinterleibsspitze tritt ein Bluttropfen aus. Erkennbar sind außerdem die schlanken Beine und die "
+             "Flügel. Hintergrund unscharf grün."),
+         lernhinweise=(
+             "Anopheles-Weibchen übertragen Malaria (Plasmodium spp.) und stechen vorwiegend in der Dämmerung und "
+             "nachts; typisch sind lange, dem Rüssel anliegende Palpen. Bei Fieber nach Tropenaufenthalt immer an "
+             "Malaria denken (Notfall: dicker Tropfen/Ausstrich und Schnelltest)."),
+         patient="kein Patient (Stechmücke)", extra="Keine Patientendaten (Insektenaufnahme)."),
+    dict(pid=5856, jahr="1979", historisch=True,
+         fachgebiet="Tropenmedizin; Infektiologie; Labormedizin/Hämatologie",
+         modalitaet="Lichtmikroskopie, dünner Blutausstrich, Giemsa-Färbung", modalitaet_kurz="Blutausstrich",
+         koerperregion="Peripheres Blut", befund_kurz="P-falciparum-Ringformen-Gametozyten",
+         titel="Plasmodium falciparum im dünnen Blutausstrich: Ringformen und Gametozyten",
+         diagnose="Malaria tropica (Plasmodium falciparum) – Ringformen und Gametozyten",
+         beschreibung=(
+             "Lichtmikroskopisches Bild (1979) eines Giemsa-gefärbten dünnen Blutausstrichs. Zahlreiche "
+             "Erythrozyten normaler Größe, viele davon mit zarten, ringförmigen Trophozoiten (Ringformen) mit "
+             "einem oder zwei Chromatinpunkten; mehrere Erythrozyten sind mehrfach befallen, einzelne Ringe "
+             "liegen dem Zellrand an (Accolé-Formen). Daneben zwei bananen- bzw. sichelförmige, violette "
+             "Gametozyten. Die befallenen Erythrozyten sind nicht vergrößert und zeigen keine Tüpfelung."),
+         lernhinweise=(
+             "Hinweise auf P. falciparum: viele kleine Ringformen, Mehrfachbefall, Doppelchromatinpunkte, "
+             "Accolé-Formen, normal große Erythrozyten und Sichelgametozyten. Parasitämie bestimmen – hohe "
+             "Parasitämie oder Organbeteiligung bedeuten komplizierte Malaria (i. v. Artesunat)."),
+         patient="unbekannt", extra=""),
+    dict(pid=5789, jahr="1979", historisch=True,
+         fachgebiet="Mikrobiologie; Infektiologie; Pneumologie",
+         modalitaet="Lichtmikroskopie, Ziehl-Neelsen-Färbung, 1000×", modalitaet_kurz="Mikroskopie-Ziehl-Neelsen",
+         koerperregion="nicht zutreffend (mikrobiologisches Präparat)", befund_kurz="M-tuberculosis-saeurefest",
+         titel="Säurefeste Stäbchen (Mycobacterium tuberculosis) in der Ziehl-Neelsen-Färbung",
+         diagnose="Mycobacterium tuberculosis – säurefeste Stäbchen",
+         beschreibung=(
+             "Lichtmikroskopisches Bild (1979) eines Ziehl-Neelsen-gefärbten Präparats bei 1000-facher "
+             "Vergrößerung. Auf blau gegengefärbtem (Methylenblau-)Hintergrund liegen zahlreiche schlanke, leicht "
+             "gebogene, rot gefärbte (säurefeste) Stäbchen, teils einzeln, teils paarweise oder winklig "
+             "aneinandergelagert; einige erscheinen perlschnurartig granuliert. Zelluläre Strukturen sind im "
+             "Hintergrund nur schemenhaft erkennbar."),
+         lernhinweise=(
+             "Säurefeste Stäbchen im Sputum sprechen für Mykobakterien, unterscheiden aber nicht zwischen "
+             "M. tuberculosis und nichttuberkulösen Mykobakterien – Bestätigung durch PCR und Kultur mit "
+             "Resistenztestung. Die Mikroskopie wird erst ab etwa 5.000–10.000 Bakterien/ml positiv; ein negativer "
+             "Befund schließt eine Tuberkulose nicht aus."),
+         patient="unbekannt", extra=""),
+    dict(pid=4085, jahr="1979", historisch=True,
+         fachgebiet="Mikrobiologie; Infektiologie; Urologie/Venerologie",
+         modalitaet="Lichtmikroskopie, Gram-Färbung (Urethralabstrich)", modalitaet_kurz="Mikroskopie-Gram",
+         koerperregion="Urethra (Abstrich)", befund_kurz="Gonokokken-intrazellulaer",
+         titel="Gramnegative intrazelluläre Diplokokken bei Gonokokken-Urethritis",
+         diagnose="Akute Gonokokken-Urethritis (Neisseria gonorrhoeae)",
+         beschreibung=(
+             "Lichtmikroskopisches Bild (1979) eines Gram-gefärbten Urethralabstrichs bei akuter "
+             "Gonokokken-Urethritis. Das Gesichtsfeld ist dicht mit segmentkernigen neutrophilen Granulozyten "
+             "gefüllt (gelappte, rot-violette Kerne auf rosa Grund). In mehreren Granulozyten, v. a. oben links "
+             "und in der Bildmitte, liegen zahlreiche kleine, rot gefärbte, paarig angeordnete Kokken "
+             "(gramnegative Diplokokken); einzelne Diplokokken auch extrazellulär. Die Erreger sind ungleichmäßig "
+             "auf die Granulozyten verteilt."),
+         lernhinweise=(
+             "Gramnegative intrazelluläre Diplokokken in Granulozyten aus dem Urethralsekret eines Mannes mit "
+             "Ausfluss sichern praktisch die Gonorrhö (beim Zervixabstrich deutlich weniger sensitiv). Heute meist "
+             "NAAT; vor Therapie Kultur zur Resistenztestung anstreben, Partner mitbehandeln und auf Chlamydien, "
+             "HIV und Syphilis testen."),
+         patient="unbekannt", extra=""),
+]
+
+LIZENZ_HINWEIS = (
+    "Lizenz dieser Datei einzeln geprüft (PHIL-Detailseite, Feld „Copyright Restrictions“, abgerufen {datum}): "
+    "„Permission is not required for public domain images, however, these images are provided by CDC …“ – "
+    "gemeinfrei (geschützte PHIL-Bilder tragen stattdessen „This image is copyright protected …“; der frühere "
+    "Wortlaut „None – This image is in the public domain and thus free of any copyright restrictions“ wird auf "
+    "PHIL nicht mehr angezeigt). CDC erbittet bei Weitergabe die Nennung von CDC, ggf. der Fotografin/des "
+    "Fotografen und der CDC-Website als kostenlose Quelle.")
+
+
+def _urheber(d: dict) -> str:
+    prov = re.sub(r"\s*/\s*", "/", d["provider"]).strip()
+    credit = d.get("credit", "").strip()
+    if credit and credit.split()[-1] not in prov:
+        prov += f"; Foto: {credit}"
+    return prov
+
+
+def main():
+    datum = time.strftime("%d.%m.%Y")
+    m = kt.Manifest(KEY)
+    n = 0
+    for a in AUSWAHL:
+        pid = a["pid"]
+        d = vorbereiten(pid)               # Lizenz dieser Datei erneut live prüfen
+        if not d.get("lizenz_ok"):
+            m.remove(str(STAGING / f"PHIL-{pid}.jpg"))
+            continue
+        urheber = _urheber(d)
+        jahr = d["datum"] or a["jahr"]
+        hinweise = [LIZENZ_HINWEIS.format(datum=datum)]
+        if a["historisch"]:
+            hinweise.append(f"Historische Aufnahme ({jahr})." if jahr else
+                            "Historische Aufnahme (älteres Diapositiv, Aufnahmejahr nicht angegeben).")
+        if a["extra"]:
+            hinweise.append(a["extra"])
+        hinweise.append("Datenschutz geprüft: kein Gesicht, keine Tätowierungen, keine Beschriftungen/IDs im Bild.")
+        m.add(
+            staging_datei=d["staging"], fachgebiet=a["fachgebiet"], modalitaet=a["modalitaet"],
+            modalitaet_kurz=a["modalitaet_kurz"], koerperregion=a["koerperregion"], befund_kurz=a["befund_kurz"],
+            titel=a["titel"], diagnose=a["diagnose"], beschreibung=a["beschreibung"],
+            lernhinweise=a["lernhinweise"], patient=a["patient"],
+            label_original=d["caption"], original_id=f"PHIL-ID {pid}", original_url=d["tif_url"],
+            datensatz_url=d["detail_url"], lizenz="Public Domain", lizenz_url=kt.LIZENZ_URLS["Public Domain"],
+            urheber=urheber,
+            namensnennung=f"Bild: {urheber}, PHIL-ID {pid} (CDC Public Health Image Library, phil.cdc.gov), "
+                          f"Public Domain",
+            zitation=(f"{urheber}{' (' + jahr + ')' if jahr else ''}. {a['titel']}. Public Health Image Library "
+                      f"(PHIL), Centers for Disease Control and Prevention, PHIL-ID {pid}. "
+                      f"{d['detail_url']} (abgerufen am {datum})."),
+            bearbeitung=d["bearbeitung"], hinweise=" ".join(hinweise),
+            geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen",
+        )
+        n += 1
+        time.sleep(1)                      # Server schonen
+    print(f"{n} Einträge in {m.path}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--suchen":
+        suchen(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--vorbereiten":
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(3) as ex:   # höchstens 3 parallele Downloads
+            for d in ex.map(lambda a: vorbereiten(int(a)), sys.argv[2:]):
+                print(d.get("id"), d.get("lizenz_grund"), d.get("bearbeitung", ""))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--details":
+        for a in sys.argv[2:]:
+            d = details(int(a))
+            print(json.dumps(d, ensure_ascii=False), lizenz_ok(d))
+            time.sleep(0.5)
+    else:
+        main()

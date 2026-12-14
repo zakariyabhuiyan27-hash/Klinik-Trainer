@@ -109,7 +109,9 @@ def fetch_member(task: str, name: str) -> Path:
     """Holt ein einzelnes Tar-Mitglied per Range-Request nach raw/MSD/<task>/."""
     members = {m["name"].lstrip("./"): m for m in walk_tar(task)}
     m = members[name.lstrip("./")]
-    dest = RAW / task / Path(name).name
+    # Bilder und Labels tragen denselben Dateinamen -> Unterordner (imagesTr/labelsTr) beibehalten
+    teile = Path(name.lstrip("./")).parts[1:]          # ohne führenden TaskXX-Ordner
+    dest = RAW / task / Path(*teile)
     if dest.exists() and dest.stat().st_size == m["size"]:
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -126,3 +128,47 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd == "index":
         cmd_index(sys.argv[2:] or TASKS)
+
+
+# --------------------------------------------------------------------------- 2b. Kandidatenauswahl
+def mitglieder(task):
+    return {m["name"].split("/", 1)[1]: m for m in walk_tar(task)}
+
+
+def dataset_json(task) -> dict:
+    p = fetch_member(task, f"{task}/dataset.json")
+    return json.loads(p.read_text())
+
+
+def label_statistik(task, n=12, pathologie_labels=None):
+    """Lädt die Labels der n kleinsten Trainingsbilder und misst die Voxelzahl je Label."""
+    import nibabel as nib
+    import numpy as np
+    ms = mitglieder(task)
+    bilder = sorted((m for k, m in ms.items() if k.startswith("imagesTr/") and k.endswith(".nii.gz")),
+                    key=lambda m: m["size"])[:n]
+    out = []
+    for m in bilder:
+        fn = m["name"].rsplit("/", 1)[1]
+        lp = fetch_member(task, f"{task}/labelsTr/{fn}")
+        im = nib.load(str(lp))
+        a = np.asarray(im.dataobj)
+        vox = float(np.prod(im.header.get_zooms()[:3]))
+        werte = {int(v): round(int((a == v).sum()) * vox / 1000, 1) for v in np.unique(a) if v}
+        out.append(dict(datei=fn, bild_MB=round(m["size"] / 1e6, 1), shape=a.shape,
+                        zooms=[round(float(z), 2) for z in im.header.get_zooms()[:3]], ml=werte))
+    (RAW / f"{task}_labelstat.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
+def cmd_kandidaten(tasks):
+    for t in tasks:
+        dj = dataset_json(t)
+        print("==", t, "| licence:", dj.get("licence"), "| labels:", dj.get("labels"), "| modality:",
+              dj.get("modality"), "| reference:", str(dj.get("reference"))[:80], flush=True)
+        for r in label_statistik(t):
+            print("  ", r["datei"], r["bild_MB"], "MB", r["shape"], r["zooms"], r["ml"], flush=True)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "kandidaten":
+    cmd_kandidaten(sys.argv[2:] or [t for t in TASKS if t != "Task04_Hippocampus"])
