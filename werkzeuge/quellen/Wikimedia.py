@@ -61,8 +61,16 @@ def api(params: dict) -> dict:
         if r.status_code in (403, 407):
             raise RuntimeError(f"Zugriff verweigert (HTTP {r.status_code}) – nicht umgehen")
         r.raise_for_status()
-        return r.json()
-    raise RuntimeError("Commons-API dauerhaft gedrosselt")
+        d = r.json()
+        code = (d.get("error") or {}).get("code", "")
+        if code in ("cirrussearch-too-busy-error", "maxlag", "ratelimited"):
+            print(f"  API meldet {code!r}, warte 45 s", flush=True)
+            time.sleep(45)
+            continue
+        if code:
+            raise RuntimeError(f"API-Fehler {code}: {d['error'].get('info', '')}")
+        return d
+    raise RuntimeError("Commons-API dauerhaft gedrosselt/ausgelastet")
 
 
 def _strip(s: str) -> str:
@@ -167,6 +175,15 @@ def suchen(begriffe: list[str], n: int = 12):
     for b in begriffe:
         res = _abfrage({"generator": "search", "gsrsearch": b, "gsrnamespace": "6", "gsrlimit": str(n)})
         _ausgabe("suche_" + kt.slug(b), res)
+
+
+def katsuche(prefixe: list[str]):
+    """Kategorienamen per Präfix finden (Datenbankabfrage, unabhängig von der Volltextsuche)."""
+    for pre in prefixe:
+        d = api({"action": "query", "list": "allcategories", "acprefix": pre, "aclimit": "40", "acprop": "size"})
+        for c in d.get("query", {}).get("allcategories", []):
+            if c.get("files") or c.get("subcats"):
+                print(f"  Category:{c['category']}  (Dateien {c.get('files')}, Unterkat. {c.get('subcats')})")
 
 
 def kategorie(kat: str, n: int = 40):
@@ -280,6 +297,8 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--suchen":
         suchen(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--katsuche":
+        katsuche(sys.argv[2:])
     elif len(sys.argv) > 1 and sys.argv[1] == "--kategorie":
         for k in sys.argv[2:]:
             kategorie(k)

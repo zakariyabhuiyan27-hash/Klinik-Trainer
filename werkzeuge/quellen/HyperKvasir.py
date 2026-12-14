@@ -14,6 +14,8 @@ Lizenz
 Ablauf (immer mit ``python3 -I`` starten, Downloads gelten als nicht vertrauenswürdig)
     python3 -I HyperKvasir.py kandidaten    # OSF-Listing je Klasse, Stichprobe nach raw/,
                                             # Kontaktbögen nach staging/HyperKvasir/_intern/
+    python3 -I HyperKvasir.py erweitern     # mehr Kandidaten für Klassen mit vielen Datums-
+                                            # einblendungen, Vorfilter + Kontaktbögen ks2_*
     python3 -I HyperKvasir.py finalisieren  # gewählte JPEGs byte-identisch nach staging/,
                                             # manifest.jsonl schreiben
 
@@ -181,12 +183,441 @@ def erweitern():
 
 
 # --------------------------------------------------------------------------- Auswahl
-# Wird nach der visuellen Sichtung befüllt (siehe finalisieren()).
-AUSWAHL: list[dict] = []
+# Ausgeschlossen nach Sichtung: hemorrhoids (alle Kandidaten mit eingeblendetem Datum),
+# dyed-lifted-polyps (kein Kandidat ohne Datum/Uhrzeit), Zwischengrade der Colitis
+# (0-1, 1-2, 2-3; didaktisch nicht eindeutig) sowie jedes Einzelbild mit Datum, ID oder Namen.
+OGD = "Ösophagogastroduodenoskopie (ÖGD), Weißlicht-Endoskopie, Standbild"
+KOLO = "Koloskopie, Weißlicht-Endoskopie, Standbild"
+MODALITAET = {
+    "retroflex-stomach": "Ösophagogastroduodenoskopie (ÖGD), Weißlicht-Endoskopie in Inversion (Retroflexion), Standbild",
+    "ileum": "Ileokoloskopie (Intubation des terminalen Ileums), Weißlicht-Endoskopie, Standbild",
+    "retroflex-rectum": "Koloskopie, Weißlicht-Endoskopie in Inversion (Retroflexion) im Rektum, Standbild",
+    "dyed-resection-margins": ("Koloskopie, Weißlicht-Endoskopie nach Submukosa-Unterspritzung mit "
+                               "Indigokarmin-haltiger Lösung und Schlingenresektion, Standbild"),
+}
+REGION = {
+    "pylorus": "Magen (Antrum/Pylorus)",
+    "z-line": "Distaler Ösophagus/ösophagogastraler Übergang",
+    "retroflex-stomach": "Magen (Kardia/Fundus, Inversion)",
+    "barretts": "Distaler Ösophagus/ösophagogastraler Übergang",
+    "barretts-short-segment": "Distaler Ösophagus/ösophagogastraler Übergang",
+    "esophagitis-a": "Distaler Ösophagus/ösophagogastraler Übergang",
+    "esophagitis-b-d": "Distaler Ösophagus/ösophagogastraler Übergang",
+    "cecum": "Zäkum",
+    "ileum": "Terminales Ileum",
+    "retroflex-rectum": "Rektum (distal, anorektaler Übergang in Inversion)",
+}
+REGION_KOLON = "Kolon (Segment im Datensatz nicht angegeben)"
+OBEN = {"pylorus", "z-line", "retroflex-stomach", "barretts", "barretts-short-segment",
+        "esophagitis-a", "esophagitis-b-d"}
+
+SCOPEGUIDE = ("grünes Bild-im-Bild-Feld unten links = Positionsanzeige des Endoskops "
+              "(Olympus ScopeGuide, elektromagnetische Darstellung der Endoskopschlinge im Abdomen)")
+SCOPEGUIDE_2 = ("zweigeteiltes grünes Bild-im-Bild-Feld unten links = Positionsanzeige des Endoskops "
+                "(Olympus ScopeGuide, zwei Projektionen der Endoskopschlinge)")
+STATUS = ("Statusangaben des Aufzeichnungssystems oben links (Bitrate „Mbit/s“, „Drop“, „Buf“), "
+          "kein Datum, keine Patientendaten")
+
+# Satz zu den Einblendungen, der an die Bildbeschreibung angehängt wird (Einträge ohne
+# eigenes "satz"-Feld; bei einblendungen="keine" wird nichts angehängt)
+SATZ = {
+    SCOPEGUIDE: "Unten links das grüne Bild-im-Bild-Feld der Endoskop-Positionsanzeige (ScopeGuide).",
+    SCOPEGUIDE_2: ("Unten links das zweigeteilte grüne Bild-im-Bild-Feld der "
+                   "Endoskop-Positionsanzeige (ScopeGuide)."),
+}
+
+AUSWAHL: list[dict] = [
+    # ------------------------------------------------------------------ oberer GI-Trakt
+    dict(klasse="pylorus", id="0dd3b95b", befund_kurz="Pylorus-normal",
+         titel="Pylorus, Normalbefund (ÖGD)",
+         diagnose="Normalbefund – Pylorus (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "Weißlichtbild aus der Ösophagogastroduodenoskopie mit Blick durch das Magenantrum auf den Pylorus. "
+             "Rechts oberhalb der Bildmitte liegt die kleine, unregelmäßig rundliche, fast geschlossene "
+             "Pylorusöffnung, umgeben von konzentrischen Konturen der Antrumwand. Die Schleimhaut ist blassrosa, "
+             "glatt und glänzend, mit feinem durchscheinendem Gefäßnetz (v. a. links). Keine Erosionen, Ulzera, "
+             "Narben oder Raumforderungen. Rundes Bildfeld mit schwarzen Ecken."),
+         lernhinweise=(
+             "Der Pylorus (Übergang Magen – Bulbus duodeni) ist ein Pflicht-Orientierungspunkt der ÖGD und wird "
+             "zur Dokumentation einer vollständigen Untersuchung fotografiert. Auf Ulzera im Pyloruskanal, "
+             "narbige Deformierung und Magenausgangsstenose achten."),
+         einblendungen="keine"),
+    dict(klasse="pylorus", id="1e8fd434", befund_kurz="Pylorus-geoeffnet",
+         titel="Pylorus, geöffnet (ÖGD)",
+         diagnose="Normalbefund – Pylorus (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "ÖGD-Weißlichtbild mit frontalem Blick auf den geöffneten Pylorus. Links oberhalb der Bildmitte liegt "
+             "die ovale, glatt begrenzte Öffnung, durch die das dunklere Lumen des Bulbus duodeni zu sehen ist. "
+             "Die umgebende Antrumschleimhaut ist kräftig rosa-rötlich, fein gekörnt und glänzend, ohne Erosionen "
+             "oder Ulzera. Achteckiges Bildfeld (gerätetypische Maske)."),
+         lernhinweise=(
+             "Der Pylorus öffnet und schließt sich peristaltisch – Weite und Form wechseln daher von Bild zu Bild. "
+             "Eine gleichmäßige Rötung ohne Schleimhautdefekte ist meist unspezifisch; pathologisch wären "
+             "Ulzera, Narben oder eine fixierte Enge."),
+         einblendungen="keine"),
+    dict(klasse="z-line", id="4c27b84d", befund_kurz="Z-Linie-normal",
+         titel="Normale Z-Linie am ösophagogastralen Übergang",
+         diagnose="Normalbefund – Z-Linie (Plattenepithel-Zylinderepithel-Grenze)",
+         beschreibung=(
+             "ÖGD-Weißlichtbild des distalen Ösophagus mit Blick nach distal auf den ösophagogastralen Übergang. "
+             "Das blassrosa Plattenepithel zeigt feine Längsstreifen und Falten, die sternförmig auf das "
+             "schlitzförmig geschlossene Lumen rechts der Bildmitte zulaufen. Am Lumen grenzen kleine, "
+             "orange-lachsfarbene Zylinderepithel-Areale mit leicht gezacktem Rand an das Plattenepithel – die "
+             "Z-Linie; längere zungenförmige Ausläufer fehlen. Keine Erosionen oder Ulzera. Links große helle "
+             "Lichtreflexe."),
+         lernhinweise=(
+             "Die normale Z-Linie liegt auf Höhe des gastroösophagealen Übergangs (oberes Ende der Magenfalten). "
+             "Zungenförmige oder zirkuläre Ausläufer roten Zylinderepithels ≥ 1 cm nach proximal sprechen für einen "
+             "Barrett-Ösophagus, Schleimhautdefekte an der Z-Linie für eine Refluxösophagitis – die Abgrenzung "
+             "ist auch für Erfahrene schwierig."),
+         einblendungen="keine"),
+    dict(klasse="retroflex-stomach", id="4d71623c", befund_kurz="Magen-Inversion-Kardia-Fundus",
+         titel="Magen in Inversion: Kardia und Fundus",
+         diagnose="Normalbefund – Kardia/Fundus in Inversion (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "ÖGD-Bild in Inversion (Retroflexion): Das Endoskop ist im Magen um etwa 180° abgewinkelt und blickt "
+             "zurück auf Kardia und Fundus. Der schwarze Endoskopschaft mit weißer Ringmarkierung zieht vom oberen "
+             "Bildrand zur Bildmitte und tritt dort durch die Kardia; rechts daneben ein schmaler dunkler Spalt "
+             "zwischen Schaft und Kardiaschleimhaut. Ringsum rötlich-orange Magenschleimhaut mit kräftigen Falten, "
+             "links eine quer verlaufende Falte. Rechts unterhalb der Bildmitte ein Streifen gelblicher Flüssigkeit "
+             "(galliger Magensaft). Keine Raumforderung, kein Ulkus."),
+         lernhinweise=(
+             "Die Inversion ist nötig, um Kardia und Fundus vollständig zu beurteilen – Kardiakarzinome, "
+             "Fundusvarizen und Hiatushernien werden sonst leicht übersehen. Wie eng die Kardia den Schaft "
+             "umschließt, wird nach Hill (Grad I–IV) beurteilt; ein weit klaffender Hiatus spricht für eine "
+             "axiale Hiatushernie."),
+         einblendungen="keine"),
+    dict(klasse="barretts", id="1aab090c", befund_kurz="Barrett-Oesophagus-Long-Segment",
+         titel="Barrett-Ösophagus (Long Segment)",
+         diagnose="Barrett-Ösophagus, langes Segment (≥ 3 cm) laut Datensatz",
+         beschreibung=(
+             "ÖGD-Weißlichtbild des distalen Ösophagus mit Blick nach distal auf den ösophagogastralen Übergang "
+             "(Lumen in der Bildmitte). Das Lumen ist zirkulär von lachsfarbener bis rotbrauner, glatter "
+             "Zylinderepithel-Schleimhaut umgeben, die sich deutlich vom blassrosa Plattenepithel abhebt. Die "
+             "Grenze ist scharf, aber unregelmäßig, mit zungenförmigen Ausläufern nach proximal (v. a. links unten "
+             "und rechts oben). Im Barrett-Areal keine erkennbare Erhabenheit, Einsenkung oder Ulzeration. Am "
+             "linken Bildrand ein unscharfer dunkler Schatten, unten kleine Luftbläschen."),
+         lernhinweise=(
+             "Barrett-Ösophagus = Ersatz des Plattenepithels durch Zylinderepithel (histologisch intestinale "
+             "Metaplasie) ≥ 1 cm oberhalb des gastroösophagealen Übergangs; Präkanzerose des Adenokarzinoms. "
+             "Dokumentation nach Prag-Klassifikation (C = zirkuläre, M = maximale Ausdehnung in cm) und "
+             "Quadrantenbiopsien nach Seattle-Protokoll plus gezielte Biopsien aus Unregelmäßigkeiten."),
+         einblendungen="keine"),
+    dict(klasse="barretts-short-segment", id="70921113", befund_kurz="Barrett-Oesophagus-Short-Segment",
+         titel="Barrett-Ösophagus (Short Segment)",
+         diagnose="Barrett-Ösophagus, kurzes Segment (< 3 cm) laut Datensatz",
+         beschreibung=(
+             "ÖGD-Weißlichtbild des ösophagogastralen Übergangs. Vom Lumen in der Bildmitte ziehen lachsfarbene "
+             "Zylinderepithel-Areale in das blasse Plattenepithel: eine deutliche, längliche Zunge nach rechts unten "
+             "und unregelmäßige, fleckige Ausläufer nach links. Die Z-Linie ist dadurch unregelmäßig nach proximal "
+             "verschoben. Keine Erosionen oder Ulzera, keine erhabenen Läsionen. Am rechten Bildrand ein heller "
+             "Lichtreflex."),
+         lernhinweise=(
+             "Short Segment = Barrett-Ausdehnung < 3 cm (Long Segment ≥ 3 cm). Die Abgrenzung zu einer "
+             "unregelmäßigen, aber normalen Z-Linie ist schwierig; entscheidend sind die Lage relativ zum oberen "
+             "Ende der Magenfalten und der histologische Nachweis intestinaler Metaplasie."),
+         einblendungen="keine"),
+    dict(klasse="esophagitis-a", id="2fa490c9", befund_kurz="Refluxoesophagitis-LA-A",
+         titel="Refluxösophagitis Los Angeles A",
+         diagnose="Refluxösophagitis, Los-Angeles-Grad A laut Datensatz",
+         beschreibung=(
+             "ÖGD-Weißlichtbild des distalen Ösophagus mit Blick auf den ösophagogastralen Übergang; das Lumen ist "
+             "rechts der Bildmitte schlitzförmig geschlossen und von orangeroter Zylinderepithel-Schleimhaut "
+             "umgeben. Vom Lumen nach rechts verläuft auf einem Faltenkamm ein schmaler, streifenförmiger roter "
+             "Schleimhautdefekt (Erosion), der nicht auf benachbarte Falten übergreift. Die übrige "
+             "Plattenepithelschleimhaut ist blassrosa mit feiner Längsstreifung. Keine Ulzera; rechts oben etwas "
+             "Schaum."),
+         lernhinweise=(
+             "LA-Klassifikation: A = Defekte ≤ 5 mm, nicht über Faltenkämme konfluierend; B = > 5 mm, nicht "
+             "konfluierend; C = konfluierend zwischen ≥ 2 Faltenkämmen, < 75 % der Zirkumferenz; D = ≥ 75 %. "
+             "Grad A ist schwer von einer unruhigen normalen Z-Linie zu unterscheiden (hohe Beobachtervariabilität)."),
+         einblendungen="keine"),
+    dict(klasse="esophagitis-b-d", id="0a4b57d8", befund_kurz="Refluxoesophagitis-LA-B-D",
+         titel="Refluxösophagitis Los Angeles B–D",
+         diagnose="Refluxösophagitis, Los-Angeles-Grad B–D (Sammelklasse des Datensatzes)",
+         beschreibung=(
+             "ÖGD-Weißlichtbild des distalen Ösophagus mit Blick auf den ösophagogastralen Übergang; das Lumen liegt "
+             "offen in der Bildmitte. Rund um das Lumen mehrere rote, unregelmäßig landkartenartig begrenzte "
+             "Schleimhautdefekte, die von der Z-Linie nach proximal reichen und teils miteinander konfluieren; der "
+             "größte liegt rechts oberhalb des Lumens. Am oberen Lumenrand weißlicher Belag. Dazwischen und "
+             "peripher blasses, weißlich-rosa Plattenepithel."),
+         lernhinweise=(
+             "Der Datensatz fasst LA B–D in einer Klasse zusammen. Zur Graduierung Länge der Defekte (> 5 mm = B), "
+             "Konfluenz zwischen Faltenkämmen (C) und befallenen Anteil der Zirkumferenz (≥ 75 % = D) beurteilen; "
+             "nach Abheilung einer schweren Ösophagitis Kontroll-ÖGD (Barrett-Ausschluss)."),
+         einblendungen="keine"),
+    # ------------------------------------------------------------------ unterer GI-Trakt
+    dict(klasse="cecum", id="1bcaff5f", befund_kurz="Zaekum-normal",
+         titel="Zäkum, Normalbefund (Koloskopie)",
+         diagnose="Normalbefund – Zäkum (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild aus dem Zäkum. Die orange-rosa Schleimhaut ist glatt und zeigt ein "
+             "kräftig gezeichnetes, verzweigtes submuköses Gefäßnetz. In der Bildmitte eine kleine, kreisrunde, "
+             "ringförmig begrenzte Struktur, am ehesten dem Appendixostium entsprechend; links oben eine rundliche "
+             "Schleimhautvorwölbung, die Falten verlaufen bogenförmig. Keine Polypen, Entzündungszeichen oder "
+             "Stuhlreste."),
+         lernhinweise=(
+             "Das Zäkum gilt als erreicht, wenn Appendixostium und Ileozäkalklappe dargestellt sind; die "
+             "Fotodokumentation ist ein Qualitätsmerkmal der Koloskopie (Zäkumintubationsrate). Die "
+             "ScopeGuide-Anzeige zeigt den Verlauf des Endoskops im Abdomen und hilft, Schlingen zu erkennen."),
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="ileum", id="fc90b6b1", befund_kurz="Terminales-Ileum-normal",
+         titel="Terminales Ileum mit Zottenrelief",
+         diagnose="Normalbefund – terminales Ileum (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild nach Intubation des terminalen Ileums. Die Schleimhaut wirkt "
+             "samtartig-körnig durch zahlreiche dicht stehende, feine Darmzotten (Villi) und hat einen "
+             "orange-rötlichen Farbton. Das Lumen liegt rechts unten. Keine Ulzera, Aphthen oder Stenosen; am "
+             "linken Bildrand helle Lichtreflexe."),
+         lernhinweise=(
+             "Das Zottenrelief unterscheidet Dünndarm- von Dickdarmschleimhaut (Kolon: glatt mit Gefäßzeichnung). "
+             "Die Ileumintubation belegt eine vollständige Koloskopie und ist z. B. bei Verdacht auf Morbus Crohn "
+             "(Aphthen, Ulzera im terminalen Ileum) diagnostisch wichtig."),
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="retroflex-rectum", id="1d36dca4", befund_kurz="Rektum-Inversion",
+         titel="Rektum in Inversion (Retroflexion)",
+         diagnose="Normalbefund – Rektum in Inversion (anatomischer Orientierungspunkt)",
+         beschreibung=(
+             "Koloskopisches Bild in Inversion im Rektum: Das Endoskop ist um etwa 180° abgewinkelt und blickt "
+             "zurück auf den anorektalen Übergang. Oben links der schwarze Endoskopschaft, der durch den Analkanal "
+             "eintritt. Ringsum rötlich-rosa Rektumschleimhaut mit feinem Gefäßnetz, unten kameranah überstrahlt. "
+             "Links neben dem Schaft und am oberen Bildrand je ein kleines, rundliches, weißlich-glasiges Knötchen, "
+             "das im Datensatz nicht weiter klassifiziert ist."),
+         lernhinweise=(
+             "Das distale Rektum ist ein „toter Winkel“ der Koloskopie; erst die Inversion zeigt den anorektalen "
+             "Übergang mit der Linea dentata vollständig. Hier liegen typischerweise innere Hämorrhoiden, "
+             "hypertrophe Analpapillen sowie distale Rektumpolypen oder -karzinome."),
+         einblendungen=SCOPEGUIDE_2),
+    dict(klasse="polyps", id="2dadc75e", befund_kurz="Kolonpolyp-breitbasig-Paris-0-Is",
+         titel="Kolonpolyp ohne sichtbaren Stiel (Paris 0-Is)",
+         diagnose=("Kolonpolyp, vorgewölbt ohne erkennbaren Stiel (am ehesten Paris 0-Is) – Histologie im "
+                   "Datensatz nicht angegeben"),
+         beschreibung=(
+             "Koloskopisches Weißlichtbild eines rundlich-ovalen, glatt begrenzten Polypen, der in der Bildmitte "
+             "vor dem dunklen Lumen ins Bild ragt; ein Stiel ist nicht erkennbar. Die Oberfläche ist etwas röter "
+             "als die Umgebung und zeigt ein dichtes, regelmäßiges, gewundenes bis verzweigtes Grubenmuster (Pit "
+             "Pattern). Keine Einsenkung, keine Ulzeration. Die umgebende Schleimhaut ist blassrosa mit feinem, "
+             "wabenartigem Oberflächenmuster."),
+         lernhinweise=(
+             "Paris-Klassifikation: 0-Ip gestielt, 0-Isp semigestielt, 0-Is breitbasig, 0-IIa/b/c flach "
+             "erhaben/eben/eingesenkt, 0-III exkaviert. Ein regelmäßiges, tubulär-verzweigtes Oberflächenmuster "
+             "passt eher zu einem Adenom (vgl. Kudo- bzw. NICE-Klassifikation); gesichert wird die Histologie erst "
+             "nach Resektion."),
+         einblendungen="leere Feldbezeichnungen „AGE“ und „SEX“ oben rechts (ohne Werte), keine Patientendaten",
+         satz="Oben rechts die leeren Feldbezeichnungen „AGE“ und „SEX“ der Bilddokumentation (ohne Werte)."),
+    dict(klasse="polyps", id="1eb6a959", befund_kurz="Kolonpolyp-gestielt-Paris-0-Ip",
+         titel="Gestielter Kolonpolyp (Paris 0-Ip)",
+         diagnose="Kolonpolyp, gestielt (Paris 0-Ip) – Histologie im Datensatz nicht angegeben",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild eines gestielten Polypen: Der gelappte, rosa Polypenkopf mit "
+             "dunkelroter, hämorrhagisch wirkender Spitze sitzt auf einem schmalen Stiel, der nach unten zur "
+             "Darmwand zieht. Von rechts unten reicht ein weißer Katheter (Polypektomieschlinge) an den "
+             "Stielansatz heran. Die umgebende Kolonschleimhaut zeigt ein deutliches Gefäßnetz, vereinzelt kleine "
+             "gelbliche Stuhlpartikel."),
+         lernhinweise=(
+             "Gestielte Polypen werden mit der Schlinge am Stiel abgetragen; bei dickem Stiel ist eine "
+             "Blutungsprophylaxe (z. B. Clip oder Endoloop) sinnvoll. Die Rötung der Polypenspitze ist "
+             "unspezifisch – die Dignität klärt die Histologie."),
+         einblendungen="schwarz abgedecktes Rechteck unten links",
+         satz="Unten links ein schwarz abgedecktes Rechteck."),
+    dict(klasse="ulcerative-colitis-grade-1", id="f127911d", befund_kurz="Colitis-ulcerosa-Mayo-1",
+         titel="Colitis ulcerosa, Mayo 1",
+         diagnose="Colitis ulcerosa, leichte endoskopische Aktivität (Mayo 1 laut Datensatz)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit diffus geröteter (erythematöser), fein granulärer Kolonschleimhaut "
+             "mit feiner roter Tüpfelung. Ein submuköses Gefäßmuster ist nicht abgrenzbar. Oben in der Bildmitte "
+             "ein kleiner dunkelroter Fleck, rechts eine Falte. Keine Ulzerationen, keine Spontanblutung."),
+         lernhinweise=(
+             "Endoskopischer Mayo-Score: 0 normal/inaktiv; 1 Erythem, verminderte Gefäßzeichnung, leichte "
+             "Vulnerabilität; 2 deutliches Erythem, aufgehobene Gefäßzeichnung, Vulnerabilität, Erosionen; "
+             "3 Spontanblutung, Ulzerationen. Die Abgrenzung von Mayo 1 und 2 ist im Einzelbild schwierig "
+             "(hohe Beobachtervariabilität)."),
+         einblendungen=SCOPEGUIDE_2),
+    dict(klasse="ulcerative-colitis-grade-2", id="8cce8d25", befund_kurz="Colitis-ulcerosa-Mayo-2",
+         titel="Colitis ulcerosa, Mayo 2",
+         diagnose="Colitis ulcerosa, mäßige endoskopische Aktivität (Mayo 2 laut Datensatz)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit kräftig geröteter, granulärer, ödematöser Schleimhaut. Besonders im "
+             "oberen Bildteil zahlreiche punktförmige dunkelrote Einblutungen (Petechien) als Zeichen der "
+             "Vulnerabilität, vereinzelt kleine gelbliche Beläge. Eine Gefäßzeichnung ist nicht erkennbar. Das Lumen "
+             "liegt links oben, darin ein feiner fadenförmiger Schatten; am linken Bildrand eine überstrahlte, "
+             "kameranahe Falte. Keine großen Ulzerationen."),
+         lernhinweise=(
+             "Mayo 2 = deutliches Erythem, aufgehobene Gefäßzeichnung, Vulnerabilität (Kontaktblutung) und "
+             "Erosionen; Abgrenzung zu Mayo 3 über Spontanblutung und Ulzerationen. Wegen hoher "
+             "Beobachtervariabilität enthält der Datensatz zusätzlich Zwischenklassen (1–2, 2–3)."),
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="ulcerative-colitis-grade-3", id="b3e59148", befund_kurz="Colitis-ulcerosa-Mayo-3",
+         titel="Colitis ulcerosa, Mayo 3",
+         diagnose="Colitis ulcerosa, schwere endoskopische Aktivität (Mayo 3 laut Datensatz)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit ausgedehnten, unregelmäßig begrenzten, teils streifenförmigen "
+             "Ulzerationen, die mit weißlich-gelbem Fibrin belegt sind. Die verbliebene Schleimhaut dazwischen ist "
+             "ödematös und kräftig gerötet, eine Gefäßzeichnung fehlt. Das dunkle Lumen liegt im unteren Bildteil; "
+             "im Bild einzelne Luftbläschen und Lichtreflexe."),
+         lernhinweise=(
+             "Mayo 3 = Spontanblutung und Ulzerationen. Bei schwerem Schub an toxisches Megakolon und "
+             "CMV-Superinfektion denken; die Endoskopie erfolgt dann zurückhaltend (oft nur Sigmoidoskopie)."),
+         einblendungen=SCOPEGUIDE_2),
+    dict(klasse="ulcerative-colitis-grade-3", id="5e47f553", befund_kurz="Colitis-ulcerosa-Mayo-3",
+         titel="Colitis ulcerosa, Mayo 3 (zweites Beispiel)",
+         diagnose="Colitis ulcerosa, schwere endoskopische Aktivität (Mayo 3 laut Datensatz)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit Blick in das tunnelartige Lumen oberhalb der Bildmitte. Die "
+             "Schleimhaut ist hochrot, ödematös und durch ein feines Netz weißlicher Linien in kleine, polygonale "
+             "rote Felder gegliedert; eine Gefäßzeichnung fehlt. Um das Lumen und im unteren Bildteil "
+             "großflächige, unregelmäßige Ulzerationen mit weißlich-gelbem Fibrinbelag. Rechts oben eine "
+             "überstrahlte, kameranahe Falte."),
+         lernhinweise=(
+             "Mayo 3 = Spontanblutung und Ulzerationen. Zur vollständigen Befundung gehört die Ausdehnung "
+             "(Proktitis, Linksseitenkolitis, Pankolitis), also bis wohin die Entzündung kontinuierlich vom Rektum "
+             "nach proximal reicht."),
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="dyed-resection-margins", id="3c368295", befund_kurz="Resektionsstelle-Indigokarmin",
+         titel="Resektionsstelle nach Polypektomie mit Unterspritzung",
+         diagnose="Resektionsstelle nach Schlingenresektion eines unterspritzten Polypen (Indigokarmin-Lösung)",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild nach Schlingenresektion eines zuvor unterspritzten Polypen. Ein großes "
+             "Areal ist durch die submukös injizierte, Indigokarmin-haltige Lösung blau angefärbt und angehoben "
+             "(Submukosapolster); dunkelblaue Linien ziehen strahlenförmig durch das Polster. In der Bildmitte die "
+             "Resektionsstelle mit dunkelbraun-schwarzem Koagel bzw. Hämatin, kleinen weißlichen Gewebsfetzen und "
+             "punktförmigen Blutungen. Am oberen und unteren Bildrand nicht angefärbte Kolonschleimhaut mit "
+             "Gefäßnetz, oben links ein kleiner dunkelroter Blutfleck."),
+         lernhinweise=(
+             "Die Blaufärbung grenzt die Submukosa gegen den Mukosarand ab: Die Resektionsränder werden auf "
+             "verbliebenes Polypengewebe (Residuum) inspiziert, der Defektgrund auf eine Verletzung der "
+             "Muskularis und auf Blutung. Bei Restgewebe Nachresektion, bei Blutung oder großem Defekt Clips."),
+         einblendungen=SCOPEGUIDE_2),
+    dict(klasse="bbps-0-1", id="0a5fd623", befund_kurz="Darmvorbereitung-unzureichend-BBPS-0-1",
+         titel="Unzureichende Darmvorbereitung (BBPS 0–1)",
+         diagnose="Unzureichende Darmreinigung, Boston Bowel Preparation Scale 0–1",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild eines unzureichend vorbereiteten Kolonabschnitts. Das Lumen ist "
+             "weitgehend von breiigem bis geformtem, gelbbraunem Stuhl verlegt; nur in einem schmalen Streifen in "
+             "der Bildmitte ist rosa Schleimhaut mit Gefäßen zu sehen. Rechts unten ein kameranaher, überstrahlter "
+             "Stuhlbrocken. Eine Beurteilung der Schleimhaut ist so nicht möglich."),
+         lernhinweise=(
+             "BBPS je Kolonsegment (rechts, Transversum, links) 0–3: 0 = Schleimhaut wegen festen Stuhls nicht "
+             "sichtbar, 1 = nur Teile sichtbar, 2 = geringe Reste, Schleimhaut gut beurteilbar, 3 = vollständig "
+             "sauber. Ausreichend ist ≥ 2 in jedem Segment; sonst Wiederholung mit verbesserter Vorbereitung, "
+             "da Adenome übersehen werden."),
+         einblendungen=STATUS + "; " + SCOPEGUIDE + "; Magnet-Symbol am rechten Bildrand",
+         satz=("Eingeblendet sind oben links Statusangaben der Videoaufzeichnung, unten links das grüne Feld der "
+              "Endoskop-Positionsanzeige (ScopeGuide) und rechts ein Magnet-Symbol.")),
+    dict(klasse="bbps-2-3", id="2cb4d84f", befund_kurz="Darmvorbereitung-gut-BBPS-2-3",
+         titel="Gute Darmvorbereitung (BBPS 2–3)",
+         diagnose="Ausreichende Darmreinigung, Boston Bowel Preparation Scale 2–3",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit Blick in ein sauberes, gut entfaltetes Kolonlumen mit regelmäßigen, "
+             "zirkulären Falten. Die rosa Schleimhaut ist glatt und vollständig einsehbar, ohne Stuhlreste oder "
+             "trübe Flüssigkeit; die Gefäßzeichnung ist zart. Kein pathologischer Befund."),
+         lernhinweise=(
+             "Eine ausreichende Darmreinigung (BBPS ≥ 2 in jedem Segment) ist Voraussetzung für eine "
+             "verlässliche Adenomdetektion; der BBPS wird nach dem Spülen und Absaugen vergeben."),
+         einblendungen=(STATUS + "; schwach eingeblendete Laufzeit „00:04:01“ links; " + SCOPEGUIDE
+                        + "; Magnet-Symbol am rechten Bildrand"),
+         satz=("Eingeblendet sind oben links Statusangaben der Videoaufzeichnung, links schwach eine "
+               "Laufzeitanzeige, unten links das grüne Feld der Endoskop-Positionsanzeige (ScopeGuide) und "
+               "rechts ein Magnet-Symbol.")),
+    dict(klasse="impacted-stool", id="77d77953", befund_kurz="Festsitzender-Stuhl",
+         titel="Festsitzende Stuhlreste im Kolon",
+         diagnose="Festsitzender Stuhl (impacted stool), laut Datensatz in Divertikeln",
+         beschreibung=(
+             "Koloskopisches Weißlichtbild mit Blick in das Lumen rechts der Bildmitte. An der oberen Darmwand "
+             "haften auf einer Falte drei gelbbraune Stuhlbrocken; oberhalb davon eine kleine, runde, dunkle "
+             "Öffnung, am ehesten ein Divertikel. Ein weiterer dunkler Punkt am unteren Bildrand, rechts "
+             "vereinzelte kleine gelbliche Stuhlpartikel. Die übrige Schleimhaut ist rosa und glatt."),
+         lernhinweise=(
+             "Laut Datensatzdefinition steckt der Stuhl bei dieser Klasse in Divertikeln fest (Divertikulose, meist "
+             "im Sigma, häufig ab ca. 50 Jahren). Solche Reste lassen sich oft nicht wegspülen, verdecken "
+             "Schleimhaut und können Polypen verbergen; Divertikelöffnungen nicht mit Polypen oder Ulzera "
+             "verwechseln."),
+         einblendungen=STATUS + "; " + SCOPEGUIDE + "; Magnet-Symbol am rechten Bildrand",
+         satz=("Eingeblendet sind oben links Statusangaben der Videoaufzeichnung, unten links das grüne Feld der "
+              "Endoskop-Positionsanzeige (ScopeGuide) und rechts ein Magnet-Symbol.")),
+]
+
+ZITATION = ("Borgli H, Thambawita V, Smedsrud PH, Hicks S, Jha D, Eskeland SL, Randel KR, Pogorelov K, Lux M, "
+            "Nguyen DTD, Johansen D, Griwodz C, Stensland HK, Garcia-Ceja E, Schmidt PT, Hammer HL, Riegler MA, "
+            "Halvorsen P, de Lange T. HyperKvasir, a comprehensive multi-class image and video dataset for "
+            "gastrointestinal endoscopy. Sci Data. 2020;7(1):283. doi:10.1038/s41597-020-00622-y. "
+            "Datensatz: Open Science Framework, doi:10.17605/OSF.IO/MH9SJ")
+GEMEINSAM = dict(
+    fachgebiet="Gastroenterologie; Endoskopie",
+    patient="unbekannt (vollständig anonymisiert)",
+    datensatz_url=DATENSATZ_URL,
+    lizenz="CC BY 4.0",
+    lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+    urheber=("Borgli H, Thambawita V, Smedsrud PH, Hicks S, Jha D, Eskeland SL, Randel KR, Pogorelov K, Lux M, "
+             "Nguyen DTD, Johansen D, Griwodz C, Stensland HK, Garcia-Ceja E, Schmidt PT, Hammer HL, Riegler MA, "
+             "Halvorsen P, de Lange T (HyperKvasir; Bilder: Abteilung für Gastroenterologie, Bærum Hospital, "
+             "Vestre Viken HF, Norwegen)"),
+    namensnennung="Bild: Borgli et al., HyperKvasir (OSF, 2020), CC BY 4.0",
+    zitation=ZITATION,
+    bearbeitung="unverändert",
+    geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen",
+)
+HERKUNFT = ("Routine-Endoskopiebild (Abteilung für Gastroenterologie, Bærum Hospital, Vestre Viken HF, Norwegen, "
+            "2008–2016; Olympus-/Pentax-Endoskope), laut Datensatzartikel vollständig anonymisiert (Metadaten "
+            "entfernt, zufälliger Dateiname). Klassenlabel von erfahrenen Gastroenterolog:innen vergeben; der "
+            "Artikel weist auf Beobachtervariabilität v. a. bei leichter Ösophagitis und bei der Colitis-Graduierung hin.")
+
+
+def _listing_eintrag(klasse: str, prefix: str) -> dict:
+    """Listing-Eintrag (OSF-Download-URL, MD5) aus den zwischengespeicherten Listing-Seiten."""
+    items = []
+    for f in sorted(RAW.glob(f"listing_{klasse}.json")) + sorted(RAW.glob(f"listing_{klasse}_p*.json")):
+        items += json.loads(f.read_text())
+    treffer = [it for it in items if it["name"].startswith(prefix)]
+    if len(treffer) != 1:
+        raise RuntimeError(f"{klasse}/{prefix}: {len(treffer)} Listing-Treffer")
+    return treffer[0]
 
 
 def finalisieren():
-    raise SystemExit("Auswahl noch nicht festgelegt")
+    from PIL import Image
+    # sauber neu aufbauen: alte Staging-Bilder und Manifest dieser Quelle entfernen (_intern bleibt)
+    for p in STAGE.glob("*.jpg"):
+        p.unlink()
+    man = kt.Manifest(KEY)
+    if man.path.exists():
+        man.path.unlink()
+    for a in AUSWAHL:
+        klasse = a["klasse"]
+        it = _listing_eintrag(klasse, a["id"])
+        src = RAW / klasse / it["name"]
+        if not src.exists():                            # nicht gewählte Kandidaten wurden gelöscht
+            kt.download(it["download"], src)
+        if md5(src) != it["md5"]:
+            raise RuntimeError(f"MD5 der Rohdatei stimmt nicht: {src}")
+        dest = STAGE / f"{KEY}_{a['id']}_{a['befund_kurz']}.jpg"
+        shutil.copyfile(src, dest)                      # byte-identisch, keine Neukodierung
+        if md5(dest) != it["md5"]:
+            raise RuntimeError(f"MD5 der Kopie stimmt nicht: {dest}")
+        with Image.open(dest) as im:
+            w, h = im.size
+        pfad = KLASSEN[klasse][0]
+        hinweise = (f"Originalbild {w} × {h} px, JPEG byte-identisch übernommen. Einblendungen im Bild: "
+                    f"{a['einblendungen']}. {HERKUNFT}")
+        if klasse not in OBEN and klasse not in REGION:
+            hinweise += " Lage im Kolon im Datensatz nicht angegeben."
+        if klasse == "polyps":
+            hinweise += (" Histologie und Größe des Polypen im Datensatz nicht angegeben; die Paris-Einordnung "
+                         "beruht auf dem Bildeindruck und ist nicht Teil des Datensatz-Labels.")
+        man.add(**GEMEINSAM,
+                staging_datei=str(dest),
+                modalitaet=MODALITAET.get(klasse, OGD if klasse in OBEN else KOLO),
+                modalitaet_kurz="Endoskopie-OeGD" if klasse in OBEN else "Endoskopie-Kolon",
+                koerperregion=REGION.get(klasse, REGION_KOLON),
+                befund_kurz=a["befund_kurz"], titel=a["titel"], diagnose=a["diagnose"],
+                beschreibung=" ".join(x for x in (a["beschreibung"], a.get("satz") or SATZ.get(a["einblendungen"])) if x),
+                lernhinweise=a["lernhinweise"],
+                label_original=f"labeled-images/{pfad} (Klasse „{klasse}“)",
+                original_id=it["name"],
+                original_url=it["download"],
+                hinweise=hinweise)
+        print("ok", dest.name, f"{w}x{h}", flush=True)
+    print(len(man.entries()), "Manifest-Einträge")
 
 
 if __name__ == "__main__":
