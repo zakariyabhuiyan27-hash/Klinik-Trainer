@@ -162,6 +162,19 @@ def kandidaten():
     print("J Distale Unterarmfraktur beider Knochen komplett (Paar)")
     kat["J_beide"] = paare(lambda r: r["ao_classification"].strip() == "23-M/3.1" and r["initial_exam"] == "1"
                            and sauber(r) and fx(r), 2)
+    # 2. Runde (angehängt, damit die Stichproben oben unverändert bleiben)
+    print("B2 Wulstfraktur a.p. bei jüngeren Kindern (<= 10 Jahre)")
+    kat["B2_torus_jung"] = einzel(lambda r: r["ao_classification"].strip() == "23r-M/2.1" and r["projection"] == "1"
+                                  and r["initial_exam"] == "1" and float(r["age"] or 99) <= 10 and sauber(r)
+                                  and fx(r), 6)
+    print("K Skaphoidfraktur (AO 72...)")
+    kat["K_skaphoid"] = einzel(lambda r: r["ao_classification"].strip().startswith("72")
+                               and r["projection"] in ("1", "3") and r["initial_exam"] == "1" and sauber(r)
+                               and fx(r), 6)
+    print("B3 Wulstfraktur Radius (oder beide Knochen), 4–11 Jahre, beide Projektionen")
+    kat["B3_torus"] = einzel(lambda r: r["ao_classification"].strip() in ("23r-M/2.1", "23-M/2.1")
+                             and r["initial_exam"] == "1" and 4 <= float(r["age"] or 99) <= 11 and sauber(r)
+                             and fx(r), 14)
     (RAW / "kandidaten.json").write_text(json.dumps({k: [r["filestem"] for r in v] for k, v in kat.items()},
                                                     indent=1))
     KAND.mkdir(parents=True, exist_ok=True)
@@ -221,6 +234,344 @@ def sheets():
         kt.contact_sheet(files, INTERN / f"sheet_{k}.jpg", cols=4, cell=360, labels=labs)
 
 
+# --------------------------------------------------------------------------- Auswahl
+# Jedes Bild wurde einzeln (Gesamtbild + Ausschnitt) mit dem Read-Tool gesichtet. Im Bild nur Seitenmarker (L/R).
+# Verworfen u. a.: weitere Wulstfrakturen (6029, 5527, 1114, 0925, 1795, 4739 – Wulst nicht eindeutig), Kahnbeinfrakturen
+# (0504, 1891 – Frakturlinie nur als feines Verdichtungsband, nicht eindeutig), Gipsbilder mit grobem
+# Gittermuster (2972, 1583, 5965), weitere Paare (2695, 4366, 0482, 4549, 5386, 0646, 4308).
+URHEBER = ("Eszter Nagy, Michael Janisch, Franko Hržić, Erich Sorantin, Sebastian Tschauner "
+           "(Medizinische Universität Graz)")
+ZITATION = ("Nagy E, Janisch M, Hržić F, Sorantin E, Tschauner S. A pediatric wrist trauma X-ray dataset "
+            "(GRAZPEDWRI-DX) for machine learning. Sci Data. 2022;9:222. doi:10.1038/s41597-022-01328-z. "
+            "Datensatz: figshare, doi:10.6084/m9.figshare.14825193 (Version 2)")
+NAMENSNENNUNG = ("Bild: Nagy E et al., GRAZPEDWRI-DX, figshare (2022), doi:10.6084/m9.figshare.14825193, "
+                 "CC BY 4.0, bearbeitet")
+GEPRUEFT = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+FACH = "Radiologie; Kinderchirurgie/Kindertraumatologie; Notfallmedizin"
+HINWEIS = ("Seite, Projektion, Alter und Geschlecht laut Datensatz (dataset.csv/Dateiname), Seitenmarker im Bild; "
+           "Projektion 1 ist im Datensatz als 'projection_ap' getaggt. AO-Code (AO-Kinderklassifikation, laut "
+           "Datensatz AO/OTA 2018) und Objektannotationen stammen von den Kinderradiologen des Datensatzes; die "
+           "Beschreibung ist zusätzlich aus dem Bild abgeleitet. Nutzungsbedingung des Datensatzes: kein Versuch "
+           "der Re-Identifikation von Patientinnen und Patienten.")
+P_LO, P_HI = 0.5, 99.5
+RAHMEN = {"fracture": ((255, 210, 0), "gelb"), "periostealreaction": ((0, 210, 255), "türkis"),
+          "pronatorsign": ((0, 230, 110), "grün"), "softtissue": ((255, 0, 200), "magenta")}
+KLASSE_DE = {"fracture": "Fraktur", "periostealreaction": "Periostreaktion", "pronatorsign": "Pronator-quadratus-Zeichen",
+             "softtissue": "Weichteilschwellung", "metal": "Metall", "text": "Text/Seitenmarker",
+             "boneanomaly": "Knochenanomalie", "bonelesion": "Knochenläsion", "foreignbody": "Fremdkörper"}
+
+AUSWAHL = [
+    dict(stem="1334_0690187536_01_WRI-L1_M015", markiert=("fracture",),
+         befund="Radiusfraktur-distal-Styloid-ulnae-ap",
+         titel="Distale Radiusfraktur mit Abriss des Processus styloideus ulnae, a.p.",
+         diagnose="Komplette metaphysäre distale Radiusfraktur mit Abrissfraktur des Processus styloideus ulnae "
+                  "(AO 23r-M/3.1; 23u-E/7)",
+         modalitaet="Röntgen Handgelenk a.p. (Jugendlicher), Erstuntersuchung",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des linken Handgelenks eines 15-jährigen Jugendlichen mit distalem Unterarm, Handwurzel "
+             "und Mittelhandbasen; Seitenmarker „L“ rechts oben. Etwa 1,5–2 cm proximal der Radiusgelenkfläche "
+             "zieht quer durch die distale Radiusmetaphyse eine Frakturzone mit bandförmiger Verdichtung durch "
+             "Überlagerung bzw. Einstauchung der Fragmente; die Gelenkfläche ist nicht erkennbar beteiligt. Die "
+             "Spitze des Processus styloideus ulnae ist als kleines, unregelmäßig begrenztes Fragment abgelöst. Die "
+             "distalen Wachstumsfugen von Radius und Ulna sind fast geschlossen, die Handwurzelknochen stehen "
+             "regelrecht."),
+         lernhinweise=(
+             "Die distale Radiusfraktur ist die häufigste Fraktur im Kindes- und Jugendalter; bei fast "
+             "geschlossenen Fugen ähnelt sie der Extensionsfraktur des Erwachsenen (Colles-Typ). In der "
+             "a.p.-Aufnahme zeigt sich eine verschobene Fraktur oft nur als Verdichtungsband – die Fehlstellung wird "
+             "erst seitlich sichtbar; den Processus styloideus ulnae immer mitbeurteilen."),
+         extra="Gleiche Untersuchung wie die seitliche Aufnahme 1334_0690187578_01_WRI-L2_M015."),
+    dict(stem="1334_0690187578_01_WRI-L2_M015", markiert=("fracture", "pronatorsign"),
+         befund="Radiusfraktur-distal-seitlich-dorsal",
+         titel="Distale Radiusfraktur mit dorsaler Abkippung und Pronator-quadratus-Zeichen, seitlich",
+         diagnose="Komplette metaphysäre distale Radiusfraktur, dorsal abgekippt (Extensionstyp), mit "
+                  "Pronator-quadratus-Zeichen (AO 23r-M/3.1; 23u-E/7)",
+         modalitaet="Röntgen Handgelenk seitlich (Jugendlicher), Erstuntersuchung",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "Seitliche Aufnahme desselben linken Handgelenks (gleiche Untersuchung wie die a.p.-Aufnahme); "
+             "Seitenmarker „L“ rechts oben, Handrücken im Bild links, Hohlhand rechts. Die distale Radiusmetaphyse "
+             "ist komplett frakturiert: Das distale Fragment mit der Gelenkfläche ist nach dorsal verschoben und "
+             "abgekippt, palmarseitig springt die Bruchkante des proximalen Fragments stufenförmig vor. Palmar der "
+             "Fraktur ist der Pronator-quadratus-Fettstreifen nicht mehr als schmale Aufhellungslinie abzugrenzen, "
+             "die Weichteile sind vorgewölbt (Pronator-quadratus-Zeichen durch das Frakturhämatom). Die Ulna "
+             "projiziert sich teilweise über den Radius."),
+         lernhinweise=(
+             "Erst die seitliche Aufnahme zeigt die therapieentscheidende dorsale Abkippung und Verschiebung "
+             "(Extensionsfraktur). Das Pronator-quadratus-Zeichen – Vorwölbung oder Auslöschung des palmaren "
+             "Fettstreifens – ist ein indirektes Frakturzeichen und hilft, auch diskrete Frakturen zu erkennen."),
+         extra="Gleiche Untersuchung wie die a.p.-Aufnahme 1334_0690187536_01_WRI-L1_M015."),
+    dict(stem="1825_0745271975_01_WRI-L1_F010", markiert=("fracture",),
+         befund="Wulstfraktur-Radius-Ulna-distal",
+         titel="Wulstfrakturen (Torusfrakturen) von distalem Radius und Ulna, a.p.",
+         diagnose="Inkomplette metaphysäre Frakturen von distalem Radius und Ulna (Wulst-/Torusfrakturen, "
+                  "AO 23-M/2.1)",
+         modalitaet="Röntgen Handgelenk a.p. (Kind), Erstuntersuchung",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des linken Handgelenks eines 10-jährigen Mädchens; Seitenmarker „L“ links oben. Etwa "
+             "2 cm proximal der Wachstumsfuge zeigt die radiale Kortikalis der distalen Radiusmetaphyse eine kleine, "
+             "stufenförmige Vorwölbung (Wulst) ohne durchgehende Frakturlinie. Auf ähnlicher Höhe ist auch die zum "
+             "Radius gewandte Kortikalis der distalen Ulnametaphyse leicht eingeknickt. Keine Achsabweichung und "
+             "keine Verschiebung; die Wachstumsfugen von Radius und Ulna sind offen und regelrecht, die Handwurzel "
+             "ist unauffällig."),
+         lernhinweise=(
+             "Wulst- bzw. Torusfrakturen sind stabile Stauchungsbrüche der kindlichen Metaphyse nach Sturz auf die "
+             "ausgestreckte Hand und oft nur als kleine Vorwölbung oder Knickung der Kortikalis sichtbar – die "
+             "Kortikalis daher in beiden Ebenen lückenlos verfolgen. Sie heilen meist nach kurzer Ruhigstellung "
+             "folgenlos; abzugrenzen sind Grünholzfrakturen mit Unterbrechung der Gegenkortikalis."),
+         extra="Am linken Bildrand neben dem Seitenmarker der Rand einer Markerhalterung (ohne Text)."),
+    dict(stem="6027_0403644262_01_WRI-L2_M013", markiert=("fracture",),
+         befund="Salter-Harris-II-Fraktur-Radius",
+         titel="Epiphysenlösung des distalen Radius (Salter-Harris II), seitlich",
+         diagnose="Epiphysenfraktur Salter-Harris II des distalen Radius mit dorsaler Verschiebung (AO 23r-E/2.1; "
+                  "laut Datensatz zusätzlich 23u-E/7)",
+         modalitaet="Röntgen Handgelenk seitlich mit Unterarm (Kind), Erstuntersuchung",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "Seitliche Aufnahme von linkem Handgelenk und Unterarm eines 13-jährigen Jungen; Seitenmarker „L“ "
+             "links oben, Handrücken im Bild links. Die distale Radiusepiphyse ist mit der Wachstumsfuge gegenüber "
+             "der Metaphyse nach dorsal verschoben und leicht abgekippt. Dorsal hängt ein dreieckiges "
+             "metaphysäres Fragment an der Epiphyse (Thurston-Holland-Fragment): Die Fraktur verläuft durch die "
+             "Wachstumsfuge und tritt dorsal durch die Metaphyse aus – typisch für eine Salter-Harris-II-"
+             "Verletzung. Die Handwurzel folgt der verschobenen Epiphyse; die laut Datensatz begleitende "
+             "Abrissfraktur des Processus styloideus ulnae ist in dieser Projektion nicht abgrenzbar."),
+         lernhinweise=(
+             "Salter-Harris-II-Frakturen sind die häufigsten Verletzungen der Wachstumsfuge; der metaphysäre Keil "
+             "liegt auf der Seite, zu der die Epiphyse verschoben ist. Reposition schonend und frühzeitig, im "
+             "Verlauf auf Zeichen eines vorzeitigen Fugenschlusses (Wachstumsstörung) achten."),
+         extra=""),
+    dict(stem="3760_0399071690_04_WRI-L1_M008", markiert=("fracture", "periostealreaction"),
+         befund="Periostreaktion-Kallus-Unterarmfraktur",
+         titel="Heilende distale Unterarmfraktur mit Periostreaktion (Kallus), a.p.",
+         diagnose="Komplette metaphysäre Fraktur von distalem Radius und Ulna (AO 23-M/3.1) in Heilung mit "
+                  "periostaler Knochenneubildung; Osteopenie laut Datensatz",
+         modalitaet="Röntgen Handgelenk a.p. (Kind), Verlaufskontrolle",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des linken Handgelenks eines 8-jährigen Jungen bei der vierten Untersuchung derselben "
+             "Verletzung (Verlaufskontrolle); Seitenmarker „L“ links unten. Distale Radius- und Ulnametaphyse "
+             "zeigen jeweils eine quere Frakturzone mit unregelmäßigen Aufhellungen und Randsklerose, die "
+             "Frakturspalten sind noch teilweise abgrenzbar. Proximal der Frakturen liegt entlang der äußeren "
+             "Kortikalis von Radius (radialseitig) und Ulna (ulnarseitig) eine feine, parallel verlaufende "
+             "periostale Knochenneubildung (Periostreaktion als Zeichen der Kallusbildung). Die Knochenstruktur ist "
+             "etwas aufgelockert (im Datensatz als Osteopenie markiert, z. B. nach Ruhigstellung); die "
+             "Wachstumsfugen sind offen."),
+         lernhinweise=(
+             "Periostreaktion und Kallus erscheinen beim Kind meist 7–14 Tage nach dem Trauma und können eine "
+             "zunächst okkulte Fraktur nachträglich beweisen. Ohne passendes Trauma muss eine Periostreaktion an "
+             "Osteomyelitis, Tumor oder Kindesmisshandlung denken lassen."),
+         extra=""),
+    dict(stem="1544_1290975868_02_WRI-R2_F009", markiert=("softtissue",),
+         befund="Weichteilschwellung-dorsal-ohne-Fraktur",
+         titel="Dorsale Weichteilschwellung am Handgelenk ohne Frakturnachweis, seitlich",
+         diagnose="Weichteilschwellung dorsal am distalen Unterarm ohne sichtbare Fraktur (keine AO-Klassifikation "
+                  "im Datensatz)",
+         modalitaet="Röntgen Handgelenk seitlich (Kind), Erstuntersuchung",
+         region="Rechtes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "Seitliche Aufnahme des rechten Handgelenks eines 9-jährigen Mädchens; Seitenmarker „R“ rechts oben, "
+             "Hohlhand im Bild links, Handrücken rechts. Dorsal über dem distalen Radius sind die Weichteile auf "
+             "einer Strecke von etwa 4 cm verbreitert und leicht vorgewölbt (im Datensatz als Weichteilschwellung "
+             "annotiert). Radius, Ulna und Handwurzel zeigen keine Kortikalisunterbrechung, keinen Wulst und keine "
+             "Stufe; die Wachstumsfugen sind offen und gleichmäßig weit. Für dieses Bild enthält der Datensatz "
+             "keine Fraktur und keine AO-Klassifikation."),
+         lernhinweise=(
+             "Eine umschriebene Weichteilschwellung nach Trauma kann der einzige Röntgenhinweis auf eine okkulte "
+             "Fraktur sein; bei anhaltendem Druckschmerz (z. B. über der distalen Radiusfuge oder dem Kahnbein) "
+             "Ruhigstellung und klinische bzw. radiologische Verlaufskontrolle erwägen. Weichteile daher bei jeder "
+             "Skelettaufnahme mitbeurteilen."),
+         extra="Die Weichteilschwellung ist diskret; die Markierung zeigt die annotierte Region."),
+    dict(stem="4541_0451947492_03_WRI-L1_M016", markiert=(),
+         befund="Radiusfraktur-im-Gipsverband",
+         titel="Distale Radiusfraktur im Gipsverband, a.p.",
+         diagnose="Epiphysenfraktur des distalen Radius (Salter-Harris II, AO 23r-E/2.1) mit Abriss des Processus "
+                  "styloideus ulnae (23u-E/7), Kontrolle im Gipsverband",
+         modalitaet="Röntgen Handgelenk a.p. im Gipsverband (Jugendlicher), Verlaufskontrolle",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des linken Handgelenks eines 16-jährigen Jugendlichen im zirkulären Verband (dritte "
+             "Untersuchung derselben Verletzung); Seitenmarker „L“ rechts. Der Verband umgibt Unterarm und Hand als "
+             "strahlendichter Mantel mit feinem Gittermuster des Verbandmaterials (typisch für Kunststoffcast) und "
+             "mindert Kontrast und Detailerkennbarkeit. In der distalen Radiusmetaphyse unmittelbar an der fast "
+             "geschlossenen Wachstumsfuge verläuft eine feine quere Frakturlinie bei achsengerechter Stellung; die "
+             "Spitze des Processus styloideus ulnae ist als kleines Fragment abgelöst. Handwurzel regelrecht."),
+         lernhinweise=(
+             "Kontrollaufnahmen im Gips dienen vor allem dem Ausschluss einer sekundären Dislokation; Frakturlinien "
+             "sind durch das überlagernde Verbandmaterial schwerer zu beurteilen. Gittermuster und Verbandsränder "
+             "nicht mit Pathologien verwechseln."),
+         extra="Gips-/Castmaterial laut Datensatz-Tag 'cast'."),
+    dict(stem="2541_1156541780_01_WRI-R1_M009", markiert=(),
+         befund="Kirschner-Draht-Osteosynthese-Radius-Kind",
+         titel="Distale Radiusfraktur nach Kirschner-Draht-Osteosynthese beim Kind, a.p.",
+         diagnose="Komplette metaphysäre distale Radiusfraktur mit inkompletter Ulnafraktur (AO 23r-M/3.1; "
+                  "23u-M/2.1), versorgt mit zwei Kirschner-Drähten",
+         modalitaet="Röntgen Handgelenk a.p. (Kind), postoperative Kontrolle",
+         region="Rechtes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des rechten Handgelenks eines 9-jährigen Jungen nach operativer Versorgung; "
+             "Seitenmarker „R“ rechts unten. Zwei Kirschner-Drähte sind von radial-distal über den Processus "
+             "styloideus radii schräg nach proximal-ulnar eingebracht, kreuzen die Wachstumsfuge und die "
+             "Frakturzone der distalen Radiusmetaphyse und enden an der Gegenkortikalis; die außerhalb des Knochens "
+             "liegenden Drahtenden sind hakenförmig umgebogen. Die Radiusfraktur steht achsengerecht, die "
+             "Frakturlinie ist als quere Aufhellung noch sichtbar. In der distalen Ulnametaphyse auf gleicher Höhe "
+             "laut Datensatz eine inkomplette Fraktur (Wulst/Grünholz) ohne Fehlstellung; die Wachstumsfugen sind "
+             "offen."),
+         lernhinweise=(
+             "Die Kirschner-Draht-Osteosynthese ist bei instabilen kindlichen Radiusfrakturen ein Standardverfahren; "
+             "glatte Drähte dürfen die Wachstumsfuge kreuzen. Im Verlauf auf Drahtlage und -wanderung, sekundäre "
+             "Dislokation und Infektzeichen achten; die Drähte werden nach wenigen Wochen entfernt."),
+         extra="Metallimplantat laut Datensatz-Tag 'metal'."),
+    dict(stem="5964_0775746431_04_WRI-R1_M016", markiert=(),
+         befund="Plattenosteosynthese-Radius-Kahnbeinschraube",
+         titel="Plattenosteosynthese des distalen Radius und Kahnbeinschraube, a.p.",
+         diagnose="Distale Radiusfraktur (AO 23r-M/3.1) nach winkelstabiler Plattenosteosynthese, Kahnbeinfraktur "
+                  "(AO 72B(b)) nach Schraubenosteosynthese, Abriss des Processus styloideus ulnae (23u-E/7)",
+         modalitaet="Röntgen Handgelenk a.p. (Jugendlicher), postoperative Verlaufskontrolle",
+         region="Rechtes Handgelenk/distaler Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des rechten Handgelenks eines 16-jährigen Jugendlichen (vierte Untersuchung derselben "
+             "Verletzung); Seitenmarker „R“ rechts. Am distalen Radius liegt eine anatomisch geformte winkelstabile "
+             "Platte mit mehreren Schrauben bzw. Stiften knapp unter der Gelenkfläche und drei Schaftschrauben; die "
+             "Frakturzone in der distalen Metaphyse ist noch als quere Aufhellung abgrenzbar. Im Kahnbein liegt "
+             "eine schräg verlaufende Schraube quer zur Frakturebene der Taille. Die Spitze des Processus styloideus "
+             "ulnae ist als kleines, abgerundetes Fragment abgelöst; die Knochenstruktur ist leicht aufgelockert "
+             "(im Datensatz als Osteopenie markiert), die Wachstumsfugen sind weitgehend geschlossen."),
+         lernhinweise=(
+             "Bei Jugendlichen mit (fast) geschlossenen Fugen werden instabile distale Radiusfrakturen wie bei "
+             "Erwachsenen häufig mit (meist palmarer) winkelstabiler Platte versorgt; die Schraubenlage wird in zwei "
+             "Ebenen kontrolliert. Kahnbeinfrakturen werden leicht übersehen und können zu Pseudarthrose und "
+             "Nekrose des proximalen Pols führen."),
+         extra=("Ob die Platte palmar oder dorsal liegt, ist in der a.p.-Projektion nicht sicher zu entscheiden. "
+                "Metallimplantate laut Datensatz-Tag 'metal'.")),
+    dict(stem="4449_0303366382_01_WRI-R1_F009", markiert=(),
+         befund="Normalbefund-Handgelenk-ap-Kind",
+         titel="Normales kindliches Handgelenk a.p. (9 Jahre)",
+         diagnose="Normalbefund (keine Fraktur; außer dem Seitenmarker keine Annotation)",
+         modalitaet="Röntgen Handgelenk a.p. (Kind), Erstuntersuchung",
+         region="Rechtes Handgelenk mit Mittelhand und distalem Unterarm",
+         beschreibung=(
+             "A.p.-Aufnahme des rechten Handgelenks eines 9-jährigen Mädchens mit distalem Unterarm, Handwurzel "
+             "und Mittelhand; Seitenmarker „R“ rechts. Die Wachstumsfugen von distalem Radius und distaler Ulna "
+             "sind offen, glatt begrenzt und gleichmäßig breit, ebenso die Fugen der Mittelhandknochen (distal an "
+             "Mittelhand II–V, proximal am ersten Mittelhandknochen). Die Handwurzelknochen sind altersentsprechend "
+             "ossifiziert und noch rundlich. Die Kortikalis von Radius und Ulna ist durchgehend glatt, ohne Wulst "
+             "oder Stufe; Weichteile unauffällig."),
+         lernhinweise=(
+             "Offene Wachstumsfugen sind glatt begrenzte, gleichmäßig breite Aufhellungsbänder und dürfen nicht mit "
+             "Frakturlinien verwechselt werden; im Zweifel helfen Seitenvergleich oder ein Skelettalter-Atlas. "
+             "Geeignet als Normalbefund zum Vergleich mit den Frakturbildern dieser Serie."),
+         extra="Gleiche Untersuchung wie die seitliche Aufnahme 4449_0303366435_01_WRI-R2_F009."),
+    dict(stem="4449_0303366435_01_WRI-R2_F009", markiert=(),
+         befund="Normalbefund-Handgelenk-seitlich-Kind",
+         titel="Normales kindliches Handgelenk seitlich (9 Jahre)",
+         diagnose="Normalbefund (keine Fraktur; außer dem Seitenmarker keine Annotation)",
+         modalitaet="Röntgen Handgelenk seitlich (Kind), Erstuntersuchung",
+         region="Rechtes Handgelenk mit distalem Unterarm",
+         beschreibung=(
+             "Seitliche Aufnahme desselben rechten Handgelenks (gleiche Untersuchung wie die a.p.-Aufnahme); "
+             "Seitenmarker „R“ rechts, Hohlhand im Bild links. Radius und Ulna überlagern sich weitgehend; die "
+             "distale Radiusepiphyse sitzt der Metaphyse ohne Verschiebung auf, die Wachstumsfuge ist gleichmäßig "
+             "breit. Radius, Lunatum und Kapitatum stehen in einer Achse, die dorsale und palmare Kortikalis der "
+             "Metaphyse ist glatt ohne Wulst. Die Weichteile sind schlank, ohne Schwellung."),
+         lernhinweise=(
+             "In der seitlichen Aufnahme werden Abkippungen der Epiphyse, dorsale Wulstbildungen und indirekte "
+             "Zeichen (Pronator-quadratus-Zeichen, Weichteilschwellung) beurteilt – deshalb gehört sie immer zur "
+             "Standarddiagnostik (Handgelenk in zwei Ebenen)."),
+         extra="Gleiche Untersuchung wie die a.p.-Aufnahme 4449_0303366382_01_WRI-R1_F009."),
+]
+
+CSV_FELDER = ("ao_classification", "projection", "laterality", "initial_exam", "cast", "metal", "osteopenia",
+              "fracture_visible", "diagnosis_uncertain")
+PROJ = {"1": "ap", "2": "lat", "3": "oblique"}
+
+
+def patient_text(r):
+    g = {"M": "männlich", "F": "weiblich"}.get(r["gender"], "Geschlecht unbekannt")
+    alter = r["age"].replace(".", ",")
+    return f"{g}, {alter} Jahre"
+
+
+def build():
+    rows, labels, ort = tabelle()
+    info = {r["filestem"]: r for r in rows}
+    for alt in STAGE.glob("*.png"):                     # sauberer Neuaufbau (nur eigene Staging-Dateien)
+        alt.unlink()
+    (STAGE / "manifest.jsonl").unlink(missing_ok=True)
+    man = kt.Manifest(KEY)
+    for a in AUSWAHL:
+        stem = a["stem"]
+        r = info[stem]
+        src = KAND / f"{stem}.png"
+        roh = Image.open(src)
+        assert roh.mode == "I;16", (stem, roh.mode)
+        arr = np.array(roh)
+        acht = Image.fromarray(kt.to_uint8(arr, P_LO, P_HI))
+        w, h = acht.size
+        assert max(w, h) <= 2048
+        stamm = f"{KEY}_{stem}_{kt.slug(a['befund'])}"
+        ziel = STAGE / f"{stamm}.png"
+        kt.save_png(acht, ziel)
+        objs = labels.get(stem, [])
+        zaehl = {}
+        for o in objs:
+            zaehl[o[0]] = zaehl.get(o[0], 0) + 1
+        label = ("dataset.csv: " + "; ".join(f"{k}='{r[k]}'" for k in CSV_FELDER)
+                 + f" (projection {r['projection']} = {PROJ.get(r['projection'], '?')}); YOLO-Objekte: "
+                 + ", ".join(f"{k} ×{v}" for k, v in zaehl.items()))
+        teil, member, _ = ort[stem]
+        umwandlung = (f"aus 16-bit-Graustufen-PNG in 8 bit umgewandelt (lineare Fensterung zwischen 0,5. und 99,5. "
+                      f"Perzentil der Grauwerte); Bildgröße {w} × {h} px unverändert, verlustfrei als PNG gespeichert")
+        hinweise = (HINWEIS + (" " + a["extra"] if a["extra"] else "")).strip()
+        gemeinsam = dict(
+            quelle_key=KEY,
+            fachgebiet=FACH,
+            modalitaet=a["modalitaet"],
+            modalitaet_kurz="Roentgen-Handgelenk",
+            koerperregion=a["region"],
+            diagnose=a["diagnose"],
+            lernhinweise=a["lernhinweise"],
+            patient=patient_text(r),
+            label_original=label,
+            original_id=f"{stem}.png (in {teil})",
+            original_url=f"{TEILE[teil]}#{member}",
+            datensatz_url=DATENSATZ_URL,
+            lizenz="CC BY 4.0",
+            lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+            urheber=URHEBER,
+            namensnennung=NAMENSNENNUNG,
+            zitation=ZITATION,
+            geprueft=GEPRUEFT,
+        )
+        man.add(staging_datei=str(ziel), befund_kurz=a["befund"], titel=a["titel"],
+                beschreibung=a["beschreibung"], hinweise=hinweise, bearbeitung=umwandlung, **gemeinsam)
+        print("OK", ziel.name, acht.size)
+        if a["markiert"]:
+            assert len(kt.slug(a["befund"] + "-markiert", 99)) <= 48, a["befund"]
+            rgb = acht.convert("RGB")
+            d = ImageDraw.Draw(rgb)
+            pad, breite = 3, 3
+            for kl in a["markiert"]:
+                for _, (x0, y0, x1, y1) in boxen_px(labels, stem, (w, h), kl):
+                    d.rectangle((max(0, x0 - pad), max(0, y0 - pad), min(w - 1, x1 + pad), min(h - 1, y1 + pad)),
+                                outline=RAHMEN[kl][0], width=breite)
+            ziel_m = STAGE / f"{stamm}_markiert.png"
+            kt.save_png(rgb, ziel_m)
+            legende = ", ".join(f"{RAHMEN[kl][1]} = {KLASSE_DE[kl]}" for kl in a["markiert"])
+            satz = f"In dieser Fassung sind die Annotationen des Datensatzes als farbige Rahmen eingezeichnet ({legende})."
+            man.add(staging_datei=str(ziel_m), befund_kurz=a["befund"] + "-markiert",
+                    titel=a["titel"] + " (markiert)",
+                    beschreibung=a["beschreibung"] + " " + satz,
+                    hinweise=hinweise + " Markierung = Rechteck-Annotation des Datensatzes (YOLO-Format), nicht pixelgenau.",
+                    bearbeitung=(umwandlung + f"; zusätzlich in RGB umgewandelt und die YOLO-Annotationsboxen des "
+                                 f"Datensatzes als Rahmen eingezeichnet ({legende}; Linienstärke {breite} px, "
+                                 f"{pad} px nach außen erweitert)"),
+                    **gemeinsam)
+            print("OK", ziel_m.name)
+    print("Einträge:", len(man.entries()))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
-    {"meta": meta, "kandidaten": kandidaten, "sheets": sheets}[cmd]()
+    {"meta": meta, "kandidaten": kandidaten, "sheets": sheets, "build": build}[cmd]()

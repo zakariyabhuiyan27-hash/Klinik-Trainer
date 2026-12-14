@@ -233,7 +233,7 @@ def schicht(b, a, lab, zooms):
         # RAS: radiologische Darstellung = Patient rechts links im Bild, ventral oben
         k = b["k"]
         return (a[::-1, ::-1, k].T, lab[::-1, ::-1, k].T, (zooms[1], zooms[0]),
-                f"axiale Schicht k={k} (Schicht {k + 1} von {a.shape[2]})")
+                f"axiale Schicht k={k} (Schicht {k + 1} von {a.shape[2]}), radiologische Darstellung gemäß NIfTI-Header")
     if b["ebene"] == "sagittal_la":
         # Task02: Header ohne Orientierung (Einheitsmatrix). Anatomisch geprüft (Wirbelsäule,
         # Aortenbogen, Leber): 3. Array-Achse = links-rechts (sagittale Erfassungsschichten),
@@ -584,6 +584,10 @@ T["colon_027_axial_markiert"] = dict(
     T["colon_027_axial"], titel="Sigmakarzinom – Tumor markiert",
     farbschluessel="rot = Tumor (Label 1 „colon cancer primaries“, Volumen ca. 55 ml)")
 
+# dataset.json von Task03 nennt als Referenz nur Platzhalter „xxxx“; Herkunft laut MSD-Publikation: LiTS
+URHEBER_TASK = {"Task01_BrainTumour": "BraTS 2016/2017 (https://www.med.upenn.edu/sbia/brats2017.html)",
+                "Task03_Liver": "LiTS – Liver Tumor Segmentation Challenge (Bilic et al., mehrere klinische Zentren)"}
+
 HINWEIS_TASK = {
     "Task01_BrainTumour": ("BraTS-Vorverarbeitung: Schädel digital entfernt, Sequenzen koregistriert und auf 1 mm "
                            "isotrop resampelt. Seitenangabe nicht gesichert: Die MSD-NIfTI-Dateien dieses Tasks "
@@ -637,7 +641,7 @@ def cmd_render():
             lizenz="CC BY-SA 4.0",
             lizenz_url=kt.LIZENZ_URLS["CC BY-SA 4.0"],
             urheber=(f"Medical Segmentation Decathlon (Antonelli M, Simpson AL et al.); Bilddaten: "
-                     f"{str(dj.get('reference', '')).strip()} ({task})"),
+                     f"{URHEBER_TASK.get(task, str(dj.get('reference', '')).strip())} ({task})"),
             namensnennung=(f"Bild: Medical Segmentation Decathlon ({task}), CC BY-SA 4.0, bearbeitet"
                            + (" (Segmentierung farbig eingezeichnet)" if farbschluessel else "")),
             zitation=ZIT_MSD + ZIT_TASK.get(task, ""),

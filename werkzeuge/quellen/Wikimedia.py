@@ -186,6 +186,12 @@ def katsuche(prefixe: list[str]):
                 print(f"  Category:{c['category']}  (Dateien {c.get('files')}, Unterkat. {c.get('subcats')})")
 
 
+def praefix(pre: str, n: int = 30):
+    """Dateien, deren Titel mit ``pre`` beginnt (Datenbankabfrage, unabhängig von der Volltextsuche)."""
+    res = _abfrage({"generator": "allpages", "gapnamespace": "6", "gapprefix": pre, "gaplimit": str(n)})
+    _ausgabe("pre_" + kt.slug(pre), res)
+
+
 def kategorie(kat: str, n: int = 40):
     res = _abfrage({"generator": "categorymembers", "gcmtitle": kat, "gcmtype": "file", "gcmlimit": str(n)})
     _ausgabe("kat_" + kt.slug(kat.replace("Category:", "")), res)
@@ -297,6 +303,14 @@ def main():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--suchen":
         suchen(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--mix":
+        # gemischte Warteschlange: kat:Category:X | pre:Dateinamenpräfix | such:Volltext
+        for a in sys.argv[2:]:
+            art, _, wert = a.partition(":")
+            try:
+                {"kat": kategorie, "pre": praefix, "such": lambda w: suchen([w])}[art](wert)
+            except Exception as ex:  # noqa: BLE001
+                print(f"!! {a}: {ex}", flush=True)
     elif len(sys.argv) > 1 and sys.argv[1] == "--katsuche":
         katsuche(sys.argv[2:])
     elif len(sys.argv) > 1 and sys.argv[1] == "--kategorie":

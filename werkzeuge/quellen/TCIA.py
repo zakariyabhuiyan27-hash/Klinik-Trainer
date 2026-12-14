@@ -332,3 +332,243 @@ if __name__ == "__main__":
         cmd_plan(args)
     elif cmd == "fetch":
         cmd_fetch(args)
+
+
+# =========================================================================== Rendern
+# Ausgewählte Bilder (alle visuell geprüft). z/x = Schichtindex im nach Position sortierten Volumen
+# (Index 0 = kaudalste Schicht); uid = Endung der SeriesInstanceUID, falls eine Rolle mehrere Serien hat.
+BILDER = [
+    dict(id="LIDC-IDRI-0377_ct_axial", fall="lidc0377", art="schicht", rolle="ct", z=173, fenster=(-600, 1500)),
+    dict(id="LIDC-IDRI-0377_ct_axial_markiert", fall="lidc0377", art="schicht", rolle="ct", z=173,
+         fenster=(-600, 1500), marken=[("lidc_konsens", r"Nodule 1 ", (255, 215, 0))]),
+    dict(id="ReMIND-113_t1km_axial", fall="remind113", art="schicht", rolle="t1km", uid="1833648226", z=52,
+         fenster="mrt"),
+    dict(id="ReMIND-113_flair_axial", fall="remind113", art="schicht", rolle="flair", z=9, fenster="mrt"),
+    dict(id="VS-SEG-010_t1km_axial", fall="vs010", art="schicht", rolle="t1km", z=34, fenster="mrt",
+         box_rel=(0.42, 1.0, 0.0, 1.0)),
+    dict(id="VS-SEG-010_t2_axial", fall="vs010", art="schicht", rolle="t2", z=28, fenster="mrt",
+         box_rel=(0.42, 1.0, 0.0, 1.0)),
+    dict(id="HCC_059_ct_arteriell_axial", fall="hcc059", art="schicht", rolle="ct", uid="7525942303", z=43,
+         fenster=(40, 400)),
+    dict(id="HCC_059_ct_portalvenoes_axial", fall="hcc059", art="schicht", rolle="ct", uid="0600644613", z=43,
+         fenster=(40, 400)),
+    dict(id="CRLM-CT-1113_ct_axial", fall="crlm1113", art="schicht", rolle="ct", z=130, fenster=(40, 400)),
+    dict(id="CRLM-CT-1113_ct_axial_markiert", fall="crlm1113", art="schicht", rolle="ct", z=130, fenster=(40, 400),
+         marken=[("seg", r"Tumor_", (255, 45, 45))]),
+    dict(id="KiTS-00026_ct_axial", fall="kits026", art="schicht", rolle="ct", z=117, fenster=(40, 400)),
+    dict(id="KiTS-00026_ct_axial_markiert", fall="kits026", art="schicht", rolle="ct", z=117, fenster=(40, 400),
+         marken=[("seg", r":Kidney", (255, 215, 0)), ("seg", r":Mass", (255, 45, 45))]),
+    dict(id="Adrenal_Ki67_Seg_042_ct_axial", fall="acc042", art="schicht", rolle="ct", z=131, fenster=(40, 400)),
+    dict(id="Spine-10543_ct_sagittal", fall="spine10543", art="sagittal", rolle="ct", x=257, fenster=(500, 2000)),
+    dict(id="Spine-10543_ct_axial_BWK3", fall="spine10543", art="schicht", rolle="ct", z=655, fenster=(500, 2000)),
+    dict(id="CBIS-DDSM_P00039_rechts_CC", fall="cbis_m039", art="mg", rolle="mg", uid="4096769392"),
+    dict(id="CBIS-DDSM_P00039_rechts_MLO", fall="cbis_m039", art="mg", rolle="mg", uid="0711049660"),
+    dict(id="CBIS-DDSM_P00445_links_MLO_Ausschnitt", fall="cbis_c445", art="mg_ausschnitt", rolle="roi"),
+    dict(id="FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar", fall="fdg_ad7c", art="mip", rolle="pet", suv_max=10.0),
+    dict(id="FDG-PET-CT_ad7cd4a9d2_petct_axial", fall="fdg_ad7c", art="fusion", rolle="pet", z_mm=420.0,
+         suv_max=8.0),
+]
+
+
+def _serie(fall, rolle, uid=None):
+    t = serien_aufloesen(fall)[rolle]
+    if uid:
+        t = t[t.SeriesInstanceUID.str.endswith(uid)]
+    return t.iloc[0]
+
+
+@lru_cache(maxsize=3)
+def _volumen(fall, series_uid):
+    return lade_volumen(serien_ordner(fall, series_uid))
+
+
+def _seg_masken(fall, meta, rx_segment):
+    """Alle Segmente (aller SEG-Serien des Falls), deren Name auf rx_segment passt, im Gitter von meta."""
+    out = []
+    for _, r in serien_aufloesen(fall)["seg"].iterrows():
+        f = next(serien_ordner(fall, r.SeriesInstanceUID).glob("*.dcm"))
+        out += [(n, m) for n, m in lade_seg(f, meta).items() if re.search(rx_segment, n)]
+    return out
+
+
+def _koerper_box(sl, schwelle, rand=6):
+    from skimage.measure import label as cc
+    lab = cc(sl > schwelle)
+    if lab.max() == 0:
+        return 0, sl.shape[0], 0, sl.shape[1]
+    g = np.argmax(np.bincount(lab.ravel())[1:]) + 1
+    ys, xs = np.where(lab == g)
+    return (max(0, ys.min() - rand), min(sl.shape[0], ys.max() + rand + 1),
+            max(0, xs.min() - rand), min(sl.shape[1], xs.max() + rand + 1))
+
+
+def _mr_grau(sl):
+    gewebe = sl[sl > 0.05 * np.percentile(sl, 99)]
+    lo, hi = np.percentile(gewebe, 0.5), np.percentile(gewebe, 99.5)
+    return (np.clip((sl - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)
+
+
+def _faktor(h, w, ziel=900):
+    return int(max(1, min(4, round(ziel / max(h, w)))))
+
+
+def _suv(fall):
+    """PET (BQML) -> SUV (Körpergewicht), Zerfallskorrektur auf Serienbeginn (DecayCorrection START)."""
+    r = _serie(fall, "pet")
+    v, m = _volumen(fall, r.SeriesInstanceUID)
+    d = m["ds0"]
+    rp = d.RadiopharmaceuticalInformationSequence[0]
+
+    def sek(t):
+        t = str(t).split(".")[0]
+        return int(t[:2]) * 3600 + int(t[2:4]) * 60 + int(t[4:6])
+    dt = sek(d.SeriesTime) - sek(rp.RadiopharmaceuticalStartTime)
+    dosis = float(rp.RadionuclideTotalDose) * 2 ** (-dt / float(rp.RadionuclideHalfLife))
+    return v * float(d.PatientWeight) * 1000.0 / dosis, m
+
+
+def render_bild(b):
+    """Rendert ein Bild aus BILDER -> (PIL.Image, Bearbeitungstext, Ursprungsangabe)."""
+    from scipy import ndimage as ndi
+    art = b["art"]
+    if art == "schicht":
+        r = _serie(b["fall"], b["rolle"], b.get("uid"))
+        v, m = _volumen(b["fall"], r.SeriesInstanceUID)
+        z = b["z"]
+        sl = v[z]
+        if b["fenster"] == "mrt":
+            g = _mr_grau(sl)
+            ftxt = "Grauwerte linear zwischen 0,5. und 99,5. Perzentil des Gewebesignals"
+            y0, y1, x0, x1 = _koerper_box(sl, 0.1 * np.percentile(sl, 99))
+        else:
+            L, W = b["fenster"]
+            g = kt.window(sl, L, W)
+            ftxt = f"Fenster W{W}/L{L}"
+            y0, y1, x0, x1 = _koerper_box(sl, -500)
+        if b.get("box_rel"):     # relativer Ausschnitt der Körper-Box (Zeilen/Spalten vor Seitenkorrektur)
+            a0, a1, c0, c1 = b["box_rel"]
+            h, w = y1 - y0, x1 - x0
+            y0, y1, x0, x1 = y0 + int(a0 * h), y0 + int(a1 * h), x0 + int(c0 * w), x0 + int(c1 * w)
+        masken = []
+        for quelle, rx, farbe in b.get("marken", []):
+            if quelle == "lidc_konsens":      # Konsens: Voxel, die ≥ 2 Radiologen markiert haben
+                ms = [mm for _, mm in _seg_masken(b["fall"], m, rx)]
+                masken.append(((np.sum(ms, axis=0) >= 2)[z], farbe))
+            else:
+                ms = [mm for _, mm in _seg_masken(b["fall"], m, rx)]
+                masken.append((np.any(ms, axis=0)[z], farbe))
+        g = radiologisch(g[y0:y1, x0:x1], m)
+        masken = [(radiologisch(mm[y0:y1, x0:x1], m), c) for mm, c in masken]
+        f = _faktor(*g.shape)
+        if masken:
+            gross = [(np.asarray(Image.fromarray(mm.astype(np.uint8) * 255).resize(
+                (g.shape[1] * f, g.shape[0] * f), Image.NEAREST)) > 0, c) for mm, c in masken]
+            basis = np.asarray(Image.fromarray(g).resize((g.shape[1] * f, g.shape[0] * f), Image.LANCZOS))
+            img = konturen(basis, gross, dicke=2 if f < 3 else 3)
+        else:
+            img = Image.fromarray(g).resize((g.shape[1] * f, g.shape[0] * f), Image.LANCZOS)
+        bearb = (f"aus DICOM gerendert, {ftxt}, axiale Schicht {z + 1} von {v.shape[0]} (Serie "
+                 f"„{r.SeriesDescription}“), radiologische Orientierung, auf den Körper zugeschnitten"
+                 + (" (Ausschnitt)" if b.get("box_rel") else "") + (f", {f}-fach vergrößert (Lanczos)" if f > 1 else ""))
+        if masken:
+            bearb += ", Konturen der Original-Segmentierung (DICOM SEG) eingezeichnet"
+        return img, bearb, r
+    if art == "sagittal":
+        r = _serie(b["fall"], b["rolle"])
+        v, m = _volumen(b["fall"], r.SeriesInstanceUID)
+        sl = v[::-1, :, b["x"]]                      # kranial oben, ventral links
+        h = round(sl.shape[0] * abs(m["dz"]) / m["spacing"][0])
+        L, W = b["fenster"]
+        g = kt.window(sl, L, W)
+        g = np.asarray(Image.fromarray(g).resize((sl.shape[1], h), Image.LANCZOS))
+        sl_r = np.asarray(Image.fromarray(sl.astype(np.float32)).resize((sl.shape[1], h), Image.BILINEAR))
+        y0, y1, x0, x1 = _koerper_box(sl_r, -500)
+        g = g[y0:y1, x0:x1]
+        f = _faktor(*g.shape, ziel=1000)
+        img = Image.fromarray(g).resize((g.shape[1] * f, g.shape[0] * f), Image.LANCZOS)
+        bearb = (f"aus DICOM (axiale Serie „{r.SeriesDescription}“, {v.shape[0]} Schichten à "
+                 f"{abs(m['dz']):.1f} mm) sagittal rekonstruiert, Spalte x={b['x']} (Mittellinie), Fenster "
+                 f"W{W}/L{L}, auf isotrope Pixel umgerechnet, auf den Körper zugeschnitten"
+                 + (f", {f}-fach vergrößert (Lanczos)" if f > 1 else ""))
+        return img, bearb, r
+    if art in ("mg", "mg_ausschnitt"):
+        import pydicom
+        r = _serie(b["fall"], b["rolle"], b.get("uid"))
+        dateien = sorted(serien_ordner(b["fall"], r.SeriesInstanceUID).glob("*.dcm"))
+        dss = [pydicom.dcmread(p) for p in dateien]
+        if art == "mg_ausschnitt":   # Serie enthält ROI-Maske (8 bit) + Ausschnitt (16 bit)
+            dss = [d for d in dss if int(d.BitsStored) > 8]
+        a = dss[0].pixel_array.astype(np.float32)
+        g = kt.to_uint8(a, 0.5, 99.9)
+        img = Image.fromarray(g)
+        bearb = ("aus DICOM (digitalisierte Film-Mammographie, 16 bit) gerendert, Grauwerte linear zwischen "
+                 "0,5. und 99,9. Perzentil, Originalorientierung"
+                 + (", vom Datensatz bereitgestellter Ausschnitt um den Befund" if art == "mg_ausschnitt" else ""))
+        if max(img.size) > 2048:
+            img = kt.fit_max(img, 2048)
+            bearb += f", von {a.shape[1]} × {a.shape[0]} px auf {img.size[0]} × {img.size[1]} px verkleinert"
+        return img, bearb, r
+    if art == "mip":
+        suv, m = _suv(b["fall"])
+        r = _serie(b["fall"], "pet")
+        mip = suv.max(axis=1)[::-1]                    # koronare MIP (Projektion ventral-dorsal), kranial oben
+        if m["iop"][0] < 0:
+            mip = mip[:, ::-1]                         # Patient rechts = Bild links
+        g = 255 - (np.clip(mip / b["suv_max"], 0, 1) * 255).astype(np.uint8)
+        h = round(mip.shape[0] * abs(m["dz"]) / m["spacing"][1])
+        g = np.asarray(Image.fromarray(g).resize((mip.shape[1], h), Image.LANCZOS))
+        y0, y1, x0, x1 = _koerper_box(255 - g.astype(np.int16), 8)
+        g = g[y0:y1, x0:x1]
+        f = _faktor(*g.shape, ziel=1000)
+        img = Image.fromarray(g).resize((g.shape[1] * f, g.shape[0] * f), Image.LANCZOS)
+        bearb = (f"aus DICOM-PET (Serie „{r.SeriesDescription}“) in SUV (Körpergewicht) umgerechnet, koronare "
+                 f"Maximumintensitätsprojektion (MIP), invertierte Graustufen SUV 0–{b['suv_max']:g}, auf isotrope "
+                 f"Pixel umgerechnet, zugeschnitten" + (f", {f}-fach vergrößert (Lanczos)" if f > 1 else ""))
+        return img, bearb, r
+    if art == "fusion":
+        suv, mp = _suv(b["fall"])
+        rc = _serie(b["fall"], "ct")
+        ct, mc = _volumen(b["fall"], rc.SeriesInstanceUID)
+        zp = np.array(mp["ipp"])[:, 2]
+        zc = np.array(mc["ipp"])[:, 2]
+        kp = int(np.argmin(np.abs(zp - b["z_mm"])))
+        kc = int(np.argmin(np.abs(zc - zp[kp])))
+        c = ct[kc]
+        yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+        X = mc["ipp"][kc][0] + xx * mc["spacing"][1]
+        Y = mc["ipp"][kc][1] + yy * mc["spacing"][0]
+        s = ndi.map_coordinates(suv[kp], [(Y - mp["ipp"][kp][1]) / mp["spacing"][0],
+                                          (X - mp["ipp"][kp][0]) / mp["spacing"][1]], order=1, mode="constant")
+        grau = kt.window(c, 40, 400).astype(np.float32) / 255
+        v = np.clip(s / b["suv_max"], 0, 1)
+        farbe = np.stack([np.clip(v * 3, 0, 1), np.clip(v * 3 - 1, 0, 1), np.clip(v * 3 - 2, 0, 1)], -1)
+        alpha = (np.clip((s - 1.0) / (b["suv_max"] * 0.5), 0, 1) * 0.6)[..., None]
+        rgb = (np.stack([grau] * 3, -1) * (1 - alpha) + farbe * alpha) * 255
+        y0, y1, x0, x1 = _koerper_box(c, -500)
+        rgb = radiologisch(rgb[y0:y1, x0:x1].astype(np.uint8), mc)
+        f = _faktor(*rgb.shape[:2])
+        img = Image.fromarray(rgb).resize((rgb.shape[1] * f, rgb.shape[0] * f), Image.LANCZOS)
+        bearb = (f"PET/CT-Fusion aus DICOM: CT (Serie „{rc.SeriesDescription}“, axiale Schicht {kc + 1} von "
+                 f"{ct.shape[0]}, Fenster W400/L40) mit überlagerter PET (SUV, Körpergewicht; Farbskala "
+                 f"schwarz-rot-gelb-weiß, SUV 0–{b['suv_max']:g}, Transparenz ab SUV 1; PET-Schicht {kp + 1} von "
+                 f"{suv.shape[0]}, auf das CT-Raster interpoliert), radiologische Orientierung, auf den Körper "
+                 f"zugeschnitten" + (f", {f}-fach vergrößert (Lanczos)" if f > 1 else ""))
+        return img, bearb, rc
+    raise ValueError(art)
+
+
+def cmd_vorschau(ids=None):
+    pfade = []
+    for b in BILDER:
+        if ids and b["id"] not in ids:
+            continue
+        img, bearb, r = render_bild(b)
+        p = kt.save_png(img, STAGE / f"TCIA_{b['id']}.png")
+        print(p.name, img.size, "|", bearb, flush=True)
+        pfade.append(p)
+    INTERN.mkdir(parents=True, exist_ok=True)
+    kt.contact_sheet(pfade, INTERN / "k_final.jpg", cols=4, cell=420)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau":
+    cmd_vorschau(sys.argv[2:])

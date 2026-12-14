@@ -29,6 +29,14 @@ Nur wenige Kategorie-Seiten (Auswahl) und die einzelnen PNG-Dateien, sequentiell
 Die Volltextsuche (``/?s=…``) antwortet für den Projekt-User-Agent mit HTTP 403 und wird
 bewusst NICHT genutzt (kein Umgehen von Schutzmechanismen).
 
+Nutzungsbedingungen Abschnitt 3 („User Obligations“): „Not use automated methods (bots,
+scrapers, etc.) to access or download Site Content“. „Site Content“ ist dort definiert als
+Texte, Layout, Navigation, Logos, Datenbanken und Seitenstruktur – ausdrücklich „not covered
+under the CC BY 4.0 license“, also NICHT die Bilder. Die einmalige Auswahl lief über ca. 45
+Kategorie-Seiten (sequentiell, mit Pause). Dieses Skript ruft deshalb KEINE HTML-Seiten mehr
+ab, sondern lädt nur die fest eingetragenen PNG-Dateien (CC BY 4.0). Weitere Bilder bitte von
+Hand auf der Website auswählen und unten eintragen; das Skript nicht zu einem Crawler ausbauen.
+
 Aufbereitung
 ------------
 Original-PNG (RGBA, transparenter Hintergrund) wird unverändert in den Staging-Ordner kopiert;
