@@ -10,6 +10,7 @@ Aufruf:  python3 -I werkzeuge/finalize_bildarchiv.py
 from __future__ import annotations
 
 import csv
+from collections import Counter
 import io
 import json
 import re
@@ -82,6 +83,51 @@ RAND = Border(bottom=Side(style="thin", color="D0D7DE"))
 WRAP_TOP = Alignment(wrap_text=True, vertical="top")
 
 
+# --------------------------------------------------------------------------- Fachgebiete
+# Einheitliche Fachgebiete fürs Glossar: Klammerzusätze entfallen, Kombinationen mit „/“ werden
+# getrennt, Synonyme und Unterbereiche auf die übliche Fachgebiets-Bezeichnung abgebildet.
+FACH_SYNONYME = {
+    "HNO-Heilkunde": ["HNO"], "Hals-Nasen-Ohren-Heilkunde": ["HNO"],
+    "Ophthalmologie": ["Augenheilkunde"],
+    "Venerologie": ["Dermatologie"], "Dermatoonkologie": ["Dermatologie", "Onkologie"],
+    "Neuroanatomie": ["Anatomie", "Neurologie"], "Neuroradiologie": ["Radiologie"],
+    "Kindertraumatologie": ["Kinderchirurgie"],
+    "Unfallchirurgie": ["Orthopädie und Unfallchirurgie"], "Orthopädie": ["Orthopädie und Unfallchirurgie"],
+    "Reisemedizin": ["Tropenmedizin"], "Entomologie": ["Tropenmedizin"],
+    "Parasitologie": ["Mikrobiologie"], "Bakteriologie": ["Mikrobiologie"], "Virologie": ["Mikrobiologie"],
+    "Mykologie": ["Mikrobiologie"],
+    "Klinische Untersuchung": ["Klinische Fertigkeiten"], "Praktische Fertigkeiten": ["Klinische Fertigkeiten"],
+    "Klinische Pharmakologie": ["Pharmakologie"],
+    "Endoskopie": ["Gastroenterologie"], "Hepatologie": ["Gastroenterologie"],
+    "Andrologie": ["Urologie"],
+    "Gynäkologie": ["Gynäkologie und Geburtshilfe"], "Geburtshilfe": ["Gynäkologie und Geburtshilfe"],
+    "Pränatalmedizin": ["Gynäkologie und Geburtshilfe"], "Pränataldiagnostik": ["Gynäkologie und Geburtshilfe"],
+    "Senologie": ["Gynäkologie und Geburtshilfe"],
+    "Mammadiagnostik": ["Radiologie", "Gynäkologie und Geburtshilfe"],
+    "Hämatologie und Onkologie": ["Hämatologie", "Onkologie"], "Uroonkologie": ["Urologie", "Onkologie"],
+    "Kinder- und Jugendmedizin": ["Pädiatrie"], "Neonatologie": ["Pädiatrie"],
+    "Neuropädiatrie": ["Pädiatrie", "Neurologie"], "Kinderkardiologie": ["Pädiatrie", "Kardiologie"],
+    "Kinderradiologie": ["Radiologie", "Pädiatrie"],
+    "Epileptologie": ["Neurologie"], "Neurophysiologie": ["Neurologie"], "Klinische Neurophysiologie": ["Neurologie"],
+    "Pulmologie": ["Pneumologie"], "Pneumonologie": ["Pneumologie"],
+    "Gastroenterologie und Hepatologie": ["Gastroenterologie"],
+    "Unfallchirurgie und Orthopädie": ["Orthopädie und Unfallchirurgie"],
+    "Krankenhaushygiene": ["Hygiene"],
+}
+
+
+def normiere_fachgebiete(text: str) -> str:
+    ergebnis: list[str] = []
+    for teil in str(text).split(";"):
+        teil = re.sub(r"\([^)]*\)", "", teil)
+        for t in teil.split("/"):
+            t = re.sub(r"\s+", " ", t).strip()
+            for n in FACH_SYNONYME.get(t, [t] if t else []):
+                if n not in ergebnis:
+                    ergebnis.append(n)
+    return "; ".join(ergebnis)
+
+
 # --------------------------------------------------------------------------- Manifeste
 def lade_eintraege() -> list[dict]:
     eintraege = []
@@ -95,6 +141,7 @@ def lade_eintraege() -> list[dict]:
             e = json.loads(line)
             e["quelle_key"] = key
             e["datenbank"] = name
+            e["fachgebiet"] = normiere_fachgebiete(e["fachgebiet"])
             e["_nr"] = nr
             e["_pos"] = i
             if not Path(e["staging_datei"]).exists():
@@ -175,10 +222,18 @@ def thumbnail(e: dict, max_w: int = 132, max_h: int = 104) -> tuple[Path, int, i
     THUMBS.mkdir(parents=True, exist_ok=True)
     out = THUMBS / f"{e['kt_id']}.png"
     with Image.open(e["_ziel"]) as im:
-        im = im.convert("RGB")
-        im.thumbnail((max_w, max_h), Image.LANCZOS)
-        im.save(out, "PNG", optimize=True)
-        return out, im.width, im.height
+        im.load()
+        if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
+            # transparente Illustrationen auf Weiß setzen (sonst schwarzer Grund in der Vorschau)
+            rgba = im.convert("RGBA")
+            vorschau = Image.new("RGB", rgba.size, (255, 255, 255))
+            vorschau.paste(rgba, mask=rgba.getchannel("A"))
+        else:
+            vorschau = im.convert("RGB")
+        vorschau.info.pop("icc_profile", None)  # Vorschau ohne (teils fehlerhafte) ICC-Profile
+        vorschau.thumbnail((max_w, max_h), Image.LANCZOS)
+        vorschau.save(out, "PNG", optimize=True)
+        return out, vorschau.width, vorschau.height
 
 
 # --------------------------------------------------------------------------- Excel
@@ -323,27 +378,38 @@ def blatt_quellen(wb: Workbook, eintraege: list[dict]) -> None:
 def blatt_fachgebiete(wb: Workbook, eintraege: list[dict]) -> None:
     ws = wb.create_sheet("Fachgebiete & Modalitäten")
     kopfzeilen(ws, "Bildanzahl nach Fachgebiet und Modalität",
-               "Zählung per Formel aus dem Blatt „Bildglossar“ (ein Bild kann mehreren Fachgebieten zugeordnet sein).", 4)
+               "Zählung per Formel aus dem Blatt „Bildglossar“. Ein Bild kann mehreren Fachgebieten zugeordnet sein, "
+               "deshalb ergibt die Fachgebiets-Spalte keine Summe. Fachgebiete sind vereinheitlicht (Unterbereiche wie "
+               "Neuroradiologie oder Dermatoonkologie zählen beim Hauptfach).", 5)
     gl_letzte = 4 + len(eintraege)
     col_f = get_column_letter([f for _, f, _ in SPALTEN].index("fachgebiet") + 1)
     col_m = get_column_letter([f for _, f, _ in SPALTEN].index("modalitaet_kurz") + 1)
-    fach = sorted({t.strip() for e in eintraege for t in re.split(r"[;,/]", e["fachgebiet"]) if t.strip()}, key=str.lower)
-    moda = sorted({e["modalitaet_kurz"] for e in eintraege}, key=str.lower)
+    zf = Counter(t for e in eintraege for t in e["fachgebiet"].split("; ") if t)
+    zm = Counter(e["modalitaet_kurz"] for e in eintraege)
+    fach = sorted(zf, key=lambda f: (-zf[f], f.lower()))
+    moda = sorted(zm, key=lambda m: (-zm[m], m.lower()))
     for c, (k, b) in enumerate([("Fachgebiet", 34), ("Anzahl Bilder", 14), ("", 4), ("Modalität (kurz)", 30), ("Anzahl Bilder", 14)], start=1):
         ws.column_dimensions[get_column_letter(c)].width = b
         if k:
             cell = ws.cell(row=4, column=c, value=k)
             cell.font, cell.fill = F_KOPF, FILL_KOPF
+    rf = f"Bildglossar!${col_f}$5:${col_f}${gl_letzte}"
     for i, f in enumerate(fach):
         r = 5 + i
         ws.cell(row=r, column=1, value=f).font = F_NORMAL
-        c = ws.cell(row=r, column=2, value=f'=COUNTIF(Bildglossar!${col_f}$5:${col_f}${gl_letzte},"*"&A{r}&"*")')
+        # exakter Treffer in der „; “-getrennten Liste (allein, am Anfang, am Ende, in der Mitte)
+        c = ws.cell(row=r, column=2, value=(f'=COUNTIF({rf},A{r})+COUNTIF({rf},A{r}&"; *")'
+                                            f'+COUNTIF({rf},"*; "&A{r})+COUNTIF({rf},"*; "&A{r}&"; *")'))
         c.font = F_NORMAL
     for i, m in enumerate(moda):
         r = 5 + i
         ws.cell(row=r, column=4, value=m).font = F_NORMAL
         c = ws.cell(row=r, column=5, value=f'=COUNTIF(Bildglossar!${col_m}$5:${col_m}${gl_letzte},D{r})')
         c.font = F_NORMAL
+    r = 5 + len(moda)
+    ws.cell(row=r, column=4, value="Summe").font = Font(name=FONT, size=10, bold=True)
+    s = ws.cell(row=r, column=5, value=f"=SUM(E5:E{r - 1})")
+    s.font = Font(name=FONT, size=10, bold=True)
     ws.freeze_panes = "A5"
 
 
@@ -399,6 +465,17 @@ def schreibe_csv(eintraege: list[dict]) -> None:
 
 
 def main() -> None:
+    # Probelauf: python3 -I werkzeuge/finalize_bildarchiv.py --probe <ordner>
+    # schreibt Bilder, Glossar und ID-Register in <ordner> statt ins Repository.
+    global BILDER, GLOSSAR, REGISTER
+    if len(sys.argv) == 3 and sys.argv[1] == "--probe":
+        probe = Path(sys.argv[2]).resolve()
+        if probe == REPO or REPO in probe.parents:
+            sys.exit("Probelauf-Ordner muss außerhalb des Repositorys liegen.")
+        probe.mkdir(parents=True, exist_ok=True)
+        BILDER, GLOSSAR, REGISTER = probe / "Bilder", probe / GLOSSAR.name, probe / "kt_id_register.json"
+    elif len(sys.argv) != 1:
+        sys.exit("Aufruf: finalize_bildarchiv.py [--probe <ordner>]")
     eintraege = lade_eintraege()
     if not eintraege:
         sys.exit("Keine Manifest-Einträge gefunden.")

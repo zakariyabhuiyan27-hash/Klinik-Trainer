@@ -1,6 +1,7 @@
-"""Gemeinsame Darstellungsfunktionen für Biosignale (EKG auf Millimeterpapier).
+"""Gemeinsame Darstellungsfunktionen für Biosignale (EKG auf Millimeterpapier, EEG-Seiten,
+EDF-Ausschnitte per Range-Request).
 
-Wird von den Quellskripten PTB-XL.py, MIT-BIH.py und PhysioNet.py importiert
+Wird von den Quellskripten PTB-XL.py, MIT-BIH.py, CHB-MIT.py und PhysioNet.py importiert
 (gleicher Importweg wie kt_common)::
 
     import sys; sys.path.insert(0, "/home/user/Klinik-Trainer/werkzeuge")
@@ -11,6 +12,8 @@ Konventionen (klinischer Standard):
   (1-mm-Kästchen hell, 5-mm-Kästchen dunkler), Eichzacke 1 mV × 0,2 s am Zeilenanfang.
 - Ableitungsbeschriftung am Beginn jedes Abschnitts, keine Diagnose im Bild.
 - Filter phasenneutral (filtfilt), damit ST-Strecken nicht verzerrt werden.
+- EEG: 30 mm/s, Empfindlichkeit in µV/mm, bipolare Längsreihe („Doppelbanane“),
+  Negativität nach oben, Sekundenlinien und Skalenbalken (render_eeg).
 """
 from __future__ import annotations
 

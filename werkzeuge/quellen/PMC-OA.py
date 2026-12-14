@@ -138,17 +138,21 @@ def artikel(pmcid: str) -> dict:
         elif coll:
             autoren.append((_text(coll.group(1)), ""))
     jt = re.search(r"<journal-title>(.*?)</journal-title>", xml, re.S)
-    at = re.search(r"<article-title>(.*?)</article-title>", xml, re.S)
-    jahr = re.search(r'<pub-date[^>]*>.*?<year>(\d{4})</year>', xml, re.S)
-    vol = re.search(r"<volume>(.*?)</volume>", xml)
-    elo = re.search(r"<elocation-id>(.*?)</elocation-id>", xml)
-    fp = re.search(r"<fpage>(.*?)</fpage>", xml)
+    am = re.search(r"<article-meta>(.*?)</article-meta>", xml, re.S)
+    meta_xml = am.group(1) if am else xml
+    at = re.search(r"<article-title>(.*?)</article-title>", meta_xml, re.S)
+    jahr = re.search(r'<pub-date[^>]*>.*?<year>(\d{4})</year>', meta_xml, re.S)
+    vol = re.search(r"<volume>(.*?)</volume>", meta_xml)
+    elo = re.search(r"<elocation-id>(.*?)</elocation-id>", meta_xml)
+    fp = re.search(r"<fpage>(.*?)</fpage>", meta_xml)
+    lp = re.search(r"<lpage>(.*?)</lpage>", meta_xml)
     return {"pmcid": pmcid, "version": v, "keys": keys, "meta": meta,
             "license_code": meta.get("license_code", ""), "license_text": _text(lic.group(2)) if lic else "",
             "license_href": lic_href, "figs": figs, "autoren": autoren,
             "journal": _text(jt.group(1)) if jt else "", "titel": _text(at.group(1)) if at else "",
             "jahr": jahr.group(1) if jahr else "", "volume": _text(vol.group(1)) if vol else "",
-            "seite": _text(elo.group(1)) if elo else (_text(fp.group(1)) if fp else ""),
+            "seite": _text(elo.group(1)) if elo else (_text(fp.group(1)) + ("–" + _text(lp.group(1)) if lp else "")
+                                                       if fp else ""),
             "doi": meta.get("doi", ""), "pmid": str(meta.get("pmid", ""))}
 
 
@@ -173,8 +177,12 @@ def lizenz(a: dict) -> tuple[str | None, str]:
 
 
 def abbildung(a: dict, fig_id: str) -> dict:
+    """Abbildung über JATS-id, Label (z. B. „FIGURE 1“) oder Dateinamen der Grafik finden."""
     for f in a["figs"]:
         if f["id"] == fig_id:
+            return f
+    for f in a["figs"]:
+        if f["label"] == fig_id or any(Path(g).stem == Path(fig_id).stem for g in f["graphics"]):
             return f
     raise KeyError(f"{a['pmcid']}: Abbildung {fig_id} nicht gefunden ({[f['id'] for f in a['figs']]})")
 

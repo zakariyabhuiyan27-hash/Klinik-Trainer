@@ -360,7 +360,6 @@ BILDER = [
          marken=[("seg", r":Kidney", (255, 215, 0)), ("seg", r":Mass", (255, 45, 45))]),
     dict(id="Adrenal_Ki67_Seg_042_ct_axial", fall="acc042", art="schicht", rolle="ct", z=131, fenster=(40, 400)),
     dict(id="Spine-10543_ct_sagittal", fall="spine10543", art="sagittal", rolle="ct", x=257, fenster=(500, 2000)),
-    dict(id="Spine-10543_ct_axial_BWK3", fall="spine10543", art="schicht", rolle="ct", z=655, fenster=(500, 2000)),
     dict(id="CBIS-DDSM_P00039_rechts_CC", fall="cbis_m039", art="mg", rolle="mg", uid="4096769392"),
     dict(id="CBIS-DDSM_P00039_rechts_MLO", fall="cbis_m039", art="mg", rolle="mg", uid="0711049660"),
     dict(id="CBIS-DDSM_P00445_links_MLO_Ausschnitt", fall="cbis_c445", art="mg_ausschnitt", rolle="roi"),
@@ -406,6 +405,11 @@ def _mr_grau(sl):
     gewebe = sl[sl > 0.05 * np.percentile(sl, 99)]
     lo, hi = np.percentile(gewebe, 0.5), np.percentile(gewebe, 99.5)
     return (np.clip((sl - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)
+
+
+def _beschr(r):
+    d = r.SeriesDescription
+    return "ohne Serienbeschreibung" if d is None or str(d) in ("nan", "None", "") else str(d)
 
 
 def _faktor(h, w, ziel=900):
@@ -468,7 +472,7 @@ def render_bild(b):
         else:
             img = Image.fromarray(g).resize((g.shape[1] * f, g.shape[0] * f), Image.LANCZOS)
         bearb = (f"aus DICOM gerendert, {ftxt}, axiale Schicht {z + 1} von {v.shape[0]} (Serie "
-                 f"„{r.SeriesDescription}“), radiologische Orientierung, auf den Körper zugeschnitten"
+                 f"„{_beschr(r)}“), radiologische Orientierung, auf den Körper zugeschnitten"
                  + (" (Ausschnitt)" if b.get("box_rel") else "") + (f", {f}-fach vergrößert (Lanczos)" if f > 1 else ""))
         if masken:
             bearb += ", Konturen der Original-Segmentierung (DICOM SEG) eingezeichnet"
@@ -511,7 +515,8 @@ def render_bild(b):
     if art == "mip":
         suv, m = _suv(b["fall"])
         r = _serie(b["fall"], "pet")
-        mip = suv.max(axis=1)[::-1]                    # koronare MIP (Projektion ventral-dorsal), kranial oben
+        rand = 3                                       # rauschreiche Randschichten des PET-Sichtfelds weglassen
+        mip = suv[rand:-rand].max(axis=1)[::-1]        # koronare MIP (Projektion ventral-dorsal), kranial oben
         if m["iop"][0] < 0:
             mip = mip[:, ::-1]                         # Patient rechts = Bild links
         g = 255 - (np.clip(mip / b["suv_max"], 0, 1) * 255).astype(np.uint8)
@@ -572,3 +577,433 @@ def cmd_vorschau(ids=None):
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau":
     cmd_vorschau(sys.argv[2:])
+
+
+# =========================================================================== Manifest
+KOLLEKTION = {   # IDC collection_id -> (Name, Titel der Datenquelle laut IDC collections_index)
+    "lidc_idri": ("LIDC-IDRI", "Data From LIDC-IDRI"),
+    "remind": ("ReMIND", "The Brain Resection Multimodal Imaging Database (ReMIND)"),
+    "vestibular_schwannoma_seg": ("Vestibular-Schwannoma-SEG", "Segmentation of Vestibular Schwannoma from Magnetic "
+                                  "Resonance Imaging: An Open Annotated Dataset and Baseline Algorithm"),
+    "hcc_tace_seg": ("HCC-TACE-Seg", "Multimodality annotated HCC cases with and without advanced imaging "
+                     "segmentation"),
+    "colorectal_liver_metastases": ("Colorectal-Liver-Metastases", "Preoperative CT and Survival Data for Patients "
+                                    "Undergoing Resection of Colorectal Liver Metastases"),
+    "c4kc_kits": ("C4KC-KiTS", "C4KC KiTS Challenge Kidney Tumor Segmentation Dataset"),
+    "adrenal_acc_ki67_seg": ("Adrenal-ACC-Ki67-Seg", "Voxel-level segmentation of pathologically-proven "
+                             "Adrenocortical carcinoma with Ki-67 expression (Adrenal-ACC-Ki67-Seg)"),
+    "spine_mets_ct_seg": ("Spine-Mets-CT-SEG", "Spine metastatic bone cancer: pre and post radiotherapy CT "
+                          "(Spine-Mets-CT-SEG)"),
+    "cbis_ddsm": ("CBIS-DDSM", "Curated Breast Imaging Subset of Digital Database for Screening Mammography "
+                  "(CBIS-DDSM)"),
+    "fdg_pet_ct_lesions": ("FDG-PET-CT-Lesions", "A whole-body FDG-PET/CT dataset with manually annotated tumor "
+                           "lesions"),
+}
+ZIT_LIDC_SEG = (" – Annotationen: Standardized representation of the TCIA LIDC-IDRI annotations using DICOM "
+                "[Data set]. The Cancer Imaging Archive. doi:10.7937/TCIA.2018.h7umfurq")
+HINWEIS_ALLG = ("Aus DICOM gerendert (8 bit; Fensterung, Zuschnitt und Skalierung durch Klinik Trainer); Serie über "
+                "NCI Imaging Data Commons (Datenversion v25) bezogen, Lizenz je Serie laut IDC-Index geprüft.")
+GEPRUEFT = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+
+PATIENT = {
+    "lidc0377": "keine Angaben zu Alter und Geschlecht im Datensatz",
+    "remind113": "weiblich, 50 Jahre",
+    "vs010": "männlich, 70 Jahre",
+    "hcc059": "83 Jahre (Geschlecht im Datensatz nur numerisch kodiert); Leberzirrhose, Child-Pugh A",
+    "crlm1113": "männlich, 63 Jahre",
+    "kits026": "männlich, 56 Jahre (bei Nephrektomie)",
+    "acc042": "männlich, 67 Jahre",
+    "spine10543": "männlich, 74 Jahre; Prostatakarzinom",
+    "cbis_m039": "keine Angaben im Datensatz (Screening-Mammographie)",
+    "cbis_c445": "keine Angaben im Datensatz (Screening-Mammographie)",
+    "fdg_ad7c": "weiblich, 23 Jahre",
+}
+LABEL = {
+    "lidc0377": ("LIDC-Diagnosedaten (Patientenebene): Diagnose 2 = maligne, primäres Lungenkarzinom; Methode 3 = "
+                 "chirurgische Resektion; Anmerkung „LUL adeno CA Stage 1A“. Läsion „Nodule 1“ von 4 Radiologen "
+                 "segmentiert (DICOM SEG)"),
+    "remind113": ("ReMIND-Klinikdaten: Glioblastom, WHO-Grad 4, rechts frontal, Kontrastmittelanreicherung ja; "
+                  "SEG „tumor seg“ (präoperatives Tumorvolumen ca. 71 ml)"),
+    "vs010": "Vestibularisschwannom (Kollektion), RTSTRUCT „tv“ = Tumorvolumen (ca. 8 ml)",
+    "hcc059": ("HCC-TACE-Seg-Klinikdaten: pathology „Well differentiated“, evidence_of_cirh 1, CPS A, BCLC Stage-B, "
+               "tr_size 9,2 cm, uninodular, AFP 5,1; SEG: Liver, Mass, Portal vein, Abdominal aorta"),
+    "crlm1113": "Kollektion: kolorektale Lebermetastasen vor Resektion; SEG: Liver, Liver Remnant, Hepatic, Portal, "
+                "Tumor_1, Tumor_2, Tumor_3",
+    "kits026": ("C4KC-KiTS-Klinikdaten: tumor_histologic_subtype clear_cell_rcc, ISUP-Grad 3, pT2a N0 M0, "
+                "tumor_necrosis TRUE, radiographic_size 9,2 cm, pathologic_size 7,9 cm; SEG: Kidney, Mass"),
+    "acc042": "Kollektion: histologisch gesichertes adrenokortikales Karzinom (Ki-67); SEG: Mass",
+    "spine10543": ("Spine-Mets-CT-SEG-Klinikdaten: Primärtumor Prostata, blastische Läsionen in BWK 3, 4, 5, 7, 8 "
+                   "und LWK 2, 3; SEG: Wirbelkörper T1–L3"),
+    "cbis_m039": ("CBIS-DDSM mass_case_description: abnormality mass, mass_shape IRREGULAR, mass_margins "
+                  "SPICULATED, assessment 5, pathology MALIGNANT, breast_density 2, subtlety 5"),
+    "cbis_c445": ("CBIS-DDSM calc_case_description: calc_type FINE_LINEAR_BRANCHING, calc_distribution SEGMENTAL, "
+                  "assessment 5, pathology MALIGNANT, breast_density 2, subtlety 5"),
+    "fdg_ad7c": ("FDG-PET-CT-Lesions-Klinikdaten: diagnosis LYMPHOMA; SEG „Tissue“ = manuell segmentierte "
+                 "Tumorläsionen (74 Komponenten, zusammen ca. 906 ml)"),
+}
+
+T = {}
+T["LIDC-IDRI-0377_ct_axial"] = dict(
+    fachgebiet="Radiologie; Pneumologie; Thoraxchirurgie",
+    modalitaet="CT Thorax, kontrastverstärkt, axial, Lungenfenster W1500/L-600",
+    modalitaet_kurz="CT-Thorax", koerperregion="Thorax, Höhe des Aortenbogens",
+    befund_kurz="Lungenrundherd",
+    titel="Solitärer Lungenrundherd im linken Oberlappen – CT",
+    diagnose=("Lungenadenokarzinom im linken Oberlappen, Stadium IA (LIDC-Diagnosedaten: primäres Lungenkarzinom, "
+              "durch chirurgische Resektion gesichert)"),
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Thorax im Lungenfenster auf Höhe des Aortenbogens, radiologische Darstellung "
+        "(Patient rechts = Bildseite links). Im dorsalen linken Oberlappen, an den großen Lappenspalt (Fissura "
+        "obliqua) angrenzend, liegt ein solider, lobulierter Rundherd von etwa 1,8 × 1,3 cm mit leicht "
+        "unregelmäßiger, feinspikulierter Begrenzung. Das übrige Lungenparenchym ist beidseits regelrecht belüftet, "
+        "ohne weitere Herde, Infiltrate oder Pleuraerguss. Trachea frei, mediastinale Gefäße kontrastiert."),
+    lernhinweise=(
+        "Ein solider Rundherd über 8 mm mit lobulierter oder spikulierter Kontur ist hochgradig malignitätsverdächtig "
+        "(Fleischner-Empfehlungen, Lung-RADS); Abklärung durch PET-CT, Biopsie oder Resektion. Rundherde immer mit "
+        "Voraufnahmen auf Wachstum vergleichen und die Lage nach Lappen und Segment angeben."))
+T["LIDC-IDRI-0377_ct_axial_markiert"] = dict(
+    T["LIDC-IDRI-0377_ct_axial"], titel="Solitärer Lungenrundherd im linken Oberlappen – Herd markiert",
+    farbschluessel=("gelb = Konsenskontur des Rundherds (Voxel, die mindestens 2 der 4 begutachtenden Radiologen im "
+                    "LIDC-Leseprozess segmentiert haben)"))
+T["ReMIND-113_t1km_axial"] = dict(
+    fachgebiet="Radiologie; Neuroradiologie; Neurochirurgie",
+    modalitaet="MRT Kopf, T1-gewichtet 3D nach Gadolinium (T1-KM), axial",
+    modalitaet_kurz="MRT-Kopf", koerperregion="Gehirn, Höhe der Seitenventrikel und der Inselregion",
+    befund_kurz="Glioblastom",
+    titel="Glioblastom rechts frontotemporal – MRT T1 mit Kontrastmittel",
+    diagnose="Glioblastom, WHO-Grad 4, rechts frontal (ReMIND-Klinikdaten), präoperative MRT",
+    beschreibung=(
+        "Axiale T1-gewichtete 3D-MRT nach Gadoliniumgabe vor der Tumorresektion, radiologische Darstellung (Patient "
+        "rechts = Bildseite links). Rechts frontotemporal mit Ausdehnung bis an die Inselregion liegt eine große, "
+        "polyzyklische Raumforderung mit kräftiger, girlandenförmiger, unregelmäßig dicker Randanreicherung um "
+        "zentrale, nicht anreichernde Nekrosen; das Tumorvolumen beträgt laut Segmentierung ca. 71 ml. Der rechte "
+        "Seitenventrikel ist komprimiert, die Mittellinie ist nach links verlagert. Die linke Hemisphäre ist "
+        "unauffällig."),
+    lernhinweise=(
+        "Das Glioblastom ist der häufigste maligne hirneigene Tumor des Erwachsenen; typisch sind Randanreicherung "
+        "mit zentraler Nekrose, perifokales Ödem und Raumforderungseffekt. Differenzialdiagnosen: Metastase, "
+        "Abszess (Diffusionsrestriktion), Lymphom. Die präoperative 3D-T1-KM dient der Neuronavigation."))
+T["ReMIND-113_flair_axial"] = dict(
+    T["ReMIND-113_t1km_axial"],
+    modalitaet="MRT Kopf, T2-FLAIR (2D), axial",
+    titel="Glioblastom rechts frontotemporal – MRT FLAIR mit Ödem",
+    beschreibung=(
+        "Axiale T2-FLAIR-Aufnahme derselben Patientin vor der Operation (Schichtdicke 7 mm), radiologische "
+        "Darstellung. Um die rechts frontotemporal gelegene, inhomogene Tumorformation mit zentral gemischtem Signal "
+        "zeigt sich eine ausgedehnte FLAIR-Hyperintensität des Marklagers (vasogenes Ödem bzw. nicht anreichernde "
+        "Tumorinfiltration), die bis an den Seitenventrikel reicht. Raumforderungseffekt mit Kompression des rechten "
+        "Seitenventrikels und Mittellinienverlagerung nach links. Linke Hemisphäre mit regelrechtem Signal von Rinde "
+        "und Marklager."),
+    lernhinweise=(
+        "Die FLAIR-Hyperintensität zeigt beim Glioblastom Ödem und infiltrierende Tumorzellen jenseits der "
+        "Kontrastmittelanreicherung – relevant für Resektionsausmaß, Bestrahlungsplanung und die Verlaufsbeurteilung "
+        "nach den RANO-Kriterien."))
+T["VS-SEG-010_t1km_axial"] = dict(
+    fachgebiet="Radiologie; Neuroradiologie; HNO-Heilkunde; Neurochirurgie",
+    modalitaet="MRT Kopf, T1-gewichtete 3D-Gradientenecho-Sequenz nach Gadolinium, axial",
+    modalitaet_kurz="MRT-Kopf", koerperregion="Hintere Schädelgrube, Kleinhirnbrückenwinkel und Felsenbein",
+    befund_kurz="Vestibularisschwannom",
+    titel="Vestibularisschwannom (Akustikusneurinom) im rechten Kleinhirnbrückenwinkel – MRT T1 mit KM",
+    diagnose="Vestibularisschwannom rechts (Planungs-MRT vor Gamma-Knife-Radiochirurgie, Tumorvolumen ca. 8 ml)",
+    beschreibung=(
+        "Axiale kontrastverstärkte T1-gewichtete 3D-MRT (Planungsuntersuchung für die Radiochirurgie), Ausschnitt "
+        "der hinteren Schädelgrube, radiologische Darstellung. Im rechten Kleinhirnbrückenwinkel liegt eine etwa "
+        "2,6 × 2,5 cm große, rundliche, inhomogen kontrastmittelanreichernde Raumforderung, die dem Porus acusticus "
+        "internus breitbasig anliegt. Sie pelottiert die rechte Seite von Pons und Kleinhirnhemisphäre und "
+        "deformiert den vierten Ventrikel. Der linke Kleinhirnbrückenwinkel ist frei."),
+    lernhinweise=(
+        "Das Vestibularisschwannom ist der häufigste Tumor des Kleinhirnbrückenwinkels (ca. 80 %); typisch sind die "
+        "Ausdehnung in den inneren Gehörgang („Eistüte“) sowie einseitige Hörminderung und Tinnitus. "
+        "Differenzialdiagnose Meningeom: breitbasig duraständig, oft mit „dural tail“, ohne Aufweitung des "
+        "Gehörgangs."))
+T["VS-SEG-010_t2_axial"] = dict(
+    T["VS-SEG-010_t1km_axial"],
+    modalitaet="MRT Kopf, stark T2-gewichtete 3D-Sequenz (CISS), axial",
+    titel="Vestibularisschwannom im rechten Kleinhirnbrückenwinkel – MRT T2 (CISS)",
+    beschreibung=(
+        "Axiale stark T2-gewichtete 3D-CISS-Aufnahme (1,5 mm) desselben Patienten, Ausschnitt der hinteren "
+        "Schädelgrube, radiologische Darstellung. Der Liquor in den Zisternen und im vierten Ventrikel ist hell; "
+        "darin grenzt sich die rechtsseitige Raumforderung im Kleinhirnbrückenwinkel als inhomogene, überwiegend "
+        "signalarme Struktur mit kleinen zystischen, hellen Anteilen ab. Sie liegt dem Felsenbein am Porus "
+        "acusticus internus an und pelottiert Pons und Kleinhirn; die linke Kleinhirnbrückenwinkelzisterne ist "
+        "frei und liquorgefüllt."),
+    lernhinweise=(
+        "Hochaufgelöste T2-Sequenzen (CISS/FIESTA) zeigen Hirnnerven und kleine intrakanalikuläre Tumoren im hellen "
+        "Liquor auch ohne Kontrastmittel und eignen sich zur Abklärung einer asymmetrischen Schwerhörigkeit. Zystische "
+        "Anteile sind bei größeren Schwannomen häufig."))
+T["HCC_059_ct_arteriell_axial"] = dict(
+    fachgebiet="Radiologie; Hepatologie; Onkologie",
+    modalitaet="CT Abdomen, kontrastverstärkt, arterielle Phase, axial, Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Abdomen", koerperregion="Oberbauch, Höhe der Nierenhili und des kaudalen rechten Leberlappens",
+    befund_kurz="Hepatozelluläres Karzinom",
+    titel="Hepatozelluläres Karzinom – arterielle Phase mit Hypervaskularisation",
+    diagnose=("Hepatozelluläres Karzinom (histologisch gut differenziert) bei Leberzirrhose, Child-Pugh A, "
+              "BCLC-Stadium B (Klinikdaten HCC-TACE-Seg)"),
+    beschreibung=(
+        "Axiale CT in arterieller Kontrastmittelphase (Aorta kräftig kontrastiert, kortikomedulläre Differenzierung "
+        "der Nieren), radiologische Darstellung. Im kaudalen rechten Leberlappen (Segment V/VI) liegt eine etwa "
+        "8 × 8 cm große, rundliche, gut abgegrenzte Raumforderung mit inhomogener, mosaikartiger arterieller "
+        "Hyperanreicherung (Median ca. 70 HU gegenüber ca. 55 HU im Leberparenchym). Die Raumforderung wölbt die "
+        "Leberkontur vor; das übrige Lebergewebe ist in dieser Phase nur gering kontrastiert. Nieren, Pankreas, "
+        "Darmschlingen und Gefäße im Bild ohne weitere Auffälligkeiten."),
+    lernhinweise=(
+        "In der Zirrhoseleber wird das HCC nichtinvasiv diagnostiziert (LI-RADS 5): arterielle Hyperanreicherung, "
+        "Washout in der portalvenösen bzw. späten Phase und anreichernde Kapsel. Deshalb ist eine mehrphasige CT "
+        "oder MRT erforderlich – vergleiche die portalvenöse Aufnahme derselben Schicht."))
+T["HCC_059_ct_portalvenoes_axial"] = dict(
+    T["HCC_059_ct_arteriell_axial"],
+    modalitaet="CT Abdomen, kontrastverstärkt, portalvenöse Phase, axial, Weichteilfenster W400/L40",
+    titel="Hepatozelluläres Karzinom – portalvenöse Phase mit Washout",
+    beschreibung=(
+        "Dieselbe Schichtposition in portalvenöser Phase (Pfortaderäste kontrastiert, Nieren gleichmäßig "
+        "kontrastiert), radiologische Darstellung. Die etwa 8 × 8 cm große Raumforderung im kaudalen rechten "
+        "Leberlappen ist jetzt gegenüber dem stärker kontrastierten Leberparenchym relativ hypodens (Washout; Median "
+        "ca. 112 HU gegenüber ca. 121 HU) und zeigt einen teilweise abgrenzbaren, anreichernden Randsaum im Sinne "
+        "einer Kapsel. Das Tumorinnere bleibt mosaikartig inhomogen."),
+    lernhinweise=(
+        "Washout bezeichnet die relative Hypodensität einer Läsion gegenüber dem Leberparenchym in der portalvenösen "
+        "oder späten Phase nach arterieller Hyperanreicherung; zusammen mit einer Kapsel ist es ein Hauptkriterium "
+        "des HCC. Erst der Vergleich beider Phasen erlaubt die Diagnose."))
+T["CRLM-CT-1113_ct_axial"] = dict(
+    fachgebiet="Radiologie; Viszeralchirurgie; Onkologie",
+    modalitaet="CT Abdomen, kontrastverstärkt, portalvenöse Phase, axial, Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Abdomen", koerperregion="Oberbauch, kranialer Leberanteil (Leberkuppe)",
+    befund_kurz="Lebermetastasen",
+    titel="Lebermetastasen eines kolorektalen Karzinoms – CT portalvenös",
+    diagnose="Kolorektale Lebermetastasen (präoperative CT vor Leberresektion)",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs in portalvenöser Phase, radiologische Darstellung. Im rechten "
+        "Leberlappen (Segmente VII/VIII) liegt eine große, unscharf begrenzte, inhomogen hypodense Raumforderung von "
+        "etwa 9 × 9 cm mit dichterem Randsaum. Zusätzlich findet sich im ventralen linken Leberlappen ein kleiner, "
+        "etwa 1 cm großer hypodenser Herd als weitere Metastase. Das übrige Leberparenchym ist homogen kontrastiert; "
+        "Magen, Milz und Aorta sind angeschnitten, dorsal beidseits die Lungenbasen."),
+    lernhinweise=(
+        "Kolorektale Lebermetastasen sind in der portalvenösen Phase typischerweise hypodens, oft mit randständiger "
+        "Anreicherung (Schießscheibenmuster). Für die Resektionsplanung müssen alle Herde erfasst werden – kleine "
+        "Läsionen werden leicht übersehen; ergänzend MRT mit leberspezifischem Kontrastmittel."))
+T["CRLM-CT-1113_ct_axial_markiert"] = dict(
+    T["CRLM-CT-1113_ct_axial"], titel="Lebermetastasen eines kolorektalen Karzinoms – Metastasen markiert",
+    farbschluessel=("rot = Metastasen laut Original-Segmentierung (Segmente „Tumor_1“ bis „Tumor_3“; auf dieser "
+                    "Schicht die große Läsion rechts und der kleine Herd links ventral)"))
+T["KiTS-00026_ct_axial"] = dict(
+    fachgebiet="Radiologie; Urologie; Onkologie",
+    modalitaet="CT Abdomen, kontrastverstärkt, arterielle (kortikomedulläre) Phase, axial, Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Abdomen", koerperregion="Mittelbauch, Höhe der Nierenhili",
+    befund_kurz="Nierenzellkarzinom",
+    titel="Klarzelliges Nierenzellkarzinom rechts – CT arterielle Phase",
+    diagnose=("Klarzelliges Nierenzellkarzinom der rechten Niere, ISUP-Grad 3, pT2a N0 M0, mit Tumornekrose "
+              "(radikale Nephrektomie); zusätzlich wasseräquivalente Zyste"),
+    beschreibung=(
+        "Axiale CT in arterieller (kortikomedullärer) Phase, radiologische Darstellung. Von der rechten Niere geht "
+        "nach lateral eine etwa 7 × 8 cm große, exophytische Raumforderung aus, die kräftig und sehr inhomogen "
+        "Kontrastmittel aufnimmt und zentral nicht anreichernde, nekrotische Areale enthält. Medial davon liegt eine "
+        "glatt begrenzte, homogen wasseräquivalente Struktur von etwa 5 cm (ca. 5 HU, Zyste). Die linke Niere zeigt "
+        "eine regelrechte kortikomedulläre Differenzierung; Aorta, V. cava inferior und Darmschlingen im Bild "
+        "unauffällig."),
+    lernhinweise=(
+        "Das klarzellige Nierenzellkarzinom ist typischerweise hypervaskulär mit kräftiger, heterogener arterieller "
+        "Anreicherung und Nekrosen. Eine solide, anreichernde Nierenraumforderung (Dichteanstieg über 20 HU) ist "
+        "malignitätsverdächtig, einfache Zysten (Bosniak I) sind wasseräquivalent ohne Anreicherung. Beim Staging "
+        "V. renalis und V. cava inferior auf Tumorthromben prüfen."))
+T["KiTS-00026_ct_axial_markiert"] = dict(
+    T["KiTS-00026_ct_axial"], titel="Klarzelliges Nierenzellkarzinom rechts – Niere und Tumor markiert",
+    farbschluessel=("gelb = Niere (Segment „Kidney“, schließt die Zyste ein), rot = Tumor (Segment „Mass“, "
+                    "Tumorvolumen ca. 231 ml)"))
+T["Adrenal_Ki67_Seg_042_ct_axial"] = dict(
+    fachgebiet="Radiologie; Endokrinologie; Onkologie",
+    modalitaet="CT Abdomen, kontrastverstärkt (venöse Phase), axial, Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Abdomen", koerperregion="Oberbauch, Höhe von Leber, Pankreas und linker Niere",
+    befund_kurz="Nebennierenrindenkarzinom",
+    titel="Großes Nebennierenrindenkarzinom rechts – CT",
+    diagnose="Adrenokortikales Karzinom (Nebennierenrindenkarzinom) rechts, histologisch gesichert",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Darstellung. Rechts suprarenal im "
+        "Retroperitoneum liegt eine sehr große, etwa 11 × 12 cm messende, lobulierte Raumforderung mit inhomogener "
+        "Kontrastierung, hypodensen nekrotischen Anteilen und punkt- bis streifenförmigen hyperdensen Anteilen "
+        "(Tumorgefäße bzw. Verkalkungen). Sie liegt dorsal der Leber, reicht bis an V. cava inferior und Wirbelsäule "
+        "heran und verdrängt die angrenzenden Organe. Linke Niere, Milz und Pankreas sind regelrecht abgebildet, die "
+        "Aorta ist kontrastiert."),
+    lernhinweise=(
+        "Nebennierenraumforderungen über 4–6 cm mit Inhomogenität, Nekrosen, Verkalkungen und unscharfer Begrenzung "
+        "sprechen für ein Nebennierenrindenkarzinom; Adenome sind klein, homogen und fettreich (nativ unter 10 HU). "
+        "Der Proliferationsindex Ki-67 ist ein wichtiger Prognosefaktor des ACC."))
+T["Spine-10543_ct_sagittal"] = dict(
+    fachgebiet="Radiologie; Onkologie; Urologie; Orthopädie",
+    modalitaet="CT (Bestrahlungsplanungs-CT), sagittale Rekonstruktion, Knochenfenster W2000/L500",
+    modalitaet_kurz="CT-Wirbelsäule",
+    koerperregion="Brust- und obere Lendenwirbelsäule (BWK 1 bis LWK 3), Mittellinie",
+    befund_kurz="Osteoblastische Metastasen",
+    titel="Osteoblastische Wirbelkörpermetastasen bei Prostatakarzinom – CT sagittal",
+    diagnose=("Osteoblastische (sklerotische) Wirbelsäulenmetastasen eines Prostatakarzinoms (Klinikdaten: "
+              "blastische Läsionen in BWK 3, 4, 5, 7, 8 sowie LWK 2 und 3)"),
+    beschreibung=(
+        "Sagittale Rekonstruktion in der Mittellinie aus einem Dünnschicht-CT (0,5 mm) im Knochenfenster; ventral "
+        "links, kranial oben. Die Wirbelkörper BWK 3 und BWK 4 sind nahezu vollständig sklerosiert und erscheinen "
+        "homogen dicht („Elfenbeinwirbel“; mediane Dichte laut Wirbelsegmentierung ca. 980 bzw. 660 HU gegenüber "
+        "ca. 200 HU in unauffälligen Wirbelkörpern). Weitere fleckige Sklerosierungen in Brustwirbelkörpern sowie "
+        "eine ausgedehnte Sklerose des kaudal angeschnittenen LWK 3; die Wirbelkörperhöhen sind erhalten. Ventral "
+        "sind Sternum, Trachea und Mediastinum, kaudal der luftgefüllte Magen angeschnitten."),
+    lernhinweise=(
+        "Osteoblastische Knochenmetastasen sind typisch für das Prostatakarzinom; Differenzialdiagnosen des "
+        "Elfenbeinwirbels sind Morbus Paget (vergrößerter Wirbel mit Rahmenstruktur) und Lymphom. Für das Staging "
+        "eignen sich Skelettszintigraphie bzw. PSMA-PET; sklerotische Metastasen frakturieren seltener als "
+        "osteolytische."))
+T["CBIS-DDSM_P00039_rechts_CC"] = dict(
+    fachgebiet="Radiologie; Gynäkologie (Senologie)",
+    modalitaet="Mammographie (digitalisierte Film-Mammographie), kraniokaudale Aufnahme (CC) rechts",
+    modalitaet_kurz="Mammographie", koerperregion="Rechte Brust (Mamma)",
+    befund_kurz="Mammakarzinom",
+    titel="Spikulierter Herdbefund der rechten Brust – Mammographie CC",
+    diagnose=("Maligner Herdbefund der rechten Brust (Mammakarzinom); CBIS-DDSM: Form irregulär, Rand spikuliert, "
+              "BI-RADS 5, Pathologie maligne"),
+    beschreibung=(
+        "Kraniokaudale Mammographie der rechten Brust (digitalisierter Film, eingebrannter Seitenmarker „RCC“). Das "
+        "Drüsengewebe ist von zerstreuten fibroglandulären Verdichtungen durchsetzt (Dichtekategorie 2 laut "
+        "Datensatz). Im unteren Bildabschnitt, mamillennah, liegt ein dichter, irregulär geformter Herdbefund mit "
+        "strahlenförmigen, spikulierten Ausläufern in das umgebende Fettgewebe. Haut und Mamille sind nicht "
+        "eingezogen erkennbar; keine weiteren Herde."),
+    lernhinweise=(
+        "Ein irregulärer Herd mit spikuliertem Rand ist das klassische mammographische Zeichen des invasiven "
+        "Karzinoms (BI-RADS 5, Malignitätswahrscheinlichkeit über 95 %). Jeder Befund wird in zwei Ebenen (CC und "
+        "MLO) lokalisiert und durch Ultraschall und Stanzbiopsie abgeklärt."))
+T["CBIS-DDSM_P00039_rechts_MLO"] = dict(
+    T["CBIS-DDSM_P00039_rechts_CC"],
+    modalitaet="Mammographie (digitalisierte Film-Mammographie), mediolateral-oblique Aufnahme (MLO) rechts",
+    titel="Spikulierter Herdbefund der rechten Brust – Mammographie MLO",
+    beschreibung=(
+        "Mediolateral-oblique Mammographie derselben Brust (digitalisierter Film, eingebrannter Seitenmarker „RMLO“); "
+        "oben im Bild ist der M. pectoralis major angeschnitten. Im kaudalen Drüsenkörper liegt der aus der "
+        "CC-Aufnahme bekannte dichte, irreguläre Herdbefund mit spikulierten Ausläufern; darüber zerstreutes "
+        "fibroglanduläres Gewebe. Die Axilla ist ohne auffällige Lymphknoten abgebildet."),
+    lernhinweise=(
+        "Die MLO-Aufnahme erfasst als einzige Ebene auch den axillären Ausläufer und den oberen äußeren Quadranten "
+        "vollständig; ein Herd muss in beiden Ebenen nachweisbar sein (Triangulation). Kriterien für eine gute "
+        "MLO-Aufnahme: Pektoralis bis auf Höhe der Mamille sichtbar, Umschlagfalte abgebildet."))
+T["CBIS-DDSM_P00445_links_MLO_Ausschnitt"] = dict(
+    fachgebiet="Radiologie; Gynäkologie (Senologie)",
+    modalitaet="Mammographie (digitalisierte Film-Mammographie), MLO links, Detailausschnitt",
+    modalitaet_kurz="Mammographie", koerperregion="Linke Brust (Mamma)",
+    befund_kurz="Mikroverkalkungen",
+    titel="Fein-lineare, verzweigte Mikroverkalkungen – Mammographie-Ausschnitt",
+    diagnose=("Maligne Mikroverkalkungen der linken Brust (CBIS-DDSM: Typ fein-linear verzweigt, segmentale "
+              "Verteilung, BI-RADS 5, Pathologie maligne)"),
+    beschreibung=(
+        "Vom Datensatz bereitgestellter Detailausschnitt in Originalauflösung aus der MLO-Aufnahme der linken Brust. "
+        "In einem segmentalen, entlang des Gangsystems ausgerichteten Areal liegen zahlreiche feine, unterschiedlich "
+        "große Mikroverkalkungen; neben punktförmigen finden sich fein-lineare und verzweigte, Y- und V-förmige "
+        "Formen, die dem Verlauf der Milchgänge folgen. Im Hintergrund fibroglanduläres Gewebe mit streifigen "
+        "Bindegewebszügen und Gefäßen."),
+    lernhinweise=(
+        "Fein-lineare bzw. fein-linear verzweigte Verkalkungen in segmentaler oder linearer Verteilung entsprechen "
+        "Verkalkungen in tumorbefüllten Milchgängen (typisch für DCIS) und sind BI-RADS 5. Abklärung durch "
+        "Vergrößerungsmammographie und Vakuumbiopsie mit Präparatradiographie."))
+T["FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar"] = dict(
+    fachgebiet="Nuklearmedizin; Radiologie; Hämatologie und Onkologie",
+    modalitaet="FDG-PET (Ganzkörper), koronare Maximumintensitätsprojektion (MIP)",
+    modalitaet_kurz="PET-CT", koerperregion="Rumpf von der unteren Halsregion bis zu den Oberschenkeln",
+    befund_kurz="Malignes Lymphom",
+    titel="Malignes Lymphom in der FDG-PET – koronare MIP",
+    diagnose=("Malignes Lymphom (Datensatz-Diagnose „LYMPHOMA“, Subtyp nicht angegeben) mit ausgedehntem "
+              "Lymphknotenbefall oberhalb des Zwerchfells"),
+    beschreibung=(
+        "Koronare Maximumintensitätsprojektion einer Ganzkörper-FDG-PET in invertierter Graustufendarstellung (dunkel "
+        "= hohe Glukoseaufnahme, SUV 0–10; Patient rechts = Bildseite links, Arme über dem Kopf). Zahlreiche "
+        "intensiv FDG-avide, teils konfluierende Lymphknoten supraklavikulär beidseits und im oberen Mediastinum "
+        "sowie einzelne Herde axillär rechts und paravertebral im Thorax. Physiologische Aufnahme im linksventrikulären "
+        "Myokard (großer dunkler Fleck links), in den Nieren mit Ausscheidung über die Harnwege in die Harnblase "
+        "sowie diffus im Knochenmark von Wirbelsäule und Becken; Leber und Milz mit geringer Hintergrundaktivität. "
+        "Die Kopfregion wurde im Datensatz zur Anonymisierung entfernt (weiße Fläche oberhalb der Schultern)."),
+    lernhinweise=(
+        "Die FDG-PET/CT ist Standard für Staging und Therapieansprechen FDG-avider Lymphome (Lugano-Klassifikation, "
+        "Deauville-Skala im Vergleich zu Mediastinum und Leber). Physiologische Speicherorte – Gehirn, Herz, Nieren, "
+        "Harnwege, Darm, braunes Fett, Knochenmark – müssen von Lymphommanifestationen unterschieden werden."))
+T["FDG-PET-CT_ad7cd4a9d2_petct_axial"] = dict(
+    T["FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar"],
+    modalitaet="FDG-PET/CT, fusionierte axiale Schicht (CT im Weichteilfenster mit PET-Farbüberlagerung)",
+    koerperregion="Oberer Thorax, Höhe des oberen Mediastinums und der Axillae",
+    titel="Malignes Lymphom – PET/CT-Fusion mit mediastinaler Lymphommasse",
+    beschreibung=(
+        "Axiale PET/CT-Fusion auf Höhe des oberen Mediastinums (CT im Weichteilfenster, PET als Farbskala "
+        "schwarz-rot-gelb-weiß, SUV 0–8), radiologische Darstellung mit über den Kopf gelagerten Armen. Rechts "
+        "paratracheal im oberen Mediastinum liegt eine große Weichteilmasse mit intensiver FDG-Aufnahme "
+        "(Lymphomkonglomerat; SUVmax laut Segmentierung ca. 26); vermehrte Speicherung auch im übrigen vorderen "
+        "Mediastinum. Zusätzlich FDG-avide Lymphknoten axillär rechts und ein kleiner Herd an der rechten dorsalen "
+        "Thoraxwand. Trachea frei, Lungen ohne fokale Speicherung."),
+    lernhinweise=(
+        "Die Fusion verbindet Stoffwechselinformation (PET) mit exakter Lokalisation (CT): Erst so lassen sich "
+        "speichernde Lymphknoten von physiologischer Aufnahme (z. B. Thymus, braunes Fett, Muskulatur) abgrenzen. "
+        "Mediastinale „bulky disease“ ist beim Hodgkin-Lymphom ein Risikofaktor und beeinflusst die Therapie."))
+
+
+def cmd_render():
+    man = kt.Manifest(KEY)
+    ix = idc().index
+    for b in BILDER:
+        img, bearb, r = render_bild(b)
+        p = kt.save_png(img, STAGE / f"TCIA_{b['id']}.png")
+        lizenzen = {r.license_short_name}
+        if b.get("marken"):
+            lizenzen |= set(serien_aufloesen(b["fall"])["seg"].license_short_name)
+        if not lizenzen <= ERLAUBT or len(lizenzen) != 1:
+            raise SystemExit(f"{b['id']}: Lizenz unzulässig/uneinheitlich: {lizenzen}")
+        lizenz = lizenzen.pop()
+        name, quelltitel = KOLLEKTION[r.collection_id]
+        doi = r.source_DOI
+        study = ix.loc[ix.SeriesInstanceUID == r.SeriesInstanceUID, "StudyInstanceUID"].iloc[0]
+        t = dict(T[b["id"]])
+        farbschluessel = t.pop("farbschluessel", None)
+        beschreibung = t.pop("beschreibung")
+        if farbschluessel:
+            beschreibung += " In dieser Fassung ist die Original-Segmentierung als Kontur eingezeichnet: " + farbschluessel + "."
+        zit = f"{quelltitel} [Data set]. The Cancer Imaging Archive. doi:{doi}"
+        if b["fall"] == "lidc0377" and farbschluessel:
+            zit += ZIT_LIDC_SEG
+        man.add(
+            quelle_key=KEY,
+            staging_datei=str(p),
+            **t,
+            beschreibung=beschreibung,
+            patient=PATIENT[b["fall"]],
+            label_original=LABEL[b["fall"]],
+            original_id=(f"{name} / {r.PatientID} / SeriesInstanceUID {r.SeriesInstanceUID}"
+                         + (f" (Bild: {bearb.split('axiale Schicht ')[1].split(' (')[0]})" if "axiale Schicht" in bearb and b['art'] == "schicht" else "")),
+            original_url=(f"https://viewer.imaging.datacommons.cancer.gov/v3/viewer/?StudyInstanceUIDs={study}"
+                          f"&SeriesInstanceUIDs={r.SeriesInstanceUID}"),
+            datensatz_url=f"https://doi.org/{doi}",
+            lizenz=lizenz,
+            lizenz_url=kt.LIZENZ_URLS[lizenz],
+            urheber=f"{name}-Kollektion, The Cancer Imaging Archive (TCIA), bereitgestellt über NCI Imaging Data Commons",
+            namensnennung=f"Bild: {name}, The Cancer Imaging Archive (TCIA)/NCI IDC, {lizenz}, bearbeitet",
+            zitation=f"{zit}. – {ZIT_TCIA}. – {ZIT_IDC}",
+            bearbeitung=bearb + "; als 8-bit-PNG gespeichert",
+            hinweise=HINWEIS_ALLG + (" " + HINWEISE[b["id"]] if HINWEISE.get(b["id"]) else ""),
+            geprueft=GEPRUEFT,
+        )
+        print("ok", p.name, img.size, lizenz, flush=True)
+
+
+HINWEISE = {
+    "LIDC-IDRI-0377_ct_axial_markiert": "Kontur = Konsens aus 4 unabhängigen Radiologen-Segmentierungen (≥ 2 Leser).",
+    "VS-SEG-010_t1km_axial": ("Ausschnitt der hinteren Schädelgrube (Gesichtsbereich nicht im Bild); Ohrmuscheln am "
+                              "Bildrand angeschnitten."),
+    "VS-SEG-010_t2_axial": ("Ausschnitt der hinteren Schädelgrube (Gesichtsbereich nicht im Bild); Ohrmuscheln am "
+                            "Bildrand angeschnitten."),
+    "HCC_059_ct_arteriell_axial": "Paar mit der portalvenösen Aufnahme derselben Schicht (gleiche Untersuchung).",
+    "HCC_059_ct_portalvenoes_axial": "Paar mit der arteriellen Aufnahme derselben Schicht (gleiche Untersuchung).",
+    "CRLM-CT-1113_ct_axial_markiert": "Konturen = Original-Segmentierung des Datensatzes (Ränder ± 1–2 Pixel).",
+    "KiTS-00026_ct_axial_markiert": "Konturen = Original-Segmentierung des Datensatzes (Ränder ± 1–2 Pixel).",
+    "Spine-10543_ct_sagittal": ("Bestrahlungsplanungs-CT mit Metallartefaktreduktion (iMAR); Wirbelzuordnung anhand "
+                                "der Wirbelsegmentierung des Datensatzes."),
+    "CBIS-DDSM_P00039_rechts_CC": ("Digitalisierte Filmmammographie (DDSM); eingebrannt ist nur der Seitenmarker, "
+                                   "keine Personendaten."),
+    "CBIS-DDSM_P00039_rechts_MLO": ("Digitalisierte Filmmammographie (DDSM); eingebrannt ist nur der Seitenmarker, "
+                                    "keine Personendaten."),
+    "CBIS-DDSM_P00445_links_MLO_Ausschnitt": ("Ausschnitt aus der Vollaufnahme, die am Rand eine eingebrannte "
+                                              "Filmbeschriftung trägt; deshalb wird nur der Ausschnitt verwendet."),
+    "FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar": "Kopfregion im Datensatz zur Anonymisierung entfernt.",
+    "FDG-PET-CT_ad7cd4a9d2_petct_axial": "Farbskala ohne Legende im Bild; SUV-Bereich siehe Bearbeitung.",
+}
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
+    cmd_render()
