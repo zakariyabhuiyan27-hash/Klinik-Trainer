@@ -572,6 +572,172 @@ def build():
     print("Einträge:", len(man.entries()))
 
 
+
+# =========================================================================== VIELFALT 15.12.2026
+# Erweiterung nach Nachtrag „Vielfalt“: weitere Frakturtypen, Altersgruppen und Normalbefunde neuer Patientinnen
+# und Patienten, ausschließlich aus den bereits geladenen Kandidaten (raw/GRAZPEDWRI-DX/kandidaten, 16 bit).
+# ACHTUNG: build() baut das Staging komplett neu auf (löscht alle PNGs) – danach immer „vielfalt“ ausführen.
+# Bestehende Einträge (AUSWAHL) bleiben unverändert; bei ihnen wird nur das Feld „vielfalt“ ergänzt.
+#     python3 -I GRAZPEDWRI-DX.py vielfalt_sheets   # Kontaktbogen der Vorauswahl (12 Kacheln, Annotationen eingezeichnet)
+#     python3 -I GRAZPEDWRI-DX.py vielfalt          # neue Einträge + Feld „vielfalt“ (idempotent)
+V_VORAUSWAHL = ["4673_1240375256_04_WRI-L1_M012", "5276_0658294692_01_WRI-L1_F011", "5324_0981338088_02_WRI-L1_M011",
+                "5380_0384417642_01_WRI-R1_M013", "5271_0280502712_01_WRI-L1_F004", "3208_0912695908_01_WRI-L1_F005",
+                "4404_0506324472_01_WRI-R2_M011", "0500_0515510361_01_WRI-L2_M012", "1879_0912772348_05_WRI-L1_F012",
+                "0724_0629202147_01_WRI-L1_F016", "1310_0983609589_01_WRI-R2_F012", "3052_0406007131_01_WRI-L2_M004"]
+
+
+def vielfalt_sheets():
+    rows, labels, _ = tabelle()
+    info = {r["filestem"]: r for r in rows}
+    tmp = INTERN / "tmp_vielfalt"
+    tmp.mkdir(parents=True, exist_ok=True)
+    files, labs = [], []
+    for stem in V_VORAUSWAHL:
+        acht, _, _, size = lade_8bit(stem, P_LO, P_HI)
+        rgb = acht.convert("RGB")
+        d = ImageDraw.Draw(rgb)
+        for kl, b in boxen_px(labels, stem, size):
+            if kl != "text":
+                d.rectangle(b, outline=FARBEN[kl], width=3)
+        t = tmp / f"{stem}.jpg"
+        rgb.save(t, quality=88)
+        files.append(t)
+        r = info[stem]
+        labs.append(f"{stem[:4]} {r['gender']}{r['age']} {r['laterality']} p{r['projection']} {r['ao_classification'][:18]}")
+    kt.contact_sheet(files, INTERN / "vielfalt_0.jpg", cols=4, cell=330, labels=labs)
+    print(INTERN / "vielfalt_0.jpg")
+
+
+GEPRUEFT_BOGEN = "Ja – Kontaktbogen-Sichtung (KI) mit Ausschnitt der Frakturregion in Originalauflösung, ärztliche Freigabe empfohlen"
+# Feste Auswahl (Sichtung: _intern/vielfalt_0.jpg, Frakturausschnitte _intern/vielfalt_zoom_0.jpg). Nicht übernommen:
+# Kahnbeinfrakturen 4673, 5380, 5276, 5324 (Frakturlinie im Bild nicht eindeutig), Wulstfrakturen 5271/3208 (Wulst
+# nur angedeutet), 0500/1879 (ähnlich zu vorhandenen Einträgen: Salter-Harris II bzw. Periostreaktion).
+AUSWAHL_VIELFALT = [
+    dict(stem="4404_0506324472_01_WRI-R2_M011", markiert=("fracture", "pronatorsign", "softtissue"),
+         befund="Radiusfraktur-disloziert-Pronator",
+         titel="Dislozierte distale Unterarmfraktur mit Pronator- und Weichteilzeichen, seitlich",
+         diagnose="Komplette metaphysäre distale Radiusfraktur, verschoben, mit inkompletter metaphysärer "
+                  "Ulnafraktur (AO 23r-M/3.1; 23u-M/2.1), Pronator-quadratus-Zeichen und Weichteilschwellung",
+         region="Rechtes Handgelenk/distaler Unterarm",
+         beschreibung="Seitliche Aufnahme des rechten Handgelenks eines 11-jährigen Jungen mit distalem Unterarm, Handwurzel und Mittelhandbasen; Seitenmarker „R“ rechts oben. Die distale Radiusmetaphyse ist komplett frakturiert: das distale Fragment ist gegenüber dem Schaft verschoben, die Fragmentenden überlappen sich und lassen einen spitzen Kortikalissporn erkennen. An der Ulna eine inkomplette metaphysäre Fraktur auf ähnlicher Höhe. Der volare Fettstreifen über dem M. pronator quadratus ist vorgewölbt bzw. verstrichen (Pronator-quadratus-Zeichen), die Weichteile sind geschwollen; die Wachstumsfugen sind offen.",
+         lernhinweise="Komplette, verschobene distale Unterarmfrakturen werden beim Kind meist geschlossen reponiert und ggf. mit Kirschner-Drähten fixiert; das Korrekturpotenzial hängt von Alter und Fugennähe ab. Das Pronator-quadratus-Zeichen und die Weichteilschwellung sind indirekte Frakturzeichen – in der seitlichen Aufnahme gezielt danach suchen.",
+         extra="",
+         vielfalt="Komplett verschobene distale Radiusfraktur mit Ulnabeteiligung und indirekten Frakturzeichen bei einem 11-jährigen Jungen (seitlich) – deutlich stärker disloziert als die übrigen Frakturen im Archiv; drei Annotationsarten in der markierten Fassung."),
+    dict(stem="3052_0406007131_01_WRI-L2_M004", markiert=("fracture",),
+         befund="Biegungsfraktur-Radius-Ulna-Kleinkind",
+         titel="Biegungsfraktur von distalem Radius und Ulna mit Achsknick beim Kleinkind, seitlich",
+         diagnose="Inkomplette metaphysäre Fraktur von distalem Radius und Ulna (Biegungs-/Wulstfraktur, AO 23-M/2.1)",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung="Seitliche Aufnahme des linken Handgelenks und distalen Unterarms eines 4-jährigen Jungen; Seitenmarker „L“ links im Bild. Etwa 1 cm proximal der distalen Wachstumsfugen sind Radius- und Ulnametaphyse gemeinsam abgeknickt: die Kortikalis zeigt eine scharfe Knickbildung bzw. Stauchung ohne komplette Durchtrennung, die distalen Abschnitte stehen leicht abgewinkelt (zwei Frakturboxen des Datensatzes). Die Epiphysenkerne sind klein und rundlich, die Wachstumsfugen breit offen.",
+         lernhinweise="Inkomplette Frakturen (Wulst-, Biegungs- und Grünholzfrakturen) sind typisch für das elastische kindliche Skelett; im seitlichen Bild lässt sich der Achsknick am besten ausmessen. Je jünger das Kind und je fugennäher die Fraktur, desto mehr Fehlstellung korrigiert sich durch Wachstum.",
+         extra="",
+         vielfalt="Jüngster Patient der Handgelenk-Gruppe (4 Jahre) mit gemeinsamer Biegungsfraktur von Radius und Ulna und sichtbarem Achsknick – im Gegensatz zur Wulstfraktur der 10-Jährigen und zu den Frakturen Jugendlicher."),
+    dict(stem="0724_0629202147_01_WRI-L1_F016", markiert=(),
+         befund="Normalbefund-Handgelenk-ap-Jugendliche",
+         titel="Normales Handgelenk a.p. einer Jugendlichen (fast geschlossene Fugen)",
+         diagnose="Normalbefund (keine Fraktur laut Datensatz)",
+         region="Linkes Handgelenk/distaler Unterarm",
+         beschreibung="A.p.-Aufnahme des linken Handgelenks einer 16-jährigen Jugendlichen mit distalem Unterarm, Handwurzel und Mittelhandbasen; Seitenmarker „L“ links im Bild. Die distalen Wachstumsfugen von Radius und Ulna sind nur noch als schmale Linien abgrenzbar und weitgehend verknöchert. Alle Handwurzelknochen sind vollständig ausgebildet, die Gelenkspalten gleichmäßig weit; keine Frakturlinie, keine Kortikalisunterbrechung, Weichteile unauffällig.",
+         lernhinweise="Mit zunehmendem Alter schließen sich die Fugen – das Röntgenbild nähert sich dem des Erwachsenen an. Beim Vergleich mit Bildern jüngerer Kinder lernt man, normale Fugen und Knochenkerne nicht als Fraktur zu deuten.",
+         extra="",
+         vielfalt="Normalbefund kurz vor dem Fugenschluss (16-jährige Jugendliche) – Gegenstück zum Normalbefund eines 9-jährigen Mädchens mit breit offenen Fugen."),
+    dict(stem="1310_0983609589_01_WRI-R2_F012", markiert=(),
+         befund="Normalbefund-Handgelenk-seitlich-12J",
+         titel="Normales Handgelenk seitlich (12-jährige Patientin)",
+         diagnose="Normalbefund (keine Fraktur laut Datensatz)",
+         region="Rechtes Handgelenk/distaler Unterarm",
+         beschreibung="Seitliche Aufnahme des rechten Handgelenks einer 12-jährigen Patientin mit distalem Unterarm, Handwurzel und Mittelhand; Seitenmarker „R“ rechts im Bild. Radius und Ulna projizieren sich übereinander, die distale Radiusfuge ist offen und regelrecht weit. Handwurzelknochen und Mittelhand überlagern sich projektionsbedingt; Kortikalis glatt, kein vorgewölbter Pronator-Fettstreifen, keine Weichteilschwellung.",
+         lernhinweise="Im seitlichen Bild ist der volare Pronator-quadratus-Fettstreifen beim Normalbefund schmal und gerade; seine Vorwölbung ist ein indirektes Frakturzeichen. Die Radiusgelenkfläche ist normalerweise leicht nach volar geneigt.",
+         extra="",
+         vielfalt="Seitlicher Normalbefund einer 12-Jährigen (andere Patientin und Altersstufe als der seitliche Normalbefund der 9-Jährigen) – Vergleichsbild zu den seitlichen Frakturaufnahmen."),
+]
+
+VIELFALT_ALT = {
+    "1334_0690187536": "Distale Radiusfraktur mit Abriss des Processus styloideus ulnae bei einem 15-jährigen Jugendlichen (a.p., fast geschlossene Fugen); seitliche Aufnahme derselben Untersuchung im Archiv.",
+    "1334_0690187578": "Seitliche Aufnahme derselben Untersuchung wie die a.p.-Aufnahme (15-Jähriger) – Lernziel: die dorsale Abkippung wird erst in der zweiten Ebene sichtbar.",
+    "1825_0745271975": "Wulstfraktur von Radius und Ulna bei einem 10-jährigen Mädchen – inkomplette Fraktur ohne Achsknick; daneben die Biegungsfraktur mit Achsknick eines 4-jährigen Jungen.",
+    "6027_0403644262": "Salter-Harris-II-Fraktur bei einem 13-jährigen Jungen – einzige Fugenverletzung im Archiv.",
+    "3760_0399071690": "Heilungsstadium mit Periostreaktion und Kallus (8-jähriger Junge, Folgeuntersuchung).",
+    "1544_1290975868": "Weichteilschwellung ohne sichtbare Fraktur (9-jähriges Mädchen) – Grenzfall zwischen Normalbefund und okkulter Fraktur.",
+    "4541_0451947492": "Radiusfraktur im Gipsverband (16-jähriger Jugendlicher) – der Gips überlagert die Knochenstruktur.",
+    "2541_1156541780": "Versorgung einer Radiusfraktur mit Kirschner-Drähten (9-jähriger Junge).",
+    "5964_0775746431": "Plattenosteosynthese am Radius und Kahnbeinschraube (16-jähriger Jugendlicher) – Implantatbild.",
+    "4449_0303366382": "Normalbefund a.p. eines 9-jährigen Mädchens mit breit offenen Fugen; daneben der Normalbefund einer 16-Jährigen kurz vor Fugenschluss.",
+    "4449_0303366435": "Seitliche Normalaufnahme derselben Untersuchung (9-Jährige); ein weiterer seitlicher Normalbefund stammt von einer 12-Jährigen.",
+}
+
+
+def vielfalt():
+    """Ergänzt „vielfalt“ bei bestehenden Einträgen und baut AUSWAHL_VIELFALT (idempotent; KEIN Neuaufbau wie build())."""
+    rows, labels, ort = tabelle()
+    info = {r["filestem"]: r for r in rows}
+    man = kt.Manifest(KEY)
+    rows_m = man.entries()
+    for e in rows_m:
+        k = "_".join(e["original_id"].split("_")[:2])
+        if k in VIELFALT_ALT:
+            e["vielfalt"] = VIELFALT_ALT[k] + (" Markierte Lösungsfassung."
+                                               if e["staging_datei"].endswith("_markiert.png") else "")
+    man.path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in rows_m), encoding="utf-8")
+    for a in AUSWAHL_VIELFALT:
+        stem = a["stem"]
+        r = info[stem]
+        roh = Image.open(KAND / f"{stem}.png")
+        assert roh.mode == "I;16", (stem, roh.mode)
+        acht = Image.fromarray(kt.to_uint8(np.array(roh), P_LO, P_HI))
+        w, h = acht.size
+        assert max(w, h) <= 2048
+        stamm = f"{KEY}_{stem}_{kt.slug(a['befund'])}"
+        ziel = STAGE / f"{stamm}.png"
+        kt.save_png(acht, ziel)
+        zaehl = {}
+        for o in labels.get(stem, []):
+            zaehl[o[0]] = zaehl.get(o[0], 0) + 1
+        label = ("dataset.csv: " + "; ".join(f"{k}='{r[k]}'" for k in CSV_FELDER)
+                 + f" (projection {r['projection']} = {PROJ.get(r['projection'], '?')}); YOLO-Objekte: "
+                 + ", ".join(f"{k} ×{v}" for k, v in zaehl.items()))
+        teil, member, _ = ort[stem]
+        alter = float(r["age"])
+        gruppe = "Kleinkind" if alter < 6 else ("Kind" if alter < 13 else "Jugendliche/r")
+        projektion = {"1": "a.p.", "2": "seitlich"}.get(r["projection"], "schräg")
+        modal = (f"Röntgen Handgelenk {projektion} ({gruppe}), "
+                 + ("Erstuntersuchung" if r["initial_exam"] == "1" else "Folgeuntersuchung laut Datensatz"))
+        umwandlung = (f"aus 16-bit-Graustufen-PNG in 8 bit umgewandelt (lineare Fensterung zwischen 0,5. und 99,5. "
+                      f"Perzentil der Grauwerte); Bildgröße {w} × {h} px unverändert, verlustfrei als PNG gespeichert")
+        hinweise = HINWEIS + " Vielfalts-Erweiterung vom 15.12.2026."
+        gemeinsam = dict(
+            quelle_key=KEY, fachgebiet=FACH, modalitaet=modal, modalitaet_kurz="Roentgen-Handgelenk",
+            koerperregion=a["region"], diagnose=a["diagnose"], lernhinweise=a["lernhinweise"],
+            patient=patient_text(r), label_original=label, original_id=f"{stem}.png (in {teil})",
+            original_url=f"{TEILE[teil]}#{member}", datensatz_url=DATENSATZ_URL, lizenz="CC BY 4.0",
+            lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"], urheber=URHEBER, namensnennung=NAMENSNENNUNG,
+            zitation=ZITATION, geprueft=GEPRUEFT_BOGEN,
+        )
+        man.add(staging_datei=str(ziel), befund_kurz=a["befund"], titel=a["titel"], beschreibung=a["beschreibung"],
+                hinweise=hinweise, bearbeitung=umwandlung, vielfalt=a["vielfalt"], **gemeinsam)
+        if a["markiert"]:
+            assert len(kt.slug(a["befund"] + "-markiert", 99)) <= 48, a["befund"]
+            rgb = acht.convert("RGB")
+            d = ImageDraw.Draw(rgb)
+            pad, breite = 3, 3
+            for kl in a["markiert"]:
+                for _, (x0, y0, x1, y1) in boxen_px(labels, stem, (w, h), kl):
+                    d.rectangle((max(0, x0 - pad), max(0, y0 - pad), min(w - 1, x1 + pad), min(h - 1, y1 + pad)),
+                                outline=RAHMEN[kl][0], width=breite)
+            ziel_m = STAGE / f"{stamm}_markiert.png"
+            kt.save_png(rgb, ziel_m)
+            legende = ", ".join(f"{RAHMEN[kl][1]} = {KLASSE_DE[kl]}" for kl in a["markiert"])
+            satz = f"In dieser Fassung sind die Annotationen des Datensatzes als farbige Rahmen eingezeichnet ({legende})."
+            man.add(staging_datei=str(ziel_m), befund_kurz=a["befund"] + "-markiert", titel=a["titel"] + " (markiert)",
+                    beschreibung=a["beschreibung"] + " " + satz, vielfalt=a["vielfalt"] + " Markierte Lösungsfassung.",
+                    hinweise=hinweise + " Markierung = Rechteck-Annotation des Datensatzes (YOLO-Format), nicht pixelgenau.",
+                    bearbeitung=(umwandlung + f"; zusätzlich in RGB umgewandelt und die YOLO-Annotationsboxen des "
+                                 f"Datensatzes als Rahmen eingezeichnet ({legende}; Linienstärke {breite} px, "
+                                 f"{pad} px nach außen erweitert)"),
+                    **gemeinsam)
+    print("Einträge:", len(man.entries()))
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
-    {"meta": meta, "kandidaten": kandidaten, "sheets": sheets, "build": build}[cmd]()
+    {"meta": meta, "kandidaten": kandidaten, "sheets": sheets, "build": build,
+     "vielfalt_sheets": vielfalt_sheets, "vielfalt": lambda: vielfalt()}[cmd]()
