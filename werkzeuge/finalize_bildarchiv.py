@@ -56,12 +56,14 @@ ORDNER = {
 
 # (Kopf, Feld, Breite)
 SPALTEN = [
-    ("KT-ID", "kt_id", 10), ("Vorschau", None, 19), ("Dateiname", "dateiname", 44),
+    ("KT-ID", "kt_id", 10), ("Vorschau", None, 19), ("ACHTUNG (vor Nutzung beachten)", "achtung", 24),
+    ("Dateiname", "dateiname", 44),
     ("Ordner", "ordner", 26), ("Fachgebiet", "fachgebiet", 24), ("Modalität", "modalitaet", 28),
     ("Modalität (kurz)", "modalitaet_kurz", 18), ("Körperregion", "koerperregion", 20),
     ("Titel", "titel", 30), ("Diagnose / Thema", "diagnose", 30),
     ("Was ist zu sehen? (detaillierte Beschreibung)", "beschreibung", 72),
-    ("Lernhinweise", "lernhinweise", 50), ("Patient", "patient", 16),
+    ("Lernhinweise", "lernhinweise", 50),
+    ("Unterschiede zu ähnlichen Bildern (Vielfalt)", "vielfalt", 46), ("Patient", "patient", 16),
     ("Original-Label im Datensatz", "label_original", 26), ("Datenbank", "datenbank", 28),
     ("Quellen-Schlüssel", "quelle_key", 16), ("Original-ID", "original_id", 26),
     ("Lizenz", "lizenz", 20), ("Bildnachweis (für jede Fallseite)", "namensnennung", 42),
@@ -81,6 +83,7 @@ F_KOPF = Font(name=FONT, size=10, bold=True, color="FFFFFF")
 F_LINK = Font(name=FONT, size=10, color="0563C1", underline="single")
 FILL_KOPF = PatternFill("solid", fgColor="1F4E78")
 FILL_ZEBRA = PatternFill("solid", fgColor="F2F6FA")
+FILL_ACHTUNG = PatternFill("solid", fgColor="FFC7CE")
 RAND = Border(bottom=Side(style="thin", color="D0D7DE"))
 WRAP_TOP = Alignment(wrap_text=True, vertical="top")
 
@@ -210,6 +213,9 @@ def schreibe_bild(e: dict) -> None:
     meta = {k: str(e.get(k, "")) for k in ("kt_id", "titel", "beschreibung", "urheber", "lizenz", "lizenz_url",
                                              "namensnennung", "datensatz_url", "datenbank", "fachgebiet",
                                              "modalitaet", "diagnose", "original_id", "bearbeitung")}
+    if e.get("achtung"):
+        meta["titel"] = f"ACHTUNG: {e['achtung']} – {meta['titel']}"
+        meta["beschreibung"] = f"ACHTUNG: {e['achtung']}. {meta['beschreibung']}"
     daten = km.embed_jpeg(daten, meta, orientation) if fmt == "JPEG" else km.embed_png(daten, meta)
     ziel.write_bytes(daten)
     with Image.open(ziel) as chk:
@@ -284,6 +290,8 @@ def blatt_glossar(wb: Workbook, eintraege: list[dict]) -> None:
             if feld is None:
                 continue
             wert = e.get(feld, "")
+            if feld in ("achtung", "vielfalt") and not wert:
+                wert = "–"
             cell = ws.cell(row=r, column=c, value=wert)
             cell.font = F_NORMAL
             cell.alignment = WRAP_TOP
@@ -295,6 +303,11 @@ def blatt_glossar(wb: Workbook, eintraege: list[dict]) -> None:
             if i % 2 == 1:
                 cell.fill = FILL_ZEBRA
         ws.cell(row=r, column=1).font = Font(name=FONT, size=10, bold=True)
+        if e.get("achtung"):
+            spalte_a = [f for _, f, _ in SPALTEN].index("achtung") + 1
+            for c in (1, spalte_a):
+                ws.cell(row=r, column=c).fill = FILL_ACHTUNG
+                ws.cell(row=r, column=c).font = Font(name=FONT, size=10, bold=True, color="9C0006")
         if i % 2 == 1:
             ws.cell(row=r, column=2).fill = FILL_ZEBRA
         ws.row_dimensions[r].height = zeilenhoehe(e)
