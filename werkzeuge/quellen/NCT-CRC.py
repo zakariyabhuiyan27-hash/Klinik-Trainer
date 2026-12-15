@@ -398,8 +398,166 @@ def finalisieren():
     print(len(m.entries()), "Manifest-Einträge")
 
 
+# =========================================================================== VIELFALT 15.12.2026
+# Nachtrag „Vielfalt“: weitere Kacheln je diagnostisch wichtiger Klasse. Die Dateinamen von NCT-CRC-HE-100K
+# enthalten keine Schnitt-/Patientenkennung; ob eine Kachel aus einem anderen Schnitt stammt, ist daher nicht
+# belegbar – gewählt wurden Kacheln mit deutlich anderem Gewebebild.
+#   python3 -I NCT-CRC.py vielfalt_kandidaten -> bisher nicht gewählte lokale Kandidaten (Seed „kt-vf-<klasse>“),
+#        Kontaktbögen _intern/vf_kontakt_<n>.jpg (8 Kacheln, Originalgröße 224 px, ID je Kachel)
+#   python3 -I NCT-CRC.py vielfalt            -> VF_AUSWAHL als PNG ins Staging + manifest.jsonl,
+#        bei bestehenden Einträgen nur Feld „vielfalt“ ergänzen
+VF_KLASSEN = {"TUM": 3, "NORM": 3, "STR": 2, "LYM": 2, "MUC": 2, "DEB": 2, "MUS": 2}
+
+
+def vielfalt_kandidaten():
+    gewaehlt = {e["id"] for e in AUSWAHL}
+    paths = []
+    for klasse, n in VF_KLASSEN.items():
+        frei = sorted(f for f in (RAW / "kandidaten" / klasse).glob("*.tif") if f.stem not in gewaehlt)
+        paths += random.Random(f"kt-vf-{klasse}").sample(frei, min(n, len(frei)))
+    for i in range(0, len(paths), 8):
+        teil = paths[i:i + 8]
+        kt.contact_sheet(teil, INTERN / f"vf_kontakt_{i // 8 + 1}.jpg", cols=4, cell=300, labels=[f.stem for f in teil])
+    print(len(paths), "Kandidaten")
+
+
+_REG = "Kolorektum (Gewebe aus Kolorektalkarzinom-Präparaten; Lokalisation der Kachel nicht dokumentiert)"
+_REG_NORM = "Darmschleimhaut (laut Label normale Kolonmukosa; Organ der Kachel nicht dokumentiert)"
+VF_AUSWAHL = [  # nach Kontaktbogen-Sichtung (_intern/vf_kontakt_1/2.jpg); verworfen u. a. STR-CQQQGMWE (unscharf)
+    dict(id="TUM-PCFLDEVL", region=_REG, befund_kurz="Adenokarzinom-solide",
+         titel="Adenokarzinom des Kolorektums – solide Tumorzellverbände (HE)",
+         diagnose="Kolorektales Adenokarzinom (Tumorepithel, laut Datensatz-Label)",
+         beschreibung=("HE-Kachel (ca. 112 × 112 µm). Dicht gelagerte, solide Verbände großer Tumorzellen mit ovalen bis "
+                       "rundlichen, bläschenförmigen Kernen, teils deutlichen Nukleolen und eosinophilem Zytoplasma; keine "
+                       "Drüsenlumina. Diagonal zieht ein schmaler Bindegewebsstreifen mit Kapillare und Erythrozyten."),
+         lernhinweise=("Solide Abschnitte ohne Drüsenbildung sprechen für eine geringere Differenzierung (höheres Grading). "
+                       "Kernvergrößerung, Pleomorphie und Nukleolen unterscheiden Tumorzellen vom normalen Kryptenepithel."),
+         vielfalt="Solides Wachstum ohne Lumina – Gegenstück zum drüsigen Tumorepithel im Bestand und im folgenden Bild."),
+    dict(id="TUM-FLKLLGAD", region=_REG, befund_kurz="Adenokarzinom-Druesen-Nekrose",
+         titel="Adenokarzinom mit Drüsen und intraluminaler „schmutziger“ Nekrose (HE)",
+         diagnose="Kolorektales Adenokarzinom (Tumorepithel, laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Atypische Drüsenschläuche aus hochzylindrischen Zellen mit länglichen, hyperchromatischen, "
+                       "mehrreihig übereinanderliegenden Kernen; in mehreren Lumina eosinophiles, körniges Material mit "
+                       "Kerntrümmern. Zwischen den Drüsen kaum Stroma."),
+         lernhinweise=("Intraluminale „dirty necrosis“ ist typisch für das kolorektale Adenokarzinom und hilft bei Metastasen "
+                       "unklarer Herkunft; pseudostratifizierte, zigarrenförmige Kerne sind ein weiteres Leitmerkmal."),
+         vielfalt="Drüsiges Wachstum mit intraluminaler Nekrose – klassisches Muster, ergänzt das solide Beispiel."),
+    dict(id="NORM-CGYFTACC", region=_REG_NORM, befund_kurz="Normale-Kolonmukosa-Krypte-quer",
+         titel="Normale Kolonmukosa – Krypte im Querschnitt (HE)", diagnose="Normale Kolonschleimhaut (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Oben links eine quer getroffene Krypte mit rosettenartig um ein kleines Lumen angeordneten "
+                       "Epithelzellen mit kleinen, basal gelegenen Kernen; rechts und unten lockere Lamina propria mit "
+                       "zahlreichen Lymphozyten und Plasmazellen sowie hellen Spalträumen."),
+         lernhinweise=("Normale Krypten sind regelmäßig mit kleinen, basal aufgereihten Kernen; die Lamina propria enthält "
+                       "physiologisch Lymphozyten und Plasmazellen. Tumordrüsen: Kernvergrößerung, Mehrreihigkeit, Polaritätsverlust."),
+         vielfalt="Krypte im Querschnitt mit viel Lamina propria – andere Schnittebene als die Bestandsbilder."),
+    dict(id="NORM-CMFWCWAW", region=_REG_NORM, befund_kurz="Normale-Kolonmukosa-Becherzellen",
+         titel="Normale Kolonmukosa – Becherzellen mit Schleimvakuolen (HE)", diagnose="Normale Kolonschleimhaut (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Zwei angeschnittene Krypten mit zahlreichen Becherzellen, deren große, blass-bläuliche "
+                       "Schleimvakuolen das Epithel prägen; die Kerne liegen klein und dunkel an der Basis. Dazwischen Lamina "
+                       "propria mit dichten lymphoplasmazellulären Zellen."),
+         lernhinweise=("Becherzellreichtum ist typisch für normale Kolonschleimhaut; Becherzellverlust zeigt aktive Colitis "
+                       "oder Neoplasie an. DD extrazellulärer Schleim (Klasse MUC) – hier liegt der Schleim in den Zellen."),
+         vielfalt="Becherzellen im Vordergrund – Brücke zur Klasse Schleim (intra- vs. extrazellulär)."),
+    dict(id="STR-LNTQDVRM", region=_REG, befund_kurz="Tumorstroma-locker",
+         titel="Tumorstroma – lockeres, faserreiches Bindegewebe (HE)", diagnose="Tumorassoziiertes Stroma (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Wellige eosinophile Kollagenfasern mit eingestreuten spindeligen bis ovalen, teils dunklen "
+                       "Kernen (Fibroblasten/Myofibroblasten) und vielen hellen, spaltförmigen Zwischenräumen; keine Epithelverbände."),
+         lernhinweise=("Desmoplastisches Stroma ist die Bindegewebsreaktion auf ein invasives Karzinom; ein hoher Stromaanteil "
+                       "ist prognostisch ungünstig (Tumor-Stroma-Ratio). DD glatte Muskulatur (parallele Bündel, zigarrenförmige Kerne)."),
+         vielfalt="Lockeres, spaltenreiches Stroma – im Unterschied zum dichteren Stroma im Bestand."),
+    dict(id="LYM-LASAQVGA", region=_REG, befund_kurz="Lymphozyten-mit-hellen-Zellen",
+         titel="Lymphozytenreiches Gewebe mit eingestreuten hellen Zellen (HE)",
+         diagnose="Lymphozytäres Infiltrat bzw. lymphatisches Gewebe (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Dicht liegende kleine Lymphozyten mit runden, dunklen Kernen und kaum Zytoplasma; dazwischen "
+                       "mehrere größere, blass-eosinophile Zellen mit hellen, ovalen Kernen (am ehesten Histiozyten bzw. "
+                       "Retikulumzellen), besonders in Bildmitte und links."),
+         lernhinweise=("Dichte Lymphozyteninfiltrate im und um den Tumor (tumorinfiltrierende Lymphozyten, Immunscore) sind "
+                       "prognostisch günstig und häufig bei MSI-hohen Karzinomen. Helle Zellen dazwischen sprechen für "
+                       "reaktives lymphatisches Gewebe, nicht für Tumor."),
+         vielfalt="Lymphozyten mit eingestreuten hellen Zellen – weniger monoton als die Bestandskacheln."),
+    dict(id="MUC-CWYWFDRV", region=_REG, befund_kurz="Schleimseen-Septen",
+         titel="Extrazellulärer Schleim mit dünnen Bindegewebssepten (HE)", diagnose="Extrazellulärer Schleim (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Große, blass-bläulich bis weiße Schleimseen, durch dünne eosinophile, teils violett gesäumte "
+                       "Bindegewebssepten unterteilt; in den Septen nur vereinzelte flache Kerne, keine frei schwimmenden "
+                       "Tumorzellen erkennbar."),
+         lernhinweise=("Muzinöse Adenokarzinome bestehen zu > 50 % aus extrazellulärem Schleim; in den Schleimseen nach "
+                       "schwimmenden Tumor- bzw. Siegelringzellen suchen. Schleim ist in HE blass bläulich-grau, Fettgewebe "
+                       "dagegen leer mit scharfen Zellmembranen."),
+         vielfalt="Großflächige Schleimseen mit Septen – Ergänzung zu den Bestandskacheln (Schleim, Schleimvakuolen)."),
+    dict(id="DEB-RPRSRIQT", region=_REG, befund_kurz="Nekrose-Kerntruemmer-basophil",
+         titel="Nekrose mit Kerntrümmern und tief basophilen Ablagerungen (HE)", diagnose="Nekrose/Detritus (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Obere zwei Drittel aus eosinophilem, feinkörnigem, kernlosem nekrotischem Material mit "
+                       "einzelnen Kernfragmenten und kleinen optisch leeren Lücken; unten ein scharf begrenzter, tiefblau-"
+                       "violetter, schollig-zerklüfteter Bezirk mit Spalten (Kerntrümmer bzw. Verkalkung)."),
+         lernhinweise=("Tumornekrosen enthalten Kernstaub (Karyorrhexis) und können dystroph verkalken (tief basophil, "
+                       "splittrig, beim Schneiden ausbrechend). Ausgedehnte Nekrosen sprechen für rasches Tumorwachstum."),
+         vielfalt="Nekrose mit basophilen Kerntrümmern bzw. Verkalkung – anders als die homogene Koagulationsnekrose im Bestand."),
+    dict(id="MUS-QYQMHQNF", region=_REG, befund_kurz="Glatte-Muskulatur-Buendel-schraeg",
+         titel="Glatte Muskulatur mit zigarrenförmigen Kernen (HE)", diagnose="Glatte Muskulatur (laut Datensatz-Label)",
+         beschreibung=("HE-Kachel. Sich durchflechtende Bündel eosinophiler, spindelförmiger glatter Muskelzellen mit "
+                       "länglichen, an den Enden abgerundeten („zigarrenförmigen“) Kernen; dazwischen wenig lockeres "
+                       "Bindegewebe und einzelne helle Spalten."),
+         lernhinweise=("Zigarrenförmige Kerne und eosinophiles, fibrilläres Zytoplasma kennzeichnen glatte Muskulatur "
+                       "(Muscularis propria); deren Infiltration entspricht beim kolorektalen Karzinom pT2."),
+         vielfalt="Durchflochtene Bündel im Schrägschnitt – ergänzt Längs- und Querschnitt des Bestands."),
+]
+
+VF_BESTAND = {  # Kachel-ID -> Feld „vielfalt“ der bestehenden Einträge
+    "ADI-FMKCHQTS": "Typisches Fettgewebe (univakuoläre Adipozyten).",
+    "ADI-AHSLVPCK": "Fettgewebe mit Kapillaren.",
+    "BACK-PANANLTE": "Bildhintergrund ohne Gewebe (Negativbeispiel).",
+    "BACK-NGTKYHAM": "Hintergrund mit Partikeln (Artefakt-Beispiel).",
+    "DEB-KEQYIMCT": "Typischer nekrotischer Detritus.",
+    "DEB-LFLCGKYY": "Koagulationsnekrose.",
+    "LYM-TPYYKNLH": "Typisches dichtes Lymphozyteninfiltrat.",
+    "LYM-WHWTWMDR": "Lymphozyten um ein Gefäß.",
+    "MUC-DTRLDFAL": "Typischer extrazellulärer Schleim.",
+    "MUC-SVGCYQNR": "Schleim mit Vakuolen.",
+    "MUS-HQVFHSVE": "Glatte Muskulatur im Längsschnitt.",
+    "MUS-QCRISTRL": "Glatte Muskulatur im Querschnitt.",
+    "NORM-RLIRYPSD": "Normale Kolonmukosa mit Krypte.",
+    "NORM-YHDWWIDE": "Typische normale Kolonmukosa.",
+    "STR-EDCGAVKA": "Typisches Tumorstroma.",
+    "STR-NRIGCSPV": "Tumorstroma mit Kapillaren.",
+    "TUM-NPIECVST": "Typisches Adenokarzinom-Epithel.",
+    "TUM-DGLMIISF": "Adenokarzinom mit Detritus.",
+}
+VF_BESTAND[", ".join(MONTAGE)] = "Übersichtstafel aller neun Klassen (je eine Kachel) – Ausgangspunkt für den Vergleich."
+
+
+def vielfalt():
+    m = kt.Manifest(KEY)
+    gem = dict(GEMEINSAM, geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen")
+    for e in VF_AUSWAHL:
+        oid = e["id"]
+        arr = _kachel(oid)
+        out = STAGE / f"NCT-CRC_{oid}_{kt.slug(e['befund_kurz'])}.png"
+        Image.fromarray(arr).save(out, optimize=True)
+        with Image.open(out) as chk:  # verlustfrei?
+            assert np.array_equal(np.asarray(chk.convert("RGB")), arr)
+        m.add(**gem, staging_datei=str(out), koerperregion=e["region"], befund_kurz=e["befund_kurz"],
+              titel=e["titel"], diagnose=e["diagnose"], beschreibung=e["beschreibung"],
+              lernhinweise=e["lernhinweise"], label_original=LABEL_EN[oid.split("-")[0]], original_id=oid,
+              original_url=f"{ZIP_URL}#{_pfad(oid)}",
+              namensnennung="Bild: Kather, Halama & Marx, NCT-CRC-HE-100K, Zenodo (2018), CC BY 4.0",
+              bearbeitung="unverändert (nur Formatwandlung TIFF → PNG, verlustfrei, Pixel identisch)",
+              hinweise=("Originalkachel 224 × 224 px bei 0,5 µm/px (Bildfeld ca. 112 × 112 µm), keine Skalierung. "
+                        + HINWEIS_HERKUNFT + " Schnitt/Patient der Kachel im Datensatz nicht angegeben."),
+              vielfalt=e["vielfalt"])
+        print("ok", out.name)
+    rows = m.entries()  # nur Feld „vielfalt“ der bestehenden Einträge (Reihenfolge bleibt)
+    for r in rows:
+        if r["original_id"] in VF_BESTAND:
+            r["vielfalt"] = VF_BESTAND[r["original_id"]]
+    m.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    print(len(rows), "Manifest-Einträge")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["kandidaten", "finalisieren"])
+    ap.add_argument("schritt", choices=["kandidaten", "finalisieren", "vielfalt_kandidaten", "vielfalt"])
     a = ap.parse_args()
-    {"kandidaten": kandidaten, "finalisieren": finalisieren}[a.schritt]()
+    {"kandidaten": kandidaten,
+     # „finalisieren“ schreibt die Bestandseinträge neu (ohne „vielfalt“) – danach VIELFALT wieder anwenden
+     "finalisieren": lambda: (finalisieren(), vielfalt()),
+     "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt": vielfalt}[a.schritt]()

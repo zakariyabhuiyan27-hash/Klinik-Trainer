@@ -229,7 +229,7 @@ def schreibe_bild(e: dict) -> None:
 
 def thumbnail(e: dict, max_w: int = 132, max_h: int = 104) -> tuple[Path, int, int]:
     THUMBS.mkdir(parents=True, exist_ok=True)
-    out = THUMBS / f"{e['kt_id']}.png"
+    out = THUMBS / f"{e['kt_id']}.jpg"  # JPEG hält das Glossar klein (Drive-Grenze ~7 MB)
     with Image.open(e["_ziel"]) as im:
         im.load()
         if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
@@ -241,7 +241,7 @@ def thumbnail(e: dict, max_w: int = 132, max_h: int = 104) -> tuple[Path, int, i
             vorschau = im.convert("RGB")
         vorschau.info.pop("icc_profile", None)  # Vorschau ohne (teils fehlerhafte) ICC-Profile
         vorschau.thumbnail((max_w, max_h), Image.LANCZOS)
-        vorschau.save(out, "PNG", optimize=True)
+        vorschau.save(out, "JPEG", quality=85, optimize=True)
         return out, vorschau.width, vorschau.height
 
 

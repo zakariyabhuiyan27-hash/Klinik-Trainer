@@ -1036,10 +1036,142 @@ def cmd_vielfalt_kandidaten():
     print(len(picks), "Kandidaten")
 
 
-VF_AUSWAHL = [
+_FOTO = "Smartphone-Nahfoto ohne Dermatoskop. "
+VF_AUSWAHL = [  # nach Kontaktbogen-Sichtung (_intern/vf_kontakt_1/2.jpg); verworfen: 486_929_274 (unscharf),
+    # 323_686_356/537_1014_452/400_801_376/579_1099_551 (Befund unklar), 87_133_159 (Brustregion/Dekolleté-Falte)
+    dict(id="115_1138_870", befund_kurz="Melanom-Ruecken-lichtgeschaedigt", fachgebiet=FACH_MALIGNE,
+         titel="Kleines, unregelmäßiges Melanom am Rücken auf lichtgeschädigter Haut",
+         beschreibung=_FOTO + ("Rötlich-braune, lichtgeschädigte Rückenhaut mit vielen kleinen Pigmentflecken. Bildmittig eine "
+                               "kleine, asymmetrische, unregelmäßig begrenzte Läsion, zentral dunkelbraun bis schwarz verdichtet, "
+                               "randlich hellbraun auslaufend. Geringe Bildauflösung."),
+         lernhinweise=("Inmitten vieler Lentigines fällt das Melanom als „hässliches Entlein“ auf: dunkler, unregelmäßiger, "
+                       "mehrfarbig. Der Rücken ist bei Männern die häufigste Melanomlokalisation."),
+         vielfalt="Mann, 70 Jahre, Fitzpatrick II, Rücken: kleines Melanom auf lichtgeschädigter Haut (Bestand: Frauen 54–71 Jahre)."),
+    dict(id="70_107_155", befund_kurz="Melanom-knotig-Oberschenkel", fachgebiet=FACH_MALIGNE,
+         titel="Knotiges Melanom am Oberschenkel mit Blutungspunkt",
+         beschreibung=_FOTO + ("Großer, asymmetrischer, erhabener Tumor mit blauschwarzen und grauen Anteilen; rechts ein "
+                               "rot glänzender Blutungspunkt (Erosion). Ringförmige blaue Hautmarkierung (OP-Planung) um die Läsion."),
+         lernhinweise=("Erhabene blauschwarze Knoten mit Blutung zeigen ein fortgeschrittenes, dickes Melanom an (EFG-Regel: "
+                       "elevated, firm, growing). Prognostisch entscheidend ist die Tumordicke nach Breslow."),
+         vielfalt="Mann, 67 Jahre, Oberschenkel: fortgeschrittene, knotige Form mit Blutung – Gegenstück zu flachen Melanomen.",
+         hinweise="Blaue präoperative Hautmarkierung im Bild."),
+    dict(id="262_402_14", befund_kurz="Melanom-Regression-Arm", fachgebiet=FACH_MALIGNE,
+         titel="Melanom am Arm mit Regressionszone",
+         beschreibung=_FOTO + ("Unregelmäßig begrenzte, flache Läsion mit großem rosa-weißlichem Areal (Regression) und "
+                               "randständigen dunkelbraunen bis blaugrauen Flecken; leicht glänzende Oberfläche."),
+         lernhinweise=("Weiß-rosa Regressionsareale neben blaugrauen und braunen Flecken sprechen für ein Melanom mit teilweiser "
+                       "Rückbildung; die ursprüngliche Ausdehnung ist dann schwer abschätzbar. DD seborrhoische Keratose, "
+                       "pigmentiertes BCC."),
+         vielfalt="Jüngste Melanom-Patientin (41 Jahre), Arm: mehrfarbige Läsion mit Regression."),
+    dict(id="63_1075_331", befund_kurz="Basalzellkarzinom-nodulaer-Brust", fachgebiet=FACH_MALIGNE,
+         titel="Noduläres Basalzellkarzinom an der Brust einer jungen Frau",
+         beschreibung=_FOTO + ("Ovaler, erhabener, glasig-glänzender, rosa bis hautfarbener Knoten mit perlmuttartigem Randwall, "
+                               "feinen Teleangiektasien und kleinen dunklen Krusten am unteren Rand; umgebende Haut hell."),
+         lernhinweise=("Glasiger, perlmuttartiger Knoten mit Teleangiektasien = klassisches noduläres BCC; auch bei jüngeren "
+                       "Menschen mit heller Haut und starker UV-Exposition. Lokal destruierend, Metastasen extrem selten."),
+         vielfalt="Frau, 36 Jahre – jüngste BCC-Patientin im Archiv –, Brust."),
+    dict(id="97_151_503", befund_kurz="Basalzellkarzinom-erosiv-Brust", fachgebiet=FACH_MALIGNE,
+         titel="Basalzellkarzinom an der Brust – rote Plaque mit Erosionen und Krusten",
+         beschreibung=_FOTO + ("Unscharf begrenzte, kräftig rote Plaque mit mehreren kleinen Erosionen und gelblich-weißen "
+                               "Krusten; einzelne Haare, Umgebung gerötet und lichtgeschädigt."),
+         lernhinweise=("Rote, leicht schuppende Plaques mit kleinen Erosionen am Rumpf entsprechen oft einem superfiziellen BCC – "
+                       "DD Ekzem, Psoriasis, Morbus Bowen. Therapie auch topisch (Imiquimod) oder photodynamisch möglich."),
+         vielfalt="Mann, 47 Jahre, Brust: flächige, erosiv-krustige Form (Bildeindruck superfiziell).",
+         hinweise="Subtyp im Datensatz nicht angegeben; „superfiziell“ ist Bildeindruck."),
+    dict(id="467_904_235", befund_kurz="Basalzellkarzinom-klein-Ruecken", fachgebiet=FACH_MALIGNE,
+         titel="Kleines Basalzellkarzinom am Rücken mit Randwall und zentraler Erosion",
+         beschreibung=_FOTO + ("Kleine, ovale, rosa Plaque mit leicht erhabenem, perlmuttartigem Rand und zentraler Erosion mit "
+                               "feiner Kruste; umgebende Haut hell."),
+         lernhinweise=("Perlschnurartiger Randwall mit zentraler Einsenkung/Erosion ist typisch für das BCC (fortgeschritten: "
+                       "Ulcus rodens). Am Rücken werden kleine BCC oft lange übersehen."),
+         vielfalt="Frau, 46 Jahre, Rücken: kleine Läsion mit Randwall – früheres Stadium als die ulzerierte Bestandsform."),
+    dict(id="365_750_854", befund_kurz="Plattenepithelkarzinom-Ruecken-Kruste", fachgebiet=FACH_MALIGNE,
+         titel="Plattenepithelkarzinom am Rücken mit gelblicher Hornauflage",
+         beschreibung=_FOTO + ("Rötliche, unregelmäßig begrenzte Plaque mit zentraler gelblicher, festhaftender Keratin- bzw. "
+                               "Krustenauflage und erosivem Rand; Umgebung bräunlich, lichtgeschädigt."),
+         lernhinweise=("Hyperkeratose, Krusten und Erosionen auf geröteter Basis sind typisch; Wachstum und Schmerz sprechen gegen "
+                       "eine AK. Metastasierungsrisiko v. a. bei Dicke > 6 mm, Immunsuppression, Lippe/Ohr."),
+         vielfalt="Mann, 70 Jahre, Rücken (lichtexponierter Rumpf): krustig-keratotische Plaque."),
+    dict(id="164_255_119", befund_kurz="Plattenepithelkarzinom-Oberschenkel-Plaque", fachgebiet=FACH_MALIGNE,
+         titel="Plattenepithelkarzinom am Oberschenkel als rote, schuppende Plaque",
+         beschreibung=_FOTO + ("Rote, unscharf begrenzte, flach erhabene Plaque mit feiner Schuppung und kleinen Erosionen; "
+                               "umgebende Haut faltig-atroph mit glänzender Oberfläche."),
+         lernhinweise=("Flache, rote, schuppende Plaques können einem Morbus Bowen oder einem frühinvasiven SCC entsprechen – "
+                       "nur die Histologie unterscheidet. DD Ekzem, Psoriasis, superfizielles BCC."),
+         vielfalt="Frau, 77 Jahre, Oberschenkel: flache, erythematosquamöse Form an wenig lichtexponierter Stelle."),
+    dict(id="126_190_376", befund_kurz="Aktinische-Keratose-Brust", fachgebiet=FACH_AK,
+         titel="Aktinische Keratose an der Brust – gerötete Papel mit Hornkruste",
+         beschreibung=_FOTO + ("Kleine, gerötete Papel mit zentraler gelblicher Kruste bzw. Hornauflage und umgebendem Erythem; "
+                               "feine weiße Schuppen am Rand."),
+         lernhinweise=("AK: raue, rote, schuppende Papeln an lichtexponierter Haut, oft besser tast- als sichtbar "
+                       "(„Sandpapier“). Bei Fitzpatrick I besonders häufig; bei multiplen Herden Feldtherapie."),
+         vielfalt="Mann, 48 Jahre, sehr heller Hauttyp (I), Brust: deutlich jünger als die Bestandsfälle (71–78 Jahre)."),
+    dict(id="104_1754_276", befund_kurz="Aktinische-Keratose-hypertroph-Arm", fachgebiet=FACH_AK,
+         titel="Hypertrophe aktinische Keratose am Arm",
+         beschreibung=_FOTO + ("Rosafarbene, unscharf begrenzte Fläche mit dicker, weißlich-gelber, festhaftender Hornauflage im "
+                               "Zentrum; Umgebung mit Lentigines (lichtgeschädigte Haut)."),
+         lernhinweise=("Hypertrophe AK sind klinisch nicht sicher von einem beginnenden Plattenepithelkarzinom abzugrenzen; bei "
+                       "Induration, Schmerz oder raschem Wachstum biopsieren."),
+         vielfalt="Frau, 79 Jahre, Arm: dicke Hornauflage wie bei der hypertrophen Bestands-AK, aber andere Patientin und Region."),
+    dict(id="202_308_692", befund_kurz="Aktinische-Keratose-Unterarm-markiert", fachgebiet=FACH_AK,
+         titel="Flache aktinische Keratose am Unterarm",
+         beschreibung=_FOTO + ("Innerhalb einer kreisförmigen violetten Hautmarkierung eine unscharf begrenzte rote Makula bzw. "
+                               "flache Papel mit zentralem dunkelrotem Punkt und feiner Schuppung; umgebende Haut hell."),
+         lernhinweise=("Flache, erythematöse AK sind oft unscheinbar; die Diagnose stützt sich auf Rauigkeit, Lichtschaden der "
+                       "Umgebung und Dermatoskopie (Erdbeermuster). Die Markierung kennzeichnet die Biopsie-/Exzisionsstelle."),
+         vielfalt="Frau, 77 Jahre, Fitzpatrick III, Unterarm: flache, rote Form.",
+         hinweise="Violette Hautmarkierung im Bild."),
+    dict(id="29_40_561", befund_kurz="Naevus-Ruecken-gleichmaessig", fachgebiet=FACH_BENIGNE,
+         titel="Melanozytärer Nävus am Rücken – gleichmäßig braun, scharf begrenzt",
+         beschreibung=_FOTO + ("Ovaler, scharf begrenzter, gleichmäßig mittelbrauner, leicht erhabener Nävus mit glatter "
+                               "Oberfläche; ringsum eine ovale violette Hautmarkierung."),
+         lernhinweise=("Symmetrie, gleichmäßige Farbe und scharfe Begrenzung sprechen für einen gutartigen Nävus – gutes "
+                       "Vergleichsbild zur ABCDE-Regel. Die Markierung zeigt die geplante Exzision."),
+         vielfalt="Frau, 41 Jahre, Rücken: lehrbuchartig regelmäßiger Nävus (Bestand: akral, blaugrau, junge Frau).",
+         hinweise="Violette Hautmarkierung im Bild."),
+    dict(id="341_715_180", befund_kurz="Naevus-blaugrau-Hand", fachgebiet=FACH_BENIGNE,
+         titel="Blaugraue Pigmentierung (Nävus) an der Hand bei mittlerem Hauttyp",
+         beschreibung=_FOTO + ("Auf gelblich-brauner, deutlich gefelderter Haut der Hand eine unscharf begrenzte, blaugraue, "
+                               "flache Pigmentierung ohne Erhabenheit."),
+         lernhinweise=("Blaugraue Farbe entsteht durch Melanin in der tiefen Dermis (Tyndall-Effekt), z. B. beim blauen Nävus. "
+                       "An Händen und Füßen sind Melanome bei dunklerem Hauttyp relativ häufig (akrolentiginös) – neue oder "
+                       "sich verändernde Flecken dort abklären."),
+         vielfalt="Frau, 27 Jahre, Fitzpatrick IV, Hand: blaugraue akrale Pigmentierung."),
+    dict(id="373_2598_235", befund_kurz="Seborrhoische-Keratose-warzig-Unterarm", fachgebiet=FACH_BENIGNE,
+         titel="Seborrhoische Keratose am Unterarm – „aufgeklebte“ warzige Papel",
+         beschreibung=_FOTO + ("Erhabene, scharf begrenzte, bräunlich-graue Papel mit zerklüfteter, warzig-höckriger Oberfläche, "
+                               "die der Haut wie aufgeklebt wirkt; umgebende Haut behaart, rötlich-braun."),
+         lernhinweise=("Typisch ist das „Stuck-on“-Aussehen mit warziger Oberfläche; seborrhoische Keratosen sind harmlos und "
+                       "ab 50 Jahren häufig. Plötzliches Auftreten vieler SK (Leser-Trélat-Zeichen) kann paraneoplastisch sein."),
+         vielfalt="Ältester SK-Patient (Mann, 80 Jahre), Fitzpatrick IV, Unterarm: erhabene, warzige Form (Bestand: Frauen, flachere Formen)."),
+    dict(id="90_219_648", befund_kurz="Seborrhoische-Keratose-flach-Oberschenkel", fachgebiet=FACH_BENIGNE,
+         titel="Flache seborrhoische Keratose am Oberschenkel",
+         beschreibung=_FOTO + ("Flache, leicht erhabene, hellbraune, ovale Plaque mit rauer, feinkörniger Oberfläche und scharfer "
+                               "Begrenzung; umgebende Haut mit einzelnen Pigmentflecken."),
+         lernhinweise=("Flache, hellbraune SK können einer Lentigo solaris oder einem Melanoma in situ ähneln; raue Oberfläche "
+                       "und scharfe Begrenzung helfen, Dermatoskopie (milienartige Zysten, Furchen) sichert."),
+         vielfalt="Frau, 74 Jahre, Oberschenkel: flache, hellbraune Frühform – Gegenstück zur warzigen SK."),
 ]
 
 VF_BESTAND = {  # img_id -> Feld „vielfalt“ der bestehenden AUSWAHL-Einträge
+    "PAT_340_714_314.png": "Frau, 54 Jahre, Fitzpatrick IV: blauschwarzes, erhabenes Melanom.",
+    "PAT_746_1407_708.png": "Typischer Fall: mehrfarbiges Melanom; Frau, 71 Jahre, Fitzpatrick III.",
+    "PAT_614_1166_885.png": "Frau, 56 Jahre, Fitzpatrick III: flaches Melanom.",
+    "PAT_567_1078_978.png": "Mann, 44 Jahre, Fitzpatrick I: ulzeriertes Basalzellkarzinom.",
+    "PAT_264_405_118.png": "Typischer Fall: noduläres Basalzellkarzinom; Frau, 83 Jahre, Fitzpatrick II.",
+    "PAT_994_1866_730.png": "Frau, 52 Jahre, Fitzpatrick III: flaches Basalzellkarzinom.",
+    "PAT_219_336_376.png": "Typischer Fall: verhornendes Plattenepithelkarzinom; Frau, 85 Jahre, Fitzpatrick II.",
+    "PAT_630_1196_710.png": "Mann, 63 Jahre, Fitzpatrick II: knotiges Plattenepithelkarzinom.",
+    "PAT_338_710_319.png": "Frau, 81 Jahre, Fitzpatrick I: flach-schuppendes Plattenepithelkarzinom.",
+    "PAT_983_1854_274.png": "Frau, 78 Jahre, Fitzpatrick II: hypertrophe aktinische Keratose.",
+    "PAT_961_1818_992.png": "Mann, 71 Jahre, Fitzpatrick IV: plaqueförmige aktinische Keratose.",
+    "PAT_457_890_255.png": "Typischer Fall: aktinische Keratose; Frau, 77 Jahre, Fitzpatrick II.",
+    "PAT_627_1188_503.png": "Typischer melanozytärer Nävus; Frau, 32 Jahre, Fitzpatrick II.",
+    "PAT_897_1704_988.png": "Frau, 49 Jahre, Fitzpatrick II: akraler Nävus.",
+    "PAT_403_804_994.png": "Mann, 58 Jahre, Fitzpatrick IV: blaugrauer Nävus.",
+    "PAT_650_3858_329.png": "Typischer Fall: seborrhoische Keratose (klinische Diagnose); Frau, 73 Jahre, Fitzpatrick II.",
+    "PAT_649_1233_229.png": "Frau, 67 Jahre, Fitzpatrick VI: seborrhoische Keratose auf sehr dunkler Haut.",
+    "PAT_616_1169_3.png": "Frau, 52 Jahre, Fitzpatrick IV: kleine, dunkle seborrhoische Keratose.",
 }
 
 

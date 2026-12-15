@@ -652,5 +652,7 @@ if __name__ == "__main__":
     ap.add_argument("schritt", choices=["holen", "kandidaten", "finalisieren", "aufraeumen",
                                         "vielfalt_kandidaten", "vielfalt"])
     a = ap.parse_args()
-    {"holen": holen, "kandidaten": kandidaten, "finalisieren": finalisieren, "aufraeumen": aufraeumen,
+    {"holen": holen, "kandidaten": kandidaten, "aufraeumen": aufraeumen,
+     # „finalisieren“ schreibt die Bestandseinträge neu (ohne „vielfalt“) – danach VIELFALT wieder anwenden
+     "finalisieren": lambda: (finalisieren(), vielfalt()),
      "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt": vielfalt}[a.schritt]()
