@@ -8,6 +8,13 @@ am Original geprüft. Bei Quellen mit „Je Datei prüfen“ wurde jede einzelne
 was zu sehen ist, Lernhinweise, Quelle, Lizenz, Bildnachweis und Bearbeitung.
 Maschinenlesbar steht dasselbe in `bildindex.csv` (UTF-8, Semikolon).
 
+## Katalog aller zugänglichen Bilder
+
+`katalog/` listet je Datenbank **alle** öffentlich zugänglichen Bilder (rund 418.000 Zeilen aus 17 Datensätzen):
+Diagnose (Original und deutsch), Patienten-ID, Merkmale wie Alter, Geschlecht, Seite, Projektion oder Hauttyp,
+Lizenz und Download-Weg. Bilder, die schon im Archiv liegen, tragen ihre KT-ID. Details und Downloadwege:
+`katalog/README.md`. Die Kataloge stammen aus den Datensatz-Metadaten und sind nicht einzeln gesichtet.
+
 ## Aufbau
 
 - Ordner: `<Nr>_<Datenbank>`. Die Nummer entspricht der Zeile in der Datenbankliste.

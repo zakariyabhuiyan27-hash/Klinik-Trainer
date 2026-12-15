@@ -154,11 +154,10 @@ def nih():
         de = " + ".join(NIH_DE.get(lb, lb) for lb in x["Finding Labels"].split("|"))
         mm = j(f"{x['Patient Age']} J.", {"M": "m", "F": "w"}.get(x["Patient Sex"], ""),
                x["View Position"], f"Follow-up {x['Follow-up #']}",
-               f"{x['OriginalImage[Width']}×{x['Height]']} px",
                ("Box: " + "/".join(sorted(box[img]))) if img in box else "",
                "Duplikat laut LOG_CHESTXRAY" if img in NIH_DUPL else "")
-        yield (img, x["Patient ID"], x["Finding Labels"], de, mm, "frei (NIH CC, Zitation)",
-               f"images_{teil:03d}.tar.gz/images/{img}", img)
+        yield (img, x["Patient ID"], x["Finding Labels"], de, mm, "frei (NIH CC)",
+               f"images_{teil:03d}.tar.gz", img)  # Datei im Archiv: images/<bild_id>
 
 
 # =========================================================================== PAD-UFES-20
@@ -446,10 +445,10 @@ def kermany():
             do, de = kl, "Normalbefund (Thorax)"
         yield (fn, pid, do, de, j("Röntgen-Thorax a.p., Kinder 1–5 J. (laut Datensatz)", f"Split {split}"), CC,
                "ChestXRay2017.zip/" + n, fn)
-    try:
+    if (r / "oct_namelist.txt").exists():
         octn = _oct_namen()
-    except Exception as e:  # Strom abgebrochen -> Katalog ohne OCT, Hinweis
-        print("  OCT-Liste nicht verfügbar:", e)
+    else:  # Liste wird nur über "listen" erzeugt (5,8-GB-Strom), hier nicht automatisch
+        print("  OCT-Liste fehlt – zuerst: python3 -I werkzeuge/katalog.py listen")
         octn = []
     for n in octn:
         t = n.split("/")
@@ -457,8 +456,8 @@ def kermany():
         if fn.startswith("."):
             continue
         m = re.match(r"([A-Z]+-\d+)-\d+", fn)
-        yield (fn, m.group(1) if m else "", kl, OCT_DE.get(kl, kl), j("OCT Makula (Spectralis)", f"Split {split}"),
-               CC, "OCT2017.tar.gz/" + n, fn)
+        yield (fn, m.group(1) if m else "", kl, OCT_DE.get(kl, kl), f"Split {split}",
+               CC, "OCT2017.tar.gz", fn)  # Pfad im Archiv: OCT2017/<Split>/<Klasse>/<bild_id>
 
 
 # =========================================================================== PBC (Blutzellen)
@@ -520,7 +519,7 @@ def nct():
                 continue
             t = n.split("/")
             fn, kl = t[-1], t[-2]
-            yield (fn, "", kl, NCT_DE.get(kl, kl), f"Set {s}", CC, f"{datei}/{n}", fn[:-4])
+            yield (fn, "", kl, NCT_DE.get(kl, kl), f"Set {s}", CC, datei, fn[:-4])  # Pfad im ZIP: <Set>/<Klasse>/<bild_id>
 
 
 # =========================================================================== SCIN
@@ -848,6 +847,138 @@ def msd():
                    "CC BY-SA 4.0", f"{task}.tar/{n}", n)
 
 
+
+# =========================================================================== README
+DL = {  # Downloadweg je Quelle: (Archiv/Ort, Größe, Hinweis)
+    "NIH-CXR14": ("https://nihcc.app.box.com/v/ChestXray-NIHCC – images_001…012.tar.gz (Ordner images/)", "ca. 42 GB",
+                  "Box-Direktlinks auch in batch_download_zips.py (scratchpad raw/NIH-CXR14)"),
+    "PAD-UFES-20": ("https://data.mendeley.com/public-api/zip/zr7vgbcyr2/download/1 – darin images/imgs_part_1…3.zip",
+                    "3 × ca. 1,2 GB", "„#“ trennt inneres ZIP und Datei"),
+    "FracAtlas": ("https://doi.org/10.6084/m9.figshare.22363012 (ZIP: ndownloader.figshare.com/files/65518038)", "s. Figshare", ""),
+    "GRAZPEDWRI-DX": ("https://doi.org/10.6084/m9.figshare.14825193 – images_part1…4.zip", "s. Figshare", ""),
+    "HyperKvasir": ("https://osf.io/mh9sj/ – hyper-kvasir-labeled-images.zip", "s. OSF",
+                    "zusätzlich ca. 99 000 unbeschriftete Bilder, Videos und 1 000 Polyp-Segmentierungen (nicht katalogisiert)"),
+    "FetalPlanes": ("https://zenodo.org/records/3904280 – FETAL_PLANES_ZENODO.zip", "s. Zenodo", ""),
+    "HC18": ("https://zenodo.org/records/1327317 – training_set.zip, test_set.zip", "s. Zenodo", "Trainingsteil mit Ellipsen-Annotation"),
+    "PTB-XL": ("https://physionet.org/content/ptb-xl/1.0.3/ (S3: physionet-open/ptb-xl/1.0.3/) – WFDB-Signale, als EKG gerendert",
+               "ca. 3 GB entpackt", "Bild = gerendertes 12-Kanal-EKG (wie im Archiv)"),
+    "Kermany": ("https://data.mendeley.com/datasets/rscbjbr9sj/2 – ChestXRay2017.zip, OCT2017.tar.gz", "1,2 GB + 5,8 GB", ""),
+    "PBC": ("https://data.mendeley.com/datasets/snkd93bnjr/1 – PBC_dataset_normal_DIB.zip", "s. Mendeley", ""),
+    "NCT-CRC": ("https://zenodo.org/records/1214456 – NCT-CRC-HE-100K.zip, CRC-VAL-HE-7K.zip", "11,7 GB + ca. 0,8 GB", ""),
+    "SCIN": ("öffentlicher GCS-Bucket gs://dx-scin-public-data/dataset/images/ (URL in Spalte download)", "ca. 10 400 PNG",
+             "z. B. gsutil -m cp -r gs://dx-scin-public-data/dataset ."),
+    "CirCor": ("https://physionet.org/content/circor-heart-sound/1.0.3/ – training_data/*.wav (+ .hea/.tsv)", "ca. 0,5 GB", "Bild = gerendertes Phonokardiogramm"),
+    "MIT-BIH": ("https://physionet.org/content/mitdb/1.0.0/", "ca. 0,1 GB", "Bild = gerenderter EKG-Ausschnitt"),
+    "CHB-MIT": ("https://physionet.org/content/chbmit/1.0.0/", "ca. 43 GB", "Bild = gerenderter EEG-Ausschnitt"),
+    "TotalSegmentator": ("https://zenodo.org/records/22688904 – Totalsegmentator_dataset_v300.zip", "s. Zenodo", "je Fall ct.nii.gz + Segmentierungen"),
+    "MSD": ("https://msd-for-monai.s3-us-west-2.amazonaws.com/<Task>.tar (http://medicaldecathlon.com/)", "zusammen ca. 50 GB",
+            "CC BY-SA 4.0 = Weitergabe unter gleicher Lizenz"),
+}
+UEBERSICHT = """| Quelle | Umfang (ca.) | Zugang | Lizenz |
+|---|---|---|---|
+| ISIC-Archiv | > 400 000 Bilder insgesamt, davon nur ein Teil CC0/CC BY (SLICE-3D-Bilder u. a. CC BY-NC) | API `https://api.isic-archive.com/api/v2/images/search/?query=(copyright_license:CC-0 OR copyright_license:CC-BY)` (seitenweise, 100 je Abruf) bzw. isic-cli | je Bild CC0/CC BY/CC BY-NC – nur CC0/CC BY nutzen |
+| TCIA | > 200 Sammlungen, viele TB | NBIA Data Retriever / TCIA-REST-API je Sammlung | je Sammlung (CC BY 4.0, CC BY-NC, eingeschränkt) – einzeln prüfen |
+| OpenNeuro | > 1 000 Datensätze (BIDS, MRT/EEG) | openneuro CLI oder `s3://openneuro.org/<ds>` | überwiegend CC0 |
+| CAMELYON16/17 | 399 + 1 000 Ganzschnitte (WSI), mehrere 100 GB | AWS Open Data `s3://camelyon-dataset` | CC0 |
+| Visible Human | Mann/Frau: Kryoschnitte, CT, MRT (mehrere 10 GB) | NLM-Server (https://www.nlm.nih.gov/research/visible/) | NLM-Nutzungsbedingungen |
+| Wikimedia Commons | Millionen Dateien, Kategorien „Medical images“ u. a. | Kategorie-/Such-API | je Datei (CC0/CC BY/CC BY-SA …) |
+| PMC Open Access | Millionen Abbildungen | OA-Web-Service/FTP, nur „commercial use“-Teilmenge (CC0/CC BY) | je Artikel |
+| CDC PHIL | > 20 000 Bilder | https://phil.cdc.gov (Suche je Thema) | meist gemeinfrei, einzeln prüfen |
+| Servier Medical Art | > 3 000 Illustrationen | https://smart.servier.com | CC BY 4.0 |
+| OpenStax Anatomy & Physiology 2e | ca. 1 300 Abbildungen | GitHub-Repository des Buchs (media/) | CC BY 4.0 (Einzelabbildungen prüfen) |
+| NIH BioArt | > 2 000 Illustrationen | https://bioart.niaid.nih.gov | gemeinfrei (Namensnennung erbeten) |
+| PhysioNet (weitere) | > 300 Datensätze | https://physionet.org | je Datensatz (ODC-BY, CC BY, eingeschränkt) |
+"""
+
+
+def readme():
+    zeilen = []
+    for k, _ in QUELLEN:
+        p = KAT / f"{NR[k]}_{k}_katalog.csv"
+        if not p.exists():
+            zeilen.append((k, None))
+            continue
+        with open(p, encoding="utf-8-sig", newline="") as f:
+            rs = list(csv.DictReader(f, delimiter=";"))
+        diag = collections.Counter(r["diagnose_de"] for r in rs)
+        if k in ("NIH-CXR14",):
+            diag = collections.Counter(t for r in rs for t in r["diagnose_de"].split(" + "))
+        if k == "PTB-XL":
+            diag = collections.Counter(t.replace(" (fraglich)", "") for r in rs for t in r["diagnose_de"].split(" + "))
+        if k == "GRAZPEDWRI-DX":
+            diag = collections.Counter(t for r in rs for t in r["diagnose_de"].split(" + "))
+        if k == "MIT-BIH":
+            diag = collections.Counter(re.sub(r" \d+ %", "", t) for r in rs for t in r["diagnose_de"].split(" · ")[0].split(" + "))
+        if k == "CHB-MIT":
+            diag = collections.Counter("kein Anfall" if "kein" in r["diagnose_de"] else "mit Anfall" for r in rs)
+        pats = {r["patient_id"] for r in rs if r["patient_id"]}
+        zeilen.append((k, dict(n=len(rs), mb=p.stat().st_size / 1e6, pat=len(pats), arch=sum(1 for r in rs if r["im_archiv"]),
+                               top=diag.most_common(6), datei=p.name, liz=collections.Counter(r["lizenz"] for r in rs).most_common(1)[0][0])))
+    gesamt = sum(z["n"] for _, z in zeilen if z)
+    mb = sum(z["mb"] for _, z in zeilen if z)
+    t = [f"""# Bildkataloge – alle zugänglichen Bilder je Datenbank
+
+Stand: {time.strftime('%d.%m.%Y')} · erzeugt mit `python3 -I werkzeuge/katalog.py alle` und `… readme`.
+Die Kataloge listen **jedes verfügbare Bild** der Datensätze aus deren Metadaten – es wurden dafür **keine Bilder
+geladen**. Sie dienen dazu, gezielt weitere Patientinnen/Patienten derselben Diagnose (Vielfalt) auszuwählen und die
+Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **{gesamt:,} Zeilen** in {sum(1 for _, z in zeilen if z)} Dateien
+({mb:.1f} MB).
+
+## Dateiformat
+`<Nr>_<key>_katalog.csv` (Nr = Ordnernummer im Bildarchiv), UTF-8 mit BOM, Trennzeichen `;`, eine Zeile je Bild:
+
+| Spalte | Inhalt |
+|---|---|
+| quelle_key | Quellen-Schlüssel wie in `bildindex.csv` |
+| bild_id | Dateiname/ID im Datensatz |
+| patient_id | Patienten-/Fall-ID laut Datensatz (leer = vom Datensatz nicht angegeben) |
+| diagnose_original | Original-Label(s) des Datensatzes |
+| diagnose_de | deutsche Übertragung (feste Zuordnungstabelle je Quelle in `katalog.py`) |
+| merkmale | was der Datensatz hergibt: Alter, Geschlecht, Seite/Region, Projektion/Ansicht, Hauttyp, Gerät, Symptome … |
+| lizenz | Lizenz laut Datensatz |
+| download | Pfad im Archiv (erste Komponente = Archivdatei, s. u.) oder direkte URL |
+| im_archiv | KT-ID(s), falls das Bild schon im Bildarchiv liegt (Abgleich über die Original-ID in `bildindex.csv`) |
+
+Zeilen mit **„ACHTUNG“** in `merkmale` (SCIN: Kopf/Hals; PAD-UFES-20: Gesicht, Nase, Ohr, Lippe, Hals, Kopfhaut) können
+Gesichtsanteile zeigen – vor Nutzung prüfen und ggf. verpixeln. Alters­angaben < 18 J. kennzeichnen Kinder (bei
+Gesichtsbildern ausschließen).
+
+## Umfang je Quelle
+| Nr | Quelle | Datei | Bilder | Patienten/Fälle | im Archiv | MB | Lizenz |
+|---|---|---|---:|---:|---:|---:|---|
+"""]
+    for k, z in zeilen:
+        if z:
+            t.append(f"| {NR[k]} | {k} | `{z['datei']}` | {z['n']:,} | {z['pat'] or '–'} | {z['arch']} | {z['mb']:.1f} | {z['liz']} |\n")
+        else:
+            t.append(f"| {NR[k]} | {k} | – | noch nicht erstellt | | | | |\n")
+    t.append("\n## Häufigste Diagnosen (diagnose_de)\n")
+    for k, z in zeilen:
+        if z:
+            t.append(f"- **{k}**: " + "; ".join(f"{d} ({n:,})" for d, n in z["top"]) + "\n")
+    t.append("\n(NIH, GRAZPEDWRI-DX, PTB-XL: Mehrfach-Labels einzeln gezählt; MIT-BIH: Rhythmen je Aufnahme; "
+             "CHB-MIT: EDF-Dateien mit/ohne Anfall.)\n\n## Alle Bilder in voller Zahl laden\n"
+             "Spalte `download` = Pfad innerhalb der unten genannten Archivdatei (bzw. URL); aus Platzgründen steht bei NIH nur das Archiv (Datei `images/<bild_id>`), bei NCT-CRC nur das ZIP (Pfad `<Set-Ordner>/<Klasse>/<bild_id>`, Klasse = diagnose_original) und bei Kermany-OCT nur `OCT2017.tar.gz` (Pfad `OCT2017/<Split>/<Klasse>/<bild_id>`; Spectralis-OCT der Makula). Große Archive am besten "
+             "auf dem Mac (Google Drive for desktop o. ä.) laden und nur benötigte Dateien entpacken, z. B. "
+             "`unzip archiv.zip 'pfad/datei.png'` bzw. `tar -xzf images_001.tar.gz images/00000001_000.png`.\n\n"
+             "| Quelle | Downloadweg | Größe | Hinweis |\n|---|---|---|---|\n")
+    for k, _ in QUELLEN:
+        a, g, h = DL[k]
+        t.append(f"| {k} | {a} | {g} | {h} |\n")
+    t.append("""
+## Lizenzhinweise
+- CC BY 4.0 / ODC-BY 1.0: kommerzielle Nutzung erlaubt, **Namensnennung** (Datensatz + Zitation) auf jeder Fallseite.
+- NIH ChestX-ray14: keine Nutzungsbeschränkung laut NIH Clinical Center (FAQ); Zitation erbeten.
+- MSD: **CC BY-SA 4.0** – abgeleitete Bilder unter gleicher Lizenz weitergeben.
+- SCIN: SCIN Data Use License – kommerziell erlaubt, Namensnennung; umfasst **keine** Persönlichkeits-/Bildrechte,
+  Re-Identifikation verboten → Gesichtsanteile verpixeln.
+- Labels stammen aus den Datensätzen (teils automatisch/NLP, z. B. NIH) – vor Lehreinsatz ärztlich prüfen.
+
+## Weitere Quellen ohne Einzelbild-Katalog (Übersicht)
+""" + UEBERSICHT)
+    (KAT / "README.md").write_text("".join(t), encoding="utf-8")
+    print("README.md geschrieben:", gesamt, "Zeilen,", f"{mb:.1f} MB")
+
 # =========================================================================== Steuerung
 QUELLEN = [("NIH-CXR14", nih), ("PAD-UFES-20", pad), ("FracAtlas", fracatlas), ("GRAZPEDWRI-DX", graz),
            ("HyperKvasir", hyperkvasir), ("FetalPlanes", fetalplanes), ("HC18", hc18), ("PTB-XL", ptbxl),
@@ -873,8 +1004,7 @@ def main(argv):
     if argv == ["listen"]:
         return listen()
     if argv == ["readme"]:
-        import katalog_readme  # noqa: F401  (separates Modul, falls vorhanden)
-        return
+        return readme()
     keys = [k for k, _ in QUELLEN] if argv == ["alle"] else argv
     fn = dict(QUELLEN)
     for k in keys:
