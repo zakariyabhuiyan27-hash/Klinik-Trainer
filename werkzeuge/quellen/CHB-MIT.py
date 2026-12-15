@@ -75,6 +75,7 @@ AUSWAHL = [
     dict(
         rec="chb19_01", t0=1810, uv=10, lage="anfallsfrei",
         befund_kurz="Alpha-Grundrhythmus",
+        vielfalt=('Typischer Fall eines wachen Hintergrund-EEGs mit posteriorem Alpha-Grundrhythmus; einzige Normalvergleichsseite im Archiv. Gleiche Patientin wie die Lidschlag- und die bifrontale Anfallsseite, aber aus einer anfallsfreien Datei; leichte Augenbewegungs- und Muskelartefakte wie im Klinikalltag üblich.'),
         titel="Wach-EEG mit posteriorem Alpha-Grundrhythmus",
         diagnose=("Interiktales Wach-EEG ohne Anfallsmuster: posteriorer Alpha-Grundrhythmus um 9 Hz "
                   "(Datei laut Datensatz anfallsfrei)"),
@@ -94,6 +95,7 @@ AUSWAHL = [
     dict(
         rec="chb19_01", t0=1440, uv=20, lage="anfallsfrei",
         befund_kurz="Lidschlagartefakte",
+        vielfalt=('Artefakt-Beispiel aus derselben anfallsfreien Datei wie die Alpha-Seite (ca. 6 min früher): statt ruhigem Grundrhythmus wiederholte Lidschläge und temporale Muskelartefakte – Gegenüberstellung zerebrale Aktivität versus Artefakt bei derselben Patientin.'),
         titel="EEG mit Lidschlag- und Muskelartefakten",
         diagnose=("Artefakte: Lidschlagartefakte frontopolar, Muskelartefakte temporal (interiktaler "
                   "Abschnitt, Datei laut Datensatz anfallsfrei)"),
@@ -101,7 +103,7 @@ AUSWAHL = [
             "Bipolare Längsreihe, 30 mm/s, 20 µV/mm, Negativität nach oben. In den ersten Gliedern der vier "
             "Ketten (Fp1–F7, Fp1–F3, Fp2–F4, Fp2–F8) wiederholt kurze (ca. 0,2–0,4 s), seitengleiche, nach "
             "unten gerichtete Auslenkungen (Fp-Elektroden positiv) bis ca. 350 µV, u. a. bei ca. 1,8, 2,3, "
-            "4,2, 5,9 und 9,6 s; schon in F3–C3 und F4–C4 kaum noch und weiter hinten nicht mehr nachweisbar. "
+            "4,2, 5,9 und 9,6 s; in den zweiten Kettengliedern (F7–T7, F3–C3, F4–C4, F8–T8) und in Fz–Cz deutlich kleiner, weiter posterior nicht mehr nachweisbar. "
             "Zusätzlich in den temporalen Ketten anhaltende hochfrequente Muskelaktivität mit einer "
             "Verstärkung um 3,0–3,6 s sowie eine kurze lokalisierte Auslenkung um 6,6–7,1 s nur in P4–O2 und "
             "P8–O2 (gemeinsame Elektrode O2). Posterior im Hintergrund Alpha-Rhythmus."),
@@ -115,6 +117,7 @@ AUSWAHL = [
     dict(
         rec="chb19_30", t0=3155, uv=15, lage="beginn",
         befund_kurz="Anfallsbeginn-bifrontal",
+        vielfalt=('Anfallsbeginn bei einer 19-jährigen Patientin mit rhythmischer Theta-Aktivität (ca. 5 Hz), bifrontal betont, und Übergang in schnellere Aktivität – im Unterschied zum Anfallsbeginn von chb24 kein Spike-Wave-Muster; niedrigere Amplituden (15 µV/mm).'),
         titel="EEG: Beginn eines Anfallsmusters mit rhythmischer Theta-Aktivität",
         diagnose=("Iktales EEG: Anfallsbeginn mit rhythmischer Aktivität um 5 Hz, bifrontal betont "
                   "(laut Datensatz Anfall 3159–3240 s, auf der Seite ab 4 s)"),
@@ -136,6 +139,7 @@ AUSWAHL = [
     dict(
         rec="chb24_01", t0=478, uv=50, lage="beginn",
         befund_kurz="Anfallsbeginn-Spike-Wave",
+        vielfalt=('Anfallsbeginn bei einem anderen Fall (chb24, Alter/Geschlecht im Datensatz nicht angegeben): abrupter Übergang aus dem Hintergrund in generalisierte Spike-Wave-Komplexe um 2,5 Hz mit sehr hohen Amplituden (50 µV/mm) – Gegenstück zum bifrontalen Theta-Beginn von chb19.'),
         titel="EEG: Anfallsbeginn mit generalisierten Spike-Wave-Komplexen",
         diagnose=("Iktales EEG: Anfallsbeginn, übergehend in generalisierte rhythmische Spike-Wave-Komplexe "
                   "um 2,5 Hz (laut Datensatz Anfall 480–505 s)"),
@@ -158,6 +162,7 @@ AUSWAHL = [
     dict(
         rec="chb24_01", t0=486, uv=70, lage="iktal",
         befund_kurz="Spike-Wave-iktal",
+        vielfalt=('Verlaufsbild desselben Anfalls wie die Seite ab 478 s (8 s später, vollständig iktal): zeigt die Verlangsamung der Spike-Wave-Komplexe von ca. 2,2 auf 1,8 Hz im Anfallsverlauf (Lernziel Evolution); Empfindlichkeit 70 µV/mm.'),
         titel="EEG: Generalisierte Spike-Wave-Aktivität im Anfall",
         diagnose=("Iktales EEG: generalisierte rhythmische Spike-/Polyspike-Wave-Komplexe um 2 Hz "
                   "(laut Datensatz Anfall 480–505 s, Seite vollständig im Anfall)"),
@@ -333,6 +338,7 @@ def main():
                 "gerenderten Ausschnitts. "
                 + e.get("hinweise_extra", "") + " " + LIZENZ_HINWEIS).replace("  ", " ").strip(),
             geprueft=GEPRUEFT,
+            vielfalt=e.get("vielfalt", ""),
         )
     if not args.nur_render:
         for row in man.entries():
