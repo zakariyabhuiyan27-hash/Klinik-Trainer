@@ -535,6 +535,49 @@ def build():
     print("Einträge:", len(man.entries()))
 
 
+
+# =========================================================================== VIELFALT 15.12.2026
+# Erweiterung nach Nachtrag „Vielfalt“: weitere, verschiedene Patientinnen/Patienten je Klasse, ausschließlich
+# aus den bereits extrahierten Test-Kandidaten (raw/Kermany/kandidaten_oct, kandidaten_cxr; je Patient ein Bild).
+# Bestehende Einträge (AUSWAHL) bleiben unverändert; bei ihnen wird nur das Feld „vielfalt“ ergänzt.
+#     python3 -I Kermany.py vielfalt_sheets   # Kontaktbögen je Klasse (12 Kacheln, Dateiname in jeder Kachel)
+#     python3 -I Kermany.py vielfalt          # neue Einträge + Feld „vielfalt“ (idempotent)
+# Vollständiger Neuaufbau: erst „build“, dann „vielfalt“.
+V_GESPERRT = ("person1610_", "person1616_", "person1635_", "person1656_", "person1664_")   # eingebrannte Study-ID
+
+
+def _patient(dateiname: str) -> str:
+    n = dateiname.split("__")[-1]
+    if n.startswith(("CNV", "DME", "DRUSEN", "NORMAL-")):
+        return n.split("-")[1]
+    if n.startswith("person"):
+        return n.split("_")[0]
+    return "-".join(n.split("-")[:2])                      # IM-0101-0001.jpeg / NORMAL2-IM-...
+
+
+def vielfalt_kandidaten() -> dict:
+    alt = {_patient(Path(a["datei"]).name) for a in AUSWAHL}
+    out = {}
+    for d, klassen in ((KAND_OCT, ("CNV", "DME", "DRUSEN", "NORMAL")), (KAND_CXR, ("BACTERIA", "VIRUS", "NORMAL"))):
+        for k in klassen:
+            if d == KAND_OCT:
+                files = sorted(p for p in d.iterdir() if p.name.split("__")[-1].startswith(k + "-"))
+            else:
+                files = sorted(p for p in d.iterdir() if p.name.startswith(k + "__"))
+            files = [p for p in files if _patient(p.name) not in alt and not p.name.split("__")[-1].startswith(V_GESPERRT)]
+            out[f"{d.name}_{k}"] = files[::3][:12]
+    return out
+
+
+def vielfalt_sheets():
+    INTERN.mkdir(parents=True, exist_ok=True)
+    for g, files in vielfalt_kandidaten().items():
+        out = INTERN / f"vielfalt_{g}.jpg"
+        kt.contact_sheet(files, out, cols=4, cell=330,
+                         labels=[f"{p.name.split('__')[-1][:34]} {Image.open(p).size}" for p in files])
+        print(out, len(files))
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
-    {"chest": chest, "oct": oct_, "sheets": sheets, "build": build}[cmd]()
+    {"chest": chest, "oct": oct_, "sheets": sheets, "build": build,
+     "vielfalt_sheets": vielfalt_sheets, "vielfalt": lambda: vielfalt()}[cmd]()

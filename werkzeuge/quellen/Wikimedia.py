@@ -302,7 +302,33 @@ G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
 
 # Feste Auswahl (Dezember 2026). Kandidaten aus Commons-Kategorien (Datenbankabfrage „categorymembers“, da die
 # Volltextsuche dauerhaft „cirrussearch-too-busy“ meldete); Kontaktbögen _intern/kand_*.jpg.
-from wm_auswahl_daten import AUSWAHL  # noqa: E402  (Textdaten in eigener Datei, siehe unten)
+AUSWAHL: list[dict] = [
+    dict(**{'datei': 'File:ENlegs.JPG',
+ 'art': 'foto',
+ 'geprueft': G_EINZELN,
+ 'fachgebiet': 'Dermatologie; Rheumatologie; Innere Medizin',
+ 'modalitaet': 'Klinisches Farbfoto (beide Unterschenkel von vorn, Herde mit Stift umrandet)',
+ 'modalitaet_kurz': 'Hautfoto',
+ 'koerperregion': 'Unterschenkel beidseits (prätibial)',
+ 'befund_kurz': 'Erythema-nodosum',
+ 'titel': 'Erythema nodosum an beiden Schienbeinen (Herde mit Stift markiert)',
+ 'diagnose': 'Erythema nodosum',
+ 'beschreibung': 'Klinisches Farbfoto beider Unterschenkel, die quer auf einer weißen Unterlage liegen (Knie '
+                 'links, Sprunggelenke rechts). Über den Schienbeinvorderseiten mehrere unscharf begrenzte, '
+                 'rötlich-livide, leicht erhabene, flächige Knoten von etwa 2 bis 8 cm Größe: am unteren Bein '
+                 'zwei große, nebeneinanderliegende Herde in Unterschenkelmitte, kleinere Herde in Kniehöhe '
+                 'und eine zarte Rötung oberhalb des Sprunggelenks, am oberen Bein zwei Herde unterhalb des '
+                 'Knies. Die Herde sind mit Kugelschreiber umrandet (Verlaufskontrolle). Hautoberfläche '
+                 'intakt, ohne Ulzeration oder Schuppung; helle Haut mit feiner Behaarung.',
+ 'lernhinweise': 'Erythema nodosum ist eine septale Pannikulitis: schmerzhafte, überwärmte, rot-livide Knoten '
+                 'typischerweise prätibial, die ohne Narben über Blau-Grün-Gelb abheilen. Ursachen abklären: '
+                 'Streptokokkeninfekt, Sarkoidose (Löfgren-Syndrom), chronisch-entzündliche Darmerkrankungen, '
+                 'Medikamente, Tuberkulose, Schwangerschaft.',
+ 'patient': 'unbekannt',
+ 'extra': 'Die Kugelschreiber-Umrandungen der Herde stammen aus dem Originalfoto.',
+ 'vielfalt': 'Typischer Fall: mehrere prätibiale Knoten an beiden Beinen bei heller Haut; Ausdehnung per Stift '
+             'markiert.'}),
+]  # AUSWAHL-ENDE
 
 
 def main():

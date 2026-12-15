@@ -214,6 +214,9 @@ def als_jpeg(src: Path, dst: Path, crop=None) -> tuple[Path, str]:
                 notiz.append("teiltransparente Bereiche auf weißen Hintergrund gelegt")
         im = im.convert("RGB")
         if crop:
+            if all(isinstance(c, float) for c in crop):      # relativer Ausschnitt (Anteile von Breite/Höhe)
+                W, H = im.size
+                crop = (round(crop[0] * W), round(crop[1] * H), round(crop[2] * W), round(crop[3] * H))
             im = im.crop(crop)
             notiz.append(f"Bildausschnitt {crop[2]-crop[0]}×{crop[3]-crop[1]} px (x={crop[0]}, y={crop[1]})")
         im2 = kt.fit_max(im, 2048)
@@ -655,7 +658,8 @@ AUSWAHL: list[dict] = [
              "HIV und Syphilis testen."),
          patient="unbekannt", extra=""),
     # ---- Vielfalts-Erweiterung (Nachtrag Vielfalt §2, Dezember 2026): weitere Patienten/Manifestationen bzw.
-    # neue Erreger. Kernbilder (neue Erreger) einzeln gesichtet, übrige über Kontaktbogen _intern/vielfalt_kand.jpg.
+    # neue Erreger. Kernbilder (neue Erreger) einzeln gesichtet, übrige über Kontaktbögen _intern/vielfalt_kand1.jpg und vielfalt_kand2.jpg
+    # (verworfen: 24432 unscharf; 32392 vermutlich gleicher Patient wie 32391; 14479/14482 Studienetikett im Bild).
     dict(pid=32391, jahr="1972", historisch=True, geprueft=G_BOGEN,
          fachgebiet="Infektiologie; Dermatologie; Venerologie",
          modalitaet="Klinisches Schwarz-Weiß-Foto (Rumpf von hinten)", modalitaet_kurz="Hautfoto",
@@ -788,6 +792,79 @@ AUSWAHL: list[dict] = [
          patient="unbekannt", extra="",
          vielfalt=("Neuer Erreger im Archiv: grampositive Haufenkokken im Gewebe – Kontrast zu den gramnegativen "
                    "intrazellulären Diplokokken (PHIL 4085) und den säurefesten Stäbchen (PHIL 5789).")),
+    dict(pid=14480, jahr="", historisch=False, geprueft=G_EINZELN, crop=(0.0, 0.0, 1.0, 0.70),
+         fachgebiet="Infektiologie; Dermatologie; Allgemeinmedizin",
+         modalitaet="Klinisches Farbfoto (linke Brustwand und Schulter, Bildausschnitt)", modalitaet_kurz="Hautfoto",
+         koerperregion="Linke vordere Brustwand und Schulter", befund_kurz="Erythema-migrans-Brustwand",
+         titel="Erythema migrans an der linken Brustwand (homogene Form ohne Zielscheibe)",
+         diagnose="Erythema migrans bei Lyme-Borreliose (Borrelia burgdorferi)",
+         beschreibung=(
+             "Klinisches Farbfoto der linken vorderen Brustwand und Schulter eines erwachsenen Mannes (Bildausschnitt). "
+             "Über Brustmuskel und Schulter ein großes, rundlich-ovales, gleichmäßig hellrotes Erythem mit unscharfem "
+             "Rand und ohne deutliche zentrale Abblassung; im oberen Anteil ein kleiner heller Fleck (am ehesten die "
+             "Stichstelle). Im unteren Bildteil Brustwarze und Brustbehaarung, sonst helle, leicht gebräunte Haut. Kein "
+             "Gesicht im Bild."),
+         lernhinweise=(
+             "Erythema migrans ist häufig homogen gerötet ohne zentrale Abblassung – das Zielscheibenmuster fehlt oft. "
+             "Diagnostisch reicht ein sich ausbreitendes Erythem ≥ 5 cm nach Zeckenstich; die Serologie ist im "
+             "Frühstadium oft noch negativ und nicht erforderlich."),
+         patient="männlich, erwachsen (Alter unbekannt)",
+         extra="Bildausschnitt: Ein Studienetikett mit Studiennummer am unteren Rand des Originals wurde weggeschnitten.",
+         vielfalt=("Anderer Patient als PHIL 9875: homogenes Erythema migrans ohne Zielscheibenmuster an der Brustwand "
+                   "eines Mannes – die häufige „untypische“ Form.")),
+    dict(pid=32303, jahr="1973", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Infektiologie; Dermatologie; Venerologie",
+         modalitaet="Klinisches Schwarz-Weiß-Foto (rechte Hand von dorsal)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rechte Hand, Ringfinger (Streckseite)", befund_kurz="Syphilis-Primaeraffekt-Finger",
+         titel="Extragenitaler Primäraffekt der Syphilis am Ringfinger",
+         diagnose="Primäre Syphilis: extragenitaler Primäraffekt (Ulcus durum) am rechten Ringfinger",
+         beschreibung=(
+             "Historisches Schwarz-Weiß-Foto (1973) der rechten Hand von dorsal auf dunkler Kleidung; oben links hält "
+             "eine zweite Hand das Handgelenk. Auf der Streckseite des Ringfingers über Grund- bis Mittelglied eine "
+             "erhabene, ulzerierte Läsion mit unregelmäßiger, krustig-zerklüfteter Oberfläche und wallartigem Rand. "
+             "Die übrigen Finger und der Handrücken sind unauffällig; kein Schmuck an der Hand."),
+         lernhinweise=(
+             "Ein Primäraffekt kann extragenital liegen (Finger, Lippe, Mundhöhle, Mamille): Bei schmerzlosem, derbem, "
+             "nicht abheilendem Ulkus mit regionaler Lymphknotenschwellung an Syphilis denken (Dunkelfeld, PCR, "
+             "Serologie)."),
+         patient="unbekannt", extra="",
+         vielfalt=("Extragenitale Lokalisation des Primäraffekts (Finger) – im Unterschied zum genitalen Ulcus durum in "
+                   "PHIL 32409 (anderer Patient).")),
+    dict(pid=22320, jahr="1964", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Infektiologie; Rheumatologie; Allgemeinmedizin",
+         modalitaet="Klinisches Farbfoto (rechte Hand von dorsal)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rechte Hand (Fingergelenke)", befund_kurz="Roeteln-Arthritis",
+         titel="Arthritis nach Röteln: Schwellung der Fingergelenke",
+         diagnose="Postinfektiöse Arthritis nach Röteln (Rubellavirus)",
+         beschreibung=(
+             "Klinisches Farbfoto (1964) der rechten Hand von dorsal mit gespreizten Fingern vor hellem, "
+             "bläulich-weißem Hintergrund. Die Fingergelenke, v. a. die Mittelgelenke, wirken diskret spindelförmig "
+             "aufgetrieben; Rötung oder Hautveränderungen sind nicht erkennbar, die Nägel unauffällig. Der Befund ist "
+             "dezent und erschließt sich erst zusammen mit der Datensatzangabe (laut PHIL: Schwellung der "
+             "Fingergelenke nach Röteln)."),
+         lernhinweise=(
+             "Arthralgien und Arthritis der kleinen Finger- und Handgelenke treten nach Röteln (und nach Rötelnimpfung) "
+             "vor allem bei erwachsenen Frauen auf und klingen meist binnen Wochen ab; Differenzialdiagnosen: "
+             "Parvovirus-B19-Arthritis, beginnende rheumatoide Arthritis."),
+         patient="unbekannt", extra="",
+         vielfalt=("Komplikation statt Exanthem: ergänzt das Rötelnexanthem beim Kleinkind (PHIL 712) um die "
+                   "Gelenkbeteiligung bei einem anderen Patienten.")),
+    dict(pid=26432, jahr="2022", historisch=False, geprueft=G_EINZELN,
+         fachgebiet="Mikrobiologie; Virologie; Infektiologie",
+         modalitaet="Rasterelektronenmikroskopie (REM), nachträglich eingefärbt", modalitaet_kurz="Elektronenmikroskopie",
+         koerperregion="nicht zutreffend (Zellkultur)", befund_kurz="Mpox-Virus-REM",
+         titel="Mpox-Viren auf infizierten Zellen (Rasterelektronenmikroskopie, eingefärbt)",
+         diagnose="Mpox-Virus (Orthopoxvirus) auf infizierten VERO-E6-Zellen",
+         beschreibung=(
+             "Nachträglich eingefärbte rasterelektronenmikroskopische Aufnahme (2022) der Oberfläche infizierter "
+             "Zellen aus der Zellkultur (VERO E6, grün). Die Zelloberfläche ist von zahlreichen fingerförmigen und "
+             "gewundenen Ausstülpungen bedeckt; dazwischen liegen viele kleine, rundlich-ovale Viruspartikel (orange), "
+             "einzeln verstreut. Die Farben sind künstlich und dienen nur der Unterscheidung von Zellen und Viren."),
+         lernhinweise=(
+             "Pockenviren gehören zu den größten Viren (ca. 200–300 nm). Mpox wird durch engen Haut- und "
+             "Schleimhautkontakt übertragen; seit 2022 weltweite Ausbrüche (Klade IIb), in Zentralafrika Klade I."),
+         patient="kein Patient (Zellkultur)", extra="",
+         vielfalt="Erregerbild in neuer Modalität (REM) – ergänzt das klinische Mpox-Bild PHIL 12763."),
 ]
 
 # Feld `vielfalt` (Nachtrag Vielfalt §1): Was unterscheidet das Bild von anderen Bildern derselben Diagnose?
@@ -861,7 +938,7 @@ def main():
     n = 0
     for a in AUSWAHL:
         pid = a["pid"]
-        d = vorbereiten(pid)               # Lizenz dieser Datei erneut live prüfen
+        d = vorbereiten(pid, a.get("crop"))  # Lizenz dieser Datei erneut live prüfen
         if not d.get("lizenz_ok"):
             m.remove(str(STAGING / f"PHIL-{pid}.jpg"))
             continue

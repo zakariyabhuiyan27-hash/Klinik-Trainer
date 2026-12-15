@@ -444,6 +444,305 @@ def build():
     print(f"{len(man.entries())} Manifest-Einträge in {man.path}")
 
 
+
+# =========================================================================== VIELFALT 15.12.2026
+# Erweiterung nach Nachtrag „Vielfalt“: weitere, verschiedene Patientinnen/Patienten je Befund.
+# Quelle sind ausschließlich die bereits extrahierten Kandidaten aus images_001/images_006
+# (raw/NIH-CXR14/kandidaten/, siehe extract()); es wurde kein weiteres Archiv gestreamt.
+# Bestehende Einträge (AUSWAHL oben) bleiben unverändert; ergänzt wird bei ihnen nur das Feld
+# „vielfalt“ (VIELFALT_ALT). Aufruf:
+#     python3 -I NIH-CXR14.py vielfalt_sheets   # Kontaktbögen (je 12 Kacheln, ID in jeder Kachel)
+#     python3 -I NIH-CXR14.py vielfalt          # neue Einträge + Feld „vielfalt“ (idempotent)
+# Vollständiger Neuaufbau: erst „build“, dann „vielfalt“.
+V_BOX_KLASSEN = ["Pneumothorax", "Effusion", "Cardiomegaly", "Pneumonia", "Mass", "Nodule", "Atelectasis"]
+V_EINZEL_KLASSEN = ["Pneumothorax", "Consolidation", "Edema", "Emphysema", "Fibrosis", "Hernia",
+                    "Pleural_Thickening", "No Finding"]
+
+
+def vielfalt_kandidaten() -> dict:
+    """Deterministische Kandidatenlisten (je Patient höchstens ein Bild, keine Patienten aus AUSWAHL)."""
+    de, bb = tabellen()
+    have = {p.name for p in KAND.glob("*.png")}
+    alt_pid = set(de[de["Image Index"].isin({a["id"] + ".png" for a in AUSWAHL})]["Patient ID"])
+    d = de[de["Image Index"].isin(have) & ~de["Patient ID"].isin(alt_pid) & ~de["Image Index"].isin(DUPLIKATE)]
+    out = {}
+    for cls in V_BOX_KLASSEN:                       # Bilder mit Radiologen-Box dieser Klasse
+        s = d[d["Image Index"].isin(set(bb[bb.finding == cls].img))].drop_duplicates("Patient ID")
+        if len(s) > 12:
+            s = s.sample(12, random_state=15)
+        out[f"box_{cls}"] = sorted(s["Image Index"])
+    for cls in V_EINZEL_KLASSEN:                    # Einzel-Label-Bilder, über das Alter gestreut
+        s = d[d["Finding Labels"] == cls].drop_duplicates("Patient ID").sort_values(["Patient Age", "Image Index"])
+        if len(s) > 12:
+            idx = np.linspace(0, len(s) - 1, 12).round().astype(int)
+            s = s.iloc[idx]
+        out[f"einzel_{cls}"] = list(s["Image Index"])
+    return out
+
+
+def vielfalt_sheets():
+    de, bb = tabellen()
+    d = de.set_index("Image Index")
+    tmpdir = INTERN / "tmp_vielfalt"
+    tmpdir.mkdir(parents=True, exist_ok=True)
+    for gname, imgs in vielfalt_kandidaten().items():
+        cls = gname.split("_", 1)[1]
+        paths = []
+        for n in imgs:
+            if gname.startswith("box_"):
+                p = tmpdir / f"{cls}_{n}"
+                mit_box(n, bb[(bb.img == n) & (bb.finding == cls)][["x", "y", "w", "h"]].values.tolist(), 5).save(p)
+                paths.append(p)
+            else:
+                paths.append(KAND / n)
+        labels = [f"{n[:12]} {d.loc[n, 'View Position']} {d.loc[n, 'Patient Sex']}{d.loc[n, 'Patient Age']} "
+                  f"{d.loc[n, 'Finding Labels'][:28]}" for n in imgs]
+        out = INTERN / f"vielfalt_{kt.slug(gname)}.jpg"
+        kt.contact_sheet(paths, out, cols=4, cell=330, labels=labels)
+        print(out, len(imgs))
+
+
+GEPRUEFT_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+# Feste Auswahl (Sichtung: _intern/vielfalt_*.jpg, vergrößerte Bögen vielfalt_zoom_*.jpg und Ausschnitte in
+# Originalauflösung vielfalt_pnx_crops.jpg / vielfalt_detail_crops.jpg). 20 neue Patienten, keine Überschneidung
+# mit den Patienten-IDs aus AUSWAHL.
+AUSWAHL_VIELFALT = [
+    dict(id="00000827_017", befund="Pneumothorax-links-ausgedehnt", markiert=False, geprueft=GEPRUEFT,
+         fach="Radiologie; Pneumologie; Notfallmedizin; Thoraxchirurgie",
+         titel="Ausgedehnter Pneumothorax links mit dünnlumiger Drainage",
+         diagnose="Pneumothorax links (ausgedehnt)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines jungen Mannes. Die linke Lunge ist weitgehend zum Hilus hin kollabiert; lateral und apikal davon ist der linke Hemithorax vermehrt strahlentransparent ohne Lungengefäßzeichnung, die zurückgewichene Lungenoberfläche ist parahilär als bogige Linie abgrenzbar. Von lateral-kaudal zieht ein dünner Drainageschlauch (Kleinlumen-/Pigtail-Drainage) nach medial. Mediastinum mittelständig, rechte Lunge regelrecht belüftet; im linken Oberbauch gasgefüllte Darmschlingen. Seitenmarker 'L' mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Beim ausgedehnten Pneumothorax liegt die kollabierte Lunge als Weichteilschatten am Hilus; entscheidend ist die fehlende Gefäßzeichnung peripher der viszeralen Pleuralinie. Immer nach Spannungszeichen suchen (Mediastinalverlagerung zur Gegenseite, tiefstehendes Zwerchfell) – hier ohne Hinweis darauf. Junge, schlanke Männer sind typisch für den primären Spontanpneumothorax.",
+         vielfalt="Linksseitiger, ausgedehnter Pneumothorax (Lunge bis zum Hilus kollabiert) bei einem 31-jährigen Mann, bereits mit dünnlumiger Drainage – im Gegensatz zum kleinen apikalen rechtsseitigen Pneumothorax der 74-jährigen Patientin."),
+    dict(id="00001248_038", befund="Pneumothorax-links-apikal", markiert=True, geprueft=GEPRUEFT,
+         fach="Radiologie; Pneumologie; Notfallmedizin; Thoraxchirurgie",
+         titel="Apikaler Pneumothorax links mit basaler Verschattung",
+         diagnose="Pneumothorax links (apikal)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer jungen Frau. Links apikal, paramediastinal betont, eine vermehrt strahlentransparente Zone ohne Lungenzeichnung, nach kaudal-lateral begrenzt durch den bogigen Rand der zurückgewichenen Lunge – apikaler Pneumothorax links (Radiologen-Box an der linken Lungenspitze). Im linken Unterfeld eine flaue, unscharfe Verschattung mit verwaschener Zwerchfellkontur (laut Datensatz-Label Erguss, Atelektase, Infiltrat). In der rechten Axilla mehrere kleine metallische Clips nach Voroperation; rechte Lunge frei.",
+         lernhinweise="Im Stehen sammelt sich die Luft apikal, oft auch paramediastinal – die Lungenspitzen immer gezielt im Seitenvergleich ansehen. Bei gleichzeitigem Erguss an einen Hydropneumothorax denken (horizontaler Flüssigkeitsspiegel). Im Quiz zuerst die unmarkierte Fassung zeigen; die markierte Fassung löst auf.",
+         vielfalt="Apikal-paramediastinal gelegener Pneumothorax links bei einer 33-jährigen Frau, kombiniert mit basaler Verschattung links; mit Radiologen-Box (markierte Fassung) – ergänzt den rechtsseitigen apikalen und den ausgedehnten linksseitigen Pneumothorax."),
+    dict(id="00011857_001", befund="Pleuraerguss-links-klein", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Innere Medizin",
+         titel="Kleiner Pleuraerguss links mit basaler Atelektase",
+         diagnose="Pleuraerguss links (klein) mit Begleitatelektase",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes mittleren Alters. Links basal eine homogene Verschattung, die den lateralen Randwinkel und die Zwerchfellkontur auslöscht und nach lateral leicht ansteigt – kleiner linksseitiger Pleuraerguss; darüber eine streifige Verdichtung im Sinne einer Begleitatelektase (Radiologen-Boxen für Erguss und Atelektase links basal). Herz normal groß, rechte Lunge frei, rechter Randwinkel spitz. Seitenmarkierung 'LT' mit Kürzel oben rechts.",
+         lernhinweise="Kleine Ergüsse zeigen sich zuerst als verstrichener Randwinkel (im p.a.-Bild ab ca. 200 ml, im Seitbild dorsal früher). Erguss und Atelektase treten oft gemeinsam auf; die Sonographie trennt Flüssigkeit von verdichteter Lunge und steuert die Punktion.",
+         vielfalt="Kleiner, linksseitiger Erguss mit Begleitatelektase bei einem 45-jährigen Mann – Gegenstück zum großen, gekammerten rechtsseitigen Erguss (Mann, 65 J.); mit Radiologen-Boxen (markierte Fassung)."),
+    dict(id="00000377_004", befund="Kardiomegalie-nach-Herzoperation", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Kardiologie; Herzchirurgie",
+         titel="Kardiomegalie nach Herzoperation mit Klappenmaterial",
+         diagnose="Kardiomegalie",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau. Die Herzsilhouette ist nach beiden Seiten deutlich verbreitert, der Herz-Thorax-Quotient liegt klar über 0,5. In der Mittellinie Drahtcerclagen nach medianer Sternotomie; über dem Herzschatten eine ringförmige metallische Struktur (am ehesten Herzklappenprothese bzw. Anuloplastiering) und dünne, geschlängelte Drähte. Mehrere EKG-Elektroden über beiden Lungen, Mammaschatten beidseits; Lungen ohne größere Infiltrate.",
+         lernhinweise="Nach Klappenoperationen bleibt das Herz oft vergrößert (vorbestehende Volumen- oder Druckbelastung). Fremdmaterial systematisch benennen: Sternalcerclagen, Klappenprothese/Ring, Schrittmacher- oder Epikarddrähte, EKG-Elektroden.",
+         vielfalt="Kardiomegalie nach Herzoperation mit Sternalcerclagen und Klappenmaterial (Frau, 57 J., p.a.) – im Unterschied zu den nicht operierten Kardiomegalie-Fällen im Archiv."),
+    dict(id="00000661_000", befund="Kardiomegalie-nach-Sternotomie", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Kardiologie; Herzchirurgie",
+         titel="Global vergrößertes Herz nach Sternotomie",
+         diagnose="Kardiomegalie",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes. Die Herzsilhouette ist global verbreitert und lädt sowohl nach rechts als auch nach links aus; der Herz-Thorax-Quotient liegt deutlich über 0,5. In der Mittellinie Drahtcerclagen nach medianer Sternotomie sowie einzelne kleine Gefäßclips (z. B. nach Bypass-Operation). Lungen ohne Infiltrate, Zwerchfelle glatt; Bildkontrast insgesamt etwas flau.",
+         lernhinweise="Eine nach beiden Seiten ausladende Herzsilhouette kann Ausdruck einer Mehrhöhlenvergrößerung oder eines Perikardergusses sein ('Bocksbeutel-Form') – die Echokardiographie klärt das. Sternalcerclagen und Clips verraten eine frühere Herzoperation.",
+         vielfalt="Globale, beidseits ausladende Herzvergrößerung bei einem 57-jährigen Mann nach Sternotomie mit Clips – im Gegensatz zur linksventrikulären Konfiguration (Mann, 54 J.) und zur Patientin mit Klappenmaterial."),
+    dict(id="00013721_005", befund="Pneumonie-rechts-basal-Jugendliche", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Pädiatrie; Orthopädie",
+         titel="Pneumonie rechts basal bei einer Jugendlichen nach Skoliose-Operation",
+         diagnose="Pneumonie rechts (Unterfeld)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer 15-jährigen Patientin. Über Brust- und Lendenwirbelsäule eine dorsale Spondylodese mit zwei Längsstäben sowie Pedikelschrauben und Haken (Zustand nach Skoliose-Operation). Im rechten Unterfeld eine flächige, unscharf begrenzte Transparenzminderung, die die rechte Zwerchfellkontur medial verwischt – laut Datensatz Pneumonie mit Atelektase (Radiologen-Box rechts basal). Linke Lunge regelrecht belüftet, Herz normal groß.",
+         lernhinweise="Bei Jugendlichen sind bakterielle Pneumonien häufig segmental/lobär; nach Skoliose-Operation begünstigt eine eingeschränkte Atemmechanik Atelektasen und Infekte. Metallimplantate können Befunde überlagern – beide Seiten konsequent vergleichen.",
+         vielfalt="Jüngste Patientin der Pneumonie-Gruppe (15 J.), rechts basal, mit Wirbelsäulenimplantat nach Skoliose-Operation – andere Bildmorphologie als die Erwachsenen-Pneumonien; mit Radiologen-Box (markierte Fassung)."),
+    dict(id="00013625_069", befund="Pneumonie-beidseits-Bettaufnahme", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Intensivmedizin; Infektiologie",
+         titel="Beidseitige Pneumonie in der Bettaufnahme",
+         diagnose="Pneumonie beidseits",
+         beschreibung="Anterior-posteriore Bettaufnahme eines älteren Mannes. In beiden Lungen, betont in den Mittel- und Unterfeldern, fleckig-retikuläre, unscharf begrenzte Verdichtungen; die Radiologen-Box des Datensatzes umfasst nahezu beide Lungen. EKG-Elektroden mit Kabeln über dem oberen Thorax, Infusionsleitung am rechten Arm, Seitenmarker 'L' oben rechts. Herzschatten projektionsbedingt breit, Zwerchfellkonturen basal unscharf.",
+         lernhinweise="Beidseitige, fleckige Verdichtungen sind unspezifisch: Differenzialdiagnosen sind Lungenödem, ARDS, Aspiration und atypische/virale Pneumonie – Klinik, Entzündungswerte und Verlauf entscheiden. In der a.p.-Liegendaufnahme wirken Herz und Mediastinum breiter.",
+         vielfalt="Beidseitiger, diffuser Befall in der a.p.-Bettaufnahme bei einem 65-jährigen Mann – im Gegensatz zu den einseitigen Lappen- und Segmentpneumonien im Archiv."),
+    dict(id="00001075_024", befund="Raumforderung-rechts-hilaer", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Onkologie",
+         titel="Raumforderung am rechten Hilus",
+         diagnose="Pulmonale Raumforderung rechts (hilär/perihilär)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau. Am rechten Hilus eine mehrere Zentimeter große, lobuliert begrenzte, dichte Weichteilverschattung, die den Hilus verbreitert und nach lateral in das rechte Mittelfeld reicht (Radiologen-Box). Übrige Lungenabschnitte ohne Herde, Herz normal groß, Zwerchfelle glatt; Mammaschatten beidseits über den Unterfeldern.",
+         lernhinweise="Eine einseitige, lobulierte Hilusvergrößerung ist verdächtig auf ein zentrales Bronchialkarzinom oder Lymphknotenmetastasen; Differenzialdiagnosen sind u. a. Lymphom, Sarkoidose (meist beidseits) und erweiterte Pulmonalarterien. Abklärung mit CT und Bronchoskopie.",
+         vielfalt="Zentrale (hiläre) Raumforderung rechts bei einer 59-jährigen Frau – ergänzt die periphere Raumforderung im rechten Oberfeld (Mann, 42 J.); mit Radiologen-Box (markierte Fassung)."),
+    dict(id="00013051_000", befund="Multiple-Rundherde-beidseits", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Onkologie",
+         titel="Multiple Rundherde beider Lungen bei Portkatheter",
+         diagnose="Multiple pulmonale Rundherde/Raumforderungen beidseits (metastasenverdächtig)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes. In beiden Lungen zahlreiche rundliche, unterschiedlich große Herde, betont in den Mittel- und Unterfeldern und teils konfluierend; die Radiologen-Box markiert einen Herd im rechten Unterfeld. Über dem linken Mittelfeld lateral eine ringförmige metallische Struktur (am ehesten Port-Reservoir). Herz normal groß, Zwerchfellkonturen teils unscharf.",
+         lernhinweise="Multiple, unterschiedlich große Rundherde sprechen in erster Linie für hämatogene Metastasen; Differenzialdiagnosen sind septische Embolien, Granulomatosen (z. B. Tuberkulose, Granulomatose mit Polyangiitis) und Pilzinfektionen. Ein Portkatheter weist auf eine Tumortherapie hin.",
+         vielfalt="Multiple Herde in beiden Lungen statt eines solitären Rundherdes (Mann, 55 J.); die Radiologen-Box der markierten Fassung erfasst nur einen der Herde."),
+    dict(id="00011832_002", befund="Rundherd-links-Oberfeld-ap", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Onkologie",
+         titel="Rundherd im linken Oberfeld in a.p.-Technik",
+         diagnose="Pulmonaler Rundherd links",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines älteren Mannes, Seitenbeschriftung 'RIGHT' am rechten Bildrand. Im linken Oberfeld, kranial-lateral des Hilus, ein etwa 1,5–2 cm großer, rundlicher, relativ scharf begrenzter Herd, der sich mit einer Rippe überlagert (Radiologen-Box). Übrige Lunge ohne Herde, Herzschatten in der a.p.-Projektion normal breit, Zwerchfelle glatt.",
+         lernhinweise="Rundherde hinter Rippen oder Klavikula werden leicht übersehen – systematisch Feld für Feld beide Seiten vergleichen. Abklärung nach Größe, Morphologie und Risikoprofil (Voraufnahmen, CT, Fleischner-Kriterien).",
+         vielfalt="Rundherd links in a.p.-Technik bei einem 64-jährigen Mann – die übrigen Rundherd-Bilder im Archiv sind p.a.-Aufnahmen jüngerer Männer; mit Radiologen-Box (markierte Fassung)."),
+    dict(id="00000149_006", befund="Plattenatelektase-links-basal", markiert=True, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Anästhesiologie",
+         titel="Plattenatelektase links basal in der Bettaufnahme",
+         diagnose="Plattenatelektase links basal",
+         beschreibung="Anterior-posteriore Bettaufnahme ('AP PORTABLE') eines älteren Mannes. Im linken Unterfeld oberhalb der Zwerchfellkuppel eine horizontal verlaufende, streifenförmige Verdichtung von mehreren Zentimetern Länge – Plattenatelektase (Radiologen-Box). EKG-Elektroden über beiden Oberfeldern und dem Oberbauch, Seitenmarker 'L' oben rechts. Übrige Lunge ohne Infiltrate, Herz in a.p.-Projektion normal breit.",
+         lernhinweise="Plattenatelektasen entstehen bei Minderbelüftung (Schonatmung nach Operation, Schmerz, Zwerchfellhochstand) und sind meist harmlos; sie verlaufen horizontal und ändern sich rasch. Abgrenzung zu Narben (konstant) und Infiltraten (flächig, unscharf).",
+         vielfalt="Linksseitige basale Plattenatelektase in der a.p.-Bettaufnahme eines 70-jährigen Mannes – das andere Plattenatelektasen-Bild (Frau, 49 J.) zeigt die rechte Seite in p.a.-Technik; mit Radiologen-Box (markierte Fassung)."),
+    dict(id="00011885_005", befund="Lungenoedem-interstitiell", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Kardiologie; Intensivmedizin",
+         titel="Interstitielles Lungenödem in der Bettaufnahme",
+         diagnose="Lungenödem",
+         beschreibung="Anterior-posteriore Bettaufnahme ('PORTABLE') einer Frau. Beidseits annähernd symmetrisch vermehrte, unscharfe retikuläre Lungenzeichnung, betont perihilär und in den Mittel- und Unterfeldern, mit unscharf begrenzten Hili – Bild eines interstitiellen Lungenödems. Ein von rechts eingebrachter Katheter bildet eine Schlinge über dem rechten Oberfeld; EKG-Elektrode über dem linken Mittelfeld. Herzschatten nicht wesentlich verbreitert.",
+         lernhinweise="Zeichen des interstitiellen Ödems: unscharfe Gefäße und Hili, perihiläre Zeichnungsvermehrung, Kerley-B-Linien, peribronchiales Cuffing; später alveoläres Ödem mit Schmetterlingsmuster. Bei normal großem Herzen auch an nicht-kardiale Ursachen denken (Überwässerung, Niereninsuffizienz, ARDS).",
+         vielfalt="Interstitielles Ödemmuster bei normal großem Herzen bei einer 52-jährigen Frau – die beiden älteren Ödem-Bilder stammen von jungen Männern."),
+    dict(id="00000938_002", befund="Lungenoedem-intubiert", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Intensivmedizin; Kardiologie",
+         titel="Lungenödem bei einer intubierten Intensivpatientin",
+         diagnose="Lungenödem",
+         beschreibung="Anterior-posteriore Bettaufnahme einer Frau mit zahlreichem Fremdmaterial: Tubus in Projektion auf die Trachea (am ehesten Endotrachealtubus), mehrere EKG-Elektroden und Kabel über Thorax und Hals. Beide Lungen zeigen eine diffuse, annähernd symmetrische retikulär-fleckige Transparenzminderung mit unscharfen Gefäßen, betont perihilär und basal. Mammaschatten links; Seitenmarker 'L' rechts im Bild.",
+         lernhinweise="Bei beatmeten Patientinnen und Patienten immer Tubuslage (Spitze ca. 3–5 cm oberhalb der Carina), Katheterlagen und einen Pneumothorax mitbeurteilen. Ödem, ARDS und beidseitige Pneumonie sind im Liegendbild oft nicht sicher zu unterscheiden.",
+         vielfalt="Ausgeprägtes beidseitiges Ödemmuster unter Beatmung bei einer 58-jährigen Frau mit viel Fremdmaterial – Intensiv-Variante im Vergleich zum interstitiellen Ödem ohne Tubus."),
+    dict(id="00011723_000", befund="Lungenemphysem-Tropfenherz", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie",
+         titel="Lungenemphysem mit Überblähung und schmalem Herzen",
+         diagnose="Lungenemphysem",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines älteren Mannes. Beide Lungen sind überbläht und vermehrt strahlentransparent mit rarefizierter peripherer Gefäßzeichnung; die Zwerchfelle stehen tief und sind abgeflacht. Das Herz ist schmal und steil gestellt ('Tropfenherz'). Hili regelrecht, keine Infiltrate; unter dem linken Zwerchfell Magen- und Kolonluft.",
+         lernhinweise="Radiologische Emphysemzeichen: Überblähung, tiefstehende abgeflachte Zwerchfelle, schmales Herz, vermehrte Transparenz und im Seitbild ein vergrößerter Retrosternalraum. Für frühe Stadien ist das Röntgenbild unempfindlich – Lungenfunktion und CT sind genauer.",
+         vielfalt="Klassische Überblähung mit Tropfenherz bei einem 61-jährigen Mann (p.a.) – ergänzt die beiden älteren Emphysem-Fälle (Mann 73 J., Frau 66 J.)."),
+    dict(id="00013111_057", befund="Weichteilemphysem-links-Drainage", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Thoraxchirurgie; Notfallmedizin",
+         titel="Weichteilemphysem der linken Thoraxwand bei liegender Thoraxdrainage",
+         diagnose="Weichteil-/Hautemphysem links (Datensatz-Label 'Emphysema')",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines jungen Mannes. In den Weichteilen der linken lateralen Thoraxwand, der linken Axilla und supraklavikulär streifige und fleckige Luftansammlungen, die die Muskelfasern nachzeichnen (Hautemphysem). Eine Thoraxdrainage zieht von links lateral-kaudal bis in die Lungenspitze; zusätzlich ein EKG-Kabel mit Elektrode links basal. Linke Lunge weitgehend entfaltet, ein kleiner Restpneumothorax ist in der Übersicht nicht sicher abgrenzbar; rechte Lunge und Herz regelrecht.",
+         lernhinweise="Das NIH-Label 'Emphysema' umfasst auch das Weichteil-(Haut-)Emphysem – Labels immer am Bild prüfen. Hautemphysem tritt nach Thoraxtrauma, Pneumothorax oder Drainageanlage auf; bei Zunahme Drainagefunktion und Leck prüfen.",
+         vielfalt="Kein Lungenemphysem, sondern Luft in den Weichteilen bei einem 20-jährigen Mann mit Thoraxdrainage – zeigt die Mehrdeutigkeit des Datensatz-Labels 'Emphysema'."),
+    dict(id="00000024_000", befund="Lungenfibrose-retikulaer", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie",
+         titel="Retikuläres Muster bei Lungenfibrose",
+         diagnose="Lungenfibrose",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes mittleren Alters. In beiden Lungen eine vermehrte, grobe retikuläre (netzartige) Zeichnung, betont in den Mittel- und Unterfeldern und links ausgeprägter als rechts. Lungenvolumen erhalten, Zwerchfelle glatt, Herz normal groß. Seitenmarker 'L' mit Kürzel oben rechts.",
+         lernhinweise="Retikuläre Verdichtungen mit basaler Betonung sind typisch für fibrosierende interstitielle Lungenerkrankungen (z. B. idiopathische Lungenfibrose); Referenzmethode ist das hochauflösende CT. Frühe Fibrosen sind im Röntgenbild oft kaum sichtbar.",
+         vielfalt="Deutliches retikuläres Muster bei erhaltenem Lungenvolumen bei einem 52-jährigen Mann – im Vergleich zu den anderen Fibrose-Fällen (Frau 58 J., Mann 65 J.)."),
+    dict(id="00001314_000", befund="Pleuraverdickung-rechts-ausgedehnt", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Thoraxchirurgie",
+         titel="Ausgedehnte Pleuraverdickung rechts mit Volumenminderung",
+         diagnose="Pleuraverdickung rechts (ausgedehnt)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines jungen Mannes. Rechts eine ausgedehnte, unregelmäßige pleurale Verdickung lateral und apikal, die die volumengeminderte rechte Lunge mantelartig umgibt; die Lunge selbst ist inhomogen mit fleckigen Verdichtungen und Aufhellungen. Linke Lunge frei. Am oberen Bildrand ist der Unterkiefer angeschnitten, oben rechts ein schwarzer Balken im Originalbild.",
+         lernhinweise="Ausgedehnte Pleuraverdickungen mit Volumenminderung (Fibrothorax) entstehen z. B. nach Empyem, Hämatothorax oder Tuberkulose; Differenzialdiagnosen sind gekammerter Erguss und Pleuratumoren (Mesotheliom). Die CT klärt Ausdehnung und Ursache.",
+         vielfalt="Ausgedehnte, mantelartige Pleuraverdickung mit Volumenminderung bei einem 34-jährigen Mann – deutlich jünger und ausgedehnter als die beiden rechtsseitigen Pleuraverdickungen älterer Patienten im Archiv."),
+    dict(id="00013552_000", befund="Normalbefund-junger-Mann", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie",
+         titel="Normaler Röntgen-Thorax eines jungen Mannes",
+         diagnose="Normalbefund (Label 'No Finding')",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines jungen Mannes in guter Inspiration. Lungen beidseits regelrecht belüftet mit normaler, nach peripher abnehmender Gefäßzeichnung, keine Verdichtungen. Herz schlank und normal groß, Mediastinum mittelständig, Hili regelrecht. Zwerchfelle glatt, Randwinkel spitz; Seitenmarker 'L' oben rechts.",
+         lernhinweise="Systematik der Befundung: Technik – Fremdmaterial – Atemwege – Lungen – Pleura – Herz/Mediastinum – Zwerchfell – Knochen/Weichteile. Bei jungen Erwachsenen ist das Herz oft schlank und steil gestellt.",
+         vielfalt="Jüngster Normalbefund im Archiv (Mann, 21 J.)."),
+    dict(id="00000584_000", befund="Normalbefund-Clips-Oberbauch", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie; Chirurgie",
+         titel="Normaler Thorax mit Clips nach Gallenblasenoperation",
+         diagnose="Normalbefund (Label 'No Finding')",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes mittleren Alters. Lungen regelrecht belüftet ohne Verdichtungen, Herz und Mediastinum normal konfiguriert, Zwerchfelle glatt, Randwinkel frei; Magenblase links. Im rechten Oberbauch unterhalb des Zwerchfells mehrere kleine metallische Clips, am ehesten nach Cholezystektomie – ein Nebenbefund außerhalb des Thorax.",
+         lernhinweise="Auch Normalbefunde enthalten Nebenbefunde: Metallclips im rechten Oberbauch sprechen für eine frühere Gallenblasenentfernung. Bildränder und Oberbauch immer mitbeurteilen.",
+         vielfalt="Normalbefund eines 55-jährigen Mannes mit postoperativem Nebenbefund im Oberbauch."),
+    dict(id="00000288_001", befund="Normalbefund-aeltere-Frau", markiert=False, geprueft=GEPRUEFT_BOGEN,
+         fach="Radiologie; Pneumologie",
+         titel="Normaler Röntgen-Thorax einer älteren Frau",
+         diagnose="Normalbefund (Label 'No Finding')",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer älteren Frau. Lungen beidseits ohne Infiltrate oder Rundherde, Gefäßzeichnung regelrecht. Herz normal groß, Aortenbogen gut abgrenzbar; Mammaschatten überlagern beide Unterfelder. Zwerchfelle glatt, Randwinkel frei; Seitenmarker 'L' oben rechts.",
+         lernhinweise="Im höheren Alter sind ein etwas prominenter Aortenbogen und Mammaschatten normal; sie dürfen nicht als Raumforderung oder Infiltrat fehlgedeutet werden.",
+         vielfalt="Ältester Normalbefund im Archiv (Frau, 62 J.)."),
+]
+
+# Feld „vielfalt“ für die bestehenden Einträge (Schlüssel = Bild-ID; markierte Fassung erhält denselben Text + Zusatz)
+VIELFALT_ALT = {
+    "00013209_018": "Kleiner apikaler Pneumothorax rechts bei einer 74-jährigen Frau, bereits mit Pigtail-Drainage und Clips nach Voroperation – im Archiv daneben ein ausgedehnter (Mann, 31 J.) und ein apikal-paramediastinaler Pneumothorax links (Frau, 33 J.).",
+    "00013337_000": "Typischer großer, teils gekammerter Pleuraerguss rechts bei einem 65-jährigen Mann mit Portkatheter – Gegenstück zum kleinen linksseitigen Erguss (Mann, 45 J.).",
+    "00012288_000": "Kardiomegalie ohne Fremdmaterial bei einer 65-jährigen Frau (p.a., Mammaschatten) – im Archiv daneben linksventrikuläre Konfiguration und zwei Fälle nach Herzoperation.",
+    "00012793_000": "Linksventrikuläre Konfiguration (ausladender linker Herzrand) bei einem 54-jährigen Mann mit moderatem HTQ um 0,55 – im Gegensatz zur globalen Vergrößerung nach Sternotomie.",
+    "00012892_010": "Periphere, glatt begrenzte Raumforderung im rechten Oberfeld bei einem 42-jährigen Mann mit getunneltem Katheter – ergänzt die hiläre Raumforderung (Frau, 59 J.).",
+    "00012374_000": "Solitärer Rundherd im linken Oberfeld bei einem 34-jährigen Mann (p.a.), teils von einer Rippe überlagert – jüngster Rundherd-Fall.",
+    "00013673_001": "Diskreter, peripherer Rundherd im rechten Mittelfeld bei einem 46-jährigen Mann – schwierig zu erkennen (Rippenüberlagerung).",
+    "00013685_000": "Plattenatelektase rechts in p.a.-Technik bei einer 49-jährigen Frau – das zweite Plattenatelektasen-Bild zeigt die linke Seite in a.p.-Bettaufnahme (Mann, 70 J.).",
+    "00000808_002": "Unterlappenatelektase links (retrokardial) bei einer 50-jährigen Frau – lappenbezogener Kollaps statt streifiger Plattenatelektase.",
+    "00013391_005": "Pneumonie rechts bei einer 45-jährigen Frau (p.a.) – erwachsene Patientin mit einseitigem Befall.",
+    "00011583_000": "Linksbasale Pneumonie bei einem 67-jährigen Mann mit Radiologen-Box – einzige linksseitige Pneumonie im Archiv.",
+    "00012364_045": "Beidseitige Infiltrate bei einer 53-jährigen Intensivpatientin in a.p.-Technik – Intensiv-Variante neben der beidseitigen Pneumonie eines 65-jährigen Mannes.",
+    "00012028_006": "Konsolidierung im rechten Unterlappen bei einer 68-jährigen Frau (p.a.).",
+    "00000491_020": "Konsolidierung rechts bei einem 26-jährigen Mann – jüngster Erwachsener der Konsolidierungs-Gruppe.",
+    "00012626_014": "Lungenödem bei einem 30-jährigen Mann in a.p.-Bettaufnahme ohne Beatmung.",
+    "00011619_009": "Lungenödem bei einem beatmeten 29-jährigen Mann (a.p.) – im Archiv daneben zwei Frauen (52 und 58 J.).",
+    "00012710_000": "Emphysem bei einem 73-jährigen Mann (p.a.) – ältester Emphysem-Patient.",
+    "00000334_002": "Emphysem bei einer 66-jährigen Frau (p.a.) – einzige Frau der Emphysem-Gruppe.",
+    "00013429_000": "Lungenfibrose bei einer 58-jährigen Frau (p.a.) – einzige Frau der Fibrose-Gruppe.",
+    "00013471_026": "Lungenfibrose bei einem 65-jährigen Mann (p.a.) – ältester Fibrose-Patient.",
+    "00013164_000": "Pleuraschwarte rechts bei einem 78-jährigen Mann – ältester Patient mit Pleuraverdickung.",
+    "00000138_006": "Pleuraverdickung rechts bei einer 68-jährigen Frau – einzige Frau der Gruppe; die ausgedehnteste Verdickung zeigt ein 34-jähriger Mann.",
+    "00000111_000": "Hiatushernie mit Luft-Flüssigkeits-Spiegel bei einer 86-jährigen Frau – mit Spiegel als Leitzeichen.",
+    "00013716_000": "Retrokardiale Hiatushernie ohne deutlichen Spiegel bei einer 54-jährigen Frau.",
+    "00013277_000": "Normalbefund eines 34-jährigen Mannes – im Archiv daneben Normalbefunde von 21 bis 62 Jahren.",
+    "00013023_000": "Normalbefund einer 33-jährigen Frau mit symmetrischen Mammaschatten.",
+}
+
+
+def vielfalt():
+    """Ergänzt das Feld „vielfalt“ bei bestehenden Einträgen und baut AUSWAHL_VIELFALT (idempotent)."""
+    de, bb = tabellen()
+    d = de.set_index("Image Index")
+    man = kt.Manifest(KEY)
+    # 1) bestehende Einträge: nur Feld „vielfalt“ ergänzen, Reihenfolge und alle übrigen Felder bleiben
+    rows = man.entries()
+    for r in rows:
+        bid = Path(r["staging_datei"]).name.split("_")[1] + "_" + Path(r["staging_datei"]).name.split("_")[2]
+        if bid in VIELFALT_ALT:
+            r["vielfalt"] = VIELFALT_ALT[bid] + (" Markierte Lösungsfassung mit Radiologen-Box."
+                                                 if r["staging_datei"].endswith("_markiert.png") else "")
+    man.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    # 2) neue Einträge (gleiche Felder und Konventionen wie build())
+    for a in AUSWAHL_VIELFALT:
+        name = a["id"] + ".png"
+        r = d.loc[name]
+        src = KAND / name
+        teil = int(r["teil"])
+        sex = {"M": "männlich", "F": "weiblich"}[r["Patient Sex"]]
+        view = r["View Position"]
+        modal = ("Röntgen-Thorax p.a. (posterior-anterior, im Stehen)" if view == "PA"
+                 else "Röntgen-Thorax a.p. (anterior-posterior, mobile Bettaufnahme)")
+        boxes = bb[bb.img == name]
+        box_txt = "; ".join(f"BBox {b.finding} [x={b.x:.0f}, y={b.y:.0f}, w={b.w:.0f}, h={b.h:.0f} px]"
+                            for b in boxes.itertuples())
+        label = f"Finding Labels: {r['Finding Labels']}; View Position: {view}" + (f"; {box_txt}" if box_txt else "")
+        hinweis = ("Labels per NLP aus den Befundberichten extrahiert (laut Datensatz > 90 % korrekt, Fehler möglich); "
+                   "Befund visuell plausibilisiert. ")
+        hinweis += ("Radiologen-Bounding-Box vorhanden (BBox_List_2017.csv). " if box_txt else
+                    "Keine Radiologen-Box; Einzel-Label-Bild. ")
+        hinweis += ("Im Bild nur technische Beschriftungen (Seitenmarker, MTRA-Kürzel bzw. 'PORTABLE/AP'), "
+                    "keine Patientendaten. Quelle muss mit Link, Dank an das NIH Clinical Center und Zitat des "
+                    "CVPR-2017-Artikels genannt werden (FAQ Q04). Vielfalts-Erweiterung vom 15.12.2026.")
+        base = dict(
+            quelle_key=KEY, fachgebiet=a["fach"], modalitaet=modal, modalitaet_kurz="Roentgen-Thorax",
+            koerperregion="Thorax", diagnose=a["diagnose"], lernhinweise=a["lernhinweise"],
+            patient=f"{sex}, {int(r['Patient Age'])} Jahre", label_original=label,
+            original_id=f"{name} (Patient ID {int(r['Patient ID'])}, Follow-up #{int(r['Follow-up #'])}, Archiv images_{teil:03d}.tar.gz)",
+            original_url=f"{tar_url(teil)}#images/{name}", datensatz_url=DATENSATZ_URL, lizenz=LIZENZ,
+            lizenz_url=LIZENZ_URL, urheber=URHEBER, zitation=ZITATION, geprueft=a["geprueft"],
+        )
+        dst = STAGE / f"NIH-CXR14_{a['id']}_{a['befund']}.png"
+        shutil.copyfile(src, dst)
+        man.add(**base, staging_datei=str(dst), befund_kurz=a["befund"], titel=a["titel"],
+                beschreibung=a["beschreibung"], namensnennung=NAMENSNENNUNG, vielfalt=a["vielfalt"],
+                bearbeitung="unverändert (Original-PNG des Datensatzes, 1024 × 1024 px, 8 bit Graustufen)",
+                hinweise=hinweis)
+        if a["markiert"] and len(boxes):
+            dstm = STAGE / f"NIH-CXR14_{a['id']}_{a['befund']}_markiert.png"
+            im = mit_box(name, boxes[["x", "y", "w", "h"]].values.tolist(), width=3)
+            kt.save_png(im, dstm)
+            man.add(**base, staging_datei=str(dstm), befund_kurz=a["befund"] + "-markiert",
+                    titel=a["titel"] + " (markiert)",
+                    beschreibung=a["beschreibung"] + " In dieser Fassung ist die vom Radiologen gesetzte "
+                                 "Befund-Box (" + ", ".join(sorted(set(boxes.finding))) + ") als gelber Rahmen eingezeichnet.",
+                    namensnennung=NAMENSNENNUNG + ", bearbeitet", vielfalt=a["vielfalt"] + " Markierte Lösungsfassung.",
+                    bearbeitung="Radiologen-Bounding-Box aus BBox_List_2017.csv als gelber Rahmen (3 px) "
+                                "eingezeichnet, dafür in RGB umgewandelt; sonst unverändert (1024 × 1024 px)",
+                    hinweise=hinweis + " Markierte Lösungsfassung zum Originalbild.")
+    print(f"{len(man.entries())} Manifest-Einträge in {man.path}")
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
-    {"meta": meta, "extract": extract, "sheets": sheets, "build": build}[cmd]()
+    {"meta": meta, "extract": extract, "sheets": sheets, "build": build,
+     "vielfalt_sheets": vielfalt_sheets, "vielfalt": lambda: vielfalt()}[cmd]()

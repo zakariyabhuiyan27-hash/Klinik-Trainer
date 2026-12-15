@@ -620,8 +620,103 @@ def finalisieren():
     print(len(man.entries()), "Manifest-Einträge")
 
 
+# =========================================================================== VIELFALT 15.12.2026
+# Nachtrag „Vielfalt“: weitere Bilder je Befund (andere Untersuchungen/Ausprägungen). HyperKvasir ist
+# vollständig anonymisiert (keine Patienten-IDs); verschiedene Patient:innen sind daher nicht belegbar –
+# gewählt wurden Bilder mit deutlich unterschiedlichem Befund/Ausprägung/Gerät. Bilder mit eingeblendetem
+# Datum/Text bleiben ausgeschlossen (Vorfilter text_zeilen + Sichtprüfung).
+#   python3 -I HyperKvasir.py vielfalt_kandidaten -> neue Stichprobe je Klasse (Seed „kt-vf-<klasse>“), MD5-Prüfung,
+#        textfreie Kandidaten auf Kontaktbögen _intern/vf_<gruppe>.jpg (≤ 12 Kacheln à 300 px, ID je Kachel)
+#   python3 -I HyperKvasir.py vielfalt            -> VF_AUSWAHL byte-identisch ins Staging + manifest.jsonl;
+#        bei bestehenden Einträgen nur Feld „vielfalt“ ergänzen (VF_BESTAND)
+VF_KANDIDATEN = {  # Kontaktbogen -> [(Klasse, Stichprobe, max. Kacheln)]
+    "polypen": [("polyps", 40, 12)],
+    "oesophagitis": [("esophagitis-a", 10, 5), ("esophagitis-b-d", 14, 7)],
+    "barrett_normal": [("barretts", 6, 3), ("barretts-short-segment", 6, 3), ("z-line", 4, 2),
+                       ("pylorus", 4, 2), ("retroflex-stomach", 4, 2)],
+    "colitis_zaekum": [("ulcerative-colitis-grade-1", 16, 3), ("ulcerative-colitis-grade-2", 20, 4),
+                       ("ulcerative-colitis-grade-3", 16, 3), ("cecum", 16, 2)],
+}
+
+
+def vielfalt_kandidaten():
+    import time
+    bestand = {a["id"] for a in AUSWAHL}
+    for bogen, klassen in VF_KANDIDATEN.items():
+        paths, labels = [], []
+        for klasse, n, kacheln in klassen:
+            items = [it for it in listing(klasse, 2) if it["name"][:8] not in bestand]
+            wahl = random.Random(f"kt-vf-{klasse}").sample(items, min(n, len(items)))
+            sauber = []
+            for it in wahl:
+                dest = RAW / klasse / it["name"]
+                if not dest.exists():
+                    kt.download(it["download"], dest)
+                    time.sleep(0.2)
+                if md5(dest) != it["md5"]:
+                    dest.unlink()
+                    raise RuntimeError(f"MD5 stimmt nicht: {it['name']}")
+                if text_zeilen(dest) <= 2:
+                    sauber.append(dest)
+            paths += sauber[:kacheln]
+            labels += [f"{klasse[:14]} {p.name[:8]}" for p in sauber[:kacheln]]
+            print(bogen, klasse, "Stichprobe", len(wahl), "textfrei", len(sauber), flush=True)
+        kt.contact_sheet(paths, INTERN / f"vf_{bogen}.jpg", cols=4, cell=300, labels=labels)
+
+
+VF_AUSWAHL: list[dict] = [
+]
+
+VF_BESTAND = {  # ID-Präfix -> Feld „vielfalt“ der bestehenden Einträge
+}
+
+
+def vielfalt():
+    from PIL import Image
+    man = kt.Manifest(KEY)
+    gem = dict(GEMEINSAM, geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen")
+    for a in VF_AUSWAHL:
+        klasse = a["klasse"]
+        it = _listing_eintrag(klasse, a["id"])
+        src = RAW / klasse / it["name"]
+        if not src.exists():
+            kt.download(it["download"], src)
+        if md5(src) != it["md5"]:
+            raise RuntimeError(f"MD5 der Rohdatei stimmt nicht: {src}")
+        dest = STAGE / f"{KEY}_{a['id']}_{a['befund_kurz']}.jpg"
+        shutil.copyfile(src, dest)                      # byte-identisch
+        with Image.open(dest) as im:
+            w, h = im.size
+        hinweise = (f"Originalbild {w} × {h} px, JPEG byte-identisch übernommen. Einblendungen im Bild: "
+                    f"{a['einblendungen']}. {HERKUNFT} Keine Patienten-ID im Datensatz – dass es sich um eine "
+                    f"andere Person handelt als bei den übrigen Bildern derselben Klasse, ist nicht belegbar.")
+        if klasse not in OBEN and klasse not in REGION:
+            hinweise += " Lage im Kolon im Datensatz nicht angegeben."
+        if klasse == "polyps":
+            hinweise += (" Histologie und Größe des Polypen im Datensatz nicht angegeben; die Paris-Einordnung "
+                         "beruht auf dem Bildeindruck und ist nicht Teil des Datensatz-Labels.")
+        man.add(**gem, staging_datei=str(dest),
+                modalitaet=MODALITAET.get(klasse, OGD if klasse in OBEN else KOLO),
+                modalitaet_kurz="Endoskopie-OeGD" if klasse in OBEN else "Endoskopie-Kolon",
+                koerperregion=REGION.get(klasse, REGION_KOLON),
+                befund_kurz=a["befund_kurz"], titel=a["titel"], diagnose=a["diagnose"],
+                beschreibung=" ".join(x for x in (a["beschreibung"], a.get("satz") or SATZ.get(a["einblendungen"])) if x),
+                lernhinweise=a["lernhinweise"],
+                label_original=f"labeled-images/{KLASSEN[klasse][0]} (Klasse „{klasse}“)",
+                original_id=it["name"], original_url=it["download"], hinweise=hinweise, vielfalt=a["vielfalt"])
+        print("ok", dest.name, f"{w}x{h}", flush=True)
+    rows = man.entries()  # nur Feld „vielfalt“ der bestehenden Einträge setzen (Reihenfolge bleibt)
+    for r in rows:
+        if r["original_id"][:8] in VF_BESTAND:
+            r["vielfalt"] = VF_BESTAND[r["original_id"][:8]]
+    man.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    print(len(rows), "Manifest-Einträge")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["kandidaten", "erweitern", "finalisieren"])
+    ap.add_argument("schritt", choices=["kandidaten", "erweitern", "finalisieren", "vielfalt_kandidaten", "vielfalt"])
     a = ap.parse_args()
-    {"kandidaten": kandidaten, "erweitern": erweitern, "finalisieren": finalisieren}[a.schritt]()
+    # „finalisieren“ baut Staging/Manifest neu auf – danach die VIELFALT-Ergänzung wieder anhängen
+    {"kandidaten": kandidaten, "erweitern": erweitern, "finalisieren": lambda: (finalisieren(), vielfalt()),
+     "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt": vielfalt}[a.schritt]()
