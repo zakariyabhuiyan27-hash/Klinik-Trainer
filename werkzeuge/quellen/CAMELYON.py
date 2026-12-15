@@ -437,9 +437,257 @@ def finalisieren():
     print(len(m.entries()), "Manifest-Einträge")
 
 
+# =========================================================================== VIELFALT 15.12.2026
+# Nachtrag „Vielfalt“: weitere Beispiele aus ANDEREN Ganzschnitten als der Bestand (tumor_082, normal_108):
+#   tumor_075  – Makrometastase (größter Herd laut Annotation 2,31 × 2,65 mm) im linken von zwei Lymphknoten
+#   tumor_081  – einzelne kleine Metastase (laut Annotation 0,26 × 0,18 mm, Mikrometastase)
+#   normal_150 – zwei tumorfreie Lymphknoten
+# CAMELYON16 nennt keine Patientenkennung; ob zwei Schnitte von verschiedenen Personen stammen, ist nicht
+# belegbar. Regionen wie oben nur per Range-Request (Schnitt.region), keine ganzen TIFFs.
+#   python3 -I CAMELYON.py vielfalt_kandidaten -> VF_KANDIDATEN nach _intern/vf_kand_<nn>_*.jpg,
+#        Kontaktbögen _intern/vf_kontakt_<n>.jpg (ID je Kachel), Herdgrößen (Feret-Durchmesser) aus Annotation
+#   python3 -I CAMELYON.py vielfalt            -> VF_AUSWAHL als JPEG ins Staging + manifest.jsonl,
+#        bei den bestehenden Einträgen nur Feld „vielfalt“ ergänzen (VF_BESTAND)
+# Lage der Kandidaten (Level-Koordinaten): Knoten-Begrenzung aus Gewebemaske der Übersicht; Detailmitte
+# tumor_075 = Punkt mit größtem Randabstand im größten Tumorpolygon (L0 35257/48982, 0,31 mm zum Rand);
+# tumor_081 = Mitte der Polygon-Bounding-Box (L0 41955/41611).
+VF_KANDIDATEN: list[tuple] = [
+    ("tumor_075", 4, 640, 2170, 1850, 1960),     # 01 linker Knoten mit Makrometastase (ganzer Knoten)
+    ("tumor_075", 3, 3140, 5459, 2048, 1536),    # 02 Makrometastase mit Umgebung
+    ("tumor_081", 3, 4220, 4433, 2048, 1536),    # 03 Mikrometastase im Knoten (Umgebung)
+    ("tumor_081", 2, 9465, 9635, 2048, 1536),    # 04 Mikrometastase, mittlere Vergrößerung
+    ("normal_150", 4, 600, 1400, 1420, 1760),    # 05 linker Knoten, tumorfrei
+    ("normal_150", 5, 300, 170, 1520, 1450),     # 06 beide Knoten
+    ("tumor_075", 0, 34233, 48214, 2048, 1536),  # 07 tief in der Makrometastase
+    ("tumor_075", 1, 16604, 23723, 2048, 1536),  # 08 dito, Level 1
+    ("tumor_081", 0, 40931, 40843, 2048, 1536),  # 09 Mikrometastase, starke Vergrößerung
+    ("tumor_081", 1, 19953, 20038, 2048, 1536),  # 10 Mikrometastase, Level 1
+    ("normal_150", 2, 4677, 8408, 2048, 1536),   # 11 linker Knoten: Mark (Markstränge/-sinus)
+    ("normal_150", 2, 3439, 7101, 2048, 1536),   # 12 linker Knoten: Hilus mit Gefäßen
+    ("normal_150", 2, 6190, 10333, 2048, 1536),  # 13 linker Knoten: Rinde rechts unten mit Kapsel
+    ("normal_150", 2, 2408, 6207, 2048, 1536),   # 14 linker Knoten: Rinde links oben mit Kapsel
+    ("normal_150", 5, 1080, 190, 710, 1410),     # 15 rechter Knoten (Suche nach Follikeln)
+]
+
+
+def _feret_mm(xy: np.ndarray, mpp0: float) -> float:
+    """Größter Durchmesser eines Polygons (Level-0-Punkte) in mm."""
+    p = xy[:: max(1, len(xy) // 400)]
+    d = np.sqrt(((p[:, None, :] - p[None, :, :]) ** 2).sum(-1))
+    return float(d.max()) * mpp0 / 1000
+
+
+def vielfalt_kandidaten(nur: list[int] | None = None):
+    pfade, ids = [], []
+    for i, (name, lv, x0, y0, w, h) in enumerate(VF_KANDIDATEN, start=1):
+        out = INTERN / f"vf_kand_{i:02d}_{name}_L{lv}_{x0}_{y0}.jpg"
+        if nur is None or i in nur:
+            s = schnitt(name)
+            Image.fromarray(s.region(lv, x0, y0, w, h)).save(out, quality=90)
+            print(out.name, f"{s.mpp(lv):.3f} µm/px", f"Bildfeld {w * s.mpp(lv) / 1000:.2f} × {h * s.mpp(lv) / 1000:.2f} mm",
+                  "Scanner:", "Hamamatsu" if "Hamamatsu" in (s.levels[0].description or "") else "?", flush=True)
+        pfade.append(out); ids.append(f"{i:02d} {name} L{lv}")
+    for name in ("tumor_075", "tumor_081"):
+        tum = sorted([a for a in annotation(name) if a["gruppe"] == "Tumor"], key=lambda a: -flaeche(a["xy"]))
+        print(name, "größter Herd: Feret", f"{_feret_mm(tum[0]['xy'], schnitt(name).mpp0):.2f} mm,",
+              f"Fläche {flaeche(tum[0]['xy']) * schnitt(name).mpp0 ** 2 / 1e6:.3f} mm²; Herde gesamt {len(tum)}")
+    kt.contact_sheet(pfade[:6], INTERN / "vf_kontakt_1.jpg", cols=3, cell=330, labels=ids[:6])
+    kt.contact_sheet(pfade[6:10], INTERN / "vf_kontakt_2.jpg", cols=2, cell=480, labels=ids[6:10])
+    if len(pfade) > 10:
+        kt.contact_sheet(pfade[10:], INTERN / "vf_kontakt_3.jpg", cols=3, cell=330, labels=ids[10:])
+
+
+_PATIENT_HINWEIS = " Anderer Ganzschnitt als die Bestandsbilder (tumor_082/normal_108); CAMELYON16 gibt keine Patientenkennung an."
+_KONTAKT = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+VF_AUSWAHL = [  # nach Sichtung von _intern/vf_kontakt_1–3.jpg und Einzelansichten _intern/ansicht_*.jpg
+    dict(name="tumor_075", level=4, box=(640, 2170, 1850, 1960), geprueft=GEMEINSAM["geprueft"],
+         befund_kurz="Makrometastase-Uebersicht",
+         titel="Sentinel-Lymphknoten mit Makrometastase am verfetteten Hilus – Übersicht (HE)",
+         diagnose="Lymphknotenmetastase eines Mammakarzinoms (Makrometastase, > 2 mm)",
+         label="tumor (Schnitt mit Metastase; Annotation Gruppe „Tumor“, 29 Herde, größter 2,31 × 2,65 mm)",
+         beschreibung="Übersicht eines nierenförmig gebogenen Lymphknotens mit dünner Kapsel im perinodalen "
+         "Fettgewebe. Erhaltenes lymphatisches Gewebe bildet einen breiten, dunkelblauen Saum am linken und unteren "
+         "Rand; darin sind mehrere rundliche Lymphfollikel abgrenzbar. Die Mitte nimmt ein großer, verfetteter Hilus "
+         "ein (Fettgewebe mit zarten Septen). Im rechten Knotenanteil liegt zum Hilus hin ein unregelmäßig begrenztes, "
+         "blasser rosa-violettes Areal zwischen zahlreichen Fettvakuolen – laut Datensatz-Annotation der größte "
+         "Metastasenherd. Rechts oben zieht faserreiches, rosafarbenes Bindegewebe aus dem Knoten heraus.",
+         lernhinweise="Metastasen fallen in der Übersicht als hellere, eosinophilere Areale auf, die das dunkelblaue "
+         "Lymphgewebe verdrängen. Eine Hilusverfettung (Lipomatose) ist häufig und harmlos, kann Tumorherde aber "
+         "zwischen Fettzellen verstecken. Makrometastase: größter zusammenhängender Herd > 2 mm.",
+         vielfalt="Anderer Schnitt als tumor_082: Die Metastase ersetzt den Knoten nicht kompakt, sondern liegt "
+         "unregelmäßig zwischen Fettgewebe am verfetteten Hilus; der Knoten zeigt daneben noch viel Lymphgewebe mit "
+         "Follikeln. Laut Annotation insgesamt 29 Herde, kleinere davon im zweiten Lymphknoten (nicht im Bild).",
+         hinweis="Größter annotierter Herd ca. 2,31 × 2,65 mm (größter Durchmesser ca. 2,6 mm, aus der "
+         "Pathologen-Annotation berechnet). Der Objektträger enthält zwei Lymphknoten; gezeigt ist der linke."),
+    dict(name="tumor_075", level=1, box=(16604, 23723, 2048, 1536), geprueft=GEMEINSAM["geprueft"],
+         befund_kurz="Tumorzellnester-Fettgewebe",
+         titel="Makrometastase eines Mammakarzinoms – drüsenbildende Tumorzellnester zwischen Fettzellen "
+         "(HE, mittlere bis starke Vergrößerung)",
+         diagnose="Lymphknotenmetastase eines Mammakarzinoms (Makrometastase)",
+         label="tumor (Ausschnitt um den Punkt mit größtem Randabstand in der annotierten Tumorfläche)",
+         beschreibung="Diagonal durch die Bildmitte zieht ein Band aus faserreichem, rosafarbenem (desmoplastischem) "
+         "Stroma mit welligen Kollagenfasern. Beidseits davon liegen zwischen großen, optisch leeren Fettzellen "
+         "zahlreiche Nester, Stränge und kleine drüsenartige (tubuläre) Strukturen aus Tumorzellen mit vergrößerten, "
+         "rund-ovalen, mäßig pleomorphen Kernen und blass eosinophilem Zytoplasma; einzelne Lumina enthalten "
+         "eosinophiles Sekret. Auch im Stroma verlaufen schmale Tumorzellstränge. Am linken Bildrand liegt ein "
+         "kleiner Rest dicht gepackter Lymphozyten.",
+         lernhinweise="Drüsenlumina zeigen eine glanduläre Differenzierung (Adenokarzinom); ein lobuläres Karzinom "
+         "würde eher diskohäsive Einzelzellen oder Zellreihen bilden. Der Primärtumortyp ist im Datensatz nicht "
+         "angegeben. Tumor zwischen Fettzellen ist hier Teil des verfetteten Hilus – eine extranodale Ausbreitung "
+         "lässt sich nur in der Übersicht mit Kapselbezug beurteilen.",
+         vielfalt="Anderes Wachstumsmuster als tumor_082 (dort kompakte Nester im Stroma): drüsenbildende Nester und "
+         "Stränge, die zwischen Fettzellen und in ein Stromaband infiltrieren; Zwischenvergrößerung (Level 1).",
+         hinweis=""),
+    dict(name="tumor_081", level=2, box=(9465, 10035, 2048, 1536),
+         geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung; Ausschnitt danach um 0,36 mm nach unten "
+         "verschoben, Endfassung per Kontaktbogen geprüft), ärztliche Freigabe empfohlen",
+         befund_kurz="Mikrometastase-subkapsulaer",
+         titel="Mikrometastase im Randsinus eines Sentinel-Lymphknotens – Suchbild (HE, mittlere Vergrößerung)",
+         diagnose="Lymphknotenmetastase eines Mammakarzinoms (Mikrometastase, > 0,2–2 mm)",
+         label="tumor (Schnitt mit Metastase; einziger annotierter Herd 0,26 × 0,18 mm)",
+         beschreibung="Oben verläuft die wellige, rosafarbene Lymphknotenkapsel, darüber (vor allem links) ein "
+         "schmaler Streifen leerer Objektträger. Darunter folgt die Rinde mit dicht gelagerten, dunkelblauen Lymphozyten und zarten Gefäßen. "
+         "Knapp unter der Kapsel, im oberen Bildviertel etwa in der Bildmitte, liegt im Randsinus ein kleines, rundes, blass "
+         "rosafarbenes Nest großer Zellen – laut Datensatz-Annotation der einzige Metastasenherd dieses Schnitts "
+         "(ca. 0,26 × 0,18 mm). Direkt darunter ein weißer Gewebeeinriss; zwei dunkle, senkrechte Linien sind "
+         "Gewebefalten (Schneideartefakt).",
+         lernhinweise="Mikrometastase: größter Herd > 0,2 bis 2 mm (pN1mi); ≤ 0,2 mm bzw. < 200 Zellen = isolierte "
+         "Tumorzellen (pN0(i+)). Kleine Herde liegen typischerweise zuerst im subkapsulären Randsinus, wo die "
+         "zuführende Lymphe ankommt – den Randsinus deshalb systematisch absuchen; Zytokeratin-Färbung hilft.",
+         vielfalt="Gegenstück zu den großen Metastasen (tumor_082, tumor_075): einziger winziger Herd eines anderen "
+         "Schnitts, bei mittlerer Vergrößerung leicht zu übersehen (Suchbild); typische Lage im Randsinus.",
+         hinweis="Herdgröße aus der Pathologen-Annotation berechnet (größter Durchmesser ca. 0,28 mm); die Einordnung "
+         "als Mikrometastase ist daraus abgeleitet (kein eigenes Datensatz-Label)."),
+    dict(name="tumor_081", level=0, box=(40931, 40843, 2048, 1536), geprueft=GEMEINSAM["geprueft"],
+         befund_kurz="Mikrometastase-Randsinus",
+         titel="Mikrometastase eines Mammakarzinoms – Tumorzellnest im Randsinus unter der Kapsel "
+         "(HE, starke Vergrößerung)",
+         diagnose="Lymphknotenmetastase eines Mammakarzinoms (Mikrometastase, > 0,2–2 mm)",
+         label="tumor (Ausschnitt um den einzigen annotierten Herd, 0,26 × 0,18 mm)",
+         beschreibung="Oben die faserreiche, rosafarbene Kapsel, darunter der Randsinus mit locker liegenden Zellen. "
+         "Rechts der Mitte liegt ein scharf begrenztes, kohäsives Nest aus mehreren Dutzend großen Tumorzellen mit "
+         "runden, bläschenförmigen Kernen, deutlichen Nukleolen, blass eosinophilem Zytoplasma und erkennbaren "
+         "Zellgrenzen. Links davon im Sinus kleinere Gruppen und einzelne große Zellen ähnlichen Aspekts. Ringsum "
+         "dicht gepackte kleine Lymphozyten mit runden, dunklen Kernen, vereinzelt braunes Pigment. Unten ein weißer "
+         "Gewebeeinriss und eine dunkle, gefaltete Gewebeplatte (Schneideartefakt).",
+         lernhinweise="Tumorzellen sind deutlich größer als Lymphozyten und liegen kohäsiv mit scharfen Zellgrenzen. "
+         "Sinushistiozyten liegen dagegen locker und haben kleinere, ovale bis nierenförmige Kerne ohne große "
+         "Nukleolen; im Zweifel klärt eine Zytokeratin-Färbung.",
+         vielfalt="Starke Vergrößerung eines sehr kleinen Herdes direkt unter der Kapsel – der Bestand zeigt nur "
+         "Ausschnitte aus einer großen Metastase (tumor_082).",
+         hinweis="Gewebefalte und Riss am Unterrand sind Schneideartefakte."),
+    dict(name="normal_150", level=4, box=(600, 1400, 1420, 1760), geprueft=GEMEINSAM["geprueft"],
+         befund_kurz="Lymphknoten-normal-Uebersicht",
+         titel="Lymphknoten ohne Metastase – Übersicht mit Trabekeln, Hilus und Mark (HE)",
+         diagnose="Lymphknoten ohne Metastase (tumorfrei)",
+         label="normal (Schnitt ohne Metastase)",
+         beschreibung="Übersicht eines großen, ovalen Lymphknotens mit dünner, rosafarbener Kapsel, umgeben von "
+         "lockerem perinodalem Fettgewebe mit einzelnen Gefäßen (vor allem links). Das Parenchym ist dicht und "
+         "dunkelblau; zarte bindegewebige Septen (Trabekel) gliedern es in Läppchen, Follikel sind bei dieser "
+         "Vergrößerung nur undeutlich abgrenzbar. Im oberen Zentrum liegt der Hilusbereich mit rosafarbenem "
+         "Bindegewebe, blutgefüllten Gefäßen und Fettvakuolen, darunter ein helleres, netzartiges Mark. Oben rechts "
+         "schmale Gewebeeinrisse; am rechten und unteren Bildrand kleine abgetrennte Gewebefragmente.",
+         lernhinweise="Ein tumorfreier Lymphknoten zeigt eine gleichmäßige, dunkelblaue Grundstruktur ohne blasse, "
+         "kohäsive Fremdzellareale. Helles Mark (Sinus mit Histiozyten) und Hilusverfettung sind normal und dürfen "
+         "nicht als Metastase fehlgedeutet werden.",
+         vielfalt="Anderer tumorfreier Schnitt als normal_108: größerer, durch Trabekel gelappter Knoten mit deutlichem "
+         "Hilus und hellem Mark, Follikel weniger ausgeprägt. Der Objektträger enthält einen zweiten tumorfreien "
+         "Lymphknoten (nicht im Bild).",
+         hinweis=""),
+    dict(name="normal_150", level=2, box=(4677, 8408, 2048, 1536), geprueft=GEMEINSAM["geprueft"],
+         befund_kurz="Lymphknoten-Mark",
+         titel="Lymphknotenmark mit Marksträngen, Sinushistiozyten und Trabekeln (HE, mittlere Vergrößerung)",
+         diagnose="Lymphknoten ohne Metastase (tumorfrei)",
+         label="normal (Schnitt ohne Metastase)",
+         beschreibung="Linke Bildhälfte: Mark mit dunkelblauen, gewundenen Marksträngen aus dicht liegenden "
+         "Lymphozyten, dazwischen hellere, rosafarbene Marksinus mit locker gelagerten, blass eosinophilen Zellen "
+         "(Sinushistiozyten). Mehrere rosafarbene, kollagenreiche Trabekel mit Gefäßen durchziehen das Bild, "
+         "vereinzelt kleine Fettvakuolen. Die rechte Bildhälfte nimmt gleichförmig dichtes lymphatisches Gewebe ein, "
+         "unten rechts begrenzt von einem bindegewebigen Septum mit einigen Fettzellen. Rechts der Mitte ein "
+         "unscharfer dunkler Fleck (Staub- oder Fokusartefakt), oben rechts ein kleiner Gewebeeinriss.",
+         lernhinweise="Fallstrick: Blasse Zellansammlungen in den Sinus (Sinushistiozytose) können bei schwacher "
+         "Vergrößerung an Metastasen erinnern. Histiozyten liegen aber locker, haben kleine, ovale bis nierenförmige "
+         "Kerne und reichlich Zytoplasma; Tumorzellen bilden kohäsive Verbände mit großen, atypischen Kernen.",
+         vielfalt="Zeigt das Mark (Markstränge und Sinus) eines anderen tumorfreien Schnitts – der Bestand (normal_108) "
+         "zeigt Rinde und Kapsel; Vergleichsbild zum Randsinus-Herd in tumor_081.",
+         hinweis="Dunkler Fleck rechts der Mitte ist ein Artefakt (kein Gewebebefund)."),
+]
+
+VF_BESTAND = {  # Staging-Dateiname -> Feld „vielfalt“ der bestehenden Einträge (sonst nichts ändern)
+    "CAMELYON_tumor_082_Lymphknotenmetastase-Uebersicht.jpg":
+        "Typischer Fall: Makrometastase (ca. 3,6 × 2,8 mm), die den größten Teil des Lymphknotens ersetzt; "
+        "Übersicht bei schwacher Vergrößerung.",
+    "CAMELYON_tumor_082_Lymphknotenmetastase-Uebersicht_markiert.png":
+        "Gleicher Ausschnitt wie die Übersicht von tumor_082, mit Tumorgrenze aus der Annotation – zum Einüben "
+        "der Abgrenzung von Tumor und Lymphgewebe.",
+    "CAMELYON_tumor_082_Lymphknotenmetastase-Grenzzone.jpg":
+        "Grenze zwischen Metastase und erhaltenem Lymphgewebe (tumor_082) bei mittlerer Vergrößerung: Kapsel, "
+        "Tumornester im Stroma, Lymphozyten.",
+    "CAMELYON_tumor_082_Tumorzellen-Lymphozyten.jpg":
+        "Starke Vergrößerung aus tumor_082: direkter Größenvergleich von Tumorzellen und Lymphozyten; leicht unscharf.",
+    "CAMELYON_tumor_082_Tumorzellnester-Stroma.jpg":
+        "Starke Vergrößerung aus tumor_082: kleine, kompakte Tumorzellnester mit Retraktionsspalten in dichtem "
+        "desmoplastischem Stroma.",
+    "CAMELYON_normal_108_Lymphknoten-normal-Uebersicht.jpg":
+        "Typischer tumorfreier Lymphknoten mit zahlreichen Rindenfollikeln (Übersicht).",
+    "CAMELYON_normal_108_Lymphknoten-Rinde.jpg":
+        "Rinde mit Kapsel, Follikel und pigmentbeladenen Sinusmakrophagen bei mittlerer Vergrößerung.",
+}
+
+
+def vielfalt():
+    m = kt.Manifest(KEY)
+    neu = []
+    for e in VF_AUSWAHL:
+        s = schnitt(e["name"])
+        lv = e["level"]
+        x0, y0, w, h = e["box"]
+        assert max(w, h) <= 2048
+        arr = s.region(lv, x0, y0, w, h)
+        mpp, f = s.mpp(lv), s.faktor(lv)
+        scanner = "Hamamatsu" if "Hamamatsu" in (s.levels[0].description or "") else "unbekannt"
+        out = STAGE / f"CAMELYON_{e['name']}_{kt.slug(e['befund_kurz'])}.jpg"
+        Image.fromarray(arr).save(out, quality=92)
+        feld = f"{w * mpp / 1000:.2f} × {h * mpp / 1000:.2f} mm".replace(".", ",")
+        res = f"{mpp:.3f}".replace(".", ",")
+        oid = (f"{e['name']} (Pyramidenebene {lv}, x={x0}–{x0 + w}, y={y0}–{y0 + h}; "
+               f"Level 0: x={round(x0 * f)}, y={round(y0 * f)})")
+        patient = ("unbekannt (anonymisiert; Patient/in mit Mammakarzinom, Sentinel-Lymphknoten"
+                   + (" mit Metastase)" if e["name"].startswith("tumor") else " ohne Metastase)"))
+        hinweise = (f"Ausschnitt aus Pyramidenebene {lv} des Ganzschnitts ({res} µm/px, Bildfeld ca. {feld}); "
+                    "Pixel nicht skaliert. Quelle: JPEG-komprimierte 512-px-Kacheln, hier als JPEG (Qualität 92) "
+                    f"gespeichert. Scanner {scanner} (Level 0: {str(round(s.mpp0, 3)).replace('.', ',')} µm/px). "
+                    f"Herkunft und Metastasenstatus laut Datensatz (Dateiname {e['name']}).")
+        hinweise += (" " + e["hinweis"] if e["hinweis"] else "") + _PATIENT_HINWEIS
+        m.add(**dict(GEMEINSAM, geprueft=e["geprueft"]), staging_datei=str(out),
+              modalitaet=("Histologie, HE-Färbung, digitalisierter Ganzschnitt (Whole-Slide-Image); "
+                          f"Ausschnitt mit {res} µm/px"),
+              patient=patient, befund_kurz=e["befund_kurz"], titel=e["titel"], diagnose=e["diagnose"],
+              beschreibung=e["beschreibung"], lernhinweise=e["lernhinweise"], label_original=e["label"],
+              original_id=oid, original_url=img_url(e["name"]),
+              bearbeitung=(f"Ausschnitt (Crop {w} × {h} px) aus Pyramidenebene {lv}, ohne Skalierung und "
+                           "ohne Farbänderung; JPEG-Neukodierung (Qualität 92)"),
+              hinweise=hinweise, vielfalt=e["vielfalt"])
+        neu.append(out)
+        print("ok", out.name, arr.shape, flush=True)
+    rows = m.entries()  # bestehende Einträge: nur Feld „vielfalt“ ergänzen (Reihenfolge bleibt)
+    for r in rows:
+        name = r["staging_datei"].rsplit("/", 1)[-1]
+        if name in VF_BESTAND:
+            r["vielfalt"] = VF_BESTAND[name]
+    m.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    kt.contact_sheet(neu, INTERN / "vf_kontakt_final.jpg", cols=3, cell=330, labels=[p.stem[9:] for p in neu])
+    print(len(rows), "Manifest-Einträge")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["erkunden", "erkunden_normal", "ausschnitte", "finalisieren"])
+    ap.add_argument("schritt", choices=["erkunden", "erkunden_normal", "ausschnitte", "finalisieren",
+                                        "vielfalt_kandidaten", "vielfalt"])
+    ap.add_argument("--nur", default="", help="nur diese Kandidatennummern neu rendern, z. B. 11,12")
     a = ap.parse_args()
     {"erkunden": erkunden, "erkunden_normal": erkunden_normal, "ausschnitte": ausschnitte,
-     "finalisieren": finalisieren}[a.schritt]()
+     # „finalisieren“ schreibt die Bestandseinträge neu (ohne „vielfalt“) – danach VIELFALT wieder anwenden
+     "finalisieren": lambda: (finalisieren(), vielfalt()), "vielfalt": vielfalt,
+     "vielfalt_kandidaten": lambda: vielfalt_kandidaten([int(i) for i in a.nur.split(",")] if a.nur else None),
+     }[a.schritt]()
