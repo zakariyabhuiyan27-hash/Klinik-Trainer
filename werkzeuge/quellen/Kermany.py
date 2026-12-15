@@ -577,6 +577,199 @@ def vielfalt_sheets():
                          labels=[f"{p.name.split('__')[-1][:34]} {Image.open(p).size}" for p in files])
         print(out, len(files))
 
+
+GEPRUEFT_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+# Feste Auswahl (Sichtung: _intern/vielfalt_kandidaten_*.jpg und vergrößert vielfalt_zoom_*.jpg); 15 neue Patienten.
+AUSWAHL_VIELFALT = [
+    dict(art=OCT, datei="kandidaten_oct/test__CNV-412653-1.jpeg", pfad="OCT2017/test/CNV/CNV-412653-1.jpeg",
+         label="CNV", befund="CNV-PED-mit-seroeser-Abhebung",
+         titel="Choroidale Neovaskularisation mit Pigmentepithelabhebung und seröser Abhebung (OCT)",
+         diagnose="Choroidale Neovaskularisation (CNV), z. B. bei neovaskulärer altersabhängiger Makuladegeneration",
+         beschreibung="OCT-B-Scan (Schnittbild, breites Scanfeld) durch die Makula. In der Bildmitte eine kuppelförmige Abhebung des retinalen Pigmentepithels mit inhomogen reflektierendem Inhalt (fibrovaskuläre Pigmentepithelabhebung); links daneben eine flache, optisch leere (schwarze) Abhebung unter der Netzhaut bzw. dem Pigmentepithel. Die darüberliegende Netzhaut ist vorgewölbt, die Foveagrube verstrichen. Unter der Läsion ist das Aderhautsignal abgeschwächt.",
+         lernhinweise="Bei der neovaskulären AMD zeigt die OCT neben Flüssigkeit oft Pigmentepithelabhebungen: fibrovaskulär (inhomogen, mittelhell) oder serös (optisch leer). Flüssigkeit unter der Netzhaut oder dem Pigmentepithel spricht für Aktivität und ist ein Kriterium für die Anti-VEGF-Therapie.",
+         vielfalt="Mischbild aus fibrovaskulärer und seröser Abhebung im breiten Scanfeld (768 px) – im Archiv daneben CNV mit Zysten, mit subretinaler Flüssigkeit und mit isolierter Pigmentepithelabhebung."),
+    dict(art=OCT, datei="kandidaten_oct/test__CNV-3300060-1.jpeg", pfad="OCT2017/test/CNV/CNV-3300060-1.jpeg",
+         label="CNV", befund="CNV-Zysten-subretinale-Fluessigkeit-Schatten",
+         titel="Aktive CNV mit Zysten, subretinaler Flüssigkeit und Signalschatten (OCT)",
+         diagnose="Choroidale Neovaskularisation (CNV), exsudativ",
+         beschreibung="Leicht schräg verlaufender OCT-B-Scan durch die Makula (weißer Randkeil oben aus dem Originalexport). Zentral mehrere rundliche, optisch leere intraretinale Zysten mit Vorwölbung der Netzhaut; darunter eine spitzgipflige Abhebung des Pigmentepithels mit dahinter liegendem, senkrechtem Signalschatten. Rechts davon eine linsenförmige, optisch leere subretinale Flüssigkeitsansammlung. Über der Netzhaut ist rechts eine feine Glaskörpergrenzmembran zu sehen.",
+         lernhinweise="Intraretinale Zysten, subretinale Flüssigkeit und Pigmentepithelabhebung können gleichzeitig vorkommen – alle drei werden in der Verlaufskontrolle unter Anti-VEGF-Therapie getrennt beurteilt. Senkrechte Signalschatten entstehen hinter stark reflektierendem Material (z. B. Blut, Pigment, Fibrose).",
+         vielfalt="Kombination aller drei Exsudationszeichen (Zysten, subretinale Flüssigkeit, spitzgipflige PED) mit deutlichem Signalschatten – vielgestaltigster CNV-Befund im Archiv."),
+    dict(art=OCT, datei="kandidaten_oct/test__DME-6151003-1.jpeg", pfad="OCT2017/test/DME/DME-6151003-1.jpeg",
+         label="DME", befund="Diabetisches-Makulaoedem-diskret",
+         titel="Diskretes diabetisches Makulaödem (OCT)",
+         diagnose="Diabetisches Makulaödem (DME), geringe Ausprägung",
+         beschreibung="OCT-B-Scan (breites Scanfeld) durch die Makula; am rechten Bildrand steigt die Netzhaut zum Sehnervenkopf an. Die Foveagrube ist erhalten, unmittelbar unter bzw. neben der Fovea liegt nur ein kleiner, flacher, optisch leerer Flüssigkeitsspalt in der äußeren Netzhaut; die Netzhaut ist allenfalls gering verdickt. Links oben ist die Glaskörpergrenzmembran als feine Linie abgehoben. Laut Datensatz-Label diabetisches Makulaödem.",
+         lernhinweise="Frühe Makulaödeme sind diskret – kleine Flüssigkeitsräume nahe der Fovea genügen, wenn sie zentral liegen (zentrumsbeteiligendes DME). Die OCT erlaubt die Messung der zentralen Netzhautdicke und ist Grundlage für Therapieentscheidung und Verlauf.",
+         vielfalt="Geringste Ausprägung der DME-Gruppe (kleiner fovealer Flüssigkeitsspalt bei erhaltener Foveagrube) – Gegenpol zu den ausgeprägt zystoiden Ödemen im Archiv."),
+    dict(art=OCT, datei="kandidaten_oct/test__DME-1102486-4.jpeg", pfad="OCT2017/test/DME/DME-1102486-4.jpeg",
+         label="DME", befund="Diabetisches-Makulaoedem-zeltfoermig",
+         titel="Zystoides Makulaödem mit zeltförmiger Vorwölbung der Fovea (OCT)",
+         diagnose="Diabetisches Makulaödem (DME), zystoid",
+         beschreibung="OCT-B-Scan (breites Scanfeld) durch die Makula. Die Fovea ist zeltförmig nach innen vorgewölbt; darunter liegen große, durch feine Septen getrennte, optisch leere zystoide Räume, die fast die gesamte Netzhautdicke einnehmen, seitlich kleinere Zysten. Die Netzhaut ist zentral stark verdickt, die normale Foveagrube aufgehoben; das Pigmentepithel verläuft glatt. Bildrauschen im Glaskörperraum.",
+         lernhinweise="Eine spitz-zeltförmige Konfiguration der Fovea kann auf zusätzliche Zugkräfte des Glaskörpers (vitreomakuläre Traktion) hinweisen – dann ist neben Anti-VEGF-Therapie ggf. eine Vitrektomie zu erwägen. Differenzialdiagnosen des zystoiden Ödems: Venenverschluss, postoperatives Ödem (Irvine-Gass), Uveitis.",
+         vielfalt="Zeltförmig vorgewölbte Fovea mit großen septierten Zysten – andere Form als das breitbasige zystoide Ödem und das Ödem mit harten Exsudaten im Archiv."),
+    dict(art=OCT, datei="kandidaten_oct/test__DRUSEN-6193297-3.jpeg", pfad="OCT2017/test/DRUSEN/DRUSEN-6193297-3.jpeg",
+         label="DRUSEN", befund="Drusen-gross-kuppelfoermig",
+         titel="Große, kuppelförmige Drusen beidseits der Fovea (OCT)",
+         diagnose="Drusen (frühe/intermediäre altersabhängige Makuladegeneration)",
+         beschreibung="OCT-B-Scan durch die Makula. Beidseits der erhaltenen, etwas flachen Foveagrube mehrere mittelgroße bis große, kuppelförmige Vorwölbungen des retinalen Pigmentepithels mit mittelhellem Inhalt (Drusen), die größten links der Fovea. Die darüberliegenden Netzhautschichten sind leicht angehoben, intra- oder subretinale Flüssigkeit fehlt. Weiße Randkeile stammen aus dem Originalexport.",
+         lernhinweise="Große Drusen (> 125 µm) kennzeichnen die intermediäre AMD und erhöhen das Risiko für eine Spätform (geografische Atrophie oder CNV). Fehlende Flüssigkeit unterscheidet Drusen von der exsudativen AMD.",
+         vielfalt="Größte und zahlreichste Drusen der Gruppe, verteilt auf beide Seiten der Fovea – im Vergleich zu den einzelnen bzw. subfovealen Drusen im Archiv."),
+    dict(art=OCT, datei="kandidaten_oct/test__DRUSEN-8117834-1.jpeg", pfad="OCT2017/test/DRUSEN/DRUSEN-8117834-1.jpeg",
+         label="DRUSEN", befund="Drusen-klein-Reihe",
+         titel="Reihe kleiner Drusen bei tiefer Foveagrube (OCT)",
+         diagnose="Drusen (frühe altersabhängige Makuladegeneration)",
+         beschreibung="OCT-B-Scan durch die Makula mit regelrechter, tiefer Foveagrube. Unter und beidseits der Fovea eine Reihe von vier bis fünf kleinen bis mittelgroßen, flach-kuppelförmigen Vorwölbungen des Pigmentepithels (Drusen). Die inneren Netzhautschichten sind unauffällig, keine Flüssigkeit; die Aderhaut darunter ist gut abgrenzbar.",
+         lernhinweise="Kleine bis mittelgroße Drusen ohne Pigmentveränderungen entsprechen meist einer frühen AMD; Kontrollen und Amsler-Test zur Selbstkontrolle. Drusen liegen zwischen Pigmentepithel und Bruch-Membran.",
+         vielfalt="Kleine, perlschnurartig aufgereihte Drusen bei sonst normaler, tiefer Foveagrube – geringste Ausprägung der Drusen-Gruppe."),
+    dict(art=OCT, datei="kandidaten_oct/test__NORMAL-12494-3.jpeg", pfad="OCT2017/test/NORMAL/NORMAL-12494-3.jpeg",
+         label="NORMAL", befund="Normalbefund-breites-Scanfeld",
+         titel="Normale Makula im breiten Scanfeld (OCT)",
+         diagnose="Normalbefund",
+         beschreibung="OCT-B-Scan mit breitem Scanfeld (768 px) durch die Makula. Die Foveagrube ist regelrecht ausgebildet, die Netzhautschichten sind gleichmäßig geschichtet und nach außen hin dicker; Pigmentepithel und Ellipsoidzone verlaufen als durchgehende helle Bänder. Keine Flüssigkeit, keine Drusen. Einzelne senkrechte Schattenstreifen entstehen hinter Netzhautgefäßen.",
+         lernhinweise="Senkrechte Schattenstreifen hinter Netzhautgefäßen sind normal und kein Befund. Im breiteren Scanfeld lässt sich die Netzhautdicke über die gesamte Makula vergleichen.",
+         vielfalt="Normalbefund im breiten Scanfeld (768 statt 512 px) – zeigt mehr Umgebung der Fovea als die übrigen Normalbefunde."),
+    dict(art=OCT, datei="kandidaten_oct/test__NORMAL-348347-1.jpeg", pfad="OCT2017/test/NORMAL/NORMAL-348347-1.jpeg",
+         label="NORMAL", befund="Normalbefund-tiefe-Foveagrube",
+         titel="Normale Makula mit tiefer Foveagrube (OCT)",
+         diagnose="Normalbefund",
+         beschreibung="OCT-B-Scan durch die Makula mit tiefer, V-förmiger Foveagrube. Die Netzhautschichten sind regelrecht differenziert und zur Fovea hin verschmälert; Pigmentepithel und äußere Netzhautbänder verlaufen glatt und durchgehend. Keine Flüssigkeit, keine Drusen, keine Abhebungen.",
+         lernhinweise="Die Tiefe der Foveagrube variiert individuell; eine tiefe Grube mit glatten äußeren Bändern ist typisch für eine gesunde Makula. Diese Aufnahme eignet sich als direkter Vergleich zu Ödem- und Drusen-Bildern.",
+         vielfalt="Besonders tiefe, V-förmige Foveagrube – Gegenpol zum Normalbefund mit flacher Foveagrube."),
+    dict(art=CXR, datei="kandidaten_cxr/BACTERIA__person126_bacteria_599.jpeg", pfad="chest_xray/test/PNEUMONIA/person126_bacteria_599.jpeg",
+         label="PNEUMONIA (Dateiname: bacteria)", befund="Pneumonie-bakteriell-rechts-Oberfeld",
+         titel="Bakterielle Pneumonie rechts im Ober- und Mittelfeld (Kind)",
+         diagnose="Bakterielle Pneumonie (Lobärpneumonie rechts)",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes, Seitenmarker 'R' oben links. Das rechte Ober- und Mittelfeld ist flächig verschattet; die Verdichtung reicht bis an das Mediastinum, während das rechte Unterfeld lateral belüftet bleibt. Die linke Lunge ist überwiegend belüftet. Am Bildrand Skalenstriche, keine Patientendaten.",
+         lernhinweise="Lappenbegrenzte, dichte Verschattungen sprechen für eine bakterielle Lobärpneumonie (häufig Pneumokokken); beim Kind kann eine Oberlappenpneumonie auch eine Pseudoraumforderung vortäuschen ('round pneumonia'). Die Zuordnung bakteriell/viral stammt aus dem Datensatz.",
+         vielfalt="Rechtsseitige Ober-/Mittelfeld-Pneumonie – die übrigen bakteriellen Pneumonien im Archiv liegen links bzw. rechts basal."),
+    dict(art=CXR, datei="kandidaten_cxr/BACTERIA__person111_bacteria_535.jpeg", pfad="chest_xray/test/PNEUMONIA/person111_bacteria_535.jpeg",
+         label="PNEUMONIA (Dateiname: bacteria)", befund="Pneumonie-bakteriell-links-Oberfeld",
+         titel="Bakterielle Pneumonie im linken Oberfeld (Kind)",
+         diagnose="Bakterielle Pneumonie links (Oberfeld)",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes, Seitenmarker 'R' oben links. Das linke Oberfeld ist im Seitenvergleich deutlich dichter verschattet als das rechte, die Verdichtung reicht bis an den oberen linken Herzrand. Rechte Lunge belüftet, Zwerchfelle abgrenzbar. Querformatige Aufnahme mit Skalenstrichen am Rand.",
+         lernhinweise="Oberlappenpneumonien liegen oberhalb des Herzens und lassen den linken Herzrand oft teilweise verschwinden (Silhouettenzeichen der Lingula). Seitenvergleich der Transparenz ist beim Kind besonders wichtig, weil Thymus und Rotation das Bild verändern.",
+         vielfalt="Linksseitige Oberfeld-Pneumonie – die beiden anderen linksseitigen Fälle betreffen das Unterfeld bzw. die ganze Lunge."),
+    dict(art=CXR, datei="kandidaten_cxr/BACTERIA__person139_bacteria_663.jpeg", pfad="chest_xray/test/PNEUMONIA/person139_bacteria_663.jpeg",
+         label="PNEUMONIA (Dateiname: bacteria)", befund="Pneumonie-bakteriell-ausgedehnt-Sonde",
+         titel="Ausgedehnte bakterielle Pneumonie mit liegender Sonde (Kind)",
+         diagnose="Bakterielle Pneumonie (ausgedehnt, rechts betont)",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes, Seitenmarker 'R' oben links, Halteklammern an beiden Schultern. Ausgedehnte, dichte Verschattung im rechten Ober- und Mittelfeld bis an das Mediastinum, die Herz- und Mediastinalkonturen verwischt; auch links parahilär Verdichtungen. In der Mittellinie verläuft ein Schlauch (Sonde bzw. Tubus) nach kaudal. Das rechte Unterfeld ist lateral belüftet; im linken Oberbauch Magenluft.",
+         lernhinweise="Liegende Sonden oder Tuben weisen auf ein schwerer krankes Kind hin; ihre Lage gehört in jede Befundung. Ausgedehnte Konsolidierungen mit verwischten Herzrändern sind typisch für bakterielle Pneumonien; ein Pleuraerguss/Empyem sollte sonographisch ausgeschlossen werden.",
+         vielfalt="Schwerster, ausgedehntester Befall der bakteriellen Gruppe mit Fremdmaterial (Sonde/Tubus, Halteklammern) – Variante eines stationär behandelten Kindes."),
+    dict(art=CXR, datei="kandidaten_cxr/VIRUS__person1667_virus_2881.jpeg", pfad="chest_xray/test/PNEUMONIA/person1667_virus_2881.jpeg",
+         label="PNEUMONIA (Dateiname: virus)", befund="Pneumonie-viral-Ueberblaehung",
+         titel="Virale Pneumonie mit Überblähung und perihilären Streifen (Kind)",
+         diagnose="Virale Pneumonie",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes, Seitenmarker 'R' oben links. Beide Lungen sind überbläht mit tief stehenden, abgeflachten Zwerchfellen; von beiden Hili strahlen streifige, peribronchiale Verdichtungen in die Lungen aus. Keine lappenbegrenzte Konsolidierung, Herz normal groß. Am Rand Skalenstriche.",
+         lernhinweise="Virale Infektionen der unteren Atemwege (z. B. RSV-Bronchiolitis) zeigen typischerweise Überblähung, peribronchiale Verdickung und streifige perihiläre Zeichnung statt Lobärverschattung. Die Zuordnung viral stammt aus dem Datensatz.",
+         vielfalt="Deutliche Überblähung als Leitbefund neben der perihilären Zeichnung – die anderen viralen Fälle zeigen vor allem interstitielle bzw. perihiläre Verdichtungen ohne ausgeprägte Überblähung."),
+    dict(art=CXR, datei="kandidaten_cxr/VIRUS__person37_virus_82.jpeg", pfad="chest_xray/test/PNEUMONIA/person37_virus_82.jpeg",
+         label="PNEUMONIA (Dateiname: virus)", befund="Pneumonie-viral-perihilaer-beidseits",
+         titel="Virale Pneumonie mit beidseitigen perihilären Verdichtungen (Kind)",
+         diagnose="Virale Pneumonie",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes, Seitenmarker 'R' oben links. Beidseits perihilär und in den Unterfeldern unscharfe, streifig-fleckige Verdichtungen, links etwas betont; die Herzränder sind teilweise unscharf. Keine dichte Lobärverschattung, Zwerchfelle abgrenzbar. Am Rand Skalenstriche.",
+         lernhinweise="Beidseitige, unscharfe perihiläre Verdichtungen sind typisch für virale Pneumonien und Bronchiolitiden; eine bakterielle Superinfektion ist im Röntgenbild nicht sicher auszuschließen. Klinik (Fieber, Auskultation, Sauerstoffbedarf) bleibt entscheidend.",
+         vielfalt="Beidseitiger, in die Unterfelder reichender Befall mit unscharfen Herzrändern – ausgedehnter als der rein perihiläre virale Fall im Archiv."),
+    dict(art=CXR, datei="kandidaten_cxr/NORMAL__IM-0006-0001.jpeg", pfad="chest_xray/test/NORMAL/IM-0006-0001.jpeg",
+         label="NORMAL", befund="Normalbefund-Kind-gute-Inspiration",
+         titel="Normaler Röntgen-Thorax eines Kindes in guter Inspiration",
+         diagnose="Normalbefund",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kindes in guter Inspiration. Beide Lungen sind gleichmäßig belüftet mit zarter Gefäßzeichnung, keine Verdichtungen. Herz und Mediastinum normal konfiguriert, Herz- und Zwerchfellkonturen scharf, Randwinkel frei; die Klavikulae stehen symmetrisch.",
+         lernhinweise="Gute Inspiration (Zwerchfell etwa auf Höhe der 9.–10. dorsalen Rippe) und fehlende Rotation (symmetrische Klavikulae) sind Voraussetzung für die Beurteilung von Herzgröße und Lungentransparenz beim Kind.",
+         vielfalt="Normalbefund eines älteren, kooperativen Kindes mit tiefer Inspiration – die übrigen Normalbefunde stammen von Kleinkindern."),
+    dict(art=CXR, datei="kandidaten_cxr/NORMAL__NORMAL2-IM-0323-0001.jpeg", pfad="chest_xray/test/NORMAL/NORMAL2-IM-0323-0001.jpeg",
+         label="NORMAL", befund="Normalbefund-Kleinkind-Hochformat",
+         titel="Normaler Röntgen-Thorax eines Kleinkindes (Hochformat)",
+         diagnose="Normalbefund",
+         beschreibung="Anterior-posteriore Thoraxaufnahme eines Kleinkindes im Hochformat mit Hals- und Oberbauchanteilen, Seitenmarker 'R' links im Bild. Beide Lungen sind regelrecht belüftet, die Gefäßzeichnung ist zart, keine Verdichtungen. Herz normal groß, Mediastinum schlank, Zwerchfelle glatt, Randwinkel frei.",
+         lernhinweise="Beim Kleinkind sind ein relativ breites Mediastinum (Thymus) und ein Herz-Thorax-Quotient bis etwa 0,6 noch normal. Normalbefunde verschiedener Altersstufen helfen, altersabhängige Proportionen zu lernen.",
+         vielfalt="Kleinkind im Hochformat mit größerem Bildausschnitt (Hals bis Oberbauch) – Ergänzung zu den querformatigen Kleinkind-Normalbefunden."),
+]
+
+VIELFALT_ALT = {
+    "CNV-1784116-1": "Typischer Fall der aktiven CNV: fibrovaskuläre subretinale Läsion mit intraretinalen Zysten – daneben Varianten mit subretinaler Flüssigkeit, isolierter bzw. gemischter Pigmentepithelabhebung.",
+    "CNV-1731375-1": "Subretinale Flüssigkeit als Leitbefund der CNV – Gegenstück zu den Fällen mit Zysten oder Pigmentepithelabhebung.",
+    "CNV-1997439-4": "Pigmentepithelabhebung als Leitbefund der CNV ohne ausgeprägte Zysten.",
+    "DME-5072525-1": "Ausgeprägtes, breitbasiges zystoides Makulaödem – im Archiv daneben diskretes, zeltförmiges und exsudatreiches DME.",
+    "DME-3064922-1": "DME mit hyperreflektiven Herden (harte Exsudate) als Leitbefund.",
+    "DME-1479682-1": "DME mit einer zentralen Zyste – mittlere Ausprägung zwischen diskretem und ausgeprägt zystoidem Ödem.",
+    "DRUSEN-2185112-2": "Zahlreiche Drusen unter dem Pigmentepithel – im Archiv daneben große kuppelförmige, subfoveale und kleine, aufgereihte Drusen.",
+    "DRUSEN-4973287-1": "Drusen direkt unter der Fovea (subfoveal).",
+    "DRUSEN-4343867-2": "Mehrere Drusen in der Makula, mittlere Ausprägung.",
+    "NORMAL-1831654-1": "Typische normale Makula als Referenzbild.",
+    "NORMAL-1746717-1": "Normalbefund mit sichtbarer Glaskörpergrenzmembran (normale Variante).",
+    "NORMAL-1957379-1": "Normalbefund mit flacher Foveagrube – Gegenpol zur tiefen, V-förmigen Foveagrube.",
+    "person147_bacteria_711": "Bakterielle Pneumonie links mit Silhouettenzeichen am Herzrand.",
+    "person83_bacteria_414": "Ausgedehnte bakterielle Pneumonie der gesamten linken Lunge.",
+    "person362_bacteria_1652": "Bakterielle Pneumonie rechts basal – im Archiv daneben rechtsseitige Oberfeld-Pneumonien und linksseitige Fälle.",
+    "person15_virus_46": "Virale Pneumonie mit beidseitiger interstitieller Zeichnungsvermehrung.",
+    "person20_virus_51": "Virale Pneumonie mit vorwiegend perihilären, peribronchialen Verdichtungen.",
+    "IM-0101-0001": "Normalbefund eines Kleinkindes (querformatige Aufnahme).",
+    "IM-0099-0001": "Weiterer Normalbefund eines Kleinkindes – andere Patientin/anderer Patient, Lagerung und Belichtung leicht verschieden.",
+    "IM-0037-0001": "Normalbefund eines etwas älteren Kindes.",
+}
+
+
+def vielfalt():
+    """Ergänzt „vielfalt“ bei bestehenden Einträgen und baut AUSWAHL_VIELFALT (idempotent)."""
+    import json
+    man = kt.Manifest(KEY)
+    rows = man.entries()
+    for r in rows:
+        stem = r["original_id"].split(" ")[0].rsplit(".", 1)[0]
+        if stem in VIELFALT_ALT:
+            r["vielfalt"] = VIELFALT_ALT[stem]
+    man.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    namen = set((RAW / "chestxray_namelist.txt").read_text().split())
+    for a in AUSWAHL_VIELFALT:
+        src = RAW / a["datei"]
+        im = Image.open(src)
+        assert im.format == "JPEG" and max(im.size) <= 2048, (src, im.format, im.size)
+        if a["art"] == CXR:
+            assert a["pfad"] in namen, a["pfad"]
+        name = Path(a["pfad"]).name
+        stem = Path(name).stem
+        ziel = STAGE / f"{KEY}_{stem}_{a['befund']}.jpg"
+        shutil.copyfile(src, ziel)                       # Original-JPEG bytegleich übernehmen
+        groesse = f"{im.size[0]} × {im.size[1]} px"
+        if a["art"] == OCT:
+            pid = stem.split("-")[1]
+            felder = dict(
+                fachgebiet="Augenheilkunde",
+                modalitaet="Optische Kohärenztomographie (OCT) der Makula, B-Scan (Schnittbild)",
+                modalitaet_kurz="OCT-Netzhaut", koerperregion="Auge – Netzhaut (Makula)",
+                patient=f"unbekannt (Alter und Geschlecht nicht angegeben; randomisierte Patienten-ID {pid})",
+                label_original=f"{a['label']} (Ordner OCT2017/test/{a['label']})",
+                original_id=f"{name} (Schema: Diagnose-randomisierte Patienten-ID-Bildnummer)",
+                original_url=f"{ZIP_URL}#OCT2017.tar.gz/{a['pfad']}",
+                hinweise=("Diagnose-Label aus dem Datensatz (Ordnername); validierte Bilder aus dem Testsplit. "
+                          "Seitenangaben (rechtes/linkes Auge, nasal/temporal) sind im Datensatz nicht enthalten; "
+                          "'links/rechts' in der Beschreibung bezieht sich auf das Bild. Weiße Randkeile einzelner "
+                          "Bilder stammen aus dem Originalexport. Vielfalts-Erweiterung vom 15.12.2026."),
+            )
+        else:
+            felder = dict(
+                fachgebiet="Pädiatrie", modalitaet="Röntgen-Thorax a.p. (anterior-posterior) beim Kind",
+                modalitaet_kurz="Roentgen-Thorax", koerperregion="Thorax",
+                patient="Kind (Altersgruppe 1–5 Jahre laut Originalpublikation), Geschlecht unbekannt",
+                label_original=f"{a['label']} (Ordner {str(Path(a['pfad']).parent)})",
+                original_id=name, original_url=f"{ZIP_URL}#ChestXRay2017.zip/{a['pfad']}",
+                hinweise=("Projektion laut Originalpublikation anterior-posterior; Einzelalter nicht bekannt. Die "
+                          "Einordnung bakteriell/viral stammt aus dem Datensatz (klinische Zuordnung, der Erreger "
+                          "ist im Bild nicht ablesbar). Im Bild nur Seitenmarker 'R' und Skalenstriche am Rand, "
+                          "keine Patientendaten; Bilder mit eingebrannter Study-ID oder Belichtungsdaten wurden "
+                          "ausgeschlossen. Vielfalts-Erweiterung vom 15.12.2026."),
+            )
+        man.add(quelle_key=KEY, staging_datei=str(ziel), befund_kurz=a["befund"], titel=a["titel"],
+                diagnose=a["diagnose"], beschreibung=a["beschreibung"], lernhinweise=a["lernhinweise"],
+                datensatz_url=DATENSATZ_URL, lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+                urheber=URHEBER, namensnennung=NAMENSNENNUNG, zitation=ZITATION,
+                bearbeitung=f"unverändert (Original-JPEG, {groesse}, 8 bit Graustufen)",
+                geprueft=GEPRUEFT_BOGEN, vielfalt=a["vielfalt"], **felder)
+    print("Einträge:", len(man.entries()))
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
     {"chest": chest, "oct": oct_, "sheets": sheets, "build": build,

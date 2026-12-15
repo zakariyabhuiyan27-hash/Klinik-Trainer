@@ -664,6 +664,42 @@ def vielfalt_kandidaten():
         kt.contact_sheet(paths, INTERN / f"vf_{bogen}.jpg", cols=4, cell=300, labels=labels)
 
 
+def text_streng(path: Path, x1=0.30, y0=0.03, y1=0.75, thr=25, min_edges=8) -> int:
+    """Strengere Variante von text_zeilen (volle Auflösung, niedrigere Kantenschwelle): Datumszeilen auf
+    hellem Schleimhautgrund werden sonst übersehen. Rückgabe: Zahl der „Textzeilen“ (0–3 = vermutlich frei)."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert("L")).astype(float)
+    H, W = a.shape
+    L = a[int(H * y0): int(H * y1), : int(W * x1)]
+    gx = np.abs(np.diff(L, axis=1))
+    e = (gx > thr) & (np.maximum(L[:, 1:], L[:, :-1]) > 150)
+    return int((e.sum(1) >= min_edges).sum())
+
+
+def vielfalt_polypen(n=120, kacheln=12):
+    """Polypen: in der ersten Stichprobe trugen fast alle textfrei vorgefilterten Bilder doch ein Datum –
+    daher größere Stichprobe (Listing-Seiten 1–4) mit strengerem Filter (text_streng ≤ 3)."""
+    import time
+    bestand = {a["id"] for a in AUSWAHL}
+    items = [it for it in listing("polyps", 4) if it["name"][:8] not in bestand]
+    wahl = random.Random("kt-vf2-polyps").sample(items, min(n, len(items)))
+    sauber = []
+    for it in wahl:
+        dest = RAW / "polyps" / it["name"]
+        if not dest.exists():
+            kt.download(it["download"], dest)
+            time.sleep(0.2)
+        if md5(dest) != it["md5"]:
+            dest.unlink()
+            raise RuntimeError(f"MD5 stimmt nicht: {it['name']}")
+        if text_streng(dest) <= 3:
+            sauber.append(dest)
+    print("Polypen: Stichprobe", len(wahl), "streng textfrei", len(sauber), flush=True)
+    kt.contact_sheet(sauber[:kacheln], INTERN / "vf_polypen2.jpg", cols=4, cell=300,
+                     labels=[f"polyps {p.name[:8]}" for p in sauber[:kacheln]])
+
+
 VF_AUSWAHL: list[dict] = [
 ]
 
@@ -715,8 +751,9 @@ def vielfalt():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["kandidaten", "erweitern", "finalisieren", "vielfalt_kandidaten", "vielfalt"])
+    ap.add_argument("schritt", choices=["kandidaten", "erweitern", "finalisieren", "vielfalt_kandidaten", "vielfalt_polypen", "vielfalt"])
     a = ap.parse_args()
     # „finalisieren“ baut Staging/Manifest neu auf – danach die VIELFALT-Ergänzung wieder anhängen
     {"kandidaten": kandidaten, "erweitern": erweitern, "finalisieren": lambda: (finalisieren(), vielfalt()),
-     "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt": vielfalt}[a.schritt]()
+     "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt_polypen": vielfalt_polypen,
+     "vielfalt": vielfalt}[a.schritt]()

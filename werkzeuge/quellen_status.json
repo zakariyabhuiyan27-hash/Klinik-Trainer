@@ -220,18 +220,18 @@
     "quelle_key": "VisibleHuman"
   },
   "CDC Public Health Image Library (PHIL)": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt (Lizenz je Bild geprüft)",
+    "begruendung": "Lizenz jedes Bildes live auf der PHIL-Detailseite geprüft (Feld „Copyright Restrictions“): nur gemeinfreie Bilder; Bilder mit „This image is copyright protected“ ausgeschlossen. Pflicht laut PHIL: CDC und, falls bekannt, den Fotografen nennen und die CDC-Website als kostenlose Quelle angeben. 33 Bilder (Infektionskrankheiten, Erreger, Vektoren).",
     "quelle_key": "CDC-PHIL"
   },
   "PMC Open Access Subset": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt (Lizenz je Artikel geprüft)",
+    "begruendung": "Lizenz jedes Artikels live im offenen PMC-OA-Bestand auf AWS geprüft (Feld license_code und Lizenzangabe im Artikel-XML): 15 × CC BY 4.0, 1 × CC BY 3.0, 1 × CC BY 2.0. Legenden auf Fremdrechte-Hinweise geprüft. 17 Abbildungen, vor allem Radiologie-Klassiker (Aortendissektion, Volvulus, Subdural-/Epiduralhämatom, Tubargravidität u. a.).",
     "quelle_key": "PMC-OA"
   },
   "Wikimedia Commons": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt (Lizenz je Datei geprüft)",
+    "begruendung": "Lizenz je Datei über die Commons-API (extmetadata: LicenseShortName, Artist). Bisher nur 1 Bild (Erythema nodosum, CC BY-SA 3.0, James Heilman, MD): upload.wikimedia.org lehnte Original-Downloads mit HTTP 429 ab, thumb.wikimedia.org ist in dieser Umgebung gesperrt. 10 weitere lizenzgeprüfte Kandidaten liegen bereit.",
     "quelle_key": "Wikimedia"
   },
   "PhysioNet (offene Datenbanken)": {
@@ -240,8 +240,8 @@
     "quelle_key": "PhysioNet"
   },
   "Open-i (NLM)": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Wird als Suchweg für das PMC Open Access Subset genutzt; Prüfung läuft.",
+    "ergebnis": "abgedeckt über PMC Open Access Subset",
+    "begruendung": "Nicht separat genutzt: Die Artikelabbildungen wurden direkt im offenen PMC-OA-Bestand auf AWS gesucht und je Artikel lizenzgeprüft (siehe PMC Open Access Subset).",
     "quelle_key": ""
   }
 }

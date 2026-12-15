@@ -792,7 +792,7 @@ AUSWAHL: list[dict] = [
          patient="unbekannt", extra="",
          vielfalt=("Neuer Erreger im Archiv: grampositive Haufenkokken im Gewebe – Kontrast zu den gramnegativen "
                    "intrazellulären Diplokokken (PHIL 4085) und den säurefesten Stäbchen (PHIL 5789).")),
-    dict(pid=14480, jahr="", historisch=False, geprueft=G_EINZELN, crop=(0.0, 0.0, 1.0, 0.70),
+    dict(pid=14480, jahr="", historisch=False, geprueft=G_EINZELN, crop=(0.0, 0.03, 1.0, 0.70),
          fachgebiet="Infektiologie; Dermatologie; Allgemeinmedizin",
          modalitaet="Klinisches Farbfoto (linke Brustwand und Schulter, Bildausschnitt)", modalitaet_kurz="Hautfoto",
          koerperregion="Linke vordere Brustwand und Schulter", befund_kurz="Erythema-migrans-Brustwand",
@@ -801,15 +801,16 @@ AUSWAHL: list[dict] = [
          beschreibung=(
              "Klinisches Farbfoto der linken vorderen Brustwand und Schulter eines erwachsenen Mannes (Bildausschnitt). "
              "Über Brustmuskel und Schulter ein großes, rundlich-ovales, gleichmäßig hellrotes Erythem mit unscharfem "
-             "Rand und ohne deutliche zentrale Abblassung; im oberen Anteil ein kleiner heller Fleck (am ehesten die "
-             "Stichstelle). Im unteren Bildteil Brustwarze und Brustbehaarung, sonst helle, leicht gebräunte Haut. Kein "
+             "Rand und ohne deutliche zentrale Abblassung; in seiner Mitte ein kleiner, ringförmig schuppender Herd mit "
+             "dunklerem Zentrum (am ehesten die Stichstelle). Im unteren Bildteil Brustwarze und Brustbehaarung, sonst helle, leicht gebräunte Haut. Kein "
              "Gesicht im Bild."),
          lernhinweise=(
              "Erythema migrans ist häufig homogen gerötet ohne zentrale Abblassung – das Zielscheibenmuster fehlt oft. "
              "Diagnostisch reicht ein sich ausbreitendes Erythem ≥ 5 cm nach Zeckenstich; die Serologie ist im "
              "Frühstadium oft noch negativ und nicht erforderlich."),
          patient="männlich, erwachsen (Alter unbekannt)",
-         extra="Bildausschnitt: Ein Studienetikett mit Studiennummer am unteren Rand des Originals wurde weggeschnitten.",
+         extra="Bildausschnitt: Ein Studienetikett mit Studiennummer am unteren Rand und der Kinnschatten am oberen Rand des "
+               "Originals wurden weggeschnitten.",
          vielfalt=("Anderer Patient als PHIL 9875: homogenes Erythema migrans ohne Zielscheibenmuster an der Brustwand "
                    "eines Mannes – die häufige „untypische“ Form.")),
     dict(pid=32303, jahr="1973", historisch=True, geprueft=G_BOGEN,
