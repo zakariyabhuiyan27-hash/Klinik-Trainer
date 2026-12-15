@@ -228,17 +228,24 @@ def vorschau(spec: list[str]):
 
 
 # --------------------------------------------------------------------------- Aufbereitung + Manifest
-def aufbereiten(src: Path, stem: str, art: str, crop=None) -> tuple[Path, str]:
-    """art 'roentgen' -> PNG, 'foto' -> JPEG. Ohne Zuschnitt/Verkleinerung bleibt die Datei bitgleich."""
+def aufbereiten(src: Path, stem: str, art: str, crop=None, schwaerzen=None) -> tuple[Path, str]:
+    """art 'roentgen' -> PNG, 'foto' -> JPEG. Ohne Zuschnitt/Verkleinerung bleibt die Datei bitgleich.
+    ``schwaerzen``: Liste von Boxen (x0, y0, x1, y1) im Original, die schwarz gefüllt werden (Beschriftungen)."""
     with Image.open(src) as im:
         fmt, (w, h) = im.format, im.size
-        if not crop and max(w, h) <= 2048 and fmt in ("JPEG", "PNG"):
+        if not crop and not schwaerzen and max(w, h) <= 2048 and fmt in ("JPEG", "PNG"):
             dst = STAGING / f"{stem}{'.jpg' if fmt == 'JPEG' else '.png'}"
             shutil.copyfile(src, dst)
             return dst, f"unverändert (Original-{fmt} der Abbildung, {w}×{h} px)"
         im.load()
         notiz = [f"Original-{fmt} {w}×{h} px"]
         img = im.convert("RGB")
+        if schwaerzen:
+            from PIL import ImageDraw
+            dr = ImageDraw.Draw(img)
+            for box in schwaerzen:
+                dr.rectangle(box, fill=(0, 0, 0))
+            notiz.append("Beschriftung im Bild geschwärzt (Bereich " + ", ".join(f"x {b[0]}–{b[2]}, y {b[1]}–{b[3]} px" for b in schwaerzen) + ")")
         if crop:
             img = img.crop(crop)
             notiz.append(f"Einzelpanel ausgeschnitten ({crop[2] - crop[0]}×{crop[3] - crop[1]} px ab x={crop[0]}, "
@@ -259,11 +266,399 @@ def aufbereiten(src: Path, stem: str, art: str, crop=None) -> tuple[Path, str]:
     return dst, "; ".join(notiz)
 
 
-AUSWAHL: list[dict] = []
+# --------------------------------------------------------------------------- Feste Auswahl (Dezember 2026)
+# Kernbilder einzeln gesichtet (geprueft="einzeln"), Vielfaltsbilder über Kontaktbögen (geprueft="bogen").
+# fig = JATS-id oder Label der Abbildung; art: "roentgen" -> PNG, "foto" -> JPEG.
+G_EINZELN = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+KIND = "Kind: radiologisches Bild ohne identifizierende Merkmale (kein Foto)."
+
+AUSWAHL: list[dict] = [
+    dict(pmcid="PMC10204108", fig="F4", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Kardiologie; Gefäßchirurgie; Notfallmedizin; Neurologie",
+         modalitaet="CT-Angiographie des Thorax, schräg-sagittale Rekonstruktion, Weichteilfenster",
+         modalitaet_kurz="CT-Thorax", koerperregion="Thorax (Aortenbogen und Aorta descendens)",
+         befund_kurz="Aortendissektion",
+         titel="Aortendissektion: Dissektionsmembran in der Aorta descendens (CT-Angiographie, sagittal)",
+         diagnose="Akute Aortendissektion (Fallbericht: Aortendissektion mit Schlaganfall-Symptomatik)",
+         beschreibung=(
+             "Schräg-sagittale Rekonstruktion einer kontrastmittelverstärkten CT-Angiographie des Thorax im "
+             "Weichteilfenster (ventral im Bild links, Wirbelsäule rechts). Die Aorta descendens verläuft als kräftig "
+             "kontrastierte, gebogene Röhre vor der Wirbelsäule; in ihrem Lumen zieht eine feine, lineare hypodense "
+             "Membran (Dissektionsmembran, „intimal flap“) längs durch das Gefäß und trennt zwei unterschiedlich stark "
+             "kontrastierte Lumina. Oben ist der kontrastierte Aortenbogen angeschnitten, ventral die Herzhöhlen mit "
+             "inhomogener Kontrastmittelmischung, dorsal davon luftgefüllte Lunge (schwarz). Am vorderen Bildrand "
+             "kleine helle Punkte außerhalb des Körpers (am ehesten Elektroden bzw. Kabel)."),
+         lernhinweise=(
+             "Die Membran mit „Doppellumen“ ist das Leitzeichen der Aortendissektion in der CT-Angiographie; für die "
+             "Therapie entscheidet die Beteiligung der Aorta ascendens (Stanford A: Notfalloperation, Stanford B: "
+             "meist konservativ/endovaskulär). Neurologische Ausfälle können das Erstsymptom sein – vor einer Lyse "
+             "beim Schlaganfall an eine Dissektion denken."),
+         patient="unbekannt",
+         vielfalt=("Sagittale Darstellung mit längs verlaufender Membran in der Aorta descendens; ergänzt die axialen "
+                   "Schnitte PMC5831732 und PMC8929270 (drei verschiedene Patienten).")),
+    dict(pmcid="PMC5831732", fig="Fig3", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Kardiologie; Herz- und Gefäßchirurgie; Intensivmedizin",
+         modalitaet="CT des Thorax mit Kontrastmittel, axial, Weichteilfenster",
+         modalitaet_kurz="CT-Thorax", koerperregion="Thorax (Aorta ascendens und descendens)",
+         befund_kurz="Aortendissektion-wahres-falsches-Lumen",
+         titel="Akute Aortendissektion: wahres und falsches Lumen in Aorta ascendens und descendens (CT axial)",
+         diagnose="Akute Aortendissektion mit Beteiligung von Aorta ascendens und descendens",
+         beschreibung=(
+             "Axiale kontrastverstärkte CT des Thorax im Weichteilfenster (radiologische Konvention: Patient rechts = "
+             "Bild links). Sowohl die Aorta ascendens (ventral in der Bildmitte) als auch die Aorta descendens "
+             "(links paravertebral, im Bild rechts neben der Wirbelsäule) sind durch eine feine Dissektionsmembran in "
+             "zwei Lumina geteilt. Laut Legende markieren die gelben Pfeile das wahre Lumen, die blauen Pfeilspitzen "
+             "das falsche Lumen. Daneben Pulmonalarterie und Trachea, beidseits belüftete Lungen (schwarz)."),
+         lernhinweise=(
+             "Das falsche Lumen ist meist größer, langsamer kontrastiert und umgreift das wahre Lumen halbmondförmig. "
+             "Eine Beteiligung der Aorta ascendens (Stanford A) erfordert die sofortige herzchirurgische Versorgung."),
+         patient="unbekannt (Übersichtsarbeit)",
+         vielfalt=("Axialer Schnitt mit farbig markiertem wahrem (gelbe Pfeile) und falschem Lumen (blaue "
+                   "Pfeilspitzen) in beiden Aortenabschnitten; anderer Patient als PMC10204108 und PMC8929270.")),
+    dict(pmcid="PMC8929270", fig="ccr35625-fig-0002", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Kardiologie; Herz- und Gefäßchirurgie; Notfallmedizin",
+         modalitaet="CT des Thorax mit Kontrastmittel (CT-Angiographie), axial, Weichteilfenster",
+         modalitaet_kurz="CT-Thorax", koerperregion="Thorax (Aorta ascendens und descendens)",
+         befund_kurz="Aortendissektion-Stanford-A",
+         titel="Stanford-A-Dissektion: Membran in Aorta ascendens und descendens (CT axial)",
+         diagnose="Akute Aortendissektion Stanford Typ A",
+         beschreibung=(
+             "Axiale kontrastverstärkte CT des Thorax im Weichteilfenster (radiologische Konvention). In der "
+             "erweiterten Aorta ascendens (ventral) und in der Aorta descendens (dorsal, links neben der Wirbelsäule) "
+             "liegt jeweils eine feine, bogige Dissektionsmembran; kleine schwarze Pfeile der Originalpublikation "
+             "markieren die Membran. Die Lungen erscheinen im Weichteilfenster schwarz, dorsal Wirbelkörper und "
+             "Rippen; unten im Bild die Kontur der Untersuchungsliege."),
+         lernhinweise=(
+             "Typische Fallkonstellation: akuter, reißender Thoraxschmerz mit Ausstrahlung in den Rücken, "
+             "Blutdruck- oder Pulsdifferenz zwischen den Armen. Diagnostik der Wahl ist die CT-Angiographie; "
+             "Stanford A = Aorta ascendens beteiligt."),
+         patient="unbekannt",
+         vielfalt=("Dritter Patient mit Aortendissektion: axialer Standardschnitt mit Membran in beiden "
+                   "Aortenabschnitten (schwarze Pfeile). Aus einem Fallbericht zum Frank-Zeichen (Ohrläppchenfalte); "
+                   "das Ohrfoto wurde bewusst nicht übernommen.")),
+    dict(pmcid="PMC11212439", fig="Fig2", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Pneumologie; Notfallmedizin; HNO",
+         modalitaet="CT des Thorax, axial, Lungenfenster", modalitaet_kurz="CT-Thorax",
+         koerperregion="Oberes Mediastinum/obere Thoraxapertur", befund_kurz="Pneumomediastinum",
+         titel="Spontanes Pneumomediastinum (CT Thorax, Lungenfenster)",
+         diagnose="Spontanes Pneumomediastinum mit geringem Pneumoperikard (laut Legende) und Weichteilemphysem "
+                  "(laut Artikeltitel)",
+         beschreibung=(
+             "Axiale CT des oberen Thorax im Lungenfenster mit Trachea, supraaortalen Gefäßen, Ösophagus und beiden "
+             "Lungenoberlappen. Im oberen Mediastinum schmale, streifige und bläschenförmige Luftansammlungen (schwarz) "
+             "zwischen den Gefäßen und um Trachea und Ösophagus. Der gelbe Pfeil der Originalpublikation zeigt auf "
+             "Luft neben den großen Gefäßen; laut Legende liegt das Pneumomediastinum im linken oberen Mediastinum. "
+             "Beide Lungen ohne Pneumothorax oder Infiltrate; unten im Bild der CT-Tisch."),
+         lernhinweise=(
+             "Spontanes Pneumomediastinum betrifft typischerweise junge Menschen nach Valsalva-Manövern (Erbrechen, "
+             "Husten, Drogenkonsum, Sport); Leitsymptome sind Thoraxschmerz, Halsschwellung mit Hautknistern und "
+             "Stimmveränderung. Wichtigste Differenzialdiagnose ist die Ösophagusruptur (Boerhaave-Syndrom)."),
+         patient="unbekannt",
+         extra=("Seitenangabe der Legende („left superior mediastinum“) passt nicht eindeutig zur Pfeilposition "
+                "(bei radiologischer Konvention rechts paratracheal) – bitte ärztlich prüfen."),
+         vielfalt=("Pneumomediastinum beim Erwachsenen im CT; Gegenstück zum Neugeborenen mit "
+                   "„Spinnaker-Segel“-Zeichen (PMC7066360).")),
+    dict(pmcid="PMC12422764", fig="F1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Gastroenterologie; Viszeralchirurgie",
+         modalitaet="CT Abdomen/Becken mit Kontrastmittel, koronar (A) und axial (B), Weichteilfenster",
+         modalitaet_kurz="CT-Abdomen", koerperregion="Abdomen (Magen, Dünn- und Dickdarm)",
+         befund_kurz="Pneumatosis-intestinalis",
+         titel="Pneumatosis intestinalis und Magendistension nach Psyllium-Überdosierung (CT)",
+         diagnose="Pneumatosis intestinalis mit ausgeprägter Magendistension nach Psyllium-Überdosierung bei der "
+                  "Darmvorbereitung",
+         beschreibung=(
+             "Zweiteilige Abbildung einer kontrastverstärkten CT von Abdomen und Becken: A koronare Rekonstruktion, "
+             "B axialer Schnitt (radiologische Konvention), jeweils mit Maßstab am rechten Rand. In A ist der Magen im "
+             "linken Oberbauch stark flüssigkeitsgefüllt und aufgeweitet (oberer roter Pfeil); darunter im linken "
+             "Mittelbauch Darmschlingen mit feinen, linear und perlschnurartig in der Darmwand liegenden Luftbläschen "
+             "(untere rote Pfeile). B zeigt die wandständige Luft in Darmschlingen des linken Abdomens (rote Pfeile); "
+             "Nieren und Wirbelsäule dienen als Orientierung."),
+         lernhinweise=(
+             "Pneumatosis intestinalis = Gas in der Darmwand; das Spektrum reicht von harmlos (medikamentös, nach "
+             "Endoskopie) bis lebensbedrohlich (Darmischämie). Entscheidend ist die Klinik: Laktaterhöhung, "
+             "Peritonismus und Gas in der Pfortader sprechen für eine Ischämie."),
+         patient="unbekannt",
+         vielfalt="Typischer Fall einer nicht-ischämischen Pneumatosis mit Magendistension, zwei Ebenen mit Pfeilen."),
+    dict(pmcid="PMC4317068", fig="F0001", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Viszeralchirurgie; Gastroenterologie; Notfallmedizin",
+         modalitaet="Röntgen Abdomen a.p. (A) sowie CT Abdomen axial (B) und sagittal (C)",
+         modalitaet_kurz="Roentgen-CT-Abdomen", koerperregion="Abdomen/Becken (Sigma)", befund_kurz="Sigmavolvulus",
+         titel="Sigmavolvulus: Kaffeebohnen-, Wirbel- und Vogelschnabelzeichen",
+         diagnose="Sigmavolvulus",
+         beschreibung=(
+             "Dreiteilige Abbildung. A: Abdomenübersicht a.p. mit massiv luftgefüllter, umgekehrt U-förmiger "
+             "Sigmaschlinge, die aus dem Becken bis in den Oberbauch reicht und als „Kaffeebohne“ mit zentraler "
+             "Doppelwand erscheint (offene Pfeile); diagonal verläuft eine schlauchartige Linie (am ehesten Sonde), im "
+             "kleinen Becken zwei kleine röntgendichte Fremdkörper. B: axiale CT mit spiralförmig verdrehtem "
+             "Mesenterium vor der Wirbelsäule („whirl sign“, Pfeil) und stark distendierten Darmschlingen. C: sagittale "
+             "CT mit spitz zulaufendem Darmlumen an der Torsionsstelle („bird's beak“, Pfeil)."),
+         lernhinweise=(
+             "Kaffeebohnen-, Wirbel- und Vogelschnabelzeichen sind die drei klassischen Bildzeichen des Volvulus; "
+             "typisch sind ältere, immobile Patienten mit chronischer Obstipation. Ohne Ischämiezeichen endoskopische "
+             "Detorquierung, sonst Operation."),
+         patient="unbekannt",
+         vielfalt=("Typischer Fall mit allen drei Zeichen in einer Abbildung (Röntgen und CT); weitere Patienten: "
+                   "PMC7562879 (CT-Topogramm mit Kaffeebohnen-Vergleich) und PMC5674852 (13-jähriges Mädchen).")),
+    dict(pmcid="PMC7562879", fig="FIGURE 1", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Viszeralchirurgie; Notfallmedizin",
+         modalitaet="CT-Topogramm (A) und koronare CT (B) des Abdomens, dazu Foto einer Kaffeebohne (C)",
+         modalitaet_kurz="CT-Abdomen", koerperregion="Abdomen (Sigma)", befund_kurz="Sigmavolvulus-Kaffeebohne",
+         titel="Kaffeebohnenzeichen beim Sigmavolvulus (CT-Topogramm, koronare CT, Kaffeebohne zum Vergleich)",
+         diagnose="Sigmavolvulus (Kaffeebohnenzeichen)",
+         beschreibung=(
+             "Dreiteilige Lehrabbildung. A: CT-Übersichtsaufnahme (Topogramm) des Abdomens mit einer riesigen, "
+             "gasgefüllten, ovalen Darmschlinge, die fast das gesamte Abdomen einnimmt; B: koronare CT-Rekonstruktion "
+             "derselben Schlinge (Luft schwarz). Pfeilspitzen markieren laut Legende die beiden gasgefüllten Schenkel, "
+             "kleine Pfeile die zentrale Linie aus den aneinanderliegenden Darmwänden. C: Foto einer gerösteten "
+             "Kaffeebohne mit entsprechenden Markierungen zum Formvergleich."),
+         lernhinweise=(
+             "Die zentrale „Kerbe“ der Kaffeebohne entspricht den doppelt aneinanderliegenden Darmwänden der beiden "
+             "Schenkel; die Schlinge zeigt typischerweise vom Becken zum rechten Oberbauch."),
+         patient="unbekannt",
+         vielfalt=("Anderer Patient als PMC4317068: extrem ausgeprägte Schlinge im CT-Topogramm mit direktem "
+                   "Formvergleich zur Kaffeebohne.")),
+    dict(pmcid="PMC5674852", fig="Fig4", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Kinderchirurgie; Pädiatrie",
+         modalitaet="Röntgen Abdomen im Stehen (a) und Kontrasteinlauf (b)",
+         modalitaet_kurz="Roentgen-Abdomen", koerperregion="Abdomen (Sigma)", befund_kurz="Sigmavolvulus-Jugendliche",
+         titel="Sigmavolvulus bei einer 13-Jährigen: Abdomenübersicht und Kontrasteinlauf",
+         diagnose="Sigmavolvulus im Kindesalter",
+         beschreibung=(
+             "Zweiteilige Abbildung. a: Abdomenübersicht im Stehen mit massiv dilatiertem Sigma in Form einer "
+             "Kaffeebohne und Luft-Flüssigkeits-Spiegel (offener Pfeil der Originalpublikation). b: Kontrasteinlauf: "
+             "Das Kontrastmittel füllt Rektum und distales Sigma und bricht an der Torsionsstelle spitz zulaufend ab "
+             "(offener Pfeil). Seitenmarker in Teilbild a."),
+         lernhinweise=(
+             "Ein Sigmavolvulus ist im Kindesalter selten (häufiger: Malrotation mit Mitteldarmvolvulus). Der "
+             "Kontrasteinlauf zeigt die Torsionsstelle als „Vogelschnabel“."),
+         patient="weiblich, 13 Jahre (laut Legende)", extra=KIND,
+         vielfalt=("Jugendliche Patientin (13 Jahre) mit Kontrasteinlauf – im Unterschied zu den CT-basierten "
+                   "Bildern PMC4317068 und PMC7562879 (andere Patienten).")),
+    dict(pmcid="PMC4631867", fig="fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Neurochirurgie; Neurologie; Hämatologie; Notfallmedizin",
+         modalitaet="Kraniale CT nativ, axial, Hirnfenster", modalitaet_kurz="CT-Kopf",
+         koerperregion="Kopf (rechts frontoparietal)", befund_kurz="Epiduralhaematom-rechts",
+         titel="Großes Epiduralhämatom rechts mit Mittellinienverlagerung (CCT nativ)",
+         diagnose="Spontanes Epiduralhämatom rechts bei HbSC-Sichelzellkrankheit (laut Artikel), "
+                  "Mittellinienverlagerung",
+         beschreibung=(
+             "Axiale native Computertomographie des Kopfes im Hirnfenster (radiologische Konvention: Patient rechts = "
+             "Bild links). Rechts frontoparietal liegt zwischen Kalotte und Gehirn eine große, bikonvexe "
+             "(linsenförmige), scharf begrenzte hyperdense Raumforderung mit inhomogenen, teils hypodensen Anteilen. "
+             "Das Gehirn ist nach links verdrängt: Falx und Mittellinie sind verschoben, der rechte Seitenventrikel ist "
+             "komprimiert, der linke Seitenventrikel abgrenzbar. Am Bildrand graue Flächen (entfernte Beschriftungen)."),
+         lernhinweise=(
+             "Epiduralhämatom: bikonvex, überschreitet die Schädelnähte nicht; klassisch nach Schläfentrauma mit "
+             "Ruptur der A. meningea media und „freiem Intervall“. Hypodense Areale im Hämatom („swirl sign“) sprechen "
+             "für aktive Blutung. Hier nichttraumatisch bei Sichelzellkrankheit – seltene Ursache."),
+         patient="unbekannt (laut Artikel Patient mit HbSC-Krankheit)",
+         vielfalt=("Typischer Fall eines großen, linsenförmigen Epiduralhämatoms mit Mittellinienverlagerung; "
+                   "ungewöhnlich ist die nichttraumatische Ursache.")),
+    dict(pmcid="PMC4773536", fig="fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Neurochirurgie; Neurologie; Geburtshilfe; Notfallmedizin",
+         modalitaet="Kraniale CT nativ, axial, Hirnfenster (mit Messlinie)", modalitaet_kurz="CT-Kopf",
+         koerperregion="Kopf (rechte Großhirnkonvexität)", befund_kurz="Subduralhaematom-rechts",
+         titel="Subduralhämatom rechts mit 15 mm Mittellinienverlagerung (CCT nativ)",
+         diagnose="Atraumatisches Subduralhämatom rechts bei einer Schwangeren im 3. Trimenon (laut Artikel)",
+         beschreibung=(
+             "Axiale native CT des Kopfes (radiologische Konvention). Entlang der rechten Großhirnkonvexität eine "
+             "sichelförmige, der Kalotte anliegende, hyper- bis isodense Ansammlung (Subduralhämatom), die sich über "
+             "mehrere Hirnlappen erstreckt. Deutliche Mittellinienverlagerung nach links; eine gelbe Messlinie mit der "
+             "Originalbeschriftung „15.22mm“ zeigt das Ausmaß. Der rechte Seitenventrikel ist komprimiert, das linke "
+             "Hinterhorn erweitert; Plexusverkalkung als heller Punkt, links am Bildrand die Kopfhalterung."),
+         lernhinweise=(
+             "Subduralhämatom: sichelförmig, überschreitet Schädelnähte, nicht aber die Falx; meist Brückenvenenriss. "
+             "Dicke > 10 mm oder Mittellinienverlagerung > 5 mm sprechen für eine operative Entlastung."),
+         patient="weiblich, schwanger im 3. Trimenon (laut Artikel), Alter unbekannt",
+         vielfalt=("Großes rechtsseitiges Subduralhämatom mit eingezeichneter Mittellinienverlagerung (15,2 mm); "
+                   "zweite Patientin PMC9983347 mit kleinem frontalem Subduralhämatom.")),
+    dict(pmcid="PMC9983347", fig="f1-cpcem-07-039", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Neurologie; Neurochirurgie; Geburtshilfe; Notfallmedizin",
+         modalitaet="Kraniale CT nativ, axial, Hirnfenster", modalitaet_kurz="CT-Kopf",
+         koerperregion="Kopf (linke frontale Konvexität)", befund_kurz="Subduralhaematom-frontal-links",
+         titel="Akutes Subduralhämatom links frontal bei postpartalem Kopfschmerz (CCT)",
+         diagnose="Akutes Subduralhämatom entlang der linken frontalen Konvexität (postpartal, laut Artikel)",
+         beschreibung=(
+             "Axiale native CT des Kopfes auf Höhe der Großhirnhemisphären (radiologische Konvention). Links frontal "
+             "(im Bild rechts oben) eine schmale, hyperdense Ansammlung an der Konvexität nahe der Mittellinie, auf "
+             "die ein weißer Pfeil der Originalpublikation zeigt. Keine wesentliche Mittellinienverlagerung; das "
+             "übrige Hirnparenchym ist unauffällig. Bild leicht körnig."),
+         lernhinweise=(
+             "Kopfschmerz im Wochenbett: neben postpunktionellem Kopfschmerz an Sinusvenenthrombose, "
+             "Präeklampsie/PRES und intrakranielle Blutung denken."),
+         patient="weiblich, postpartal (laut Artikel), Alter unbekannt",
+         vielfalt=("Kleines, schmales Subduralhämatom ohne relevante Mittellinienverlagerung – Gegenstück zum "
+                   "großen raumfordernden Hämatom in PMC4773536 (andere Patientin).")),
+    dict(pmcid="PMC5424401", fig="Fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Gynäkologie und Geburtshilfe; Sonographie; Notfallmedizin",
+         modalitaet="Transvaginale Sonographie (B-Bild)", modalitaet_kurz="Sono-Transvaginal",
+         koerperregion="Adnexregion (Eileiter)", befund_kurz="Tubargraviditaet-Tubarring",
+         titel="Tubargravidität: „Bagel“- bzw. Tubarring-Zeichen im transvaginalen Ultraschall",
+         diagnose="Tubare Extrauteringravidität",
+         beschreibung=(
+             "Transvaginales B-Bild-Sonogramm (Schallkopf oben). In der Adnexregion eine kleine, rundliche echofreie "
+             "(schwarze) Fruchthöhle, umgeben von einem echoreichen (hellen) Ring – dem „Bagel“- bzw. "
+             "Tubarring-Zeichen; zwei gelbe Messkreuze begrenzen den Ring, ein weißer Pfeil der Originalpublikation "
+             "zeigt von unten auf den Befund. Ein Embryo ist nicht erkennbar; das umgebende Gewebe ist inhomogen "
+             "echogen."),
+         lernhinweise=(
+             "Bei positivem β-hCG und leerem Uterus gezielt die Adnexe absuchen: echoreicher Ring neben dem Ovar = "
+             "Tubarring. Ab einem β-hCG von ca. 1500–2000 IE/l sollte eine intrauterine Fruchthöhle sichtbar sein "
+             "(Diskriminierungszone)."),
+         patient="weiblich, Alter unbekannt",
+         vielfalt=("B-Bild mit Tubarring; dieselbe Übersichtsarbeit zeigt in Fig. 2 die farbdopplersonographische "
+                   "Variante („ring of fire“) – ob es derselbe Fall ist, gibt die Legende nicht an.")),
+    dict(pmcid="PMC5424401", fig="Fig2", art="foto", geprueft=G_BOGEN,
+         fachgebiet="Gynäkologie und Geburtshilfe; Sonographie; Notfallmedizin",
+         modalitaet="Transvaginale Farbdopplersonographie", modalitaet_kurz="Sono-Doppler-Transvaginal",
+         koerperregion="Adnexregion (Eileiter)", befund_kurz="Tubargraviditaet-Ring-of-fire",
+         titel="Tubargravidität: „Ring of Fire“ in der Farbdopplersonographie",
+         diagnose="Tubare Extrauteringravidität",
+         beschreibung=(
+             "Transvaginales Sonogramm mit Farbdoppler-Fenster (gelb umrandet). In der Adnexregion eine rundliche "
+             "Struktur mit echoarmem Zentrum, umgeben von zirkulären roten und blauen Flusssignalen – „ring of fire“; "
+             "ein weißer Pfeil der Originalpublikation zeigt von oben auf den Befund. Daneben einzelne "
+             "Gefäßanschnitte."),
+         lernhinweise=(
+             "Der „ring of fire“ ist nicht spezifisch: Auch ein Corpus luteum zeigt zirkulären Fluss – entscheidend "
+             "sind die Lage (getrennt vom Ovar) und der β-hCG-Verlauf."),
+         patient="weiblich, Alter unbekannt",
+         vielfalt="Farbdoppler-Darstellung mit zirkulärem Fluss – Gegenstück zum B-Bild-Tubarring (Fig. 1)."),
+    dict(pmcid="PMC5965224", fig="f1-cpcem-01-395", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Pädiatrie; Kinderchirurgie; Sonographie; Notfallmedizin",
+         modalitaet="Abdomensonographie (Point-of-Care), zwei Längsschnitte durch den Pylorus mit Messungen",
+         modalitaet_kurz="Sono-Abdomen", koerperregion="Oberbauch (Pylorus)", befund_kurz="Hypertrophe-Pylorusstenose",
+         titel="Hypertrophe Pylorusstenose im Ultraschall: verdickter, verlängerter Pyloruskanal",
+         diagnose="Hypertrophe Pylorusstenose",
+         beschreibung=(
+             "Zwei sonographische Längsschnitte durch den Pylorus (A und B, schräge Schnittführung; „LS“ = linke "
+             "Schulter, „RH“ = rechte Hüfte als Orientierung). Der Pyloruskanal (PC) ist verlängert und zieht "
+             "bogenförmig vom Magenantrum (GA) nach rechts; die Messungen ergeben eine Kanallänge von 1,72 bzw. "
+             "1,69 cm. Der Pylorusmuskel (PM) ist echoarm verdickt (gemessen 0,30 cm bzw. 0,30/0,40 cm). "
+             "Orientierung: Gallenblase (GB) und Leber; Beschriftungen und Messwerte aus der Originalpublikation "
+             "(englisch)."),
+         lernhinweise=(
+             "Typisch: Säugling in der 2.–8. Lebenswoche mit schwallartigem, nicht galligem Erbrechen und "
+             "hypochlorämischer metabolischer Alkalose. Sonographische Kriterien: Muskeldicke ≥ 3 mm, Kanallänge "
+             "≥ 15–17 mm; Therapie Pyloromyotomie nach Elektrolytausgleich."),
+         patient="Säugling (Krankheitsbild des Säuglingsalters; Alter nicht in der Legende)", extra=KIND,
+         vielfalt="Typischer Fall mit vollständigen Messungen (Muskeldicke und Kanallänge) in zwei Längsschnitten."),
+    dict(pmcid="PMC7066360", fig="Fig15", art="roentgen", geprueft=G_BOGEN,
+         fachgebiet="Radiologie; Neonatologie; Pädiatrie; Intensivmedizin",
+         modalitaet="Röntgen-Thorax a.p. im Liegen (A) und koronare CT (B)", modalitaet_kurz="Roentgen-CT-Thorax",
+         koerperregion="Thorax (Mediastinum, Perikard)", befund_kurz="Pneumomediastinum-Spinnaker-Segel",
+         titel="Pneumomediastinum mit „Spinnaker-Segel“-Zeichen und Pneumoperikard beim Neugeborenen",
+         diagnose="Pneumomediastinum und Pneumoperikard bei einem 3 Tage alten Mädchen mit Pulmonalatresie (beatmet)",
+         beschreibung=(
+             "Zweiteilige Abbildung. A: Thoraxaufnahme a.p. im Liegen eines Neugeborenen: Die Thymuslappen sind "
+             "beidseits durch Luft vom Herzen abgehoben und nach oben-außen verlagert (Sternchen) – "
+             "„Spinnaker-Segel“-Zeichen; Pfeile markieren die mediastinale Luft, Pfeilspitzen eine Luftsichel um das "
+             "Herz (Pneumoperikard). B: koronare CT mit Luft im Mediastinum (Pfeile) um den angehobenen Thymus "
+             "(Sternchen) und Luft im Herzbeutel (Pfeilspitzen)."),
+         lernhinweise=(
+             "Spinnaker-Segel-Zeichen = durch Luft angehobene Thymuslappen, typisch beim Neugeborenen. "
+             "Pneumoperikard umgibt das Herz und endet oben an der Perikardumschlagfalte, Pneumomediastinum steigt "
+             "weiter nach kranial auf."),
+         patient="weiblich, 3 Tage (laut Legende)", extra=KIND,
+         vielfalt=("Neugeborenes unter Beatmung mit dem kindlichen Zeichen des Pneumomediastinums (angehobener "
+                   "Thymus) – im Unterschied zum Erwachsenen in PMC11212439.")),
+    dict(pmcid="PMC7478451", fig="F2", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Kardiologie",
+         modalitaet="Röntgen-Thorax p.a. (Seitenmarker L)", modalitaet_kurz="Roentgen-Thorax",
+         koerperregion="Thorax", befund_kurz="Dextrokardie",
+         titel="Dextrokardie im Röntgen-Thorax",
+         diagnose="Dextrokardie (Fallbericht: Katheterablation bei Dextrokardie mit persistierender linker oberer "
+                  "Hohlvene)",
+         beschreibung=(
+             "Frontale (p.a.) Thoraxaufnahme mit Seitenmarker „L“ rechts oben (Patient links = Bild rechts). Der "
+             "Herzschatten liegt überwiegend rechts der Wirbelsäule (im Bild links), die Herzspitze weist nach "
+             "rechts; links der Wirbelsäule sind nur Mediastinal- und Gefäßschatten abgrenzbar. Die Magenblase liegt "
+             "unter dem linken Zwerchfell (im Bild rechts), was für einen Situs solitus spricht. Lungen ohne größere "
+             "Infiltrate; die Aufnahme ist insgesamt kontrastarm."),
+         lernhinweise=(
+             "Zuerst den Seitenmarker prüfen: Ein „Herz rechts“ kann auch eine seitenverkehrt aufgelegte Aufnahme "
+             "sein. Dextrokardie bei Situs inversus totalis ist meist harmlos, isolierte Dextrokardie bei Situs "
+             "solitus geht häufig mit Herzfehlern einher; Kartagener-Syndrom = Situs inversus + Bronchiektasen + "
+             "Sinusitis."),
+         patient="unbekannt",
+         vielfalt="Typischer Fall einer Dextrokardie im p.a.-Bild; Magenblase links (Situs solitus wahrscheinlich)."),
+    dict(pmcid="PMC7824127", fig="medicina-57-00032-f016", art="roentgen", geprueft=G_EINZELN,
+         schwaerzen=[(9, 8, 24, 16)],
+         fachgebiet="Radiologie; Urologie; Nephrologie; Infektiologie; Diabetologie",
+         modalitaet="CT Abdomen/Becken nativ, axial (a, b) und koronar (c)", modalitaet_kurz="CT-Abdomen",
+         koerperregion="Rechte Niere und Harnblase", befund_kurz="Emphysematoese-Pyelonephritis",
+         titel="Emphysematöse Pyelonephritis rechts mit emphysematöser Zystitis (CT nativ)",
+         diagnose="Emphysematöse Pyelonephritis rechts mit emphysematöser Zystitis",
+         beschreibung=(
+             "Dreiteilige native CT (radiologische Konvention). a: axialer Schnitt durch die Nieren – die rechte Niere "
+             "(im Bild links) ist vergrößert, Parenchym und Nierenbecken enthalten zahlreiche blasige und streifige "
+             "Gasansammlungen (schwarz), das perirenale Fett ist streifig verdichtet; die linke Niere ist unauffällig. "
+             "b: axialer Schnitt durch das Becken mit Gas in der Harnblase. c: koronare Rekonstruktion mit Gas in der "
+             "rechten Niere und in der Harnblase. Eine Originalbeschriftung links oben in Teilbild a wurde geschwärzt."),
+         lernhinweise=(
+             "Emphysematöse Pyelonephritis ist eine nekrotisierende Infektion durch gasbildende Erreger (meist E. "
+             "coli, Klebsiellen), typischerweise bei schlecht eingestelltem Diabetes mellitus; CT ist Diagnostik der "
+             "Wahl, Therapie Antibiose plus Drainage, ggf. Nephrektomie."),
+         patient="unbekannt (Übersichtsarbeit)",
+         vielfalt="Typischer Fall mit Gas in Niere und Harnblase in drei Schnitten."),
+]
+
+
+def _autoren_kurz(a: dict) -> str:
+    au = [f"{s} {''.join(w[0] for w in re.split(r'[ .-]+', g) if w)}".strip() for s, g in a["autoren"]]
+    return (", ".join(au[:6]) + (", et al." if len(au) > 6 else "")) if au else "unbekannt"
 
 
 def main():
-    raise SystemExit("AUSWAHL noch leer")
+    datum = time.strftime("%d.%m.%Y")
+    m = kt.Manifest(KEY)
+    n = 0
+    for e in AUSWAHL:
+        a = artikel(e["pmcid"])                      # Lizenz des Artikels live prüfen
+        liz, grund = lizenz(a)
+        f = abbildung(a, e["fig"])
+        stem = f"{e['pmcid']}_{kt.slug(f['label'] or f['id'], 20)}"
+        if not liz or FREMDRECHTE.search(f["caption"] + " " + f["attrib"] + " " + f["permissions"]):
+            print(f"{stem}: VERWORFEN – {grund if not liz else 'Hinweis auf Fremdrechte'}")
+            for ext in (".png", ".jpg"):
+                m.remove(str(STAGING / f"{stem}{ext}"))
+            continue
+        src = fig_datei(a, f)
+        key = next(k for k in a["keys"] if Path(k).name == src.name)
+        dst, notiz = aufbereiten(src, stem, e["art"], schwaerzen=e.get("schwaerzen"))
+        erster = a["autoren"][0][0] if a["autoren"] else "unbekannt"
+        etal = " et al." if len(a["autoren"]) > 1 else ""
+        bearb = not notiz.startswith("unverändert")
+        hinweise = [
+            f"Lizenz des Artikels einzeln geprüft (PMC-OA-Bestand auf AWS, abgerufen {datum}): license_code "
+            f"„{a['license_code']}“, JATS-<license> {a['license_href']} – „{a['license_text'][:220]}“.",
+            "Legende/Attribution ohne Hinweis auf Fremdrechte; Pfeile/Beschriftungen stammen aus der "
+            "Originalpublikation (englisch).",
+            "Datenschutz geprüft: kein Gesicht, keine Namen/Daten/IDs im Bild."]
+        if e.get("extra"):
+            hinweise.append(e["extra"])
+        if liz.startswith("CC BY-SA"):
+            hinweise.append("CC BY-SA: Bearbeitungen wieder unter CC BY-SA.")
+        zit = (f"{_autoren_kurz(a)}. {a['titel']}. {a['journal']}. {a['jahr']}"
+               f"{';' + a['volume'] if a['volume'] else ''}{':' + a['seite'] if a['seite'] else ''}. "
+               f"doi:{a['doi']}. PMID {a['pmid']}; {e['pmcid']}. {f['label'] or f['id']}.")
+        zusatz = {k: e[k] for k in ("vielfalt", "achtung") if e.get(k)}
+        m.add(**zusatz,
+              staging_datei=str(dst), fachgebiet=e["fachgebiet"], modalitaet=e["modalitaet"],
+              modalitaet_kurz=e["modalitaet_kurz"], koerperregion=e["koerperregion"], befund_kurz=e["befund_kurz"],
+              titel=e["titel"], diagnose=e["diagnose"], beschreibung=e["beschreibung"],
+              lernhinweise=e["lernhinweise"], patient=e["patient"],
+              label_original=f"{f['label']}: {f['caption']}".strip(": "),
+              original_id=f"{e['pmcid']}, {f['label'] or f['id']} (Datei {src.name})",
+              original_url=f"{S3}/{key}", datensatz_url=f"https://pmc.ncbi.nlm.nih.gov/articles/{e['pmcid']}/",
+              lizenz=liz, lizenz_url=kt.LIZENZ_URLS[liz], urheber="; ".join(f"{s} {g}".strip() for s, g in a["autoren"]),
+              namensnennung=(f"Bild: {erster}{etal}, {a['journal']} ({a['jahr']}), {f['label'] or 'Abbildung'}, "
+                             f"{liz}{', bearbeitet' if bearb else ''}"),
+              zitation=zit, bearbeitung=notiz, hinweise=" ".join(hinweise), geprueft=e["geprueft"])
+        n += 1
+        time.sleep(0.5)
+    print(f"{n} Einträge in {m.path}")
 
 
 if __name__ == "__main__":

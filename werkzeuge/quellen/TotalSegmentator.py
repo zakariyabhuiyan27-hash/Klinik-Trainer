@@ -200,6 +200,13 @@ BILDER = {
 }
 
 
+# --- Vielfalt (Nachtrag 15.12.2026): jeweils die andere Person auf derselben Ebene (Ebenen aus ebene_finden)
+BILDER["thorax_w"] = dict(BILDER["thorax"], fall="s0760", k=287, datei="thorax")
+BILDER["oberbauch_m"] = dict(BILDER["oberbauch"], fall="s0913", k=255, datei="oberbauch")
+BILDER["becken_w"] = dict(BILDER["becken"], fall="s0760", k=49, datei="becken",
+                          gruppen=[g for g in BILDER["becken"]["gruppen"] if g[0] != "prostate"])
+
+
 def gruppen_masken(fall, k, gruppen):
     alle = sorted(os.path.basename(p)[:-7] for p in glob.glob(str(RAW / fall / "segmentations" / "*.nii.gz")))
     masken, legende = [], []
@@ -223,11 +230,12 @@ def render_paar(name, b):
     x0, y0, x1, y1 = koerper_bbox(sl)
     g = kt.window(sl[y0:y1, x0:x1], 40, 400)
     roh = Image.fromarray(g).resize((g.shape[1] * FAKTOR, g.shape[0] * FAKTOR), Image.LANCZOS)
-    p_roh = kt.save_png(roh, STAGE / f"TotalSegmentator_{fall}_{name}_axial.png")
+    stem = b.get("datei", name)          # Dateiname (Vielfalts-Einträge: Region ohne Suffix)
+    p_roh = kt.save_png(roh, STAGE / f"TotalSegmentator_{fall}_{stem}_axial.png")
     masken, legende = gruppen_masken(fall, k, b["gruppen"])
     masken = [(m[y0:y1, x0:x1], c) for m, c in masken]
     p_ov = kt.save_png(overlay(g, masken, alpha=0.38, legende=legende),
-                       STAGE / f"TotalSegmentator_{fall}_{name}_axial_markiert.png")
+                       STAGE / f"TotalSegmentator_{fall}_{stem}_axial_markiert.png")
     return dict(roh=p_roh, ov=p_ov, legende=[l for l, _ in legende], bbox=(x0, y0, x1, y1),
                 shape=ct.shape, k=k)
 

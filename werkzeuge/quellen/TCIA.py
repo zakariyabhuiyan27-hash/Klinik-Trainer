@@ -366,6 +366,16 @@ BILDER = [
     dict(id="FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar", fall="fdg_ad7c", art="mip", rolle="pet", suv_max=10.0),
     dict(id="FDG-PET-CT_ad7cd4a9d2_petct_axial", fall="fdg_ad7c", art="fusion", rolle="pet", z_mm=420.0,
          suv_max=8.0),
+    # --- Vielfalt (Nachtrag 15.12.2026): weitere Patientinnen/Patienten derselben Diagnosen
+    dict(id="HCC_013_ct_arteriell_axial", fall="hcc013", art="schicht", rolle="ct", uid="4761239634", z=59,
+         fenster=(40, 400)),
+    dict(id="HCC_038_ct_arteriell_axial", fall="hcc038", art="schicht", rolle="ct", uid="5350060780", z=34,
+         fenster=(40, 400)),
+    dict(id="HCC_052_ct_kontrast_axial", fall="hcc052", art="schicht", rolle="ct", uid="3887778882", z=28,
+         fenster=(40, 400)),
+    dict(id="FDG-PET-CT_db3daf78d2_pet_mip_koronar", fall="fdg_db3d", art="mip", rolle="pet", suv_max=10.0),
+    dict(id="FDG-PET-CT_9ffd8409b3_pet_mip_koronar", fall="fdg_9ffd", art="mip", rolle="pet", suv_max=10.0),
+    dict(id="FDG-PET-CT_ea6c621616_pet_mip_koronar", fall="fdg_ea6c", art="mip", rolle="pet", suv_max=10.0),
 ]
 
 
@@ -617,8 +627,26 @@ PATIENT = {
     "cbis_m039": "keine Angaben im Datensatz (Screening-Mammographie)",
     "cbis_c445": "keine Angaben im Datensatz (Screening-Mammographie)",
     "fdg_ad7c": "weiblich, 23 Jahre",
+    "hcc013": "61 Jahre (Geschlecht im Datensatz nur numerisch kodiert); Leberzirrhose, Child-Pugh A, keine Virushepatitis",
+    "hcc038": "71 Jahre (Geschlecht im Datensatz nur numerisch kodiert); Leberzirrhose, Child-Pugh A, keine Virushepatitis",
+    "hcc052": "63 Jahre (Geschlecht im Datensatz nur numerisch kodiert); Leberzirrhose, Child-Pugh A, keine Virushepatitis",
+    "fdg_db3d": "männlich, 18 Jahre",
+    "fdg_9ffd": "männlich, 40 Jahre",
+    "fdg_ea6c": "männlich, 30 Jahre",
 }
 LABEL = {
+    "hcc013": ("HCC-TACE-Seg-Klinikdaten: pathology „Moderately differentiated“, evidence_of_cirh 1, CPS A, BCLC Stage-B, "
+               "tr_size 5,5 cm, multinodular, AFP 6,2; SEG: Liver, Mass, Portal vein, Abdominal aorta"),
+    "hcc038": ("HCC-TACE-Seg-Klinikdaten: pathology „NOT STATED“, evidence_of_cirh 1, CPS A, BCLC Stage-B, tr_size 7 cm, "
+               "multinodular, AFP 7,6; SEG: Liver, Mass, Portal vein, Abdominal aorta"),
+    "hcc052": ("HCC-TACE-Seg-Klinikdaten: pathology „Well differentiated“, evidence_of_cirh 1, CPS A, BCLC Stage-C, "
+               "tr_size 7,4 cm, multinodular, AFP 61; SEG: Liver, Mass, Portal vein, Abdominal aorta"),
+    "fdg_db3d": ("FDG-PET-CT-Lesions-Klinikdaten: diagnosis LYMPHOMA; SEG „Tissue“ = manuell segmentierte Tumorläsionen "
+                 "(9 Komponenten, zusammen ca. 90 ml, SUVmax ca. 18)"),
+    "fdg_9ffd": ("FDG-PET-CT-Lesions-Klinikdaten: diagnosis LYMPHOMA; SEG „Tissue“ = manuell segmentierte Tumorläsionen "
+                 "(13 Komponenten, zusammen ca. 17 ml, SUVmax ca. 24)"),
+    "fdg_ea6c": ("FDG-PET-CT-Lesions-Klinikdaten: diagnosis LYMPHOMA; SEG „Tissue“ = manuell segmentierte Tumorläsion "
+                 "(eine Läsion von ca. 29 ml im Oberbauch, SUVmax ca. 9)"),
     "lidc0377": ("LIDC-Diagnosedaten (Patientenebene): Diagnose 2 = maligne, primäres Lungenkarzinom; Methode 3 = "
                  "chirurgische Resektion; Anmerkung „LUL adeno CA Stage 1A“. Läsion „Nodule 1“ von 4 Radiologen "
                  "segmentiert (DICOM SEG)"),
@@ -956,10 +984,12 @@ def _original_id(b, r, name, bearb, zusatz):
     return s + (f" ({pos})" if pos else "")
 
 
-def cmd_render():
+def cmd_render(ids=None):
     man = kt.Manifest(KEY)
     ix = idc().index
     for b in BILDER:
+        if ids and b["id"] not in ids:
+            continue
         img, bearb, r = render_bild(b)
         p = kt.save_png(img, STAGE / f"TCIA_{b['id']}.png")
         zusatz = []                       # weitere verwendete Serien (Segmentierung bzw. PET)
@@ -1004,7 +1034,7 @@ def cmd_render():
             zitation=f"{zit}. – {ZIT_TCIA}. – {ZIT_IDC}",
             bearbeitung=bearb + "; als 8-bit-PNG gespeichert",
             hinweise=HINWEIS_ALLG + (" " + HINWEISE[b["id"]] if HINWEISE.get(b["id"]) else ""),
-            geprueft=GEPRUEFT,
+            geprueft=GEPRUEFT_KB if b["id"] in KONTAKTBOGEN else GEPRUEFT,
         )
         print("ok", p.name, img.size, lizenz, flush=True)
 
@@ -1038,5 +1068,124 @@ HINWEISE = {
 }
 
 
+# --------------------------------------------------------------------------- Vielfalt (Nachtrag 15.12.2026)
+_HCC = dict(fachgebiet="Radiologie; Gastroenterologie/Hepatologie; Onkologie", modalitaet_kurz="CT-Abdomen",
+            befund_kurz="Hepatozellulaeres-Karzinom",
+            diagnose="Hepatozelluläres Karzinom bei Leberzirrhose (HCC-TACE-Seg-Klinikdaten)")
+T["HCC_013_ct_arteriell_axial"] = dict(
+    _HCC, modalitaet="CT Oberbauch, kontrastverstärkt, arterielle Phase, axial, Weichteilfenster W400/L40",
+    koerperregion="Leberkuppel/unterer Thorax",
+    titel="Hepatozelluläres Karzinom in der Leberkuppel – CT arterielle Phase",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT in arterieller Phase auf Höhe der Leberkuppel, radiologische Darstellung "
+        "(Patient rechts = Bildseite links). Im rechten Leberlappen subdiaphragmal (Segment VII/VIII) ein rundlicher, "
+        "etwa 5 cm großer Herd mit hypodensem Zentrum und ringförmig mehranreichernder Peripherie. Auf dieser Höhe "
+        "sind Herz mit kräftig kontrastierten Herzhöhlen, Aorta descendens und die basalen Lungenabschnitte "
+        "angeschnitten. Kein Pleuraerguss."),
+    lernhinweise=(
+        "Herde in der Leberkuppel werden leicht übersehen, weil sie auf Höhe des Herzens liegen – die Leber immer "
+        "bis zum Zwerchfell durchmustern. HCC-typisch ist die arterielle Mehranreicherung mit Auswaschen in der "
+        "portalvenösen/späten Phase (LI-RADS)."),
+    vielfalt=("61 Jahre, Leberzirrhose ohne Virushepatitis, BCLC-B (laut Datensatz); Herd subdiaphragmal in der "
+              "Leberkuppel mit Ringmuster – anders gelegen als HCC_059 (unterer rechter Leberlappen)."))
+T["HCC_038_ct_arteriell_axial"] = dict(
+    _HCC, modalitaet="CT Oberbauch, kontrastverstärkt, arterielle Phase, axial, Weichteilfenster W400/L40",
+    koerperregion="Oberbauch, Höhe Leberhilus/Milz",
+    titel="Dezentes hepatozelluläres Karzinom im rechten Leberlappen – CT arterielle Phase",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT in arterieller Phase, radiologische Darstellung. Im dorsalen rechten "
+        "Leberlappen (Segment VI/VII) ein unscharf begrenzter, inhomogen-fleckiger, insgesamt leicht hypodenser Bezirk "
+        "– das HCC ist auf dieser Schicht nur dezent abgrenzbar. Die Milz zeigt das arteriell typische "
+        "inhomogene („tigerfellartige“) Anreicherungsmuster, der Magen ist mit positivem oralem Kontrastmittel "
+        "gefüllt. Aorta kräftig kontrastiert."),
+    lernhinweise=(
+        "Nicht jedes HCC ist auf einer einzelnen Phase deutlich: Die Diagnose stützt sich auf das Kontrastverhalten "
+        "über alle Phasen. Eine fleckige Milz in der arteriellen Phase ist normal und kein Milzbefund."),
+    vielfalt=("71 Jahre, Zirrhose, BCLC-B, Tumorgröße 7 cm laut Datensatz; Beispiel für eine schwer abgrenzbare "
+              "Läsion (dezenter Befund) mit arterieller Tigerfellmilz."))
+T["HCC_052_ct_kontrast_axial"] = dict(
+    _HCC, modalitaet="CT Oberbauch, kontrastverstärkt (Serie „Recon 2: LIVER 3 PHASE“, am ehesten arterielle Phase), axial, Weichteilfenster W400/L40",
+    koerperregion="Oberbauch, Höhe Nieren/Milz",
+    titel="Großes hepatozelluläres Karzinom mit Mosaikmuster – CT",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Darstellung. Im dorsalen rechten Leberlappen eine "
+        "große, lobuliert begrenzte Raumforderung von etwa 7 cm mit inhomogenem Mosaikmuster aus mehr- und "
+        "minderanreichernden Anteilen, die die Leberkontur nach dorsal vorwölbt. Kräftig kontrastierte Aorta, "
+        "große Milz, rechte Niere angeschnitten."),
+    lernhinweise=(
+        "Das Mosaikmuster großer HCCs entsteht durch Nebeneinander von vitalen, nekrotischen und eingebluteten "
+        "Anteilen. Eine vergrößerte Milz weist auf portale Hypertension bei Zirrhose hin."),
+    vielfalt=("63 Jahre, gut differenziertes HCC, BCLC-C, AFP 61 (laut Datensatz); größter und inhomogenster "
+              "Lebertumor der HCC-Reihe."))
+_FDG = dict(fachgebiet="Nuklearmedizin; Hämatologie/Onkologie; Radiologie", modalitaet_kurz="PET-Ganzkoerper",
+            modalitaet="FDG-PET, koronare Maximumintensitätsprojektion (MIP), invertierte Graustufen",
+            koerperregion="Ganzkörper (Hals bis Oberschenkel)", befund_kurz="Malignes-Lymphom",
+            diagnose="Malignes Lymphom (FDG-PET-CT-Lesions-Klinikdaten: LYMPHOMA)")
+T["FDG-PET-CT_db3daf78d2_pet_mip_koronar"] = dict(
+    _FDG, titel="Lymphom mit zervikalen und mediastinalen Lymphknoten – FDG-PET (MIP)",
+    beschreibung=(
+        "Koronare Maximumintensitätsprojektion einer FDG-PET (dunkel = hohe Glukoseaufnahme), Arme über dem Kopf. "
+        "Zahlreiche intensiv FDG-speichernde Lymphknoten beidseits zervikal, supraklavikulär und entlang des "
+        "Mediastinums als zusammenhängende Kette; laut Segmentierung 9 Läsionen (ca. 90 ml, SUVmax ca. 18). "
+        "Physiologische Aufnahme im Myokard, Nierenbecken und Harnblase. Leber, Milz und Abdomen ohne fokale "
+        "Mehrspeicherung."),
+    lernhinweise=(
+        "Ein junger Patient mit zervikal-mediastinalem Befallsmuster ist typisch für das Hodgkin-Lymphom; die "
+        "FDG-PET/CT dient der Stadieneinteilung (Lugano) und dem Therapieansprechen (Deauville-Score)."),
+    vielfalt=("Mann, 18 Jahre; Befall auf Hals und Mediastinum begrenzt (oberhalb des Zwerchfells) – im Gegensatz zu "
+              "den abdominellen/inguinalen Mustern der anderen Lymphom-PETs."))
+T["FDG-PET-CT_9ffd8409b3_pet_mip_koronar"] = dict(
+    _FDG, titel="Lymphom mit axillären und pelvinen Herden – FDG-PET (MIP)",
+    beschreibung=(
+        "Koronare FDG-PET-MIP (invertiert), Arme über dem Kopf. Mehrere kleine, intensiv speichernde Herde in der "
+        "linken Axilla sowie rechts im Becken bzw. in der Leiste neben der Harnblase; laut Segmentierung 13 kleine "
+        "Läsionen (zusammen ca. 17 ml, SUVmax ca. 24). Deutliche physiologische Aufnahme im Myokard, dazu Nieren und "
+        "Harnblase. Leber und Milz ohne fokale Herde."),
+    lernhinweise=(
+        "Befall auf beiden Seiten des Zwerchfells (axillär und pelvin/inguinal) bedeutet mindestens Stadium III. "
+        "Myokardaufnahme ist variabel und physiologisch – nicht mit mediastinalen Lymphomen verwechseln."),
+    vielfalt=("Mann, 40 Jahre; wenige kleine, aber sehr stoffwechselaktive Herde verteilt über Axilla und Becken – "
+              "kleinste Tumorlast der Lymphom-Reihe."))
+T["FDG-PET-CT_ea6c621616_pet_mip_koronar"] = dict(
+    _FDG, titel="Lymphom mit Oberbauchherd und diffuser Knochenmarkaufnahme – FDG-PET (MIP)",
+    beschreibung=(
+        "Koronare FDG-PET-MIP (invertiert), Arme über dem Kopf. Diffus vermehrte, fein fleckige FDG-Aufnahme im "
+        "Knochenmark von Wirbelsäule und Becken; laut Segmentierung eine umschriebene Lymphomläsion im Oberbauch "
+        "(ca. 29 ml, SUVmax ca. 9). Physiologische Aufnahme in Nieren und Harnblase; am rechten Arm eine "
+        "strichförmige Anreicherung am ehesten an der Injektionsstelle."),
+    lernhinweise=(
+        "Diffuse Knochenmarkaufnahme kann Lymphombefall, aber auch reaktive Hyperplasie (z. B. nach G-CSF, bei "
+        "Anämie) bedeuten – Abgleich mit Biopsie und Klinik. Aufnahme an der Injektionsstelle ist ein typischer "
+        "Artefakt."),
+    vielfalt=("Mann, 30 Jahre; nur eine segmentierte Läsion, dafür diffuse Knochenmarkaufnahme – leises Befundmuster "
+              "im Vergleich zu den knotenreichen Lymphom-PETs."))
+for _id, _v in {
+    "HCC_059_ct_arteriell_axial": ("Typischer Fall der HCC-Reihe: 83 Jahre, Zirrhose, solitärer 9-cm-Tumor (BCLC-B); "
+                                   "Phasenpaar mit der portalvenösen Aufnahme derselben Schicht."),
+    "HCC_059_ct_portalvenoes_axial": ("Typischer Fall der HCC-Reihe (83 Jahre); portalvenöses Gegenstück zur arteriellen "
+                                      "Aufnahme derselben Schicht (Auswaschen)."),
+    "FDG-PET-CT_ad7cd4a9d2_pet_mip_koronar": ("Typischer Fall der Lymphom-Reihe: Frau, 23 Jahre, ausgedehnter Befall "
+                                               "(74 Läsionen, ca. 906 ml) – höchste Tumorlast der Reihe."),
+    "FDG-PET-CT_ad7cd4a9d2_petct_axial": ("Frau, 23 Jahre (wie die MIP ad7cd4a9d2); einzige axiale PET/CT-Fusion der "
+                                           "Lymphom-Reihe."),
+}.items():
+    T[_id]["vielfalt"] = _v
+HINWEISE.update({
+    "HCC_013_ct_arteriell_axial": "Arterielle Phase anhand des Kontrastverhaltens zugeordnet (Serie „Recon 2“).",
+    "HCC_038_ct_arteriell_axial": "Arterielle Phase anhand der inhomogenen Milzanreicherung zugeordnet; Befund dezent.",
+    "HCC_052_ct_kontrast_axial": "Kontrastphase im Serienname nicht benannt (am ehesten arteriell).",
+    "FDG-PET-CT_db3daf78d2_pet_mip_koronar": "Kopfregion im Datensatz zur Anonymisierung entfernt.",
+    "FDG-PET-CT_9ffd8409b3_pet_mip_koronar": "Kopfregion im Datensatz zur Anonymisierung entfernt.",
+    "FDG-PET-CT_ea6c621616_pet_mip_koronar": ("Kopfregion im Datensatz zur Anonymisierung entfernt; Lage der "
+                                              "segmentierten Läsion nur aus der Segmentierung, im MIP nicht sicher "
+                                              "von physiologischer Aufnahme abzugrenzen."),
+})
+
+
+# Vielfaltsbilder: Sichtprüfung über Kontaktbögen (Nachtrag §3)
+GEPRUEFT_KB = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+KONTAKTBOGEN = set(['HCC_013_ct_arteriell_axial', 'HCC_038_ct_arteriell_axial', 'HCC_052_ct_kontrast_axial', 'FDG-PET-CT_db3daf78d2_pet_mip_koronar', 'FDG-PET-CT_9ffd8409b3_pet_mip_koronar', 'FDG-PET-CT_ea6c621616_pet_mip_koronar'])
+
+
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
-    cmd_render()
+    cmd_render(sys.argv[2:])   # optional: nur bestimmte Bild-IDs (neu) rendern

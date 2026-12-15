@@ -337,6 +337,95 @@ AUSWAHL = [
 ]
 
 
+# --------------------------------------------------------------------------- Vielfalt (Nachtrag 15.12.2026)
+# Weitere Patientinnen/Patienten zu vorhandenen Befunden. Fenster automatisch gewählt (erster Abschnitt des
+# Rhythmuslabels mit >= 40 s, Fensterbeginn 15 s nach Abschnittsbeginn; Bigeminus >= 12 s, +1 s; VT: 2 s vor
+# Beginn der Salve; kein Rausch-Label '~' im Fenster), Sichtung über Kontaktbögen (staging/MIT-BIH/_intern/vielfalt/).
+_LERN = {e["befund_kurz"]: e["lernhinweise"] for e in AUSWAHL}
+_KB = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+VIELFALT = [
+    dict(rec="103", t0=15.0, befund_kurz="Sinusrhythmus", fachgebiet=KARDIO_AM, geprueft=_KB,
+         titel="Normaler Sinusrhythmus im Langzeit-EKG (weiterer Patient)",
+         diagnose="Normaler Sinusrhythmus (Datensatz: Rhythmus „(N“, alle Schläge als normal annotiert)",
+         beschreibung=("Zehn-Sekunden-Rhythmusstreifen mit den Ableitungen MLII und V2. Regelmäßiger Rhythmus mit 11 "
+                       "schmalen QRS-Komplexen in 10 s (ca. 65–70/min); vor jedem QRS eine positive P-Welle mit konstanter "
+                       "PQ-Zeit, T-Wellen in beiden Kanälen positiv. Saubere Aufzeichnung ohne Extrasystolen."),
+         vielfalt="Anderer Patient (männlich, Alter unbekannt) mit zweitem Kanal V2 statt V5 und etwas niedrigerer Frequenz.",
+         hinweise_extra="Medikation laut Datensatz: Diapres (Clonidin), Xyloprim (Allopurinol)."),
+    dict(rec="113", t0=15.0, befund_kurz="Sinusrhythmus", fachgebiet=KARDIO_AM, geprueft=_KB,
+         titel="Sinusrhythmus mit aberrant geleiteter Extrasystole",
+         diagnose="Sinusrhythmus mit einer aberrant geleiteten supraventrikulären Extrasystole (Annotation „a“)",
+         beschreibung=("Ableitungen MLII und V1. Sinusrhythmus um 60/min mit leicht wechselnden RR-Abständen, vor jedem "
+                       "schmalen QRS eine P-Welle; hohe, spitze T-Wellen in MLII. Am Streifenende ein vorzeitiger Schlag, "
+                       "dessen QRS in V1 deutlich anders geformt ist – laut Annotation aberrant übergeleitete "
+                       "supraventrikuläre Extrasystole."),
+         vielfalt="Junge Frau (24 J.) ohne Medikation; Sinusrhythmus mit Frequenzvariabilität und einer aberrant geleiteten SVES.",
+         hinweise_extra="Medikation laut Datensatz: keine."),
+    dict(rec="201", t0=15.0, befund_kurz="Vorhofflimmern", fachgebiet=KARDIO_AM, geprueft=_KB,
+         titel="Vorhofflimmern im Langzeit-EKG (weiterer Patient)",
+         diagnose="Vorhofflimmern (Datensatz: Rhythmus „(AFIB“)",
+         beschreibung=("Ableitungen MLII und V1. Unregelmäßig wechselnde RR-Abstände bei 16 schmalen QRS-Komplexen in 10 s "
+                       "(ca. 95/min), keine abgrenzbaren P-Wellen; feinwellige, unruhige Grundlinie (Flimmerwellen), am "
+                       "deutlichsten in V1."),
+         vielfalt="Mann, 68 J., unter Digoxin, Hydrochlorothiazid und Propranolol; normo- bis leicht tachykardes Vorhofflimmern mit feinen Flimmerwellen.",
+         hinweise_extra="Medikation laut Datensatz: Digoxin, Hydrochlorothiazid, Inderal (Propranolol), KCl."),
+    dict(rec="219", t0=15.5, befund_kurz="Vorhofflimmern", fachgebiet=KARDIO_AM, geprueft=_KB,
+         titel="Vorhofflimmern mit muldenförmigen ST-Senkungen",
+         diagnose="Vorhofflimmern (Datensatz: Rhythmus „(AFIB“), Patient unter Digoxin",
+         beschreibung=("Ableitungen MLII und V1. Unregelmäßige RR-Abstände mit 11 QRS-Komplexen in 10 s (ca. 65/min), keine "
+                       "P-Wellen. In MLII nach jedem QRS-Komplex eine muldenförmige ST-Senkung, in V1 ebenfalls gesenkte "
+                       "ST-Strecken mit negativen T-Wellen."),
+         vielfalt="Mann (Alter unbekannt) unter Digoxin; langsameres Vorhofflimmern mit muldenförmigen ST-Senkungen (typisch für Digitaliswirkung, Kausalität im Datensatz nicht belegt).",
+         hinweise_extra="Medikation laut Datensatz: Digoxin."),
+    dict(rec="210", t0=15.0, befund_kurz="Vorhofflimmern", fachgebiet=KARDIO_AM, geprueft=_KB,
+         titel="Vorhofflimmern mit ventrikulärer Extrasystole",
+         diagnose="Vorhofflimmern (Datensatz: Rhythmus „(AFIB“) mit einer ventrikulären Extrasystole und einem Fusionsschlag",
+         beschreibung=("Ableitungen MLII und V1. Unregelmäßige RR-Abstände bei 15 Kammerkomplexen in 10 s (ca. 90/min), "
+                       "keine P-Wellen; zwei Komplexe mit abweichender Form – laut Annotation eine ventrikuläre "
+                       "Extrasystole und ein Fusionsschlag. V1 insgesamt niedrigamplitudig."),
+         vielfalt="Ältester Patient der Reihe (89 J.); Vorhofflimmern mit eingestreuten ventrikulären Ereignissen.",
+         hinweise_extra="Medikation laut Datensatz: siehe label_original."),
+    dict(rec="106", t0=761.0, befund_kurz="Ventrikulaerer-Bigeminus", fachgebiet=KARDIO, geprueft=_KB,
+         titel="Ventrikulärer Bigeminus bei einer jungen Patientin",
+         diagnose="Ventrikulärer Bigeminus (Datensatz: Rhythmus „(B“, 7 normale Schläge und 7 ventrikuläre Extrasystolen)",
+         beschreibung=("Ableitungen MLII und V1. Regelmäßiger Wechsel aus einem normalen Schlag mit P-Welle und einer "
+                       "vorzeitigen ventrikulären Extrasystole ohne vorausgehende P-Welle; die Extrasystolen sind breiter "
+                       "und in ihrer Form wechselnd (in der zweiten Streifenhälfte breit und tief negativ in MLII). V1 mit "
+                       "leichter Grundlinienunruhe."),
+         vielfalt="Junge Frau (24 J.) unter Propranolol; Extrasystolen mit wechselnder Form.",
+         hinweise_extra="Medikation laut Datensatz: Inderal (Propranolol)."),
+    dict(rec="102", t0=15.0, befund_kurz="Schrittmacher-Kammerstimulation", fachgebiet=KARDIO, geprueft=_KB,
+         reihenfolge=("V5", "V2"),
+         titel="Schrittmacher-Kammerstimulation (Ableitungen V5 und V2)",
+         diagnose="Schrittmacherrhythmus (Datensatz: Rhythmus „(P“, alle Schläge als stimuliert annotiert)",
+         beschreibung=("Ableitungen V5 und V2 (in diesem Record keine MLII). Regelmäßige Kammerstimulation mit 12 breiten "
+                       "QRS-Komplexen in 10 s (ca. 72/min); vor jedem Komplex ein kleiner, steiler Schrittmacher-Spike, in V5 "
+                       "erkennbar. In V2 tiefe, breite QS-Komplexe mit diskordanter ST-Hebung und hoher positiver T-Welle."),
+         vielfalt="Ältere Frau (84 J.) mit Bedarfsschrittmacher; andere Ableitungen (V5/V2) als der Schrittmacher-Streifen aus Record 107.",
+         hinweise_extra="Medikation laut Datensatz: Digoxin."),
+    dict(rec="214", t0=340.0, befund_kurz="Nicht-anhaltende-Kammertachykardie", fachgebiet=KARDIO_NOTF, geprueft=_KB,
+         titel="Kurze Kammertachykardie-Salve bei Linksschenkelblock",
+         diagnose="Kurze ventrikuläre Tachykardie (Datensatz: „(VT“ von 2,1 bis 4,4 s) bei Linksschenkelblock-Grundrhythmus",
+         beschreibung=("Ableitungen MLII und V1. Grundrhythmus mit breiten Kammerkomplexen (laut Annotation "
+                       "Linksschenkelblock-Schläge). Bei ca. 2–4 s eine Salve breiter, bizarr deformierter ventrikulärer "
+                       "Komplexe, danach eine Pause und Fortsetzung des Grundrhythmus; ab ca. 8 s laut Annotation "
+                       "ventrikulärer Trigeminus."),
+         vielfalt="Mann, 53 J.; VT-Salve auf dem Boden eines Linksschenkelblocks – Abgrenzung breiter Grundschläge von ventrikulären Schlägen.",
+         hinweise_extra="Medikation laut Datensatz: siehe label_original."),
+    dict(rec="223", t0=576.5, befund_kurz="Nicht-anhaltende-Kammertachykardie", fachgebiet=KARDIO_NOTF, geprueft=_KB,
+         titel="Monomorphe Kammertachykardie im Langzeit-EKG",
+         diagnose="Ventrikuläre Tachykardie (Datensatz: „(VT“ ab 1,8 s, 15 ventrikuläre Schläge im Fenster)",
+         beschreibung=("Ableitungen MLII und V1. Nach zwei normalen Schlägen ab ca. 1,8 s eine Folge breiter, gleichförmiger "
+                       "ventrikulärer Komplexe mit einer Frequenz von etwa 110/min ohne zugeordnete P-Wellen; in V1 "
+                       "überwiegend negative Komplexe."),
+         vielfalt="Mann, 73 J.; eher langsame, monomorphe Kammertachykardie über den größten Teil des Streifens.",
+         hinweise_extra="Medikation laut Datensatz: keine."),
+]
+for _e in VIELFALT:
+    _e["lernhinweise"] = _LERN[_e["befund_kurz"]]
+AUSWAHL = AUSWAHL + VIELFALT
+
+
 def lade_record(rec: str):
     raw = kt.raw_dir(KEY)
     for ext in (".hea", ".atr", ".dat"):
@@ -467,7 +556,8 @@ def main():
                       "annotierten R-Zacken-Zeitpunkten berechnet. Ableitungen der Holter-Aufzeichnung: "
                       "MLII = modifizierte Ableitung II, V1/V5 = modifizierte Brustwandableitungen (Elektroden "
                       "jeweils am Thorax). " + e.get("hinweise_extra", "") + " " + LIZENZ_HINWEIS).strip(),
-            geprueft=GEPRUEFT,
+            geprueft=e.get("geprueft", GEPRUEFT),
+            vielfalt=e.get("vielfalt", ""),
         )
     if not args.nur_render:
         # veraltete Einträge/Bilder früherer Läufe entfernen

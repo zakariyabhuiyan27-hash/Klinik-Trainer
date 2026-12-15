@@ -243,6 +243,9 @@ def vorbereiten(pid: int, crop=None) -> dict:
 
 # Jede Zeile: PHIL-ID + deutsche Glossartexte. Beschreibungen beruhen auf der visuellen Sichtung der
 # vorbereiteten Bilder (KI-Sichtung) und den Angaben der PHIL-Detailseite.
+G_EINZELN = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+
 AUSWAHL: list[dict] = [
     dict(pid=9875, jahr="2007", historisch=False,
          fachgebiet="Infektiologie; Dermatologie; Allgemeinmedizin",
@@ -651,6 +654,140 @@ AUSWAHL: list[dict] = [
              "NAAT; vor Therapie Kultur zur Resistenztestung anstreben, Partner mitbehandeln und auf Chlamydien, "
              "HIV und Syphilis testen."),
          patient="unbekannt", extra=""),
+    # ---- Vielfalts-Erweiterung (Nachtrag Vielfalt §2, Dezember 2026): weitere Patienten/Manifestationen bzw.
+    # neue Erreger. Kernbilder (neue Erreger) einzeln gesichtet, übrige über Kontaktbogen _intern/vielfalt_kand.jpg.
+    dict(pid=32391, jahr="1972", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Infektiologie; Dermatologie; Venerologie",
+         modalitaet="Klinisches Schwarz-Weiß-Foto (Rumpf von hinten)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rücken, Gesäß und Arme (Ansicht von hinten)", befund_kurz="Syphilis-II-generalisiert",
+         titel="Generalisiertes Exanthem bei Syphilis II (Rückenansicht)",
+         diagnose="Sekundäre Syphilis mit generalisiertem Exanthem pigmentierter Syphilide (Treponema pallidum)",
+         beschreibung=(
+             "Historisches Schwarz-Weiß-Foto (1972) des Rumpfes von hinten: Rücken, Gesäß und beide Arme einer "
+             "stehenden Person; der Kopf ist nicht abgebildet. Über Rücken, Flanken, Gesäß und Arme verteilt "
+             "zahlreiche dicht stehende, dunkle, runde bis ovale Flecken und Papeln (pigmentierte Syphilide), "
+             "stellenweise zu größeren Arealen zusammenfließend; dazwischen Inseln unauffälliger heller Haut. Die "
+             "Verteilung ist symmetrisch und generalisiert. Heller, neutraler Hintergrund."),
+         lernhinweise=(
+             "Das Exanthem der Syphilis II ist vielgestaltig („großer Imitator“), meist symmetrisch und nicht "
+             "juckend, oft mit Befall von Handflächen und Fußsohlen. Diagnose serologisch (TPPA/TPHA, VDRL/RPR); "
+             "hochinfektiöses Stadium."),
+         patient="unbekannt", extra="",
+         vielfalt=("Generalisierte Form des Syphilis-II-Exanthems am ganzen Rumpf (Schwarz-Weiß, 1972) – im "
+                   "Gegensatz zu den auf Handflächen (PHIL 16975) und Fußsohlen (PHIL 3508) begrenzten Bildern "
+                   "anderer Patienten.")),
+    dict(pid=32375, jahr="1972", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Infektiologie; Dermatologie; Venerologie",
+         modalitaet="Klinisches Schwarz-Weiß-Foto (Nahaufnahme der Bauchwand)", modalitaet_kurz="Hautfoto",
+         koerperregion="Bauchnabel und Unterbauch", befund_kurz="Condylomata-lata",
+         titel="Condylomata lata am Bauchnabel bei Syphilis II",
+         diagnose="Sekundäre Syphilis: Condylomata lata (Treponema pallidum)",
+         beschreibung=(
+             "Historisches Schwarz-Weiß-Foto (1972), Nahaufnahme der vorderen Bauchwand im Hochformat. Im Nabel "
+             "eine erhabene, feucht glänzende, rundlich-wulstige Papel mit glatter Oberfläche (Condyloma latum), "
+             "umgeben von dunkel pigmentierter, leicht zerklüfteter Haut; etwas darunter eine zweite, kleinere, "
+             "flach erhabene Läsion mit unregelmäßiger, krustig-schuppiger Oberfläche. Die übrige Bauchhaut zeigt "
+             "nur einzelne kleine dunkle Flecken. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Condylomata lata sind breitbasige, nässende Papeln der Syphilis II in feuchten, intertriginösen "
+             "Regionen (Anogenitalregion, Nabel, Achseln) und enthalten massenhaft Treponemen – hochinfektiös. "
+             "Abgrenzung zu den spitzen Condylomata acuminata (HPV)."),
+         patient="unbekannt", extra="Ob derselbe Patient wie in PHIL 32391 abgebildet ist, gibt PHIL nicht an.",
+         vielfalt=("Feuchte Sonderform der Syphilis II an ungewöhnlicher Stelle (Nabel); erweitert die "
+                   "Syphilis-Reihe (PHIL 32409, 16975, 3508, 32391) um eine weitere Manifestation.")),
+    dict(pid=25253, jahr="1963", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Dermatologie; Infektiologie; Allgemeinmedizin",
+         modalitaet="Klinisches Farbfoto (Nahaufnahme, sepiafarbener Farbstich)", modalitaet_kurz="Hautfoto",
+         koerperregion="Unterschenkel oberhalb des Sockenrands", befund_kurz="Skabies-Unterschenkel",
+         titel="Skabies: rauer, makulöser Herd am Unterschenkel",
+         diagnose="Skabies (Sarcoptes scabiei var. hominis)",
+         beschreibung=(
+             "Historisches Farbfoto (1963) mit sepiafarbenem Farbstich, Nahaufnahme des Unterschenkels; am unteren "
+             "Bildrand der dunkle Sockenrand. In der unteren Bildhälfte ein etwa münzgroßer, unscharf begrenzter, "
+             "flach erhabener Herd mit rauer, körnig-schuppiger Oberfläche, etwas heller als die Umgebung. Die "
+             "übrige Haut ist glatt und unauffällig. Kein Gesicht im Bild."),
+         lernhinweise=(
+             "Skabies zeigt sich nicht nur an den Prädilektionsstellen (Fingerzwischenräume, Handgelenke, Axillen, "
+             "Genitale), sondern auch als unspezifische, zerkratzte Herde; nächtlicher Juckreiz und Mitbetroffene im "
+             "Umfeld sind wichtige Hinweise."),
+         patient="unbekannt (laut Datensatz Fall aus Decatur, Georgia, 1963)", extra="",
+         vielfalt=("Andere Lokalisation (Unterschenkel) und anderes Erscheinungsbild (einzelner rauer Herd) als die "
+                   "Interdigitalpapeln in PHIL 15381; anderer Patient.")),
+    dict(pid=25504, jahr="1964", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Dermatologie; Dermatopathologie; Infektiologie",
+         modalitaet="Histologischer Hautschnitt (Färbung nicht angegeben, rosarot), 100×", modalitaet_kurz="Histologie",
+         koerperregion="Haut (Epidermis)", befund_kurz="Skabies-Histologie",
+         titel="Skabies histologisch: Milben im Bohrgang unter der Hornschicht",
+         diagnose="Skabies (Sarcoptes scabiei) – histopathologischer Befund",
+         beschreibung=(
+             "Lichtmikroskopisches Bild (1964) eines Hautschnitts bei 100-facher Vergrößerung, rosarot gefärbt. "
+             "Unter der Hornschicht (oben im Bild) liegen rundlich-ovale Hohlräume (Bohrgänge) mit Anschnitten von "
+             "Milben und ihren inneren Strukturen – einer in der Bildmitte, weitere am oberen Bildrand. Die "
+             "Epidermis ist unregelmäßig verbreitert (Hyperplasie) mit zapfenförmigen Ausläufern in die Dermis."),
+         lernhinweise=(
+             "Die Skabies wird meist klinisch, dermatoskopisch („Drachenflieger-Zeichen“) oder mikroskopisch im "
+             "Hautgeschabsel gesichert; histologisch beweisend sind Milben, Eier oder Kotballen im Stratum corneum."),
+         patient="unbekannt", extra="",
+         vielfalt=("Histologische Darstellung des Erregers im Gewebe – ergänzt die klinischen Skabiesbilder "
+                   "PHIL 15381 und PHIL 25253.")),
+    dict(pid=32294, jahr="1972", historisch=True, geprueft=G_BOGEN,
+         fachgebiet="Dermatologie; Infektiologie; Tropenmedizin",
+         modalitaet="Klinisches Schwarz-Weiß-Foto (Rumpf von vorn)", modalitaet_kurz="Hautfoto",
+         koerperregion="Brust, Bauch und beide Arme", befund_kurz="Tinea-imbricata",
+         titel="Tinea imbricata (Tokelau) an Rumpf und Armen",
+         diagnose="Tinea imbricata durch Trichophyton concentricum",
+         beschreibung=(
+             "Historisches Schwarz-Weiß-Foto (1972) einer Person aus Fidschi in Vorderansicht: Brust, Bauch und vor "
+             "dem Körper verschränkte Arme; der Kopf ist nicht abgebildet, unten ein heller Hosenbund. Die Haut von "
+             "Rumpf und Armen ist großflächig von feiner, heller, bogig angeordneter Schuppung überzogen, am "
+             "deutlichsten an den Unterarmen; einzelne Herde lassen sich kaum abgrenzen. Das konzentrische "
+             "Ringmuster ist bei dieser Aufnahme nur angedeutet erkennbar."),
+         lernhinweise=(
+             "Tinea imbricata ist eine chronische Dermatophytose der Tropen (Südpazifik, Südostasien, Südamerika) "
+             "mit konzentrischen, dachziegelartig schuppenden Ringen; im Unterschied zur Tinea corporis kaum "
+             "entzündlich und oft sehr ausgedehnt."),
+         patient="unbekannt (laut Datensatz aus Fidschi)", extra="",
+         vielfalt=("Andere Tinea-Form und anderer Patient als PHIL 22843: ausgedehnte, wenig entzündliche Schuppung "
+                   "statt einzelner Ringplaque.")),
+    dict(pid=28369, jahr="2023", historisch=False, geprueft=None,
+         fachgebiet="Infektiologie; Tropenmedizin; Allgemeinmedizin",
+         modalitaet="Makrofoto (Rückenansicht)", modalitaet_kurz="Makrofoto",
+         koerperregion="nicht zutreffend (Zecke)", befund_kurz="Amblyomma-americanum",
+         titel="Lone-Star-Zecke Amblyomma americanum (adultes Weibchen)",
+         diagnose="Amblyomma americanum (Lone-Star-Zecke), Überträger u. a. von Ehrlichiose und Tularämie, "
+                  "Auslöser des Alpha-Gal-Syndroms",
+         beschreibung=(
+             "Makrofoto (2023) eines adulten Zeckenweibchens in Rückenansicht auf einem grünen Grashalm, Querformat. "
+             "Der rotbraune, ovale Körper trägt vorn ein kleines, dunkleres Rückenschild (Scutum) mit einem "
+             "einzelnen, auffälligen silbrig-weißen Fleck – dem namensgebenden „Lone Star“; die Mundwerkzeuge zeigen "
+             "nach rechts. Vier Beinpaare mit hellen Ringen an den Gelenken; die Zecke ist nicht vollgesogen. "
+             "Hintergrund unscharf grün."),
+         lernhinweise=(
+             "Amblyomma americanum (Nordamerika) überträgt u. a. Ehrlichia chaffeensis und Francisella tularensis "
+             "und kann das Alpha-Gal-Syndrom (verzögerte Allergie auf rotes Fleisch) auslösen. Abgrenzung zu Ixodes "
+             "scapularis (PHIL 1669, Lyme-Borreliose) über den weißen Rückenfleck."),
+         patient="kein Patient (Zecke)", extra="",
+         vielfalt=("Weitere Zeckenart: im Unterschied zu Ixodes scapularis (PHIL 1669) mit weißem Scutumfleck und hell "
+                   "geringelten Beinen.")),
+    dict(pid=26014, jahr="1961", historisch=True, geprueft=None,
+         fachgebiet="Mikrobiologie; Pathologie; Infektiologie",
+         modalitaet="Lichtmikroskopie eines Gewebeschnitts, Brown-Brenn-Färbung (Gram-Färbung für Gewebe), 1280×",
+         modalitaet_kurz="Mikroskopie-Gram-Gewebe", koerperregion="Gewebeschnitt (Organ nicht angegeben)",
+         befund_kurz="Staphylococcus-aureus-Gewebe",
+         titel="Staphylococcus aureus im Gewebe (Brown-Brenn-Färbung, 1280×)",
+         diagnose="Staphylococcus-aureus-Infektion im Gewebe (grampositive Haufenkokken)",
+         beschreibung=(
+             "Lichtmikroskopisches Bild (1961) eines Gewebeschnitts in der Brown-Brenn-Färbung bei 1280-facher "
+             "Vergrößerung. Auf gelbem Hintergrund (Gegenfärbung des Bindegewebes) liegen zahlreiche kleine, runde, "
+             "gleich große Kokken einzeln, paarweise und in traubenartigen Haufen entlang von Gewebespalten und "
+             "Faserzügen. Die Kokken erscheinen dunkelviolett bis bräunlich (grampositiv); helle, spaltförmige "
+             "Aussparungen entsprechen Gewebelücken bzw. Schrumpfungsartefakten. Bild leicht unscharf."),
+         lernhinweise=(
+             "Grampositive Haufenkokken sprechen für Staphylokokken (Ketten eher für Streptokokken). S. aureus ist der "
+             "häufigste Erreger von Haut-/Weichteilabszessen, Osteomyelitis und Endokarditis bei i.v.-Drogenkonsum."),
+         patient="unbekannt", extra="",
+         vielfalt=("Neuer Erreger im Archiv: grampositive Haufenkokken im Gewebe – Kontrast zu den gramnegativen "
+                   "intrazellulären Diplokokken (PHIL 4085) und den säurefesten Stäbchen (PHIL 5789).")),
 ]
 
 # Feld `vielfalt` (Nachtrag Vielfalt §1): Was unterscheidet das Bild von anderen Bildern derselben Diagnose?
@@ -759,7 +896,7 @@ def main():
                       f"(PHIL), Centers for Disease Control and Prevention, PHIL-ID {pid}. "
                       f"{d['detail_url']} (abgerufen am {datum})."),
             bearbeitung=d["bearbeitung"], hinweise=" ".join(hinweise),
-            geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen",
+            geprueft=a.get("geprueft") or G_EINZELN,
         )
         n += 1
         time.sleep(1)                      # Server schonen

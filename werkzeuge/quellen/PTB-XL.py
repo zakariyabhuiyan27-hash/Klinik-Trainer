@@ -362,6 +362,97 @@ AUSWAHL = [
 ]
 
 
+# --------------------------------------------------------------------------- Vielfalt (Nachtrag 15.12.2026)
+# Weitere Patientinnen/Patienten je wichtiger Klasse, Auswahl: validated_by_human, keine Rausch-/Drift-/
+# Elektrodenflags, kein Schrittmacher, 18–89 Jahre, Patient nicht schon im Archiv, Ziel-Label 100 %,
+# über Geschlecht/Altersgruppen gestreut (fester Zufallsstartwert); Sichtung über Kontaktbögen à 2 EKGs
+# (staging/PTB-XL/_intern/vielfalt/). Messwerte: 12SL (PTB-XL+), Auszug raw/PTB-XL/12sl_vielfalt.csv.
+KLASSEN = {
+    "NORM": dict(befund="Normalbefund", fach=KARDIO_AM, titel="Normales 12-Kanal-EKG",
+                 diagnose="Normalbefund (laut Datensatz-Label NORM)",
+                 lern=("Normvarianten beachten: Der Lagetyp ist altersabhängig (Jüngere eher Steiltyp, Ältere eher "
+                       "Linkstyp); Muskelzittern ist ein Artefakt und kein Befund.")),
+    "AMI": dict(befund="Vorderwandinfarkt", fach=KARDIO_NOTF, titel="12-Kanal-EKG: Vorderwandinfarkt mit T-Negativierung",
+                diagnose="Anteroseptaler Myokardinfarkt mit Injury-Zeichen anterolateral (laut Label ASMI, INJAL; Stadium nicht angegeben)",
+                lern=("Im Verlauf eines Vorderwandinfarkts folgen auf die ST-Hebung R-Verlust bzw. QS-Komplexe und tief "
+                      "negative, symmetrische T-Wellen; Vor-EKG und Troponinverlauf klären das Stadium.")),
+    "CLBBB": dict(befund="Linksschenkelblock", fach=KARDIO, titel="12-Kanal-EKG: kompletter Linksschenkelblock",
+                  diagnose="Kompletter Linksschenkelblock (laut Datensatz-Label CLBBB)",
+                  lern=("Beim Linksschenkelblock sind diskordante ST-T-Veränderungen normal; ein neuer LSB bei "
+                        "Brustschmerz gilt als STEMI-Äquivalent (Sgarbossa-Kriterien).")),
+    "CRBBB": dict(befund="Rechtsschenkelblock", fach=KARDIO, titel="12-Kanal-EKG: Rechtsschenkelblock",
+                  diagnose="Kompletter Rechtsschenkelblock (laut Datensatz-Label CRBBB)",
+                  lern=("Rechtsschenkelblock: rSR' in V1, breite S-Zacken in I und V6, ST-T in V1–V3 diskordant; "
+                        "QRS ≥ 120 ms = komplett, 100–119 ms = inkomplett. Neu aufgetreten an Lungenembolie denken.")),
+    "AFIB": dict(befund="Vorhofflimmern", fach=KARDIO_AM, titel="12-Kanal-EKG: Vorhofflimmern",
+                 diagnose="Vorhofflimmern (laut Datensatz-Label AFIB)",
+                 lern=("Vorhofflimmern: absolute Arrhythmie ohne P-Wellen; die Kammerfrequenz kann tachy-, normo- oder "
+                       "bradykard sein. Frequenzkontrolle und Antikoagulation (CHA2DS2-VASc) bedenken.")),
+    "1AVB": dict(befund="AV-Block-I", fach=KARDIO_AM, titel="12-Kanal-EKG: AV-Block I. Grades",
+                 diagnose="AV-Block I. Grades (laut Datensatz-Label 1AVB)",
+                 lern=("AV-Block I°: PQ > 200 ms, jede P-Welle wird übergeleitet; meist harmlos, in Kombination mit "
+                       "Schenkel- oder Hemiblock aber Hinweis auf eine ausgedehnte Leitungsstörung.")),
+    "LVH": dict(befund="Linksherzhypertrophie", fach=KARDIO, titel="12-Kanal-EKG: Linksherzhypertrophie-Zeichen",
+                diagnose="Linksventrikuläre Hypertrophie (laut Datensatz-Label LVH)",
+                lern=("Sokolow-Lyon-Index (S V1/V2 + R V5/V6 > 3,5 mV) ist spezifisch, aber wenig sensitiv; bei jungen, "
+                      "schlanken Menschen falsch positiv möglich. Ein Strain-Muster spricht für Druckbelastung.")),
+}
+VIELFALT = [
+    dict(ecg_id=6948, k="NORM", sicht="Schmale QRS-Komplexe, hohe R-Zacken in II, III und aVF, regelrechte R-Progression; ST-Strecken isoelektrisch, T-Wellen positiv außer in aVR. Saubere Aufzeichnung.",
+         viel="Junge Frau mit Steiltyp und etwas höherer Frequenz – Vergleich zum Normal-EKG höheren Alters."),
+    dict(ecg_id=850, k="NORM", sicht="Kleine Amplituden und feine Muskelzitter-Überlagerung in den Extremitätenableitungen, kräftige positive T-Wellen in V2–V4; ST-Strecken isoelektrisch.",
+         viel="Mann mittleren Alters mit Linkstyp; Artefakte durch Muskelzittern als Fallstrick."),
+    dict(ecg_id=16024, k="NORM", sicht="Niedrige Amplituden in den Extremitätenableitungen mit leichter Grundlinienunruhe, schmale QRS-Komplexe, T-Wellen in V2–V6 positiv, ST isoelektrisch.",
+         viel="Ältere Frau mit Linkstyp und niedriger Sinusfrequenz – im Alter normale Varianten."),
+    dict(ecg_id=9027, k="AMI", sicht="Fehlende R-Progression bzw. QS-Komplexe in V1–V3, in V2–V4 leicht angehobene ST-Strecken mit tief negativen, symmetrischen T-Wellen, negative T-Wellen auch in V5–V6; Extremitätenableitungen niedrigamplitudig.",
+         viel="Frau mittleren Alters; im Gegensatz zum akuten Vorderwand-STEMI im Archiv steht hier die T-Negativierung im Vordergrund (fortgeschrittenes Stadium)."),
+    dict(ecg_id=21148, k="CLBBB", sicht="Breite QRS-Komplexe mit tiefen, breiten QS-Komplexen in V1–V3 und diskordanter ST-Hebung, in I und V5–V6 plumpe R-Zacken mit eher kleinen Amplituden.",
+         viel="Jüngere Frau, Linksschenkelblock mit normalem Lagetyp und kleinen lateralen Amplituden."),
+    dict(ecg_id=1797, k="CLBBB", sicht="Breite, gekerbte R-Zacken in I, aVL und V5–V6 mit diskordant negativen T-Wellen, tiefe QS-Komplexe in V1–V3 mit diskordanter ST-Hebung; PQ verlängert.",
+         viel="Mann, Linksschenkelblock mit überdrehtem Linkstyp und zusätzlich AV-Block I° (laut Label)."),
+    dict(ecg_id=1024, k="CRBBB", sicht="In V1 rSR'-Komplex („M-Form“), in V2 gekerbter QRS-Komplex, plumpe S-Zacken in I und V6; T-Welle in V1 negativ.",
+         viel="Junge Frau mit grenzwertiger QRS-Breite (ca. 118 ms) – Übergang inkompletter/kompletter RSB."),
+    dict(ecg_id=6976, k="CRBBB", sicht="In V1 hohe R'-Zacke mit negativer T-Welle, in V2–V3 gekerbte M-förmige Komplexe, breite S-Zacken in I und V6.",
+         viel="Älterer Mann mit deutlich verbreitertem QRS (ca. 144 ms); laut Label zusätzlich AV-Block I°."),
+    dict(ecg_id=14102, k="AFIB", sicht="Schnelle, unregelmäßige Kammeraktionen mit schmalen QRS-Komplexen, keine abgrenzbaren P-Wellen, unruhige Grundlinie mit Flimmerwellen.",
+         viel="Tachyarrhythmia absoluta mit sehr hoher Kammerfrequenz bei einem Mann um 60."),
+    dict(ecg_id=19956, k="AFIB", sicht="Unregelmäßige Kammeraktionen ohne P-Wellen, feine Flimmerwellen, insgesamt niedrige QRS-Amplituden.",
+         viel="Ältere Frau mit normofrequentem Vorhofflimmern; laut Label zusätzlich Hinterwandinfarkt (IMI)."),
+    dict(ecg_id=4117, k="AFIB", sicht="Deutlich unregelmäßige RR-Abstände bei schmalen QRS-Komplexen, keine P-Wellen; ST-Strecken isoelektrisch.",
+         viel="Jüngerer Mann (39 J.) mit tachykardem Vorhofflimmern ohne weitere Befunde."),
+    dict(ecg_id=19211, k="1AVB", sicht="Jeder P-Welle folgt ein QRS-Komplex mit langem, konstantem PQ-Abstand; schmale QRS-Komplexe, ST-T unauffällig.",
+         viel="Junge Frau mit isoliertem AV-Block I° (PQ automatisch gemessen ca. 200 ms, Grenzbereich)."),
+    dict(ecg_id=13266, k="1AVB", sicht="Verlängerte PQ-Zeit; zusätzlich überdrehter Linkstyp mit tiefen S-Zacken in II, III und aVF und QS-Komplexe in V1–V4.",
+         viel="Mann mit AV-Block I° in Kombination mit linksanteriorem Hemiblock und abgelaufenem Vorderwandinfarkt (laut Label) – komplexes Mehrfachbild."),
+    dict(ecg_id=1370, k="LVH", sicht="Sehr tiefe S-Zacken in V2–V3 und hohe R-Zacken in V4–V5 (Sokolow-Lyon-Index deutlich erhöht), T-Wellen in V5–V6 abgeflacht bis leicht negativ.",
+         viel="Junge Frau (27 J.) – Hypertrophie-Kriterien bei Jüngeren kritisch werten."),
+    dict(ecg_id=10185, k="LVH", sicht="Hohe R-Zacken in aVL und V5, überdrehter Linkstyp mit tiefen S-Zacken in II, III und aVF, in V5–V6 ST-Senkung mit negativen T-Wellen (Strain-Muster).",
+         viel="Mann um 60 mit Strain-Muster; laut Label zusätzlich linksanteriorer Hemiblock und Ischämiezeichen."),
+]
+
+
+def lagetyp(a: float) -> str:
+    if a < -30: return "überdrehter Linkstyp"
+    if a < 30: return "Linkstyp"
+    if a < 60: return "Indifferenztyp"
+    if a <= 90: return "Steiltyp"
+    if a <= 120: return "Rechtstyp"
+    return "überdrehter Rechtstyp"
+
+
+def vielfalt_texte(e, m) -> tuple[str, str]:
+    afib = e["k"] == "AFIB"
+    hf = int(round(m.HR_Ventr_Global))
+    rh = (f"Absolute Arrhythmie ohne P-Wellen, mittlere Kammerfrequenz ca. {hf}/min" if afib
+          else f"Sinusrhythmus mit ca. {hf}/min, PQ ca. {int(m.PR_Int_Global)} ms")
+    achse = int(round(m.R_AxisFrontal_Global))
+    mess = (f"{rh}; QRS ca. {int(m.QRS_Dur_Global)} ms, QT ca. {int(m.QT_Int_Global)} ms (QTc nach Bazett ca. "
+            f"{int(m.QT_IntBazett_Global)} ms), QRS-Achse ca. {achse}° ({lagetyp(achse)}) laut automatischer Vermessung.")
+    b = ("12-Kanal-Ruhe-EKG im Standardlayout (3 × 4 Ableitungen à 2,5 s, darunter 10-s-Rhythmusstreifen II; 25 mm/s, "
+         "10 mm/mV). " + mess + " Sichtung: " + e["sicht"])
+    return b, lagetyp(achse)
+
+
 def lade_metadaten():
     raw = kt.raw_dir(KEY)
     for f in ("ptbxl_database.csv", "scp_statements.csv", "LICENSE.txt"):
@@ -446,7 +537,34 @@ def main():
                       "und Geräte-ID nicht im Bild. " + e.get("hinweise_extra", "")).strip(),
             geprueft=GEPRUEFT,
         )
-    print("fertig:", len(AUSWAHL), "EKGs")
+    if not args.nur_render:
+        m12 = pd.read_csv(kt.raw_dir(KEY) / "12sl_vielfalt.csv", index_col="ecg_id")
+        pats = set(db.loc[[e["ecg_id"] for e in AUSWAHL], "patient_id"])
+        for e in VIELFALT:
+            r, K = db.loc[e["ecg_id"]], KLASSEN[e["k"]]
+            assert r.validated_by_human and r.patient_id not in pats, e["ecg_id"]
+            pats.add(r.patient_id)
+            out = render(db, dict(ecg_id=e["ecg_id"], befund_kurz=K["befund"]))
+            beschr, lt = vielfalt_texte(e, m12.loc[e["ecg_id"]])
+            fn = r.filename_hr
+            man.add(
+                quelle_key=KEY, staging_datei=str(out), fachgebiet=K["fach"], modalitaet=MODALITAET,
+                modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz (Reizbildung und Erregungsleitung)",
+                befund_kurz=K["befund"], titel=K["titel"], diagnose=K["diagnose"], beschreibung=beschr,
+                lernhinweise=K["lern"], patient=patient_text(r),
+                label_original=(f"SCP-ECG-Codes (Likelihood %): {r.scp_codes}; heart_axis: {r.heart_axis}; "
+                                f"Befundtext (Original): \"{' '.join(str(r.report).split())}\""),
+                original_id=f"ecg_id {e['ecg_id']} ({fn})", original_url=BASE + fn + ".dat",
+                datensatz_url=DATENSATZ_URL, lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+                urheber=URHEBER, namensnennung=NAMENSNENNUNG, zitation=ZITATION, bearbeitung=BEARBEITUNG,
+                hinweise=("Diagnose-Labels laut Datensatz (SCP-ECG-Statements, kardiologisch validiert). Zahlenwerte aus "
+                          "automatischer Vermessung (GE 12SL, PTB-XL+ 1.0.1, CC BY 4.0); Morphologie per Kontaktbogen "
+                          "gesichtet. Aufnahmedatum, Patienten- und Geräte-ID nicht im Bild."),
+                geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
+                vielfalt=f"{patient_text(r)}, {lt}, Kammerfrequenz ca. {int(round(m12.loc[e['ecg_id']].HR_Ventr_Global))}/min. " + e["viel"],
+            )
+            print("Vielfalt:", out.name)
+    print("fertig:", len(AUSWAHL), "EKGs +", len(VIELFALT), "Vielfalt")
 
 
 if __name__ == "__main__":

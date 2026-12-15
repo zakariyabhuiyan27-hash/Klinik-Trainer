@@ -211,6 +211,28 @@ BILDER = [
     dict(id="colon_027_axial", task="Task10_Colon", fall="colon_027", ebene="axial", k=20, fenster=(40, 400)),
     dict(id="colon_027_axial_markiert", task="Task10_Colon", fall="colon_027", ebene="axial", k=20, fenster=(40, 400),
          labels=[(1, "rot")]),
+    # --- Vielfalt (Nachtrag 15.12.2026): weitere Fälle je Task; k = Schicht mit größter Läsionsfläche
+    dict(id="BRATS_433_t1km_axial", task="Task01_BrainTumour", fall="BRATS_433", ebene="axial", k=48, kanal=2, fenster="mrt"),
+    dict(id="liver_72_axial", task="Task03_Liver", fall="liver_72", ebene="axial", k=71, fenster=(40, 400)),
+    dict(id="liver_77_axial", task="Task03_Liver", fall="liver_77", ebene="axial", k=77, fenster=(40, 400)),
+    dict(id="liver_77_axial_markiert", task="Task03_Liver", fall="liver_77", ebene="axial", k=77, fenster=(40, 400),
+         labels=[(2, "rot")]),
+    dict(id="lung_026_axial", task="Task06_Lung", fall="lung_026", ebene="axial", k=176, fenster=(-600, 1500)),
+    dict(id="lung_051_axial", task="Task06_Lung", fall="lung_051", ebene="axial", k=96, fenster=(-600, 1500)),
+    dict(id="pancreas_099_axial", task="Task07_Pancreas", fall="pancreas_099", ebene="axial", k=24, fenster=(40, 400)),
+    dict(id="pancreas_099_axial_markiert", task="Task07_Pancreas", fall="pancreas_099", ebene="axial", k=24,
+         fenster=(40, 400), labels=[(1, "gelb"), (2, "rot")]),
+    dict(id="pancreas_045_axial", task="Task07_Pancreas", fall="pancreas_045", ebene="axial", k=23, fenster=(40, 400)),
+    dict(id="pancreas_045_axial_markiert", task="Task07_Pancreas", fall="pancreas_045", ebene="axial", k=23,
+         fenster=(40, 400), labels=[(1, "gelb"), (2, "rot")]),
+    dict(id="hepaticvessel_049_axial", task="Task08_HepaticVessel", fall="hepaticvessel_049", ebene="axial", k=18,
+         fenster=(40, 400)),
+    dict(id="hepaticvessel_049_axial_markiert", task="Task08_HepaticVessel", fall="hepaticvessel_049", ebene="axial",
+         k=18, fenster=(40, 400), labels=[(2, "rot")]),
+    dict(id="colon_157_axial", task="Task10_Colon", fall="colon_157", ebene="axial", k=7, fenster=(40, 400)),
+    dict(id="colon_111_axial", task="Task10_Colon", fall="colon_111", ebene="axial", k=17, fenster=(40, 400)),
+    dict(id="colon_111_axial_markiert", task="Task10_Colon", fall="colon_111", ebene="axial", k=17, fenster=(40, 400),
+         labels=[(1, "rot")]),
 ]
 
 
@@ -607,10 +629,12 @@ HINWEIS_TASK = {
 }
 
 
-def cmd_render():
+def cmd_render(ids=None):
     import numpy as np  # noqa: F401  (render_bild nutzt numpy)
     man = kt.Manifest(KEY)
     for b in BILDER:
+        if ids and b["id"] not in ids:
+            continue
         task, fall = b["task"], b["fall"]
         dj = dataset_json(task)
         if dj.get("licence") != "CC-BY-SA 4.0":
@@ -648,10 +672,167 @@ def cmd_render():
             bearbeitung=bearb + "; als 8-bit-PNG gespeichert",
             hinweise=(HINWEIS_SA + (" " + HINWEIS_TASK[task] if HINWEIS_TASK.get(task) else "")
                       + (HINWEIS_OV if farbschluessel else "")),
-            geprueft=GEPRUEFT,
+            geprueft=GEPRUEFT_KB if b["id"] in KONTAKTBOGEN else GEPRUEFT,
         )
         print("ok", p.name, size, flush=True)
 
 
+# --------------------------------------------------------------------------- Vielfalt (Nachtrag 15.12.2026)
+def _wie(kern, **neu):
+    """Übernimmt Fach-/Modalitäts-/Diagnosefelder des Kernbilds desselben Tasks."""
+    basis = {k: v for k, v in T[kern].items() if k in ("fachgebiet", "modalitaet", "modalitaet_kurz", "befund_kurz",
+                                                       "diagnose")}
+    basis.update(neu)
+    return basis
+
+
+T["BRATS_433_t1km_axial"] = _wie(
+    "BRATS_449_t1km_axial", koerperregion="Gehirn, Höhe Temporallappen/Mittelhirn",
+    titel="Hochgradiges Gliom temporal – MRT T1 mit Kontrastmittel",
+    beschreibung=(
+        "Axiale T1-gewichtete MRT nach Gadoliniumgabe (Datensatz: Schädel digital entfernt, koregistriert, 1 mm "
+        "isotrop) auf Höhe von Temporallappen und Mittelhirn. Im Temporallappen der Hemisphäre der rechten Bildhälfte "
+        "eine rundliche Raumforderung mit kräftiger, unregelmäßiger Randanreicherung und zentral hypointenser, nicht "
+        "anreichernder Nekrose, umgeben von hypointensem Ödem. Mittelhirn und Gegenseite ohne Anreicherung."),
+    lernhinweise=(
+        "Temporale Glioblastome fallen oft durch Krampfanfälle oder Sprachstörungen (dominante Hemisphäre) auf. "
+        "Hinweis: Im BraTS-Teil des MSD ist die Seitenzuordnung des Headers nicht gesichert – Seitenangaben nur als "
+        "Bildhälfte verwenden."),
+    vielfalt=("Weiterer BraTS-Fall: temporaler statt frontaler Tumor, tiefere Schicht; im Datensatz bildidentisch mit "
+              "BRATS_145 (Duplikat), deshalb nur einmal aufgenommen."))
+T["liver_72_axial"] = _wie(
+    "liver_74_axial", koerperregion="Oberbauch, Leber kranial",
+    titel="Lebertumor im rechten Leberlappen – CT portalvenös",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs im Weichteilfenster, radiologische Orientierung. Im ventralen "
+        "rechten Leberlappen ein rundlicher, etwa 3 cm großer hypodenser Herd mit etwas dichterem Randsaum; übriges "
+        "Leberparenchym homogen. Auf dieser kranialen Schicht sind Magenfundus, Milzpol, Aorta und basale "
+        "Lungenabschnitte angeschnitten."),
+    lernhinweise=(
+        "Hypodense Leberherde mit Randsaum sind typisch für Metastasen; die Differenzialdiagnose (Zyste, Hämangiom, "
+        "HCC) gelingt über Dichte und Kontrastverhalten in mehreren Phasen."),
+    vielfalt="Einzelner, mittelgroßer Herd (ca. 26 ml laut Segmentierung) – kleiner und kranialer als der Tumor von liver_74.")
+T["liver_77_axial"] = _wie(
+    "liver_74_axial", koerperregion="Oberbauch, Höhe Leberhilus",
+    titel="Kleiner, dezenter Lebertumor nahe dem Leberhilus – CT",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Orientierung. Im rechten Leberlappen nahe dem "
+        "Leberhilus ein kleiner, nur gering hypodenser, unscharf begrenzter Herd von etwa 2,5 cm. Magen mit positivem "
+        "oralem Kontrastmittel, Milz und Aorta regelrecht; links basal etwas Lunge angeschnitten."),
+    lernhinweise=(
+        "Kleine, nur leicht hypodense Herde werden im Weichteilfenster leicht übersehen – enges Fenster und "
+        "Vergleich mehrerer Kontrastphasen erhöhen die Sensitivität."),
+    vielfalt="Dezenter Befund (ca. 13 ml laut Segmentierung) als Suchaufgabe; markierte Fassung separat.")
+T["liver_77_axial_markiert"] = dict(T["liver_77_axial"], titel="Kleiner Lebertumor nahe dem Leberhilus – Tumor markiert",
+                                   farbschluessel="rot = Lebertumor (Label 2)")
+T["lung_026_axial"] = _wie(
+    "lung_065_axial", koerperregion="Thorax, Lungenspitzen/obere Thoraxapertur",
+    titel="Lungentumor im rechten Oberlappen paramediastinal – CT",
+    beschreibung=(
+        "Axiale CT des oberen Thorax im Lungenfenster, radiologische Orientierung. Im rechten Oberlappen "
+        "paramediastinal, der Trachea anliegend, eine solide, etwa 3 cm große Raumforderung mit lobulierter Kontur. "
+        "Die übrigen Lungenabschnitte sind regelrecht belüftet; Trachea frei."),
+    lernhinweise=(
+        "Apikale, paramediastinale Tumoren können Trachea, V. cava superior oder den Plexus brachialis "
+        "(Pancoast-Tumor) infiltrieren – Weichteilfenster und Kontrastmittel klären die Beziehung zu den Gefäßen."),
+    vielfalt="Zentral-apikale Lage rechts (ca. 22 ml laut Segmentierung) – im Gegensatz zum peripheren Tumor von lung_051.")
+T["lung_051_axial"] = _wie(
+    "lung_065_axial", koerperregion="Thorax, Höhe Lungenhili",
+    titel="Peripherer Lungentumor links an der Thoraxwand – CT",
+    beschreibung=(
+        "Axiale CT des Thorax im Lungenfenster auf Hilusebene, radiologische Orientierung. Links lateral in der Lunge "
+        "eine solide, etwa 2,5 cm große, der Thoraxwand breitbasig anliegende Raumforderung. Hili und Mediastinum "
+        "mit kontrastierten Gefäßen, übrige Lunge regelrecht belüftet."),
+    lernhinweise=(
+        "Bei pleuraständigen Tumoren entscheidet die Beziehung zur Brustwand (Infiltration, Rippendestruktion) "
+        "über T-Stadium und Operationsverfahren."),
+    vielfalt="Peripherer, pleuraständiger Tumor links (ca. 12 ml laut Segmentierung).")
+T["pancreas_099_axial"] = _wie(
+    "pancreas_385_axial", koerperregion="Oberbauch, Höhe Pankreas/Nieren",
+    titel="Hypodenser Tumor im Pankreaskopf – CT portalvenös",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Orientierung. Im Pankreaskopf ein rundlicher, "
+        "scharf begrenzter, deutlich hypodenser Herd von etwa 3 cm; Pankreaskorpus und -schwanz ziehen bogenförmig "
+        "nach links. Der Magen ist flüssigkeitsgefüllt; beide Nieren, Aorta und V. cava kontrastiert."),
+    lernhinweise=(
+        "Hypodense Pankreasläsionen: solide (z. B. duktales Adenokarzinom) von zystischen Läsionen (IPMN, seröse "
+        "Zystadenome) unterscheiden; Gangerweiterung und Gefäßkontakt (A. mesenterica superior) sind entscheidend."),
+    vielfalt="Pankreaskopf statt Korpus/Schwanz; gut abgrenzbarer, hypodenser Herd (ca. 13 ml laut Segmentierung).")
+T["pancreas_099_axial_markiert"] = dict(T["pancreas_099_axial"], titel="Pankreaskopftumor – Pankreas und Tumor markiert",
+                                       farbschluessel="gelb = Pankreas (Label 1), rot = Tumor (Label 2)")
+T["pancreas_045_axial"] = _wie(
+    "pancreas_385_axial", koerperregion="Oberbauch, Höhe Pankreaskorpus",
+    titel="Kleiner Tumor im Pankreaskorpus – CT",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Orientierung. Im Übergang von Pankreaskorpus zu "
+        "-schwanz ein kleiner, rundlicher, gering hypodenser Herd von etwa 1,5–2 cm nahe den Milzgefäßen. Leber mit "
+        "kontrastierten Pfortaderästen, linke Niere angeschnitten; übriges Pankreas ohne Gangerweiterung erkennbar."),
+    lernhinweise=(
+        "Kleine Pankreasläsionen sind im CT leicht zu übersehen; Endosonographie und MRT ergänzen die Abklärung. "
+        "Gut begrenzte, kleine Herde können auch neuroendokrine Tumoren sein (typisch arteriell hyperdens)."),
+    vielfalt="Kleinster Pankreastumor der Auswahl (ca. 10 ml laut Segmentierung) als Suchaufgabe; markierte Fassung separat.")
+T["pancreas_045_axial_markiert"] = dict(T["pancreas_045_axial"], titel="Kleiner Pankreastumor – Pankreas und Tumor markiert",
+                                       farbschluessel="gelb = Pankreas (Label 1), rot = Tumor (Label 2)")
+T["hepaticvessel_049_axial"] = _wie(
+    "hepaticvessel_246_axial", koerperregion="Oberbauch, Leberkuppel",
+    titel="Großer Lebertumor im rechten Leberlappen – CT portalvenös",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT auf Höhe der Leberkuppel, radiologische Orientierung. Im dorsalen rechten "
+        "Leberlappen ein großer, unscharf begrenzter, inhomogen hypodenser Tumor von etwa 7 cm. Lebervenen bzw. "
+        "Pfortaderäste kontrastiert; Herz, Aorta und Milz angeschnitten."),
+    lernhinweise=(
+        "Große, unscharf begrenzte Lebertumoren: Lagebeziehung zu Lebervenen und Pfortader bestimmt die "
+        "Resektabilität (Segmentanatomie nach Couinaud)."),
+    vielfalt="Großer Tumor (ca. 210 ml laut Segmentierung) mit unscharfer Begrenzung – anders als der kleine Herd von hepaticvessel_246.")
+T["hepaticvessel_049_axial_markiert"] = dict(T["hepaticvessel_049_axial"], titel="Großer Lebertumor – Tumor markiert",
+                                            farbschluessel="rot = Tumor (Label 2)")
+T["colon_157_axial"] = _wie(
+    "colon_027_axial", koerperregion="Mittelbauch",
+    titel="Kolonkarzinom als Raumforderung im Mittelbauch – CT",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Mittelbauchs, radiologische Orientierung. Ventral im Mittelbauch eine "
+        "rundliche, inhomogene Weichteilraumforderung von etwa 5 cm (laut Segmentierung Kolonkarzinom), umgeben von "
+        "Dünn- und Dickdarmschlingen. Beide Nieren mit Kontrastmittelausscheidung, Aorta und V. cava regelrecht."),
+    lernhinweise=(
+        "Große Kolontumoren können als Raumforderung imponieren; wichtig sind Wandbezug, Stenose mit prästenotischer "
+        "Dilatation, Lymphknoten und Lebermetastasen (Staging)."),
+    vielfalt="Großer, rundlicher Tumor (ca. 79 ml laut Segmentierung) – voluminösester Kolontumor der Auswahl.")
+T["colon_111_axial"] = _wie(
+    "colon_027_axial", koerperregion="Oberbauch, Höhe rechte Kolonflexur",
+    titel="Kolonkarzinom an der rechten Flexur – CT",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs, radiologische Orientierung. Ventral rechts im Bereich der "
+        "rechten Kolonflexur eine unregelmäßige, wandständige Weichteilverdickung (Tumor) mit eingeengtem, teils "
+        "lufthaltigem Lumen. Daneben eine große, flüssigkeitsgefüllte Gallenblase; beide Nieren mit "
+        "Kontrastmittelausscheidung."),
+    lernhinweise=(
+        "Rechtsseitige Kolonkarzinome bleiben lange stumm und fallen oft durch Anämie auf. Asymmetrische, "
+        "unregelmäßige Wandverdickung spricht für Tumor, glatte zirkuläre eher für Entzündung."),
+    vielfalt="Tumor an der rechten Flexur (ca. 36 ml laut Segmentierung); markierte Fassung separat.")
+T["colon_111_axial_markiert"] = dict(T["colon_111_axial"], titel="Kolonkarzinom an der rechten Flexur – Tumor markiert",
+                                    farbschluessel="rot = Kolontumor (Label 1)")
+for _id, _v in {
+    "BRATS_449_t1km_axial": "Typischer Fall der Gliom-Reihe: großer frontaler Tumor mit Nekrose; Sequenzvergleich mit der FLAIR derselben Schicht.",
+    "BRATS_449_flair_axial": "Gleiche Schicht wie BRATS_449_t1km_axial (Sequenzvergleich T1-KM ↔ FLAIR).",
+    "BRATS_449_flair_axial_markiert": "Markierte Fassung zu BRATS_449_flair_axial.",
+    "liver_74_axial": "Typischer Fall der Lebertumor-Reihe: großer Tumor (ca. 127 ml laut Segmentierung).",
+    "liver_74_axial_markiert": "Markierte Fassung zu liver_74_axial.",
+    "lung_065_axial": "Typischer Fall der Lungentumor-Reihe; Vergleich mit lung_026 (apikal) und lung_051 (pleuraständig).",
+    "lung_065_axial_markiert": "Markierte Fassung zu lung_065_axial.",
+    "pancreas_385_axial": "Typischer Fall der Pankreastumor-Reihe; weitere Fälle: Kopf (pancreas_099), kleiner Herd (pancreas_045).",
+    "pancreas_385_axial_markiert": "Markierte Fassung zu pancreas_385_axial.",
+    "hepaticvessel_246_axial": "Typischer Fall der Reihe Lebergefäße/-tumor; großer Tumor zum Vergleich: hepaticvessel_049.",
+    "hepaticvessel_246_axial_markiert": "Markierte Fassung zu hepaticvessel_246_axial.",
+    "colon_027_axial": "Typischer Fall der Kolonkarzinom-Reihe; weitere Fälle: colon_157 (groß), colon_111 (rechte Flexur).",
+    "colon_027_axial_markiert": "Markierte Fassung zu colon_027_axial.",
+}.items():
+    T[_id]["vielfalt"] = _v
+
+
+# Vielfaltsbilder: Sichtprüfung über Kontaktbögen (Nachtrag §3)
+GEPRUEFT_KB = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+KONTAKTBOGEN = set(['BRATS_433_t1km_axial', 'liver_72_axial', 'liver_77_axial', 'liver_77_axial_markiert', 'lung_026_axial', 'lung_051_axial', 'pancreas_099_axial', 'pancreas_099_axial_markiert', 'pancreas_045_axial', 'pancreas_045_axial_markiert', 'hepaticvessel_049_axial', 'hepaticvessel_049_axial_markiert', 'colon_157_axial', 'colon_111_axial', 'colon_111_axial_markiert'])
+
+
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
-    cmd_render()
+    cmd_render(sys.argv[2:])   # optional: nur bestimmte Bild-IDs rendern
