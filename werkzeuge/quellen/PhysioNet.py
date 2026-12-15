@@ -414,7 +414,8 @@ TEXTE = {
         diagnose="Obstruktive Schlafapnoe: obstruktive Apnoen laut Konsens von 12 Scorern",
         beschreibung=(
             "120-s-Fenster, 2,5 mm/s. Der nasale Atemfluss zeigt wiederholte Phasen mit nahezu fehlendem Fluss "
-            "(u. a. ca. 40–68 s und am Fensterbeginn), während Thorax- und Abdomengurt weiter rhythmische "
+            "(laut Scorern obstruktive Apnoen bei ca. 50–67 s und 100–113 s, Fluss schon ab ca. 43 s stark "
+            "vermindert), während Thorax- und Abdomengurt weiter rhythmische "
             "Atemexkursionen zeigen – die Atemanstrengung bleibt erhalten. Nach den Apnoen größere "
             "Erholungsatemzüge (u. a. ca. 68–90 s). Die SaO2 schwankt zwischen ca. 95 % und 89 %, der Tiefpunkt "
             "folgt der Apnoe zeitverzögert (um 90 s). EEG C4–M1 bei 20 µV/mm ohne grobe Veränderung."),
@@ -462,8 +463,8 @@ TEXTE = {
             "120-s-Fenster, 2,5 mm/s. Der nasale Atemfluss ist von ca. 32 s bis ca. 84 s aufgehoben. In der ersten "
             "Hälfte dieser Phase (bis ca. 55 s) zeigen Thorax und Abdomen nur kleine kardiogene Oszillationen ohne "
             "Atemanstrengung (zentraler Anteil), danach setzen zunehmende Atembewegungen ohne Fluss ein "
-            "(obstruktiver Anteil), bis die Atmung bei ca. 84 s mit großen Atemzügen wieder einsetzt. Ab ca. 97 s "
-            "erneute Flussaufhebung bei erhaltener Atemanstrengung. SaO2: Tiefpunkt 86 % um 35 s, Erholung auf 97 %, "
+            "(obstruktiver Anteil), bis die Atmung bei ca. 84 s mit großen Atemzügen wieder einsetzt. Ab ca. 106 s "
+            "erneut Flussaufhebung, nun ohne Atemanstrengung (laut Scorern zentrale Apnoe). SaO2: Tiefpunkt 86 % um 35 s, Erholung auf 97 %, "
             "danach Abfall bis 80 % um 110 s. Kurzes Artefakt am Fensterbeginn in C4–M1."),
         lernhinweise=(
             "Gemischte Apnoe: beginnt zentral (ohne Atemanstrengung) und endet obstruktiv (Anstrengung ohne Fluss). "
