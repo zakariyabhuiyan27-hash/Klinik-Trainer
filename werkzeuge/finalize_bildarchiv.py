@@ -499,10 +499,11 @@ def main() -> None:
     vergebe_ids(eintraege)
     eintraege.sort(key=lambda e: e["kt_id"])
     if BILDER.exists():
+        # nur die eigenen Quellordner und den Index neu schreiben; katalog/, README.md usw. bleiben erhalten
         for p in BILDER.iterdir():
-            if p.is_dir():
+            if p.is_dir() and p.name in ORDNER.values():
                 shutil.rmtree(p)
-            elif p.name != "README.md":
+            elif p.is_file() and p.name == "bildindex.csv":
                 p.unlink()
     BILDER.mkdir(exist_ok=True)
     for e in eintraege:
