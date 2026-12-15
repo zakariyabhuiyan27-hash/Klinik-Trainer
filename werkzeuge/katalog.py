@@ -188,7 +188,7 @@ def pad():
                f"Läsion {x['lesion_id']}",
                "ACHTUNG Kopf/Gesicht: vor Nutzung prüfen, ggf. verpixeln" if reg in PAD_KOPF else "")
         yield (img, x["patient_id"], x["diagnostic"], PAD_DE.get(x["diagnostic"], x["diagnostic"]), mm, CC,
-               teile.get(img, f"images/{img}"), img)
+               teile.get(img, f"images/imgs_part_3.zip#imgs_part_3/{img}"), img)  # Teile 1–2 vollständig indiziert -> Rest in Teil 3
 
 
 # =========================================================================== FracAtlas
@@ -399,7 +399,7 @@ def ptbxl():
                f"Extraschläge {x['extra_beats']}" if x["extra_beats"] else "",
                ("Artefakte: " + "/".join(art)) if art else "",
                "ärztlich validiert" if x["validated_by_human"] == "True" else "nur automatisch befundet",
-               f"Gerät {x['device']}" if x["device"] else "",
+               ("Gerät " + " ".join(x["device"].split())) if x["device"] else "",
                f"Befundtext: {rep[:110]}{'…' if len(rep) > 110 else ''}" if rep else "")
         yield (f"{int(ecg):05d}", zahl(x["patient_id"]), " ".join(f"{k}({zahl(v) or 0})" for k, v in codes.items()),
                " + ".join(PTB_DE.get(k, k) + (" (fraglich)" if 0 < float(v or 0) < 50 else "")
@@ -684,7 +684,7 @@ def circor():
                f"lautester Ort {CC_ORT.get(x.get('Most audible location'), '')}"
                if x.get("Most audible location") in CC_ORT else "",
                f"Gesamturteil {x.get('Outcome', '')}", x.get("Campaign", ""))
-        yield (fn, pid, f"Murmur {mur}; Outcome {x.get('Outcome', '')}; Murmur locations {x.get('Murmur locations', '')}",
+        yield (fn, pid, f"Murmur {mur}; Outcome {x.get('Outcome', '')}" + (f"; Murmur locations {x['Murmur locations']}" if x.get("Murmur locations", "nan") != "nan" else ""),
                de, mm, ODC, f"circor-heart-sound/1.0.3/{w}", fn)
 
 
@@ -805,7 +805,7 @@ def totalseg():
         pfad = f"Totalsegmentator_dataset_v300/{sid}/ct.nii.gz"
         loc = x["pathology_location"]
         mm = j(f"{zahl(x['age'])} J." if zahl(x["age"]) else "", {"m": "m", "f": "w"}.get(x["gender"], ""),
-               x["study_type"].upper().replace("CT ", "CT ", 1) if x["study_type"] else "",
+               ("CT " + x["study_type"][3:]) if x["study_type"].startswith("ct ") else x["study_type"],
                " ".join(v for v in (x["manufacturer"], x["scanner_model"]) if v),
                f"{x['kvp']} kV" if x["kvp"] else "", f"Kernel {x['convolution_kernel']}" if x["convolution_kernel"] else "",
                f"Schicht {zahl(x['slice_thickness'])} mm" if zahl(x["slice_thickness"]) else "",
@@ -844,7 +844,7 @@ def msd():
                 continue
             tr = "/imagesTr/" in n
             yield (fn, fn[:-7], task, de, j(mod, "Training mit Segmentierung" if tr else "Test ohne Label",
-                                          f"{e.get('size', 0) / 1e6:.0f} MB".replace(".", ",")),
+                                          f"{e.get('size', 0) / 1e6:.1f} MB".replace(".", ",")),
                    "CC BY-SA 4.0", f"{task}.tar/{n}", n)
 
 
