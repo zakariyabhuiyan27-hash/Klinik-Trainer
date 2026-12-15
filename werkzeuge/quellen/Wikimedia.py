@@ -296,11 +296,55 @@ def laden_und_vorschau(titel: list[str]):
 
 
 # --------------------------------------------------------------------------- Auswahl + Manifest
-AUSWAHL: list[dict] = []
+G_EINZELN = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+
+# Feste Auswahl (Dezember 2026). Kandidaten aus Commons-Kategorien (Datenbankabfrage „categorymembers“, da die
+# Volltextsuche dauerhaft „cirrussearch-too-busy“ meldete); Kontaktbögen _intern/kand_*.jpg.
+from wm_auswahl_daten import AUSWAHL  # noqa: E402  (Textdaten in eigener Datei, siehe unten)
 
 
 def main():
-    raise SystemExit("AUSWAHL noch leer")
+    datum = time.strftime("%d.%m.%Y")
+    m = kt.Manifest(KEY)
+    meta = {e["titel"]: e for e in info([a["datei"] for a in AUSWAHL])}
+    n = 0
+    for a in AUSWAHL:
+        e = meta.get(a["datei"])
+        stem = "WM-" + kt.slug(a["datei"][5:].rsplit(".", 1)[0], 60)
+        liz, grund = lizenz(e) if e else (None, "Datei nicht gefunden")
+        if not liz:
+            print(f"{a['datei']}: VERWORFEN – {grund}")
+            for ext in (".jpg", ".png"):
+                m.remove(str(STAGING / f"{stem}{ext}"))
+            continue
+        src = original_laden(e)
+        dst, notiz = aufbereiten(src, stem, a["art"], a.get("crop"))
+        urheber = e["artist"] or e["credit"] or "unbekannt"
+        bearb = not notiz.startswith("unverändert")
+        hinweise = [f"Lizenz dieser Datei aus der Commons-API geprüft (extmetadata, abgerufen {datum}): "
+                    f"LicenseShortName „{e['lizenz_kurz']}“, UsageTerms „{e['usage_terms']}“, "
+                    f"Artist „{e['artist']}“, Credit „{e['credit'][:200]}“."]
+        if liz.startswith("CC BY-SA"):
+            hinweise.append("CC BY-SA: Bearbeitungen wieder unter CC BY-SA.")
+        if a.get("extra"):
+            hinweise.append(a["extra"])
+        hinweise.append("Datenschutz geprüft: kein Gesicht, keine Namen/Daten/IDs im Bild.")
+        zusatz = {k: a[k] for k in ("vielfalt", "achtung") if a.get(k)}
+        m.add(**zusatz,
+              staging_datei=str(dst), fachgebiet=a["fachgebiet"], modalitaet=a["modalitaet"],
+              modalitaet_kurz=a["modalitaet_kurz"], koerperregion=a["koerperregion"], befund_kurz=a["befund_kurz"],
+              titel=a["titel"], diagnose=a["diagnose"], beschreibung=a["beschreibung"],
+              lernhinweise=a["lernhinweise"], patient=a["patient"],
+              label_original=(e["beschreibung"] or e["objekt"] or a["datei"])[:600],
+              original_id=a["datei"], original_url=e["url"], datensatz_url=e["seite"],
+              lizenz=liz, lizenz_url=lizenz_url(liz, e), urheber=urheber,
+              namensnennung=f"Bild: {urheber}, Wikimedia Commons, {liz}{', bearbeitet' if bearb else ''}",
+              zitation=(f"{urheber}{' (' + e['datum'][:10] + ')' if e['datum'] else ''}. {a['datei'][5:]}. "
+                        f"Wikimedia Commons. {e['seite']} (abgerufen am {datum})."),
+              bearbeitung=notiz, hinweise=" ".join(hinweise), geprueft=a.get("geprueft") or G_EINZELN)
+        n += 1
+    print(f"{n} Einträge in {m.path}")
 
 
 if __name__ == "__main__":

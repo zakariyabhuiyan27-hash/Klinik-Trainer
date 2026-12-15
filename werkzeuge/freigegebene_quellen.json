@@ -19,5 +19,10 @@
  "CHB-MIT",
  "PhysioNet",
  "FetalPlanes",
- "HC18"
+ "HC18",
+ "TCIA",
+ "MSD",
+ "TotalSegmentator",
+ "VisibleHuman",
+ "OpenNeuro"
 ]

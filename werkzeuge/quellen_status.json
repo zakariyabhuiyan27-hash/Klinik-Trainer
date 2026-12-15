@@ -165,23 +165,23 @@
     "quelle_key": ""
   },
   "TCIA (The Cancer Imaging Archive)": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt (Lizenz je Serie geprüft)",
+    "begruendung": "Lizenz jeder Bildserie über den NCI-IDC-Index (Feld „license_short_name“) beim Rendern geprüft: 18 × CC BY 4.0, 7 × CC BY 3.0; Sammlungen mit NC-Lizenz ausgeschlossen. 25 Bilder aus mehreren Sammlungen (u. a. Leberzellkarzinom, Lymphom-PET).",
     "quelle_key": "TCIA"
   },
   "TotalSegmentator CT-Datensatz": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY 4.0 laut Zenodo-Lizenzfeld (cc-by-4.0). 12 CT-Schichten von verschiedenen Personen, je roh und markiert.",
     "quelle_key": "TotalSegmentator"
   },
   "OpenNeuro": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt",
+    "begruendung": "Nur Datensätze mit „License“: „CC0“ in dataset_description.json (Skript prüft das bei jedem Lauf): ARC ds004884, SOOP ds004889, Glioblastom ds007045, MS ds007908. 12 MRT-Schichten von 12 Personen, ohne Gesichtsanteile.",
     "quelle_key": "OpenNeuro"
   },
   "Medical Segmentation Decathlon": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt",
+    "begruendung": "CC BY-SA 4.0 laut dataset.json jeder Task („licence“: „CC-BY-SA 4.0“). Bearbeitete Fassungen (Schichtbilder, Markierungen) müssen wieder unter CC BY-SA 4.0 stehen. 34 Bilder (Hirntumor, Leber, Lunge, Pankreas, Lebergefäße, Kolon u. a.), mehrere Patienten je Task.",
     "quelle_key": "MSD"
   },
   "FETAL_PLANES_DB": {
@@ -215,8 +215,8 @@
     "quelle_key": "CHB-MIT"
   },
   "Visible Human Project (NLM)": {
-    "ergebnis": "in Arbeit",
-    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "ergebnis": "genutzt",
+    "begruendung": "NLM Terms and Conditions laut README-Dateien auf data.lhncbc.nlm.nih.gov („Image data usage is approved in accordance with the conditions as stated in the NLM Terms and Conditions“). Pflicht: „Courtesy of the U.S. National Library of Medicine“, keine Billigung durch die NLM andeuten. 15 Bilder: Kryoschnitte mit passender CT/MRT (Mann und Frau); Kryoschnitte zugeschnitten und gespiegelt (in „Bearbeitung“ vermerkt).",
     "quelle_key": "VisibleHuman"
   },
   "CDC Public Health Image Library (PHIL)": {

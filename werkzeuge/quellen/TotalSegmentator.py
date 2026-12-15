@@ -337,6 +337,62 @@ TEXTE = {
 }
 
 
+# --- Vielfalt (Nachtrag 15.12.2026)
+_KB = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+TEXTE["thorax"]["vielfalt"] = ("Typischer Fall: Mann, 31 Jahre, Hilusebene; weibliches Gegenstück tiefer auf Höhe der "
+                               "Herzkammern (TotalSegmentator_s0760_thorax_axial).")
+TEXTE["oberbauch"]["vielfalt"] = ("Typischer Fall: Frau, 41 Jahre, Pankreasebene; männliches Gegenstück "
+                                  "TotalSegmentator_s0913_oberbauch_axial.")
+TEXTE["becken"]["vielfalt"] = ("Typischer Fall: Mann, 31 Jahre, mit Prostata; weibliches Gegenstück "
+                               "TotalSegmentator_s0760_becken_axial.")
+TEXTE["thorax_w"] = dict(
+    modalitaet="CT Thorax axial, kontrastverstärkt (portalvenöse Phase), Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Thorax", koerperregion="Unterer Thorax (Höhe der Herzkammern)",
+    titel="Normale Thorax-CT axial auf Höhe der Herzkammern",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des unteren Thorax im Weichteilfenster, radiologische Darstellung (Patient "
+        "rechts = Bildseite links), oberste Schicht des Scans auf Höhe der Herzkammern. Das Herz liegt "
+        "linksbetont ventral im Mediastinum, dorsal davon Ösophagus und links prävertebral die Aorta descendens. "
+        "Beide Lungen sind regelrecht belüftet (im Weichteilfenster schwarz); angeschnitten sind rechts Mittel- und "
+        "Unterlappen, links Ober- (Lingula) und Unterlappen. Brustwirbelkörper mit Rückenmark, Rippen; an der "
+        "vorderen Brustwand rechts kleine Hautmarker bzw. Elektroden. Kein Erguss."),
+    lernhinweise=(
+        "Auf Herzhöhe liegen rechts Mittel- und Unterlappen, links Lingula und Unterlappen nebeneinander – wichtig "
+        "für die Lokalisation von Pneumonien und Rundherden nach Lappen. Lungenparenchym zusätzlich im "
+        "Lungenfenster beurteilen."),
+    vielfalt=("Frau, 41 Jahre; tiefer als der männliche Hilusschnitt (Scan beginnt unterhalb der Trachealbifurkation)."),
+    geprueft=_KB)
+TEXTE["oberbauch_m"] = dict(
+    modalitaet="CT Abdomen axial, kontrastverstärkt (portalvenöse Phase), Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Abdomen", koerperregion="Oberbauch (Pankreasebene)",
+    titel="Normale Oberbauch-CT axial auf Pankreasebene (Mann)",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs in portalvenöser Phase, Weichteilfenster, radiologische "
+        "Darstellung. Rechts die homogen kontrastierte Leber, links die Milz; das Pankreas zieht bogenförmig von "
+        "rechts medial nach links zum Milzhilus, dorsal davon die V. lienalis bzw. der Konfluens. Prävertebral Aorta "
+        "und V. cava inferior, beidseits Nebennieren und obere Nierenpole. Ventral Magen und Duodenum, links Kolon "
+        "mit Luft; Wirbelkörper und autochthone Rückenmuskulatur unauffällig."),
+    lernhinweise=(
+        "Das Pankreas liegt vor der V. lienalis – sie ist der Leitstrukturverlauf, um Korpus und Schwanz zu finden. "
+        "Nebennieren als schmale Y- oder V-förmige Strukturen kranial-medial der Nieren aufsuchen."),
+    vielfalt="Mann, 31 Jahre; männliches Gegenstück zur Oberbauchebene der Frau (TotalSegmentator_s0760_oberbauch_axial).",
+    geprueft=_KB)
+TEXTE["becken_w"] = dict(
+    modalitaet="CT Becken axial, kontrastverstärkt (portalvenöse Phase), Weichteilfenster W400/L40",
+    modalitaet_kurz="CT-Becken", koerperregion="Weibliches Becken (Höhe der Hüftköpfe)",
+    titel="Normale CT des weiblichen Beckens auf Höhe der Hüftköpfe",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des weiblichen Beckens im Weichteilfenster, radiologische Darstellung, Höhe der "
+        "Hüftköpfe. Ventral in der Mitte die gut gefüllte, flüssigkeitsdichte Harnblase, dorsal davon eine "
+        "weichteildichte Struktur in der Mittellinie (Zervix bzw. Vagina, im Datensatz nicht segmentiert) und das "
+        "Rektum. Beidseits Femurköpfe in den Acetabula, ventral die A. und V. iliaca externa mit M. iliopsoas, "
+        "dorsolateral die Glutealmuskulatur; dorsal Steißbein."),
+    lernhinweise=(
+        "Im weiblichen Becken liegen von ventral nach dorsal Harnblase – Uterus/Zervix/Vagina – Rektum. Die "
+        "TotalSegmentator-Masken enthalten keine weiblichen Genitalorgane; diese müssen selbst zugeordnet werden."),
+    vielfalt="Frau, 41 Jahre; weibliches Gegenstück zum männlichen Becken mit Prostata (TotalSegmentator_s0913_becken_axial).",
+    geprueft=_KB)
+
 def render():
     man = kt.Manifest(KEY)
     for name, b in BILDER.items():
