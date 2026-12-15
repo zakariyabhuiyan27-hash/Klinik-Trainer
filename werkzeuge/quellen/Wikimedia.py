@@ -22,6 +22,7 @@ Aufrufe (immer mit ``python3 -I``):
 """
 import sys; sys.path.insert(0, "/home/user/Klinik-Trainer/werkzeuge"); import kt_common as kt  # noqa: E401,E702
 
+import hashlib
 import html
 import json
 import re
@@ -29,6 +30,7 @@ import shutil
 import time
 from pathlib import Path
 
+import requests
 from PIL import Image
 
 KEY = "Wikimedia"
@@ -38,7 +40,7 @@ STAGING = kt.staging_dir(KEY)
 INTERN = STAGING / "_intern"
 
 EXT_FELDER = ("LicenseShortName|LicenseUrl|License|UsageTerms|AttributionRequired|Copyrighted|Restrictions|"
-              "NonFree|Artist|Credit|ImageDescription|ObjectName|DateTimeOriginal|Categories")
+              "NonFree|Artist|Credit|Attribution|ImageDescription|ObjectName|DateTimeOriginal|Categories")
 
 _letzter = [0.0]
 
@@ -93,6 +95,7 @@ def _eintrag(page: dict) -> dict | None:
         "attribution_required": em.get("AttributionRequired", ""), "copyrighted": em.get("Copyrighted", ""),
         "restrictions": em.get("Restrictions", ""), "nonfree": em.get("NonFree", ""),
         "artist": _strip(em.get("Artist", "")), "credit": _strip(em.get("Credit", "")),
+        "attribution": _strip(em.get("Attribution", "")),
         "beschreibung": _strip(em.get("ImageDescription", ""))[:1500], "objekt": _strip(em.get("ObjectName", "")),
         "datum": _strip(em.get("DateTimeOriginal", "")), "kategorien": em.get("Categories", ""),
     }
@@ -231,11 +234,48 @@ def _jpeg_ohne_metadaten(src: Path, dst: Path) -> bool:
     return entfernt
 
 
+def _rohname(e: dict) -> str:
+    """Dateiname im Rohordner; Titel ohne lateinische Zeichen (z. B. kyrillisch) -> stabiler Hash-Name."""
+    s = kt.slug(Path(e["titel"][5:]).stem, 90) or "datei-" + hashlib.sha1(e["titel"].encode()).hexdigest()[:10]
+    return s + Path(e["url"]).suffix.lower()
+
+
+_UPLOAD = None
+_letzter_dl = [0.0]
+
+
 def original_laden(e: dict) -> Path:
-    name = kt.slug(Path(e["titel"][5:]).stem, 90) + Path(e["url"]).suffix.lower()
-    p = kt.download(e["url"], RAW / "orig" / name, timeout=300)
-    time.sleep(1)
-    return p
+    """Original von upload.wikimedia.org laden (übersprungen, wenn schon im Rohordner).
+
+    Schonend (Dezember 2026 antwortete der Server zeitweise mit HTTP 429, ``Retry-After: 600``): eigene Session
+    OHNE urllib3-Auto-Retry, Dateien strikt nacheinander mit ≥ 12 s Abstand, bei 429 wird ``Retry-After``
+    abgewartet (mindestens 30 s bzw. 60 s), höchstens 3 Versuche je Datei, danach Abbruch mit Fehlermeldung."""
+    global _UPLOAD
+    dst = RAW / "orig" / _rohname(e)
+    if dst.exists() and dst.stat().st_size > 0:
+        return dst
+    if _UPLOAD is None:
+        _UPLOAD = requests.Session()
+        _UPLOAD.headers["User-Agent"] = kt.USER_AGENT
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    for versuch in range(3):
+        warte = 12 - (time.time() - _letzter_dl[0])
+        if warte > 0:
+            time.sleep(warte)
+        r = _UPLOAD.get(e["url"], timeout=(30, 120))
+        _letzter_dl[0] = time.time()
+        if r.status_code == 200 and r.content:
+            tmp = dst.with_suffix(dst.suffix + ".part")
+            tmp.write_bytes(r.content)
+            tmp.replace(dst)
+            return dst
+        ra = r.headers.get("retry-after", "")
+        if r.status_code != 429 or versuch == 2 or (ra.isdigit() and int(ra) > 900):
+            raise RuntimeError(f"Download {e['url']}: HTTP {r.status_code} (Retry-After {ra!r}) – aufgegeben")
+        sek = max((30, 60)[versuch], int(ra) if ra.isdigit() else 0)
+        print(f"  upload.wikimedia.org: HTTP 429, warte {sek} s (Versuch {versuch + 1}/3)", flush=True)
+        time.sleep(sek)
+    raise RuntimeError("unerreichbar")
 
 
 def aufbereiten(src: Path, stem: str, art: str, crop=None) -> tuple[Path, str]:
@@ -328,6 +368,31 @@ AUSWAHL: list[dict] = [
  'extra': 'Die Kugelschreiber-Umrandungen der Herde stammen aus dem Originalfoto.',
  'vielfalt': 'Typischer Fall: mehrere prätibiale Knoten an beiden Beinen bei heller Haut; Ausdehnung per Stift '
              'markiert.'}),
+    # ---- Ergänzung 15.12.2026 (Abend): Original-Downloads einzeln, Lizenz unmittelbar vorher live geprüft ----
+    {'datei': 'File:Neuropathic heel ulcer diabetic.jpg',
+     'art': 'foto',
+     'geprueft': G_EINZELN,
+     'fachgebiet': 'Diabetologie; Chirurgie; Wundversorgung',
+     'modalitaet': 'Klinisches Farbfoto (Ferse von plantar; Fuß von behandschuhter Hand mit Gazetupfer gehalten)',
+     'modalitaet_kurz': 'Hautfoto',
+     'koerperregion': 'Ferse (plantar), Fuß',
+     'befund_kurz': 'Neuropathisches-Fersenulkus',
+     'titel': 'Neuropathisches Fersenulkus bei Diabetes mellitus',
+     'diagnose': 'Neuropathisches Ulkus der Ferse bei diabetischem Fußsyndrom',
+     'beschreibung': 'Klinisches Farbfoto der Fußsohle im Fersenbereich; der Fuß wird von einer behandschuhten Hand '
+                     'mit Gazetupfer gehalten, im Hintergrund ein Behandlungsraum. Am plantaren Fersenpol ein rundes, '
+                     'scharf begrenztes, wie ausgestanztes Ulkus von etwa 1,5 bis 2 cm Durchmesser mit hellrotem, '
+                     'feucht glänzendem Granulationsgewebe am Grund. Das Ulkus ist von einem weißlich-gelblichen, '
+                     'mazerierten Hornhautwall (Kallus) umgeben; am unteren Rand frische Blutauflagerungen. Die '
+                     'umgebende Fersenhaut ist feucht glänzend, ohne flächige Rötung, Nekrose oder Eiter.',
+     'lernhinweise': 'Neuropathische Ulzera entstehen an druckbelasteten Stellen (Ferse, Metatarsalköpfchen, '
+                     'Großzehe) bei gestörter Schutzsensibilität: schmerzarm, wie ausgestanzt, mit Kallusrand. '
+                     'Abgrenzung zum ischämischen Ulkus (Akren, fehlende Fußpulse, blasser oder nekrotischer Grund); '
+                     'Einteilung nach Wagner bzw. University of Texas, Therapie: Druckentlastung, Débridement, '
+                     'Infektkontrolle, Durchblutung prüfen.',
+     'patient': 'unbekannt',
+     'vielfalt': 'Typischer Fall eines neuropathischen Ulkus an der Ferse mit Kallusrand; andere Lokalisation als '
+                 'die häufigeren Vorfußulzera.'},
 ]  # AUSWAHL-ENDE
 
 
@@ -338,7 +403,7 @@ def main():
     n = 0
     for a in AUSWAHL:
         e = meta.get(a["datei"])
-        stem = "WM-" + kt.slug(a["datei"][5:].rsplit(".", 1)[0], 60)
+        stem = a.get("stem") or "WM-" + kt.slug(a["datei"][5:].rsplit(".", 1)[0], 60)
         liz, grund = lizenz(e) if e else (None, "Datei nicht gefunden")
         if not liz:
             print(f"{a['datei']}: VERWORFEN – {grund}")
@@ -347,11 +412,15 @@ def main():
             continue
         src = original_laden(e)
         dst, notiz = aufbereiten(src, stem, a["art"], a.get("crop"))
-        urheber = e["artist"] or e["credit"] or "unbekannt"
+        # Urheber exakt aus extmetadata (Artist, sonst Credit); fest hinterlegte Angabe nur, wenn beide fehlen/unbrauchbar
+        urheber = a.get("urheber") or e["artist"] or e["credit"] or "unbekannt"
+        # verlangt die Lizenzvorlage eine bestimmte Namensnennung (Feld Attribution), wird genau diese verwendet
+        nennung = e.get("attribution") or urheber
         bearb = not notiz.startswith("unverändert")
         hinweise = [f"Lizenz dieser Datei aus der Commons-API geprüft (extmetadata, abgerufen {datum}): "
                     f"LicenseShortName „{e['lizenz_kurz']}“, UsageTerms „{e['usage_terms']}“, "
-                    f"Artist „{e['artist']}“, Credit „{e['credit'][:200]}“."]
+                    f"Artist „{e['artist']}“, Credit „{e['credit'][:200]}“"
+                    + (f", Attribution „{e['attribution']}“" if e.get("attribution") else "") + "."]
         if liz.startswith("CC BY-SA"):
             hinweise.append("CC BY-SA: Bearbeitungen wieder unter CC BY-SA.")
         if a.get("extra"):
@@ -366,7 +435,7 @@ def main():
               label_original=(e["beschreibung"] or e["objekt"] or a["datei"])[:600],
               original_id=a["datei"], original_url=e["url"], datensatz_url=e["seite"],
               lizenz=liz, lizenz_url=lizenz_url(liz, e), urheber=urheber,
-              namensnennung=f"Bild: {urheber}, Wikimedia Commons, {liz}{', bearbeitet' if bearb else ''}",
+              namensnennung=f"Bild: {nennung}, Wikimedia Commons, {liz}{', bearbeitet' if bearb else ''}",
               zitation=(f"{urheber}{' (' + e['datum'][:10] + ')' if e['datum'] else ''}. {a['datei'][5:]}. "
                         f"Wikimedia Commons. {e['seite']} (abgerufen am {datum})."),
               bearbeitung=notiz, hinweise=" ".join(hinweise), geprueft=a.get("geprueft") or G_EINZELN)
