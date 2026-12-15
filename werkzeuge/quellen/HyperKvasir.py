@@ -700,10 +700,248 @@ def vielfalt_polypen(n=120, kacheln=12):
                      labels=[f"polyps {p.name[:8]}" for p in sauber[:kacheln]])
 
 
-VF_AUSWAHL: list[dict] = [
+_OES_A = "Refluxösophagitis, Los-Angeles-Klassifikation Grad A (laut Datensatz-Label „esophagitis-a“)"
+_OES_BD = "Refluxösophagitis, Los-Angeles-Klassifikation Grad B–D (laut Datensatz-Label „esophagitis-b-d“)"
+_LA = ("LA A: Erosionen ≤ 5 mm ohne Verbindung zwischen Faltenkämmen; B: > 5 mm, ohne Verbindung; C: Verbindung, "
+       "< 75 % der Zirkumferenz; D: ≥ 75 %. Der Datensatz fasst B–D zusammen, die Feingraduierung ist Bildeindruck.")
+_POLYP = "Kolonpolyp (laut Datensatz-Label „polyps“; Histologie nicht angegeben)"
+_SCHWARZ = "schwarz abgedecktes Rechteck unten links"
+VF_AUSWAHL: list[dict] = [  # nach Kontaktbogen-Sichtung (_intern/vf_*.jpg) festgelegt
+    # ------------------------------------------------------------------ Refluxösophagitis
+    dict(klasse="esophagitis-a", id="40c75879", befund_kurz="Refluxoesophagitis-LA-A-Einzelerosion",
+         titel="Refluxösophagitis LA A – einzelne streifige Erosion", diagnose=_OES_A,
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld; Blick nach distal auf den ösophagogastralen Übergang, "
+                       "das Lumen liegt links der Bildmitte. Die Ösophagusschleimhaut ist blassrosa; rechts oben zieht von "
+                       "der Z-Linie eine einzelne schmale, längliche, rötliche Erosion nach oral. Keine konfluierenden "
+                       "Defekte, keine Blutung; einzelne Luftbläschen."),
+         lernhinweise=("Leichte Refluxösophagitis: einzelne kurze Erosion am Faltenkamm. " + _LA),
+         vielfalt="Weiteres LA-A-Beispiel: einzelne kurze Erosion in frontaler Ansicht, rundes Bildfeld (anderes Gerät als das Kernbild).",
+         einblendungen="keine"),
+    dict(klasse="esophagitis-a", id="91b51883", befund_kurz="Refluxoesophagitis-LA-A-tangential",
+         titel="Refluxösophagitis LA A – schräge Ansicht des Übergangs", diagnose=_OES_A,
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld in schräger, tangentialer Ansicht des distalen Ösophagus; "
+                       "das Lumen liegt oben in der Bildmitte. Die Schleimhaut ist blassrosa bis weißlich; links unten "
+                       "verläuft entlang eines Faltenkamms eine schmale, rötliche, streifige Erosion, rechts grenzt die "
+                       "rötlichere Schleimhaut des Übergangs an. Keine Blutung, kein Fibrin."),
+         lernhinweise=("Reflux-Erosionen liegen typischerweise längs auf den Faltenkämmen am Übergang. In schräger Ansicht "
+                       "sind Länge und Zahl schwer zu beurteilen – für die LA-Graduierung den Übergang frontal und gut "
+                       "entfaltet einstellen; die Graduierung leichter Befunde ist untersucherabhängig."),
+         vielfalt="Gleiches Label (LA A) in schräger Perspektive – zeigt, wie stark die Beurteilung von der Einstellung abhängt.",
+         einblendungen="keine"),
+    dict(klasse="esophagitis-b-d", id="8b6b3f42", befund_kurz="Refluxoesophagitis-mehrere-Erosionen",
+         titel="Refluxösophagitis (LA B–D) – mehrere streifige Erosionen am Übergang", diagnose=_OES_BD,
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld, frontaler Blick auf den ösophagogastralen Übergang mit "
+                       "rundem, zentral gelegenem Lumen. Am Übergang mehrere rote, längliche Erosionen, besonders oben links "
+                       "und rechts, die radiär nach oral ziehen; dazwischen blassrosa Plattenepithel. Kein Fibrin, keine "
+                       "aktive Blutung."),
+         lernhinweise="Bildeindruck am ehesten LA B (längere, getrennte Erosionen). " + _LA,
+         vielfalt="Mittelschwere Ausprägung mit mehreren getrennten Erosionen – Zwischenstufe zwischen den LA-A-Bildern und den schweren Fällen mit Fibrin und Blutung.",
+         einblendungen="keine"),
+    dict(klasse="esophagitis-b-d", id="7bfde6d8", befund_kurz="Refluxoesophagitis-schwer-Blutung",
+         titel="Schwere Refluxösophagitis mit Fibrin und frischer Blutung", diagnose=_OES_BD,
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld; das Lumen liegt rechts unten, im Hintergrund Magenfalten. "
+                       "Oben eine ausgedehnte, flächige Erosion mit hellroter frischer Blutung; ringsum weißlich-gelbe "
+                       "Fibrinbeläge auf geröteter, ödematöser Schleimhaut, die Defekte ziehen über mehrere Falten. Etwas "
+                       "Schleim im Lumen."),
+         lernhinweise=("Konfluierende, fibrinbedeckte Erosionen mit Blutung sprechen für eine schwere Refluxösophagitis "
+                       "(Bildeindruck LA C/D); Komplikationen sind Blutung, Ulkus und peptische Stenose. Nach Abheilung unter "
+                       "PPI Kontrollendoskopie zum Ausschluss eines Barrett-Ösophagus."),
+         vielfalt="Schwerste Ausprägung unter den Ösophagitis-Bildern (Blutung, Fibrin) – Gegenpol zu den Einzelerosionen bei LA A.",
+         einblendungen="keine"),
+    dict(klasse="esophagitis-b-d", id="a697c5b6", befund_kurz="Refluxoesophagitis-zirkulaer-Fibrin",
+         titel="Refluxösophagitis mit fast zirkulären Fibrinbelägen", diagnose=_OES_BD,
+         beschreibung=("ÖGD-Weißlichtbild mit abgeschrägten Bildecken; zentral das dunkle Lumen mit Magenfalten im "
+                       "Hintergrund. Ringförmig um den Übergang ziehen gelblich-weiße Fibrinbeläge auf geröteter "
+                       "Schleimhaut, besonders rechts; links unten ein kleiner hellroter Blutungsfleck. Die Defekte "
+                       "erfassen einen großen Teil der Zirkumferenz."),
+         lernhinweise=("Je größer der betroffene Anteil der Zirkumferenz, desto höher der LA-Grad (C < 75 %, D ≥ 75 %). "
+                       "Ausgedehnte Befunde: hochdosierte PPI-Therapie und Kontrollendoskopie."),
+         vielfalt="Schwere, fast zirkuläre Form mit Fibrin; weniger Blutung als im vorigen Bild, dafür größere Zirkumferenz.",
+         einblendungen="keine"),
+    # ------------------------------------------------------------------ Barrett
+    dict(klasse="barretts", id="68183bba", befund_kurz="Barrett-Oesophagus-Long-Segment-zirkulaer",
+         titel="Barrett-Ösophagus (Long Segment) – zirkulär lachsfarbene Schleimhaut",
+         diagnose="Barrett-Ösophagus, Long Segment (laut Datensatz-Label „barretts“)",
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld; Blick in den weit gestellten distalen Ösophagus. Das Lumen "
+                       "ist zirkulär von dunkler, rötlich-lachsfarbener Zylinderepithel-Schleimhaut ausgekleidet; die Grenze "
+                       "zum blassen Plattenepithel liegt am Bildrand, ist unregelmäßig und läuft unten in eine kurze Zunge "
+                       "aus. Keine Erosionen oder Knoten erkennbar."),
+         lernhinweise=("Barrett-Ösophagus: intestinale Metaplasie (lachsfarben) ersetzt das Plattenepithel, ≥ 3 cm = Long "
+                       "Segment. Dokumentation nach Prag-Klassifikation (C/M), Quadrantenbiopsien nach Seattle-Protokoll; "
+                       "erhöhtes Adenokarzinomrisiko."),
+         vielfalt="Zirkulärer Befund in weiter Lumenansicht – ausgedehntere, rundum lachsfarbene Metaplasie als im Kernbild.",
+         einblendungen="keine"),
+    dict(klasse="barretts-short-segment", id="03b9c09d", befund_kurz="Barrett-Short-Segment-mehrere-Zungen",
+         titel="Short-Segment-Barrett – mehrere zungenförmige Ausläufer",
+         diagnose="Barrett-Ösophagus, Short Segment (laut Datensatz-Label „barretts-short-segment“)",
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld, Blick auf den ösophagogastralen Übergang mit schlitzförmigem "
+                       "Lumen in Bildmitte. Von der Übergangszone ziehen mehrere rötlich-lachsfarbene, zungenförmige "
+                       "Ausläufer in das blassrosa Plattenepithel, besonders links und unten; die Grenze ist unregelmäßig "
+                       "gezackt. Keine Erosionen, keine Knoten."),
+         lernhinweise=("Short Segment = Metaplasie < 3 cm oberhalb der Magenfalten, oft in Zungenform. DD unregelmäßige "
+                       "Z-Linie (< 1 cm), Refluxösophagitis; gesichert wird histologisch (intestinale Metaplasie)."),
+         vielfalt="Mehrere Zungen in fast zirkulärer Verteilung – im Unterschied zum Kernbild und zur einzelnen Zunge des nächsten Beispiels.",
+         einblendungen="keine"),
+    dict(klasse="barretts-short-segment", id="d0313453", befund_kurz="Barrett-Short-Segment-einzelne-Zunge",
+         titel="Short-Segment-Barrett – einzelne breite Zunge",
+         diagnose="Barrett-Ösophagus, Short Segment (laut Datensatz-Label „barretts-short-segment“)",
+         beschreibung=("ÖGD-Weißlichtbild mit rundem Bildfeld. Im Zentrum der Übergang mit sternförmig zusammenlaufenden "
+                       "Falten; nach oben reicht eine einzelne, breite, rötlich-lachsfarbene Zunge in das hellere "
+                       "Plattenepithel, am Rand fein gezähnelt, mit durchscheinenden Gefäßen. Übrige Schleimhaut blass mit "
+                       "feinem Gefäßmuster."),
+         lernhinweise=("Eine einzelne Zunge wird nach Prag als C0/M (maximale Ausdehnung) beschrieben. Biopsien gezielt "
+                       "aus der Zunge entnehmen; bei Dysplasie endoskopische Resektion/Ablation."),
+         vielfalt="Einzelne breite Zunge (Prag C0) – Gegenstück zu den multiplen Zungen des vorigen Bildes.",
+         einblendungen="keine"),
+    # ------------------------------------------------------------------ Normalbefunde/Landmarken
+    dict(klasse="pylorus", id="6b70a48d", befund_kurz="Pylorus-geschlossen-sternfoermig",
+         titel="Pylorus, geschlossen mit sternförmig zulaufenden Falten",
+         diagnose="Normalbefund – Pylorus (anatomischer Orientierungspunkt)",
+         beschreibung=("ÖGD-Weißlichtbild mit abgeschrägten Bildecken; frontaler Blick auf den geschlossenen Pylorus in "
+                       "Bildmitte, auf den mehrere radiäre Schleimhautfalten sternförmig zulaufen. Die Antrumschleimhaut ist "
+                       "blassrosa, glatt und glänzend; oben rechts etwas gelblicher Schleim. Keine Erosionen oder Ulzera."),
+         lernhinweise=("Ein sternförmig geschlossener Pylorus ist eine Momentaufnahme der Peristaltik, kein Stenosezeichen. "
+                       "Pathologisch wären narbige Deformierung, Ulkus oder Retention von Speiseresten."),
+         vielfalt="Dritte Pylorus-Ansicht: geschlossen mit radiären Falten (Bestand: fast geschlossen bzw. geöffnet).",
+         einblendungen="keine"),
+    dict(klasse="retroflex-stomach", id="2f04158d", befund_kurz="Magen-Inversion-Kardia-Endoskopschaft",
+         titel="Magen in Inversion – Kardia um den Endoskopschaft",
+         diagnose="Normalbefund – Kardia/Fundus in Inversion (anatomischer Orientierungspunkt)",
+         beschreibung=("ÖGD-Weißlichtbild in Inversion (Retroflexion). Von oben tritt der schwarze Endoskopschaft durch die "
+                       "Kardia, die ihm anliegt; darunter rötlich-rosa Magenschleimhaut mit groben, geschlängelten Falten "
+                       "von Fundus und oberem Korpus. Keine Ulzera, keine Raumforderung erkennbar."),
+         lernhinweise=("Die Inversion gehört zur vollständigen ÖGD, um Kardia und Fundus (blinder Fleck in Vorwärtssicht) "
+                       "zu beurteilen. Ein klaffender Hiatus um den Schaft spricht für eine Hiatushernie (Hill-Klassifikation)."),
+         vielfalt="Zweite Inversionsaufnahme mit Schwerpunkt auf der Kardia um den Endoskopschaft (Bestand: Kardia-Fundus-Übersicht).",
+         einblendungen="keine"),
+    # ------------------------------------------------------------------ Polypen
+    dict(klasse="polyps", id="6b7cad13", befund_kurz="Kolonpolyp-gross-gelappt-Paris-0-Is",
+         titel="Großer, gelappter breitbasiger Kolonpolyp", diagnose=_POLYP,
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld. Oberhalb der Bildmitte ein großer, breitbasig "
+                       "aufsitzender, mehrfach gelappter (traubenartiger) Polyp mit rosa-rötlicher, fein gefleckter "
+                       "Oberfläche; die umgebende Schleimhaut zeigt ein normales, fein verzweigtes Gefäßmuster. Unten links "
+                       "ein schwarz abgedecktes Rechteck."),
+         lernhinweise=("Große gelappte Polypen (Paris 0-Is, häufig tubulovillöse Adenome) tragen ein höheres Risiko für "
+                       "hochgradige Dysplasie oder Karzinom. Oberflächen- und Gefäßmuster (NICE/JNET) beurteilen; Abtragung "
+                       "meist per endoskopischer Mukosaresektion."),
+         vielfalt="Größter, am stärksten gelappter Polyp im Archiv – Gegenstück zu kleinen, glatten Polypen.",
+         einblendungen=_SCHWARZ),
+    dict(klasse="polyps", id="22b8c0d3", befund_kurz="Kolonpolyp-klein-auf-Falte",
+         titel="Kleiner breitbasiger Polyp auf einer Kolonfalte", diagnose=_POLYP,
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld; das Lumen biegt oben rechts ab. Rechts der "
+                       "Bildmitte sitzt einer Haustrenfalte ein kleiner, rundlicher, breitbasiger Polyp mit glatter, rosa "
+                       "Oberfläche auf; die Schleimhaut ringsum ist rötlich mit punktförmigen Lichtreflexen. Unten links "
+                       "ein schwarz abgedecktes Rechteck."),
+         lernhinweise=("Kleine (≤ 5 mm) Polypen sind meist Adenome oder hyperplastische Polypen und werden mit kalter "
+                       "Schlinge abgetragen. Polypen auf oder hinter Falten werden leicht übersehen (Adenomdetektionsrate "
+                       "als Qualitätsmerkmal)."),
+         vielfalt="Kleiner, glatter Polyp auf einer Falte (Größe nur Bildeindruck) – unscheinbarer als die großen Polypen.",
+         einblendungen=_SCHWARZ),
+    dict(klasse="polyps", id="59a981f8", befund_kurz="Kolonpolyp-klein-Stuhlreste",
+         titel="Kleiner Kolonpolyp neben Stuhlresten", diagnose=_POLYP,
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld. Unten in Bildmitte ein kleiner, rundlich-ovaler, "
+                       "breitbasiger Polyp mit glatter, hellrosa Oberfläche am Rand einer Falte; daneben gelbliche Stuhl- "
+                       "bzw. Flüssigkeitsreste. Im Hintergrund das Lumen mit normal gezeichneter Schleimhaut. Unten links "
+                       "ein schwarz abgedecktes Rechteck."),
+         lernhinweise=("Stuhlreste können kleine Polypen verdecken; die Darmvorbereitung (BBPS) bestimmt die Aussagekraft "
+                       "der Koloskopie. Vor der Inspektion gründlich spülen und absaugen."),
+         vielfalt="Kleiner Polyp in nicht ganz sauberer Umgebung – verbindet Polypen- und Darmvorbereitungs-Thema.",
+         einblendungen=_SCHWARZ),
+    # ------------------------------------------------------------------ Colitis ulcerosa
+    dict(klasse="ulcerative-colitis-grade-1", id="11f63747", befund_kurz="Colitis-ulcerosa-Mayo-1-Schleim",
+         titel="Colitis ulcerosa, Mayo 1 – Erythem und verminderte Gefäßzeichnung",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 1 (Mayo 1; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld; das Lumen liegt oben links. Die Schleimhaut ist "
+                       "diffus gerötet, fein granulär und zeigt kaum noch Gefäßzeichnung; gelblich-grünliche Schleim- bzw. "
+                       "Flüssigkeitsauflagerungen. Keine Ulzera, keine spontane Blutung."),
+         lernhinweise=("Mayo 1 (leicht): Erythem, verminderte Gefäßzeichnung, leichte Brüchigkeit. Die Abgrenzung zu Mayo 0 "
+                       "und 2 ist untersucherabhängig; Ziel der Therapie ist die Mukosaheilung."),
+         vielfalt="Zweites Mayo-1-Beispiel, mit Schleimauflagerungen und ScopeGuide-Einblendung.",
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="ulcerative-colitis-grade-2", id="5e29b2ce", befund_kurz="Colitis-ulcerosa-Mayo-2-Erythem",
+         titel="Colitis ulcerosa, Mayo 2 – kräftiges Erythem mit kleinen Belägen",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 2 (Mayo 2; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld; das Lumen liegt oben. Die Schleimhaut ist "
+                       "kräftig gerötet und ödematös, ohne Gefäßzeichnung, mit zahlreichen punktförmigen Lichtreflexen und "
+                       "kleinen gelblichen Belägen (Fibrin/Schleim). Keine tiefen Ulzera."),
+         lernhinweise=("Mayo 2 (mittelschwer): deutliches Erythem, fehlende Gefäßzeichnung, Brüchigkeit und Erosionen. "
+                       "Die Lichtreflexe der ödematösen, glänzenden Schleimhaut sind kein eigener Befund."),
+         vielfalt="Weiteres Mayo-2-Beispiel mit ScopeGuide-Einblendung: Erythem und Ödem im Vordergrund, Beläge nur punktuell.",
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="ulcerative-colitis-grade-2", id="8ef992a5", befund_kurz="Colitis-ulcerosa-Mayo-2-granulaer",
+         titel="Colitis ulcerosa, Mayo 2 – granuläre Schleimhaut mit weißlichen Flecken",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 2 (Mayo 2; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld. Flächig gerötete, granulär aufgeraute "
+                       "Schleimhaut ohne erkennbare Gefäßzeichnung, durchsetzt von unscharfen weißlichen Flecken "
+                       "(Schleim/Fibrin); links eine Falte mit Lumenansatz. Keine großen Ulzera, keine aktive Blutung."),
+         lernhinweise=("Die feine Granulierung (sandpapierartige Oberfläche) ist typisch für die chronisch-aktive Colitis "
+                       "ulcerosa; die kontinuierliche Ausbreitung vom Rektum nach oral unterscheidet sie vom Morbus Crohn."),
+         vielfalt="Mayo 2 ohne Einblendungen, betont granuläre Oberfläche statt Ödem – andere Erscheinungsform desselben Grades.",
+         einblendungen="keine"),
+    dict(klasse="ulcerative-colitis-grade-3", id="d17aa641", befund_kurz="Colitis-ulcerosa-Mayo-3-Ulzerationen",
+         titel="Colitis ulcerosa, Mayo 3 – ausgedehnte Ulzerationen mit Pseudopolypen",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 3 (Mayo 3; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild mit Blick ins Lumen. Schwer veränderte Schleimhaut mit ausgedehnten, "
+                       "unregelmäßigen Ulzerationen und gelblich-grauen Fibrin- und Nekrosebelägen; dazwischen gerötete, "
+                       "inselartige Schleimhautreste (Pseudopolypen). Die normale Faltenstruktur ist aufgehoben."),
+         lernhinweise=("Mayo 3 (schwer): Ulzerationen, spontane Blutung. Beim schweren Schub an das toxische Megakolon "
+                       "denken; stationäre Therapie (i. v. Steroide, ggf. Biologika/Ciclosporin, Kolektomie)."),
+         vielfalt="Mayo 3 mit großflächigen Ulzera und Schleimhautinseln (ScopeGuide-Doppelanzeige) – destruktivste Form im Archiv.",
+         einblendungen=SCOPEGUIDE_2),
+    dict(klasse="ulcerative-colitis-grade-3", id="bd87d0ff", befund_kurz="Colitis-ulcerosa-Mayo-3-Blutung",
+         titel="Colitis ulcerosa, Mayo 3 – diffuse Schleimhautblutung",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 3 (Mayo 3; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld. Diffus hochrote, flächig blutende Schleimhaut "
+                       "mit weißlichen Fibrin- bzw. Schleimarealen; links ein dunkelvioletter Bereich (Blutkoagel bzw. "
+                       "Faltenschatten), einige Luftblasen. Gefäßzeichnung vollständig aufgehoben."),
+         lernhinweise=("Spontane Blutung ist ein Kriterium für Mayo 3; klinisch oft blutige Diarrhö mit Anämie. "
+                       "Schweregrad klinisch zusätzlich nach Truelove-Witts einschätzen."),
+         vielfalt="Mayo 3 mit führender diffuser Blutung statt großer Ulzera – andere Erscheinungsform des schweren Grades.",
+         einblendungen="keine"),
+    dict(klasse="ulcerative-colitis-grade-3", id="5d948fbb", befund_kurz="Colitis-ulcerosa-Mayo-3-Pseudopolyp",
+         titel="Colitis ulcerosa, Mayo 3 – kontaktblutende Schleimhaut und Pseudopolyp",
+         diagnose="Colitis ulcerosa, endoskopisch Grad 3 (Mayo 3; laut Datensatz-Label)",
+         beschreibung=("Koloskopie-Weißlichtbild; Lumen in Bildmitte. Die Schleimhaut ist hochrot, ödematös und "
+                       "kontaktblutend; rechts ein rundlich vorgewölbter, tiefroter, glänzender Knoten (entzündlicher "
+                       "Pseudopolyp bzw. Granulationsgewebe), oben links weißliche Reflexe. Gefäßzeichnung aufgehoben."),
+         lernhinweise=("Entzündliche Pseudopolypen entstehen aus Schleimhautresten zwischen Ulzera und sind kein Adenom; "
+                       "bei langjähriger Colitis trotzdem auf Dysplasien achten (Überwachungskoloskopie mit Chromoendoskopie)."),
+         vielfalt="Mayo 3 mit Pseudopolyp und Kontaktblutung – zeigt eine weitere typische Begleitveränderung.",
+         einblendungen=SCOPEGUIDE),
+    dict(klasse="cecum", id="3ba1715b", befund_kurz="Zaekum-normal-Fluessigkeitsspiegel",
+         titel="Zäkum, Normalbefund – zweites Beispiel",
+         diagnose="Normalbefund – Zäkum (anatomischer Orientierungspunkt)",
+         beschreibung=("Koloskopie-Weißlichtbild mit achteckigem Bildfeld; Blick in den Zäkalpol mit bogenförmiger Falte und "
+                       "feinem, regelrechtem Gefäßmuster der rosa-orangen Schleimhaut. Unten ein heller Flüssigkeitsspiegel "
+                       "mit Lichtreflex. Keine Polypen, Ulzera oder Entzündungszeichen."),
+         lernhinweise=("Das Erreichen des Zäkums (Appendixostium, Bauhin-Klappe, Tänienkonvergenz) wird fotodokumentiert "
+                       "und ist Voraussetzung einer vollständigen Koloskopie (Zäkum-Intubationsrate ≥ 90–95 %)."),
+         vielfalt="Zweites Zäkum-Bild mit Flüssigkeitsspiegel und ScopeGuide-Doppelanzeige – Normalvergleich zu Colitis und Polypen.",
+         einblendungen=SCOPEGUIDE_2),
 ]
 
 VF_BESTAND = {  # ID-Präfix -> Feld „vielfalt“ der bestehenden Einträge
+    "0dd3b95b": "Typische Pylorus-Ansicht (fast geschlossen) mit rundem Bildfeld.",
+    "1e8fd434": "Pylorus geöffnet mit Blick in den Bulbus – Gegenstück zum geschlossenen Pylorus.",
+    "4c27b84d": "Typischer Normalbefund der Z-Linie – Vergleichsbild für Ösophagitis und Barrett.",
+    "4d71623c": "Typische Inversionsaufnahme mit Kardia und Fundus.",
+    "1aab090c": "Typischer Fall des Long-Segment-Barrett.",
+    "70921113": "Typischer Fall des Short-Segment-Barrett.",
+    "2fa490c9": "Typischer Fall der leichten Refluxösophagitis (LA A).",
+    "0a4b57d8": "Typischer Fall der höhergradigen Refluxösophagitis (LA B–D).",
+    "1bcaff5f": "Typischer Zäkum-Normalbefund.",
+    "fc90b6b1": "Einziges Ileum-Bild: Zottenrelief des terminalen Ileums.",
+    "1d36dca4": "Einzige Inversionsaufnahme im Rektum.",
+    "2dadc75e": "Typischer breitbasiger Polyp (Paris 0-Is) in hoher Auflösung.",
+    "1eb6a959": "Einziger gestielter Polyp (Paris 0-Ip) – Morphologie-Gegenstück zu den breitbasigen Polypen.",
+    "f127911d": "Typischer Fall Colitis ulcerosa Mayo 1.",
+    "8cce8d25": "Typischer Fall Colitis ulcerosa Mayo 2.",
+    "b3e59148": "Typischer Fall Colitis ulcerosa Mayo 3.",
+    "5e47f553": "Zweites Mayo-3-Beispiel mit anderer Ausprägung als das Kernbild.",
+    "3c368295": "Einziges Bild einer Resektionsstelle nach Unterspritzung mit Indigokarmin.",
+    "0a5fd623": "Unzureichende Darmvorbereitung (BBPS 0–1) – Vergleich zu BBPS 2–3.",
+    "2cb4d84f": "Gute Darmvorbereitung (BBPS 2–3) – Vergleich zu BBPS 0–1.",
+    "77d77953": "Festsitzende Stuhlreste – Sonderfall der Darmvorbereitung.",
 }
 
 

@@ -429,9 +429,228 @@ def aufraeumen():
         print("gelöscht:", INNER_LOCAL)
 
 
+# =========================================================================== VIELFALT 15.12.2026
+# Nachtrag „Vielfalt“: weitere Zellen je Klasse (andere Morphologie/Reifestufe/Größe). Der Datensatz enthält
+# keine Personen-IDs; dass Zellen von verschiedenen Personen stammen, ist daher nicht belegbar.
+#   python3 -I PBC.py vielfalt_kandidaten -> je Klasse 3 bisher nicht gewählte Zellen aus raw/PBC/kandidaten/
+#        (Seed „kt-vf-<klasse>“), Kontaktbögen _intern/vf_kontakt_<n>.jpg (8 Kacheln à 300 px, Dateiname je Kachel)
+#   python3 -I PBC.py vielfalt            -> VF_AUSWAHL byte-identisch ins Staging + manifest.jsonl,
+#        bei bestehenden Einträgen nur Feld „vielfalt“ ergänzen. Quelle: raw/PBC/kandidaten/<klasse>/<datei>
+#        (byte-identisch aus dem inneren ZIP extrahiert); fehlt sie, wird sie aus dem ZIP gelesen („holen“ nötig).
+def vielfalt_kandidaten(pro_klasse: int = 3):
+    gewaehlt = {Path(a["datei"]).name for a in AUSWAHL}
+    paths = []
+    for klasse in sorted(p.name for p in (RAW / "kandidaten").iterdir() if p.is_dir()):
+        frei = sorted(f for f in (RAW / "kandidaten" / klasse).glob("*.jpg") if f.name not in gewaehlt)
+        paths += random.Random(f"kt-vf-{klasse}").sample(frei, min(pro_klasse, len(frei)))
+    for i in range(0, len(paths), 8):
+        teil = paths[i:i + 8]
+        kt.contact_sheet(teil, INTERN / f"vf_kontakt_{i // 8 + 1}.jpg", cols=4, cell=300,
+                         labels=[f"{p.parent.name}/{p.name}" for p in teil])
+    print(len(paths), "Kandidaten")
+
+
+_D = "PBC_dataset_normal_DIB/"
+_MGG = "Einzelzellaufnahme aus einem May-Grünwald-Giemsa-gefärbten peripheren Blutausstrich. "
+VF_AUSWAHL = [  # nach Kontaktbogen-Sichtung (_intern/vf_kontakt_1–3.jpg) festgelegt
+    dict(datei=_D + "basophil/BA_618537.jpg", titel="Basophiler Granulozyt mit dicht gepackten Granula",
+         befund_kurz="Basophiler-Granulozyt-dicht-granuliert", diagnose="Normalbefund: basophiler Granulozyt",
+         label="basophil (Dateipräfix BA)",
+         beschreibung=_MGG + ("Bildmittig eine runde Zelle von etwa 1,3-fachem Erythrozytendurchmesser, deren Zytoplasma und "
+                              "Kern vollständig von groben, dunkelviolett-schwarzen Granula überdeckt sind; der Kern ist nicht "
+                              "abgrenzbar, die Kontur durch randständige Granula leicht höckerig. Ringsum normochrome Erythrozyten."),
+         lernhinweise=("Basophile sind die seltensten Leukozyten (< 1–2 %); ihre groben metachromatischen Granula (Histamin, "
+                       "Heparin) verdecken typischerweise den Kern. Eine Basophilie weist auf eine myeloproliferative Neoplasie, "
+                       "v. a. CML, hin."),
+         vielfalt="Sehr dicht granulierte Form mit vollständig verdecktem Kern – im Unterschied zu den Bestandsbildern mit teils sichtbarem Kern bzw. randständigen Granula."),
+    dict(datei=_D + "basophil/BA_883174.jpg", titel="Basophiler Granulozyt mit durchscheinendem Kern",
+         befund_kurz="Basophiler-Granulozyt-Kern-sichtbar", diagnose="Normalbefund: basophiler Granulozyt",
+         label="basophil (Dateipräfix BA)",
+         beschreibung=_MGG + ("Runde Zelle mit violetten, unterschiedlich groben Granula, durch die der rundliche, blass-violette "
+                              "Kern teilweise durchscheint; am Rand einzelne abstehende Granula. Rechts oben und rechts neben der "
+                              "Zelle mehrere kleine violette Thrombozyten zwischen den Erythrozyten."),
+         lernhinweise=("Der Kern des Basophilen ist meist zwei- bis dreilappig, aber durch die Granula schwer zu sehen. "
+                       "Abgrenzung zum toxisch granulierten Neutrophilen: feinere Granula, sichtbare Kernsegmente."),
+         vielfalt="Locker granulierter Basophiler mit teilweise sichtbarem Kern; Thrombozyten im Bildfeld als Größenvergleich."),
+    dict(datei=_D + "eosinophil/EO_461608.jpg", titel="Eosinophiler Granulozyt mit dreilappigem Kern",
+         befund_kurz="Eosinophiler-Granulozyt-dreilappig", diagnose="Normalbefund: eosinophiler Granulozyt",
+         label="eosinophil (Dateipräfix EO)",
+         beschreibung=_MGG + ("Bildmittig ein Granulozyt mit drei rundlichen, durch schmale Chromatinbrücken verbundenen "
+                              "Kernlappen und dicht mit groben orangeroten Granula gefülltem Zytoplasma. Am linken oberen Bildrand "
+                              "angeschnitten eine weitere granulierte Zelle; einzelne Thrombozyten im Umfeld."),
+         lernhinweise=("Eosinophile haben meist zwei, seltener drei Kernsegmente und grobe orangerote Granula. Eosinophilie: "
+                       "Allergien/Asthma, Parasitosen, Arzneimittelreaktionen (DRESS), seltener Neoplasien."),
+         vielfalt="Dreilappiger Kern statt der typischen zwei Segmente des Bestands; zweite granulierte Zelle am Bildrand."),
+    dict(datei=_D + "eosinophil/EO_278219.jpg", titel="Eosinophiler Granulozyt mit hufeisenförmigem Kern",
+         befund_kurz="Eosinophiler-Granulozyt-stabkernig", diagnose="Normalbefund: eosinophiler Granulozyt (stabkernige Kernform)",
+         label="eosinophil (Dateipräfix EO)",
+         beschreibung=_MGG + ("Runde Zelle mit dichtem orangerotem Granulafeld und einem C- bzw. hufeisenförmig gebogenen, nicht "
+                              "segmentierten Kern mit grobem Chromatin. Ringsum normochrome Erythrozyten, unten ein kleiner Thrombozyt."),
+         lernhinweise=("Auch Eosinophile durchlaufen eine Stabkern-Stufe; zugeordnet wird über die groben orangeroten Granula, "
+                       "nicht über die Kernform. DD neutrophiler Stabkerniger (feine, blassrosa Granula)."),
+         vielfalt="Unreifere, stabkernige Kernform – Gegenstück zum zweilappigen (Bestand) und dreilappigen Eosinophilen."),
+    dict(datei=_D + "erythroblast/ERB_275509.jpg", titel="Polychromatischer Erythroblast neben einem Granulozyten",
+         befund_kurz="Erythroblast-polychromatisch", diagnose="Erythroblast (kernhaltige Erythrozytenvorstufe) im peripheren Blut",
+         label="erythroblast (Dateipräfix ERB)",
+         beschreibung=_MGG + ("Rechts der Bildmitte eine runde Zelle mit zentralem, rundem Kern mit radspeichenartig verklumptem "
+                              "Chromatin und schmalem graublauem Zytoplasmasaum (polychromatischer Erythroblast). Am linken Bildrand "
+                              "angeschnitten ein Granulozyt mit dunklem Kern und Granula; ringsum Erythrozyten."),
+         lernhinweise=("Reifung: basophil (tiefblaues Zytoplasma) → polychromatisch (graublau) → orthochromatisch (rosa, kleiner "
+                       "dichter Kern). Erythroblasten im Blut: Hämolyse, schwere Blutung, Knochenmarkinfiltration "
+                       "(leukoerythroblastisches Blutbild), physiologisch bei Neugeborenen."),
+         vielfalt="Mittlere Reifungsstufe (polychromatisch) zwischen den Bestandsbildern (frühe bzw. orthochromatische Stufe); Granulozyt als Größenvergleich."),
+    dict(datei=_D + "erythroblast/ERB_928917.jpg", titel="Zwei Erythroblasten in einem Bildfeld",
+         befund_kurz="Erythroblasten-zwei-Zellen", diagnose="Erythroblasten (kernhaltige Erythrozytenvorstufen) im peripheren Blut",
+         label="erythroblast (Dateipräfix ERB)",
+         beschreibung=_MGG + ("Zwei Erythroblasten mit kleinem, rundem, dunklem, dicht verklumptem Kern und blass graublauem bis "
+                              "grauviolettem Zytoplasma; der obere ist etwas größer mit breiterem Zytoplasmasaum. Am unteren Bildrand "
+                              "angeschnitten eine weitere kernhaltige Zelle mit grobscholligem Chromatin."),
+         lernhinweise=("Mehrere Erythroblasten sprechen für eine gesteigerte oder gestörte Erythropoese (Hämolyse, Thalassämie, "
+                       "Knochenmarkinfiltration). Zellzähler können Erythroblasten als Lymphozyten zählen – Leukozytenzahl korrigieren."),
+         vielfalt="Zwei Erythroblasten unterschiedlicher Größe in einem Feld – zeigt die Abstufung der Reifung."),
+    dict(datei=_D + "ig/IG_146565.jpg", titel="Unreifer Granulozyt (frühe Stufe) mit azurophiler Granulation",
+         befund_kurz="Unreifer-Granulozyt-frueh", diagnose="Unreifer Granulozyt (laut Datensatz ohne Angabe der Unterform)",
+         label="ig (Dateipräfix IG = immature granulocyte, Unterform nicht angegeben)",
+         beschreibung=_MGG + ("Kühler, bläulicher Farbton des Hintergrunds. Große runde Zelle (etwa doppelter Erythrozytendurchmesser) "
+                              "mit exzentrischem, breit-ovalem Kern mit feinem bis mäßig verdichtetem Chromatin; das Zytoplasma ist "
+                              "blau-violett und von feinen bis mittelgroßen violetten (azurophilen) Granula durchsetzt, besonders am Rand."),
+         lernhinweise=("Unreife Granulozyten im Blut (Linksverschiebung bis zu den Vorstufen): schwere Infektion/Sepsis, "
+                       "Schwangerschaft, G-CSF-Gabe, Knochenmarkinfiltration, CML. Promyelozyten zeigen reichlich azurophile Granula."),
+         vielfalt="Frühe, großzellige Vorstufe ohne Unterformangabe, mit abweichendem bläulichem Färbeton – Vergleich zu Pro-, Myelo- und Metamyelozyt des Bestands."),
+    dict(datei=_D + "ig/MY_494276.jpg", titel="Myelozyt mit rundem Kern und spezifischer Granulation",
+         befund_kurz="Myelozyt", diagnose="Unreifer Granulozyt: Myelozyt", label="ig (Dateipräfix MY = Myelozyt)",
+         beschreibung=_MGG + ("Runde Zelle mit rundlich-ovalem, leicht exzentrischem Kern mit mäßig grobem Chromatin, ohne "
+                              "Einkerbung; das Zytoplasma ist blassrosa-violett mit feinen rötlich-violetten Granula, am linken Rand "
+                              "dichter. Ringsum normochrome Erythrozyten."),
+         lernhinweise=("Myelozyten haben einen runden bis ovalen Kern ohne Einbuchtung und bereits spezifische Granula; der "
+                       "Metamyelozyt zeigt einen nierenförmig eingebuchteten Kern. Im Blut Gesunder kommen sie nicht vor."),
+         vielfalt="Zweiter Myelozyt: etwas kleiner und mit randbetonter Granulation im Vergleich zum Bestandsbild."),
+    dict(datei=_D + "lymphocyte/LY_349836.jpg", titel="Lymphozyt mit schmalem hellblauem Zytoplasmasaum",
+         befund_kurz="Lymphozyt-mittelgross", diagnose="Normalbefund: Lymphozyt", label="lymphocyte (Dateipräfix LY)",
+         beschreibung=_MGG + ("Rundliche Zelle, etwas größer als ein Erythrozyt, mit großem, rundem bis leicht ovalem Kern mit "
+                              "dichtem, schollig verklumptem Chromatin und schmalem hellblauem Zytoplasmasaum, rechts oben etwas "
+                              "breiter. Links unten am Bildrand angeschnittenes violettes Material (vermutlich Zellfragment)."),
+         lernhinweise=("Lymphozyten: hohe Kern-Plasma-Relation, dichtes Chromatin, hellblaues agranuläres Zytoplasma. Reaktive "
+                       "Lymphozyten sind größer mit breitem basophilem Zytoplasma (z. B. Mononukleose); DD Monozyt (lockeres "
+                       "Chromatin, gefalteter Kern)."),
+         vielfalt="Mittelgroßer Lymphozyt mit sichtbarem Zytoplasmasaum – zwischen kleinem und großem Lymphozyten des Bestands."),
+    dict(datei=_D + "lymphocyte/LY_530877.jpg", titel="Kleiner Lymphozyt mit Zytoplasmaausstülpung",
+         befund_kurz="Lymphozyt-klein-Ausstuelpung", diagnose="Normalbefund: Lymphozyt", label="lymphocyte (Dateipräfix LY)",
+         beschreibung=_MGG + ("Kleine runde Zelle etwa von Erythrozytengröße mit rundem, dichtem Kern, der fast die ganze Zelle "
+                              "ausfüllt; nur ein sehr schmaler hellblauer Zytoplasmarand mit kleiner Ausstülpung am oberen Zellpol. "
+                              "Links oben ein einzelner Thrombozyt, ringsum Erythrozyten."),
+         lernhinweise=("Kleine Lymphozyten sind der häufigste Lymphozytentyp im Blut. Zytoplasmaausstülpungen sind meist "
+                       "Präparationsartefakte; feine haarförmige Fortsätze an vielen Zellen ließen an eine Haarzellleukämie denken."),
+         vielfalt="Sehr kleine Zelle mit minimalem Zytoplasma und Ausstülpung; Thrombozyt als Größenvergleich."),
+    dict(datei=_D + "monocyte/MO_869213.jpg", titel="Monozyt mit gefaltetem Kern und graublauem Zytoplasma",
+         befund_kurz="Monozyt-gefalteter-Kern", diagnose="Normalbefund: Monozyt", label="monocyte (Dateipräfix MO)",
+         beschreibung=_MGG + ("Große ovale Zelle (etwa doppelter Erythrozytendurchmesser) mit großem, gefaltetem bis nierenförmig "
+                              "eingebuchtetem Kern mit lockerem, netzartigem Chromatin. Breites, graublaues, mattes Zytoplasma "
+                              "(„Milchglas“) mit feiner, staubartiger Granulation; ringsum dicht liegende Erythrozyten."),
+         lernhinweise=("Monozyten sind die größten Leukozyten: gefalteter, nierenförmiger Kern mit lockerem Chromatin, "
+                       "graublaues Zytoplasma, evtl. Vakuolen. Monozytose: chronische Infektionen (Tbc, Endokarditis), "
+                       "Erholungsphase nach Agranulozytose, CMML."),
+         vielfalt="Großer ovaler Monozyt mit deutlich gefaltetem Kern, ohne Vakuolen."),
+    dict(datei=_D + "monocyte/MO_340650.jpg", titel="Monozyt mit unregelmäßigen Zytoplasmaausläufern und Vakuolen",
+         befund_kurz="Monozyt-amoeboid", diagnose="Normalbefund: Monozyt", label="monocyte (Dateipräfix MO)",
+         beschreibung=_MGG + ("Große Zelle mit unregelmäßig ausgezogener, gelappter Zytoplasmakontur (pseudopodienartige "
+                              "Ausläufer) und blassblauem Zytoplasma mit mehreren klaren Vakuolen; der Kern ist gefaltet bzw. "
+                              "eingekerbt mit netzartigem Chromatin. Die Zelle überlagert teilweise benachbarte Erythrozyten."),
+         lernhinweise=("Monozyten breiten sich im Ausstrich oft amöboid aus – kein Malignitätszeichen. Vakuolen treten bei "
+                       "Infektionen/Sepsis oder als Lagerungsartefakt im EDTA-Blut auf."),
+         vielfalt="Amöboide Form mit Ausläufern – Gegenstück zum runden typischen Monozyten; Vakuolen wie im Bestandsbild, zusätzlich unregelmäßige Kontur."),
+    dict(datei=_D + "neutrophil/SNE_700139.jpg", titel="Segmentkerniger Neutrophiler mit vier bis fünf Segmenten",
+         befund_kurz="Neutrophiler-segmentkernig-vielsegmentiert", diagnose="Normalbefund: segmentkerniger neutrophiler Granulozyt",
+         label="neutrophil (Dateipräfix SNE = segmented neutrophil)",
+         beschreibung=_MGG + ("Runde Zelle mit blassrosa, fein granuliertem Zytoplasma und langgestrecktem, S-förmig gewundenem "
+                              "Kern aus vier bis fünf durch schmale Chromatinbrücken verbundenen Segmenten. Links oben ein kleiner "
+                              "Thrombozyt, ringsum Erythrozyten."),
+         lernhinweise=("Normal sind 2–5 Segmente; Hypersegmentierung (≥ 6 Segmente bzw. > 5 % mit 5 Segmenten) spricht für "
+                       "Vitamin-B12-/Folsäuremangel. Eine einzelne Zelle wie diese ist noch kein Beweis."),
+         vielfalt="Viele Segmente (vier bis fünf) – Gegenstück zum Stabkernigen und zum typischen Segmentkernigen des Bestands; Anlass für das Thema Hypersegmentierung."),
+    dict(datei=_D + "neutrophil/NEUTROPHIL_292100.jpg", titel="Neutrophiler Granulozyt bei abweichendem Färbeton",
+         befund_kurz="Neutrophiler-Faerbeton-blaeulich", diagnose="Normalbefund: neutrophiler Granulozyt",
+         label="neutrophil (Dateipräfix NEUTROPHIL, Unterform nicht angegeben)",
+         beschreibung=_MGG + ("Kühler, bläulich-lila Hintergrund mit blassen Erythrozyten. Runde Zelle mit hell-lila, fein "
+                              "granuliertem Zytoplasma und kompaktem, dunkelviolettem, mehrfach eingeschnürtem Kern (Segmentierung "
+                              "angedeutet). Unterhalb der Zelle ein kleines dunkles Partikel."),
+         lernhinweise=("Färbeton und Farbsättigung schwanken je nach Färbecharge, pH und Gerät; zugeordnet wird über Kernform "
+                       "und Granulation, nicht über die Farbe allein."),
+         vielfalt="Andere Färbecharge (bläulicher Hintergrund), Unterform im Datensatz nicht angegeben – zeigt die Variabilität der Färbung."),
+    dict(datei=_D + "platelet/PLATELET_162155.jpg", titel="Mehrere Thrombozyten unterschiedlicher Größe",
+         befund_kurz="Thrombozyten-Groessenvarianz", diagnose="Normalbefund: Thrombozyten", label="platelet (Dateipräfix PLATELET)",
+         beschreibung=_MGG + ("Unterhalb der Bildmitte ein rundlicher Thrombozyt mit violetter, körniger Granulomere und blassem "
+                              "Randsaum (Hyalomere), etwa ein Drittel so groß wie ein Erythrozyt; rechts oben zwei kleinere, dunklere "
+                              "Thrombozyten. Ringsum normochrome Erythrozyten mit zentraler Aufhellung."),
+         lernhinweise=("Thrombozyten sind kernlose Zellfragmente (2–4 µm) mit zentraler Granulomere. Große Thrombozyten finden "
+                       "sich bei gesteigertem Umsatz (ITP) oder angeborenen Makrothrombozytopathien; Aggregate im EDTA-Blut "
+                       "können eine Pseudothrombozytopenie vortäuschen."),
+         vielfalt="Mehrere Thrombozyten mit sichtbarer Größenvarianz – Ergänzung zu Einzelthrombozyt und aufliegendem Thrombozyten des Bestands."),
+    dict(datei=_D + "platelet/PLATELET_345512.jpg", titel="Einzelner runder Thrombozyt mit deutlicher Granulomere",
+         befund_kurz="Thrombozyt-rund-Granulomere", diagnose="Normalbefund: Thrombozyt", label="platelet (Dateipräfix PLATELET)",
+         beschreibung=_MGG + ("Bildmittig ein einzelner runder Thrombozyt mit dichter, violetter, körniger Granulomere und "
+                              "schmalem hellem Randsaum, deutlich kleiner als die umgebenden normochromen Erythrozyten; keine "
+                              "weiteren Zellen im Bildfeld."),
+         lernhinweise=("Im Ausstrich entsprechen etwa 8–20 Thrombozyten pro Ölimmersionsfeld einer normalen Zahl. Die "
+                       "Granulomere enthält α- und dichte Granula (Gerinnungsfaktoren, ADP, Serotonin)."),
+         vielfalt="Typischer, gut abgegrenzter Einzelthrombozyt mit kräftiger Granulomere – Vergleichsbild zur Größenvarianz."),
+]
+
+VF_BESTAND = {  # Dateiname -> Feld „vielfalt“ der bestehenden Einträge
+    "BNE_567645.jpg": "Typischer stabkerniger Neutrophiler (Thema Linksverschiebung).",
+    "SNE_981851.jpg": "Typischer segmentkerniger Neutrophiler.",
+    "PMY_672319.jpg": "Einziger Promyelozyt – früheste Stufe der unreifen Granulozyten im Archiv.",
+    "MY_403116.jpg": "Typischer Myelozyt.",
+    "MMY_185197.jpg": "Einziger Metamyelozyt (nierenförmiger Kern).",
+    "EO_230241.jpg": "Typischer Eosinophiler.",
+    "EO_702365.jpg": "Eosinophiler mit zwei getrennten Kernlappen.",
+    "BA_476192.jpg": "Typischer Basophiler.",
+    "BA_533987.jpg": "Basophiler mit randständigen Granula.",
+    "LY_154914.jpg": "Typischer kleiner Lymphozyt.",
+    "LY_581436.jpg": "Großer Lymphozyt mit breitem Zytoplasma.",
+    "MO_187065.jpg": "Typischer Monozyt.",
+    "MO_778543.jpg": "Monozyt mit Zytoplasmavakuolen.",
+    "ERB_59475.jpg": "Erythroblast einer früheren Reifungsstufe.",
+    "ERB_956878.jpg": "Orthochromatischer Erythroblast (späte Reifungsstufe).",
+    "PLATELET_447979.jpg": "Typischer Einzelthrombozyt.",
+    "PLATELET_719220.jpg": "Thrombozyten, einer einem Erythrozyten aufliegend (Fallstrick Einschlusskörper).",
+}
+
+
+def vielfalt():
+    m = kt.Manifest(KEY)
+    z = None
+    for a in VF_AUSWAHL:
+        name = Path(a["datei"]).name
+        lokal = RAW / "kandidaten" / Path(a["datei"]).parent.name / name
+        if lokal.exists():
+            daten = lokal.read_bytes()
+        else:
+            z = z or zipfile.ZipFile(INNER_LOCAL)
+            daten = z.read(a["datei"])
+        ziel = STAGE / f"PBC_{Path(name).stem}_{kt.slug(a['befund_kurz'])}.jpg"
+        ziel.write_bytes(daten)
+        e = dict(GEMEINSAM, geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen")
+        e.update(staging_datei=str(ziel), titel=a["titel"], befund_kurz=a["befund_kurz"],
+                 diagnose=a["diagnose"], beschreibung=a["beschreibung"], lernhinweise=a["lernhinweise"],
+                 label_original=a["label"], original_id=name, original_url=f"{ZIP_URL}#{INNER}#{a['datei']}",
+                 vielfalt=a["vielfalt"])
+        e["hinweise"] += (" Keine Personen-ID im Datensatz – Herkunft von einer anderen Person als bei den "
+                          "übrigen Zellen derselben Klasse ist nicht belegbar.")
+        m.add(**e)
+        print("ok", ziel.name)
+    rows = m.entries()  # nur Feld „vielfalt“ der bestehenden Einträge (Reihenfolge bleibt)
+    for r in rows:
+        if r["original_id"] in VF_BESTAND:
+            r["vielfalt"] = VF_BESTAND[r["original_id"]]
+    m.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    print(len(rows), "Manifest-Einträge")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("schritt", choices=["holen", "kandidaten", "finalisieren", "aufraeumen"])
+    ap.add_argument("schritt", choices=["holen", "kandidaten", "finalisieren", "aufraeumen",
+                                        "vielfalt_kandidaten", "vielfalt"])
     a = ap.parse_args()
-    {"holen": holen, "kandidaten": kandidaten, "finalisieren": finalisieren,
-     "aufraeumen": aufraeumen}[a.schritt]()
+    {"holen": holen, "kandidaten": kandidaten, "finalisieren": finalisieren, "aufraeumen": aufraeumen,
+     "vielfalt_kandidaten": vielfalt_kandidaten, "vielfalt": vielfalt}[a.schritt]()

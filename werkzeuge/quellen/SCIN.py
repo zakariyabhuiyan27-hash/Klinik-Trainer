@@ -628,7 +628,7 @@ def cmd_staging():
     df = enrich(load_tables()).set_index("case_id")
     man = kt.Manifest(KEY)
     # inkl. Nachtrag „VERPIXELN“ (Abschnitt unten), damit ein voller Lauf diese Einträge nicht löscht
-    keep = {f"SCIN_{a['case_id']}_bild{a['n']}" for a in AUSWAHL + AUSWAHL_VERPIXELN}
+    keep = {f"SCIN_{a['case_id']}_bild{a['n']}" for a in AUSWAHL + AUSWAHL_VERPIXELN + VF_AUSWAHL}  # + VIELFALT
     for f in STAGING.glob("SCIN_*"):  # nicht ausgewählte Sichtungs-Kopien entfernen
         if f.stem not in keep:
             f.unlink()
@@ -1061,6 +1061,289 @@ def cmd_verpixeln():
     print(len(man.entries()), "Einträge in", man.path)
 
 
+# =========================================================================================
+# VIELFALT 15.12.2026 – weitere Patient:innen je häufiger Diagnose, gestreut über Fitzpatrick-Hauttypen
+# -----------------------------------------------------------------------------------------
+# Nur ohne Gesichtsanteile (Kopf/Hals, Genital-/Leisten- und Gesäßregion ausgeschlossen wie oben), keine
+# Tattoos/Schmuck/Kinder (Sichtprüfung). Label-Kriterien wie in cmd_kandidaten. Erwachsene mit angegebener
+# Altersgruppe werden bevorzugt (unbekanntes Alter nur, wenn im Hauttyp-Bereich kein Fall mit Altersangabe).
+# Bestehende Einträge bleiben unverändert; bei den 20 Einträgen der AUSWAHL wird nur „vielfalt“ ergänzt.
+#   python3 -I SCIN.py vielfalt_kandidaten  -> _intern/vf_kontakt_<n>.jpg (≤ 12 Kacheln à 300 px, Fall-ID je Kachel)
+#   python3 -I SCIN.py vielfalt             -> VF_AUSWAHL ins Staging + manifest.jsonl, VF_BESTAND ergänzen
+VF_ZIEL = {  # Diagnose -> Kandidaten je Hauttyp-Bereich (I–II, III–IV, V–VI)
+    "Eczema": (2, 2, 1), "Psoriasis": (0, 2, 2), "Urticaria": (1, 2, 0), "Tinea": (2, 1, 0),
+    "Allergic Contact Dermatitis": (2, 0, 1), "Herpes Zoster": (2, 1, 0), "Pityriasis rosea": (0, 0, 2),
+}
+ERWACHSEN = ["AGE_18_TO_29", "AGE_30_TO_39", "AGE_40_TO_49", "AGE_50_TO_59", "AGE_60_TO_69", "AGE_70_TO_79",
+             "AGE_80_OR_ABOVE"]
+
+
+def _bereich(r) -> int:
+    if (r["fst"] or 0) >= 4.5 or (r["monk"] or 0) >= 6:
+        return 2
+    return 0 if (r["fst"] or 0) < 2.5 else 1
+
+
+def cmd_vielfalt_kandidaten():
+    df = enrich(load_tables())
+    bestand = {a["case_id"] for a in AUSWAHL + AUSWAHL_VERPIXELN}
+    df = df[df.top.isin(list(VF_ZIEL)) & df.all_gradable & ~df.case_id.isin(bestand) & df.fst.notna()]
+    df = df[~df[AUSSCHLUSS_KOERPER].apply(_ja).any(axis=1)]
+    df = df[~df.age_group.isin(["AGE_0_TO_2", "AGE_3_TO_11", "AGE_12_TO_17"])]
+    dunkel = (df.fst >= 4.5) | (df.monk >= 6)
+    df = df[(dunkel & (df.top_w >= 0.5) & (df.max_conf >= 3)) | (~dunkel & (df.top_w >= 0.6) & (df.max_conf >= 4))].copy()
+    df["bereich"] = df.apply(_bereich, axis=1)
+    df["erwachsen"] = df.age_group.isin(ERWACHSEN)
+    kand = []
+    for cond, quoten in VF_ZIEL.items():
+        for b, q in enumerate(quoten):
+            g = df[(df.top == cond) & (df.bereich == b)].sample(frac=1.0, random_state=1512)
+            g = g.sort_values(["erwachsen", "top_w", "max_conf", "n_labeler"], ascending=False)
+            for r in g.head(q).to_dict("records"):
+                bilder = image_paths(r)
+                nah = [x for x in bilder if x[2] == "CLOSE_UP"] or [x for x in bilder if x[2] == "AT_AN_ANGLE"]
+                for n, path, shot in nah[:1]:
+                    kand.append(dict(case_id=r["case_id"], n=n, path=path, cond=cond, fst=r["fst"], monk=r["monk"],
+                                     top_w=r["top_w"], age=r["age_group"], sex=r["sex_at_birth"]))
+    pd.DataFrame(kand).to_csv(RAW / "vielfalt_kandidaten.csv", index=False)
+    for k in kand:
+        fetch(k["path"])
+    for i in range(0, len(kand), 12):
+        ks = kand[i:i + 12]
+        kt.contact_sheet([local_image(k["path"]) for k in ks], INTERN / f"vf_kontakt_{i // 12 + 1}.jpg", cols=4, cell=300,
+                         labels=[f"{k['cond'][:10]} {k['case_id'][-5:]}:{k['n']} F{k['fst']:.1f} {str(k['age'])[4:9]}"
+                                 for k in ks])
+    print(len(kand), "Kandidaten", flush=True)
+
+
+VF_AUSWAHL = [  # nach Kontaktbogen-Sichtung (_intern/vf_kontakt_1/2.jpg) festgelegt; ohne Gesicht/Tattoo/Schmuck/Kind
+    dict(case_id="-7776857652459777696", n=2, befund_kurz="Ekzem-chronisch-Arm-helle-Haut", fachgebiet=F_EKZEM,
+         diagnose="Ekzem (Dermatitis), chronisch (Dermatolog:innen-Label „Eczema“ 100 %)", koerperregion="Arm (Selbstauskunft)",
+         titel="Chronisches Ekzem am Arm bei sehr heller Haut",
+         beschreibung=("Selbst aufgenommenes Smartphone-Foto des Arms bei sehr heller Haut (Fitzpatrick I–II), im Hintergrund "
+                       "Rasen und Kleidung. Auf der Beugeseite ein großer, unscharf begrenzter, rötlich-bräunlicher Herd aus dicht "
+                       "stehenden kleinen Papeln mit vergröberter, leicht schuppender Hautfelderung (beginnende Lichenifikation). "
+                       "Zur Umgebung hin feine, verstreute rote Papeln; keine Bläschen, kein Nässen."),
+         lernhinweise=("Chronische Ekzeme zeigen Lichenifikation, Schuppung und postinflammatorische Bräunung statt Bläschen. "
+                       "Bei Beugenbefall an ein atopisches Ekzem denken; DD Kontaktekzem, Tinea (randbetont), Psoriasis "
+                       "(scharf begrenzt, silbrige Schuppung)."),
+         vielfalt="Mann, 40–49 Jahre, sehr heller Hauttyp (I–II), seit 1–3 Monaten: chronischer Herd – Gegenstück zum Ekzem auf dunkler Haut im Bestand.",
+         hinweise=""),
+    dict(case_id="3377584127732041409", n=1, befund_kurz="Ekzem-akut-Unterarm", fachgebiet=F_EKZEM,
+         diagnose="Ekzem (Dermatitis), akut (Dermatolog:innen-Label „Eczema“ 100 %)", koerperregion="Unterarm",
+         titel="Akutes Ekzem am Unterarm – fleckige Rötung mit Papeln",
+         beschreibung=("Smartphone-Nahfoto eines behaarten Unterarms (Fitzpatrick II) vor dunklem Hintergrund. Unscharf begrenzte, "
+                       "fleckig konfluierende Rötungen mit dicht stehenden, sehr kleinen erythematösen Papeln, vor allem im unteren "
+                       "und rechten Bildteil; keine Krusten, keine Bläschen sichtbar."),
+         lernhinweise=("Akute Ekzeme beginnen mit Erythem, Papeln und ggf. Papulovesikeln und jucken stark. Ohne Anamnese "
+                       "(Auslöser, Atopie) ist die Abgrenzung zu Urtikaria (flüchtige Quaddeln) und Kontaktekzem schwierig."),
+         vielfalt="Mann, 18–29 Jahre, Fitzpatrick II, Beginn vor einem Tag (Selbstauskunft): frühe, akute Phase im Unterschied zu den chronischen Herden.",
+         hinweise=""),
+    dict(case_id="-1440607007617551864", n=1, befund_kurz="Ekzem-Arm-mittlerer-Hauttyp", fachgebiet=F_EKZEM,
+         diagnose="Ekzem (Dermatitis) (Dermatolog:innen-Label „Eczema“ 100 %)", koerperregion="Arm (Armbeuge und Unterarm)",
+         titel="Ekzem am Arm bei mittelbraunem Hauttyp",
+         beschreibung=("Smartphone-Foto des Arms bei mittelbrauner Haut (Fitzpatrick IV) vor rosafarbener Wand. Im Bereich der "
+                       "Armbeuge und des Unterarms unscharf begrenzte, leicht hyperpigmentierte Areale mit betonter, vergröberter "
+                       "Hautfelderung und dezenter rötlich-brauner Verfärbung; kaum Erhabenheit, keine Bläschen oder Krusten."),
+         lernhinweise=("Auf mittelbrauner bis dunkler Haut erscheint Entzündung eher braun-violett oder grau statt rot; "
+                       "Lichenifikation und Hyperpigmentierung sind oft die führenden Zeichen und können Monate bestehen bleiben."),
+         vielfalt="Frau, 30–39 Jahre, Fitzpatrick IV: diskretes, flaches Bild mit Hyperpigmentierung – Zwischenstufe zwischen heller und dunkler Haut.",
+         hinweise=""),
+    dict(case_id="5655540960364786102", n=2, befund_kurz="Ekzem-lichenifiziert-dunkle-Haut", fachgebiet=F_EKZEM,
+         diagnose="Ekzem (Dermatitis), chronisch-lichenifiziert (Dermatolog:innen-Label „Eczema“ 100 %)",
+         koerperregion="Armbeuge", titel="Lichenifiziertes Ekzem in der Armbeuge bei dunkler Haut",
+         beschreibung=("Smartphone-Foto der Armbeuge bei dunkler Haut (Fitzpatrick V) mit deutlichem violettem Farbstich durch "
+                       "farbige Raumbeleuchtung. Flächige, unscharf begrenzte, dunkler pigmentierte Areale mit dicht stehenden "
+                       "kleinen Papeln und rauer, vergröberter Oberfläche (Lichenifikation), besonders in der Beugefalte."),
+         lernhinweise=("Bei dunkler Haut zeigt sich das chronische Ekzem oft follikulär-papulös und hyperpigmentiert, Rötung ist "
+                       "kaum sichtbar. Farbige Beleuchtung verfälscht die Beurteilung – für die Diagnostik Tageslicht nutzen."),
+         vielfalt="Mann, 18–29 Jahre, Fitzpatrick V, seit 1–3 Monaten: papulös-lichenifizierte Beugenform mit Farbstich – andere Person und Morphologie als das Ekzem auf dunkler Haut im Bestand.",
+         hinweise="Violetter Farbstich durch Raumbeleuchtung."),
+    dict(case_id="-500789885194928068", n=1, befund_kurz="Psoriasis-vulgaris-Unterschenkel", fachgebiet=F_PSO,
+         diagnose="Psoriasis vulgaris (Plaque-Psoriasis; Dermatolog:innen-Label „Psoriasis“ 100 %)", koerperregion="Unterschenkel",
+         titel="Psoriasis vulgaris am Unterschenkel – schuppende Plaques",
+         beschreibung=("Smartphone-Foto des Unterschenkels (Fitzpatrick III) auf hellem Bettzeug. Mehrere scharf begrenzte, "
+                       "rötliche, leicht erhabene Plaques unterschiedlicher Größe, teils konfluierend, mit festhaftender "
+                       "weißlich-silbriger Schuppung; dazwischen normale Haut. Keine Bläschen oder Pusteln."),
+         lernhinweise=("Scharfe Begrenzung, Erythem und silbrige Schuppung sind die Leitzeichen der Plaque-Psoriasis "
+                       "(Auspitz-Phänomen). Chronischer Verlauf; an Psoriasis-Arthritis und kardiovaskuläre Komorbidität denken."),
+         vielfalt="Frau, 60–69 Jahre, Fitzpatrick III, seit über einem Jahr: dicke, schuppende Plaques am Unterschenkel (Bestand: Fitzpatrick I–II, Streckseite bzw. guttata).",
+         hinweise=""),
+    dict(case_id="-6567195502359681708", n=1, befund_kurz="Psoriasis-Plaque-dunkle-Haut", fachgebiet=F_PSO,
+         diagnose="Psoriasis bzw. Lichen simplex chronicus (Dermatolog:innen-Label je 50 %)",
+         koerperregion="Rumpf, vorne (Selbstauskunft)",
+         titel="Schuppende, grau-violette Plaque bei dunkler Haut (Psoriasis/Lichen simplex)",
+         beschreibung=("Smartphone-Nahfoto der Rumpfvorderseite bei dunkler Haut (Fitzpatrick V), oben rechts Kleidung. Rechts "
+                       "der Bildmitte eine unscharf begrenzte, leicht erhabene, grau-violett bis hellgrau schimmernde Plaque mit "
+                       "feiner weißlicher Schuppung und vergröberter Oberfläche. Umgebende Haut mit betonten Follikelöffnungen, "
+                       "kein Erythem erkennbar."),
+         lernhinweise=("Auf dunkler Haut erscheinen Psoriasis-Plaques violett-grau bis braun mit silbriger Schuppung statt rot; "
+                       "die Abgrenzung zu Lichen simplex chronicus (Lichenifikation durch Kratzen) und Ekzem ist schwierig. "
+                       "Nach Abheilung bleibt oft eine Pigmentverschiebung."),
+         vielfalt="Dunkler Hauttyp (Fitzpatrick V), Alter/Geschlecht nicht angegeben: Plaque ohne sichtbare Rötung; Label nur zu 50 % Psoriasis – geeignet als DD-Quizbild.",
+         hinweise="Diagnose unsicher: Label je zur Hälfte Psoriasis und Lichen simplex chronicus."),
+    dict(case_id="-2890762660858104434", n=1, befund_kurz="Urtikaria-Quaddeln-helle-Haut", fachgebiet=F_URT,
+         diagnose="Urtikaria (Nesselsucht), akut (Dermatolog:innen-Label „Urticaria“ 100 %)",
+         koerperregion="Oberarm (Selbstauskunft: auch Rumpf und Bein betroffen)",
+         titel="Akute Urtikaria mit multiplen Quaddeln bei sehr heller Haut",
+         beschreibung=("Smartphone-Foto des Oberarms bei sehr heller Haut (Fitzpatrick I) vor dunkler Kleidung. Zahlreiche "
+                       "unterschiedlich große, blassrote, leicht erhabene Quaddeln, teils rundlich, teils konfluierend, vor allem "
+                       "im unteren Bildteil; dazwischen normale Haut. Keine Schuppung, keine Krusten, keine Bläschen."),
+         lernhinweise=("Quaddeln sind flüchtig (einzelne Quaddel < 24 h), jucken und heilen ohne Spuren – Fotos helfen, weil der "
+                       "Befund beim Arztbesuch oft verschwunden ist. Bei Angioödem, Atemnot oder Kreislaufsymptomen an "
+                       "Anaphylaxie denken."),
+         vielfalt="Mann, 30–39 Jahre, sehr heller Hauttyp (I), seit einem Tag an Arm, Rumpf und Bein: gut sichtbares Erythem (Bestand: Fitzpatrick II/III und V).",
+         hinweise=""),
+    dict(case_id="-3674218230973070176", n=1, befund_kurz="Urtikaria-flaechig-Oberschenkel", fachgebiet=F_URT,
+         diagnose="Urtikaria (Nesselsucht), akut (Dermatolog:innen-Label „Urticaria“ 100 %)",
+         koerperregion="Oberschenkel (Selbstauskunft: auch Arme, Rumpf, Fußrücken)",
+         titel="Ausgedehnte akute Urtikaria an den Oberschenkeln",
+         beschreibung=("Smartphone-Übersicht der stehenden Beine (Fitzpatrick III) in einem Raum mit Fliesenboden, oben "
+                       "Kleidung. Auf den Oberschenkeln flächige, unscharf begrenzte, rote, teils landkartenartig konfluierende "
+                       "Quaddeln und Erytheme, zum Knie hin abnehmend; Unterschenkel weitgehend frei."),
+         lernhinweise=("Großflächig konfluierende, landkartenartige Quaddeln sind typisch für die akute Urtikaria (Auslöser oft "
+                       "Infekte, Medikamente, Nahrungsmittel). Therapie der Wahl: Antihistaminika der 2. Generation."),
+         vielfalt="Frau, 18–29 Jahre, Fitzpatrick III: großflächige, landkartenartige Ausprägung in der Übersicht statt einzelner Quaddeln.",
+         hinweise=""),
+    dict(case_id="-2041150285640312578", n=2, befund_kurz="Tinea-pedis-plantar-Mokassin", fachgebiet=F_MYK,
+         diagnose="Tinea pedis (Fußpilz), plantarer Mokassin-Typ (Dermatolog:innen-Label „Tinea“ 71 %)",
+         koerperregion="Fußsohle und Ferse",
+         titel="Tinea pedis vom Mokassin-Typ – Schuppung an Ferse und Fußsohle",
+         beschreibung=("Smartphone-Foto der Fußsohle mit Ferse und Fußinnenrand vor dunklem Hintergrund (Fitzpatrick I–III). "
+                       "Die Haut von Ferse und Sohle ist trocken mit feiner, weißlicher, mehlstaubartiger Schuppung und betonten "
+                       "Hautlinien; am Fußinnenrand ein schwach geröteter Streifen mit einzelnen kleinen rötlichen Flecken. Am "
+                       "Fußrücken durchscheinende Venen, keine Bläschen."),
+         lernhinweise=("Der Mokassin-Typ (meist Trichophyton rubrum) zeigt eine diffuse, feine Schuppung der Fußsohle, oft "
+                       "beidseitig und chronisch; Nachweis per Nativpräparat (KOH) und Kultur. DD dyshidrotisches Ekzem, "
+                       "Psoriasis plantaris, Keratodermie."),
+         vielfalt="Mann, 50–59 Jahre: Fußpilz an der Fußsohle – neue Lokalisation/Form neben den Tinea-corporis-Fällen (Kernbild einzeln gesichtet).",
+         hinweise="", geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"),
+    dict(case_id="3774255705985758198", n=1, befund_kurz="Tinea-corporis-Ruecken", fachgebiet=F_MYK,
+         diagnose="Tinea corporis (Dermatolog:innen-Label „Tinea“ 100 %)", koerperregion="Seitlicher Rücken/Flanke",
+         titel="Tinea corporis am Rücken – querovaler Herd mit papulösem Rand",
+         beschreibung=("Smartphone-Nahfoto der seitlichen Rücken- bzw. Flankenregion (Fitzpatrick III), oben links Kleidung. "
+                       "Großer, querovaler Herd aus dicht stehenden roten Papeln, die am Rand betont sind; das Zentrum ist etwas "
+                       "blasser. In der Umgebung einzelne verstreute rote Papeln."),
+         lernhinweise=("Tinea corporis: anuläre Herde mit aktivem, schuppendem oder papulösem Randsaum und zentraler Abblassung; "
+                       "Nachweis per KOH-Präparat vor Therapie. Kortisoncremes verschleiern das Bild (Tinea incognita)."),
+         vielfalt="Frau, 18–29 Jahre, Fitzpatrick III, seit 1–3 Monaten, Rücken: großer querovaler Herd (Bestand: Unterschenkel bzw. Bein, Fitzpatrick IV–V).",
+         hinweise=""),
+    dict(case_id="255207051194135479", n=1, befund_kurz="Kontaktekzem-allergisch-streifig-Rumpf", fachgebiet=F_EKZEM,
+         diagnose="Allergisches Kontaktekzem (Dermatolog:innen-Label 100 %)", koerperregion="Seitlicher Rumpf/Hüftregion",
+         titel="Allergisches Kontaktekzem mit streifenförmigen Bläschen am Rumpf",
+         beschreibung=("Smartphone-Nahfoto der seitlichen Rumpf-/Hüftregion bei heller Haut (Fitzpatrick II), unten ein "
+                       "Hosenbund. Diagonal verlaufende, streifenförmig angeordnete rote Papeln und Papulovesikel, die zu "
+                       "länglichen, leicht krustigen Strichen konfluieren; ringsum einzelne verstreute rote Papeln."),
+         lernhinweise=("Lineare, streifige Bläschen sind typisch für eine Pflanzenkontaktdermatitis (z. B. Giftefeu in "
+                       "Nordamerika): Der Pflanzensaft wird beim Streifen über die Haut verteilt. DD Herpes zoster "
+                       "(dermatombezogen, gruppiert, schmerzhaft)."),
+         vielfalt="Mann, 18–29 Jahre, Fitzpatrick II: gleiches streifiges Muster wie der Bestandsfall (Gelenkregion), aber am Rumpf und frisch vesikulös.",
+         hinweise=""),
+    dict(case_id="9096517364733500072", n=1, befund_kurz="Kontaktekzem-Handgelenk", fachgebiet=F_EKZEM,
+         diagnose="Kontaktekzem, allergisch (67 %) bzw. irritativ (33 %) laut Dermatolog:innen-Label", koerperregion="Handgelenk",
+         titel="Kontaktekzem am Handgelenk",
+         beschreibung=("Smartphone-Foto von Unterarm und Handgelenk auf einem Holztisch, unten links ein Fuß im Hintergrund. "
+                       "Auf der Streckseite des Handgelenks ein umschriebener, unscharf begrenzter rötlicher Herd aus kleinen, "
+                       "dicht stehenden Papeln; übrige Haut unauffällig."),
+         lernhinweise=("Umschriebene Herde an typischen Kontaktstellen (Handgelenk: Uhrarmband, Armband, Nickel, Leder) sprechen "
+                       "für ein Kontaktekzem; die Form folgt oft dem Gegenstand. Epikutantest zur Allergensuche, irritative "
+                       "Ursachen (Reibung, Schweiß) abgrenzen."),
+         vielfalt="Handgelenk als typische Schmuck-/Uhrarmband-Stelle; Alter/Geschlecht nicht angegeben, Hauttyp uneinheitlich bewertet (Dermatolog:innen V, Monk-Skala hell-mittel).",
+         hinweise=""),
+    dict(case_id="-9203788839127520281", n=1, befund_kurz="Herpes-zoster-Flanke", fachgebiet=F_VIR,
+         diagnose="Herpes zoster (Gürtelrose; Dermatolog:innen-Label 78 %)", koerperregion="Rumpf, Flanke/Unterbauch",
+         titel="Herpes zoster am Rumpf – gruppierte Bläschen auf rotem Grund",
+         beschreibung=("Smartphone-Foto der Flanke bzw. des seitlichen Unterbauchs (Fitzpatrick II–III), unten ein Jeansbund. "
+                       "Mehrere Gruppen dicht stehender roter Papeln und Papulovesikel auf geröteter Haut, in zwei "
+                       "übereinanderliegenden Clustern bandförmig angeordnet."),
+         lernhinweise=("Herpes zoster: gruppierte Bläschen auf erythematösem Grund, halbseitig im Dermatom, oft nach "
+                       "Prodromalschmerz; häufiger im Alter. Antivirale Therapie möglichst innerhalb von 72 h; Impfung "
+                       "(Totimpfstoff) ab 60 Jahren empfohlen."),
+         vielfalt="Frau, 60–69 Jahre (typisches Zoster-Alter), Fitzpatrick II–III, Flanke mit zwei Bläschengruppen (Bestand: Brustwand, oberer Rücken).",
+         hinweise=""),
+    dict(case_id="1310534854433007924", n=1, befund_kurz="Herpes-zoster-fruehe-Gruppe", fachgebiet=F_VIR,
+         diagnose="Herpes zoster (Dermatolog:innen-Label 67 %, Ekzem 33 %)", koerperregion="Rumpf (behaart)",
+         titel="Herpes zoster am behaarten Rumpf – kleine Bläschengruppe",
+         beschreibung=("Smartphone-Foto des behaarten Rumpfes (Fitzpatrick II), im Hintergrund ein Waschbecken. Rechts oben "
+                       "eine umschriebene Gruppe kleiner roter Papeln und Papulovesikel auf leicht gerötetem Grund; übrige "
+                       "Haut mit einzelnen kleinen Pigmentmalen."),
+         lernhinweise=("Im Frühstadium ist der Zoster oft nur eine kleine Bläschengruppe – entscheidend sind Schmerz oder "
+                       "Brennen im Dermatom und die Gruppierung. DD Ekzem, Insektenstiche, Herpes simplex (Rezidive am selben Ort)."),
+         vielfalt="Mann, 40–49 Jahre, Fitzpatrick II: frühe, kleine Läsionsgruppe; Label nur 67 % Zoster – Gegenstück zum ausgeprägten Band.",
+         hinweise=""),
+    dict(case_id="-352783143458693731", n=3, befund_kurz="Herpes-zoster-Band-mittlerer-Hauttyp", fachgebiet=F_VIR,
+         diagnose="Herpes zoster (Dermatolog:innen-Label 100 %)", koerperregion="Rumpf, behaarte Region (genaue Stelle nicht angegeben)",
+         titel="Herpes zoster – bandförmige Bläschen bei mittlerem Hauttyp",
+         beschreibung=("Smartphone-Nahfoto behaarter Haut (Fitzpatrick IV). Quer durch das Bild zieht ein Band aus geröteten, "
+                       "teils konfluierenden Papeln und klaren bis gelblichen Bläschen; einzelne Bläschen außerhalb des Bandes. "
+                       "Umgebende Haut hellbraun mit dunklen Haaren."),
+         lernhinweise=("Die bandförmige Anordnung entlang eines Dermatoms ist das Schlüsselzeichen; die Bläschen trüben sich "
+                       "nach einigen Tagen ein und verkrusten. Bei Befall von Stirn/Nasenspitze (V1) augenärztliche Mitbeurteilung."),
+         vielfalt="Mann, 40–49 Jahre, Fitzpatrick IV, Beginn vor einem Tag (Selbstauskunft): frische, klare Bläschen im Band.",
+         hinweise=""),
+]
+
+VF_BESTAND = {  # case_id -> Feld „vielfalt“ der bestehenden AUSWAHL-Einträge
+    "2600794538114860588": "Frau, 18–29 Jahre, Fitzpatrick V: akutes, nässendes Kontaktekzem am Arm – zeigt das fehlende Erythem auf dunkler Haut.",
+    "-6776518044035331491": "Fitzpatrick III, Alter/Geschlecht nicht angegeben: streifenförmige Bläschen an einer Gelenkregion (Pflanzenkontakt-Muster).",
+    "-5256429932634187395": "Typischer Fall Ekzem auf dunkler Haut (Fitzpatrick V) am Arm; Alter/Geschlecht nicht angegeben.",
+    "-8754678083190860015": "Urtikaria auf dunkler Haut (Fitzpatrick V) – Quaddeln mit kaum sichtbarem Erythem; Alter/Geschlecht nicht angegeben.",
+    "-4584149572849454443": "Frau, 30–39 Jahre, Fitzpatrick II/III: typische Urtikaria an Oberschenkel und Knie.",
+    "-4696067359335613302": "Typischer Fall Plaque-Psoriasis an der Streckseite, sehr heller Hauttyp (Fitzpatrick I).",
+    "159823969875349519": "Sonderform Psoriasis guttata (tropfenförmig) am Oberschenkel, Fitzpatrick II.",
+    "3027955585096410174": "Mann, 18–29 Jahre, Fitzpatrick IV: typische Tinea corporis am Unterschenkel.",
+    "-4436190302260486173": "Tinea corporis auf dunkler Haut (Fitzpatrick V) am Bein.",
+    "-1805033066219157454": "Typischer Herpes zoster an der vorderen Brustwand, Fitzpatrick III.",
+    "-4501267961056495678": "Herpes zoster auf dunkler Haut (Fitzpatrick V) am oberen Rücken.",
+    "-1542593210179870498": "Einziger Impetigo-Fall (Arm, Fitzpatrick I).",
+    "-4606009793409551660": "Frau, 40–49 Jahre, Fitzpatrick III: Insektenstiche an einer Extremität.",
+    "3224954486122489674": "Frau, 18–29 Jahre, Fitzpatrick II: Primärmedaillon der Pityriasis rosea an der Flanke.",
+    "-191075219310428463": "Frau, 18–29 Jahre, Fitzpatrick V: Pityriasis versicolor auf dunkler Haut.",
+    "-5714067641256337982": "Einziger Molluscum-Fall (Arm, Fitzpatrick IV).",
+    "-3518984822601104202": "Frau, 18–29 Jahre, Fitzpatrick V: Arzneimittelexanthem am Bein.",
+    "1686314235700177799": "Mann, 40–49 Jahre, Fitzpatrick III: leukozytoklastische Vaskulitis (Purpura) an Knie und Unterschenkel.",
+    "562561751881066366": "Frau, 18–29 Jahre, Fitzpatrick III: Herpes simplex am Bein (extralabiale Lokalisation).",
+    "-1261265309605882327": "Mann, 40–49 Jahre, Fitzpatrick IV: Granuloma anulare am Handrücken.",
+}
+
+
+def cmd_vielfalt():
+    df = enrich(load_tables()).set_index("case_id")
+    man = kt.Manifest(KEY)
+    for a in VF_AUSWAHL:
+        r = df.loc[a["case_id"]]
+        path, shot = r[f"image_{a['n']}_path"], r[f"image_{a['n']}_shot_type"]
+        dst, bearb = prepare(a["case_id"], a["n"], path)
+        nn = (f"Bild: SCIN-Datensatz, Google Research (Fall {a['case_id']}), SCIN Data Use License "
+              f"({LIZENZ_URL}), ohne Gewähr") + (", bearbeitet" if bearb != "unverändert" else "")
+        modal = {"CLOSE_UP": "Nahaufnahme", "AT_AN_ANGLE": "Schrägaufnahme", "AT_DISTANCE": "Übersichtsaufnahme"}[shot]
+        man.add(
+            staging_datei=str(dst), fachgebiet=a["fachgebiet"],
+            modalitaet=f"Klinisches Hautfoto, von der betroffenen Person selbst mit dem Smartphone aufgenommen ({modal})",
+            modalitaet_kurz="Hautfoto", koerperregion=a["koerperregion"], befund_kurz=a["befund_kurz"],
+            titel=a["titel"], diagnose=a["diagnose"], beschreibung=a["beschreibung"],
+            lernhinweise=a["lernhinweise"], patient=_patient(r), label_original=_label_original(r, a["n"]),
+            original_id=f"case_id {a['case_id']}, image_{a['n']} ({Path(path).name})",
+            original_url=BUCKET + path, datensatz_url=REPO_URL, lizenz="SCIN Data Use License", lizenz_url=LIZENZ_URL,
+            urheber=URHEBER, namensnennung=nn, zitation=ZITATION, bearbeitung=bearb, hinweise=_hinweise(a, r),
+            geprueft=a.get("geprueft", "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"),
+            vielfalt=a["vielfalt"],
+        )
+        print("ok", a["case_id"], a["n"], r["top"], bearb)
+    vf_bestand()
+
+
+def vf_bestand():
+    """Nur das Feld „vielfalt“ der bestehenden Einträge setzen (Reihenfolge und übrige Felder bleiben)."""
+    man = kt.Manifest(KEY)
+    rows = man.entries()
+    for e in rows:
+        cid = e["original_id"].split(",")[0].replace("case_id ", "")
+        if cid in VF_BESTAND:
+            e["vielfalt"] = VF_BESTAND[cid]
+    man.path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in rows), encoding="utf-8")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "staging"
     if cmd == "kandidaten":
@@ -1076,3 +1359,8 @@ if __name__ == "__main__":
             print(arg, prepare(cid, int(n), tab.loc[cid][f"image_{n}_path"])[1])
     elif cmd == "staging":
         cmd_staging()
+        cmd_vielfalt()  # VIELFALT 15.12.2026 wieder anhängen
+    elif cmd == "vielfalt_kandidaten":
+        cmd_vielfalt_kandidaten()
+    elif cmd == "vielfalt":
+        cmd_vielfalt()

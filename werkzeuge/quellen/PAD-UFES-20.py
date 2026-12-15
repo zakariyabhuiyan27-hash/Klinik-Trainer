@@ -566,7 +566,7 @@ def cmd_staging():
     index = json.loads((RAW / "part_index.json").read_text())
     man = kt.Manifest(KEY)
     # inkl. Nachtrag „VERPIXELN“ (Abschnitt unten), damit ein voller Lauf diese Einträge nicht löscht
-    keep = {f"PAT_{a['id']}" for a in AUSWAHL + AUSWAHL_VERPIXELN}
+    keep = {f"PAT_{a['id']}" for a in AUSWAHL + AUSWAHL_VERPIXELN + VF_AUSWAHL}  # + VIELFALT
     for f in STAGING.glob("PAT_*"):  # nicht ausgewählte Sichtungs-Kopien entfernen
         if f.stem not in keep:
             f.unlink()
@@ -994,6 +994,95 @@ def cmd_verpixeln():
     print(len(man.entries()), "Einträge in", man.path)
 
 
+# =========================================================================================
+# VIELFALT 15.12.2026 – weitere Patient:innen je Klasse, nur ohne Gesichtsanteile
+# -----------------------------------------------------------------------------------------
+# Nur Rumpf/Extremitäten (keine Regionen FACE/EAR/LIP/NOSE/SCALP/NECK), nur Erwachsene, nur Patient:innen,
+# die noch nicht im Archiv sind (patient_id), ein Bild je Patient:in; bevorzugt biopsiert; gestreut nach
+# Geschlecht/Region. Damit nur EIN Teilarchiv (~1,2 GB, danach gelöscht) gestreamt werden muss, stammen alle
+# Kandidaten aus imgs_part_1.zip. Bestehende Einträge bleiben unverändert; bei der AUSWAHL wird nur „vielfalt“ ergänzt.
+#   python3 -I PAD-UFES-20.py vielfalt_kandidaten  -> _intern/vf_kontakt_<n>.jpg (≤ 12 Kacheln à 300 px, ID je Kachel)
+#   python3 -I PAD-UFES-20.py vielfalt             -> VF_AUSWAHL ins Staging + manifest.jsonl, VF_BESTAND ergänzen
+VF_N = {"MEL": 4, "BCC": 4, "SCC": 4, "ACK": 4, "NEV": 4, "SEK": 4}
+
+
+def cmd_vielfalt_kandidaten():
+    df = load_meta()
+    index = json.loads((RAW / "part_index.json").read_text())
+    bestand = {f"PAT_{a['id']}.png" for a in AUSWAHL + AUSWAHL_VERPIXELN}
+    pats = set(df[df.img_id.isin(bestand)].patient_id)
+    d = df[~df.region.isin(REGIONEN_GESICHT + ["NECK"]) & ~df.patient_id.isin(pats) & (df.age >= 18)
+           & df.gender.notna() & df.img_id.map(lambda i: index.get(i, "").startswith(PARTS[0]))]
+    d = d.sort_values("img_id").drop_duplicates("patient_id")
+    picks = []
+    for dx, n in VF_N.items():
+        g = d[d.diagnostic == dx]
+        g = (g[g.biopsed] if g.biopsed.sum() >= n else g).sample(frac=1.0, random_state=1512)
+        wahl, gesehen = [], set()
+        for runde in (0, 1):
+            for r in g.to_dict("records"):
+                k = (r["gender"], r["region"])
+                if len(wahl) >= n or r in wahl or (runde == 0 and k in gesehen):
+                    continue
+                wahl.append(r); gesehen.add(k)
+        picks += wahl
+    pd.DataFrame(picks).to_csv(RAW / "vielfalt_kandidaten.csv", index=False)
+    extract({r["img_id"] for r in picks})
+    for k in range(0, len(picks), 12):
+        teil = picks[k:k + 12]
+        kt.contact_sheet([KAND / r["img_id"] for r in teil], INTERN / f"vf_kontakt_{k // 12 + 1}.jpg", cols=4, cell=300,
+                         labels=[f"{r['diagnostic']} {r['img_id'][4:-4]} {r['gender'][0]}{r['age']} {r['region'][:7]} "
+                                 f"F{r['fitspatrick']}" for r in teil])
+    print(len(picks), "Kandidaten")
+
+
+VF_AUSWAHL = [
+]
+
+VF_BESTAND = {  # img_id -> Feld „vielfalt“ der bestehenden AUSWAHL-Einträge
+}
+
+
+def cmd_vielfalt():
+    df = load_meta().set_index("img_id")
+    index = json.loads((RAW / "part_index.json").read_text())
+    man = kt.Manifest(KEY)
+    for a in VF_AUSWAHL:
+        img_id = f"PAT_{a['id']}.png"
+        r = df.loc[img_id]
+        dst, bearb = prepare(img_id)
+        biopsiert = bool(r["biopsed"])
+        diagnose = DIAGNOSE_DE[r["diagnostic"]] + (" (histologisch gesichert)" if biopsiert
+                                                    else " (klinische Diagnose, nicht biopsiert)")
+        sicherung = ("Diagnose histopathologisch gesichert (biopsed = True)." if biopsiert
+                     else "Diagnose klinisch gestellt, nicht biopsiert (biopsed = False).")
+        hinweise = " ".join(x for x in (
+            a.get("hinweise", ""), sicherung, _klinik(r),
+            "Smartphone-Foto ohne Maßstab; Schärfe, Ausleuchtung und Farbwiedergabe variieren je nach Gerät.",
+            f"Bild liegt im inneren Archiv {index[img_id].split('#')[0]} des Mendeley-Gesamtarchivs.",
+            "Lizenz CC BY 4.0 laut Mendeley-Data-API (Feld data_licence) verifiziert.") if x)
+        nn = "Bild: Pacheco et al., PAD-UFES-20, Mendeley Data (2020), CC BY 4.0" + (", bearbeitet" if bearb != "unverändert" else "")
+        part, inner = index[img_id].split("#", 1)
+        man.add(
+            staging_datei=str(dst), fachgebiet=a["fachgebiet"],
+            modalitaet="Klinisches Foto mit Smartphone-Kamera, Nahaufnahme der Läsion ohne Dermatoskop",
+            modalitaet_kurz="Hautfoto", koerperregion=KOERPER_DE.get(r["region"], REGION_DE.get(r["region"], r["region"])),
+            befund_kurz=a["befund_kurz"], titel=a["titel"], diagnose=diagnose,
+            beschreibung=a["beschreibung"], lernhinweise=a["lernhinweise"],
+            patient=_patient(r), label_original=_label(r.to_dict() | {"img_id": img_id}), original_id=img_id,
+            original_url=f"{ZIP_URL}#{part}/{inner}", datensatz_url=DATASET_URL,
+            lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"], urheber=URHEBER, namensnennung=nn,
+            zitation=ZITATION, bearbeitung=bearb, hinweise=hinweise,
+            geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen", vielfalt=a["vielfalt"],
+        )
+        print("ok", img_id, r["diagnostic"], bearb[:50])
+    rows = man.entries()  # nur Feld „vielfalt“ der bestehenden Einträge setzen (Reihenfolge bleibt)
+    for e in rows:
+        if e["original_id"] in VF_BESTAND:
+            e["vielfalt"] = VF_BESTAND[e["original_id"]]
+    man.path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in rows), encoding="utf-8")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "staging"
     if cmd == "kandidaten":
@@ -1007,3 +1096,8 @@ if __name__ == "__main__":
             print(i, prepare(f"PAT_{i}.png")[1])
     elif cmd == "staging":
         cmd_staging()
+        cmd_vielfalt()  # VIELFALT 15.12.2026 wieder anhängen
+    elif cmd == "vielfalt_kandidaten":
+        cmd_vielfalt_kandidaten()
+    elif cmd == "vielfalt":
+        cmd_vielfalt()
