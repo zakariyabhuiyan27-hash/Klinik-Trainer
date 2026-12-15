@@ -16,12 +16,12 @@
   },
   "PAD-UFES-20": {
     "ergebnis": "genutzt",
-    "begruendung": "CC BY 4.0 laut Mendeley Data (doi:10.17632/zr7vgbcyr2.1, Feld „data_licence“). Aufnahmen von Gesicht, Ohr und Lippen ausgeschlossen.",
+    "begruendung": "CC BY 4.0 laut Mendeley Data (doi:10.17632/zr7vgbcyr2.1, Feld „data_licence“). Aufnahmen von Gesicht, Ohr und Lippen ausgeschlossen. Nachtrag 15.12.2026 auf Wunsch: 14 Läsionen an Lippe, Ohr, Kopfhaut und Gesicht (BCC, SCC, aktinische Keratose, Melanom, seborrhoische Keratose) – im Glossar rot markiert, vor Nutzung verpixeln.",
     "quelle_key": "PAD-UFES-20"
   },
   "SCIN (Google)": {
     "ergebnis": "genutzt",
-    "begruendung": "SCIN Data Use License (github.com/google-research-datasets/scin, Datei LICENSE): Abschnitt 2(a)(1) erlaubt Vervielfältigen, Weitergeben und Bearbeiten ohne Beschränkung auf nicht-kommerzielle Zwecke. Pflichten nach 3(a): Namensnennung, Änderungen kennzeichnen, Lizenz-Link; 3(b): keine Re-Identifizierung; Persönlichkeitsrechte sind nicht mitlizenziert (2(b)(1)). Bilder mit Gesichtern ausgeschlossen, daher keine Akne und keine seborrhoische Dermatitis.",
+    "begruendung": "SCIN Data Use License (github.com/google-research-datasets/scin, Datei LICENSE): Abschnitt 2(a)(1) erlaubt Vervielfältigen, Weitergeben und Bearbeiten ohne Beschränkung auf nicht-kommerzielle Zwecke. Pflichten nach 3(a): Namensnennung, Änderungen kennzeichnen, Lizenz-Link; 3(b): keine Re-Identifizierung; Persönlichkeitsrechte sind nicht mitlizenziert (2(b)(1)). Bilder mit Gesichtern ausgeschlossen, daher keine Akne und keine seborrhoische Dermatitis. Nachtrag 15.12.2026 auf Wunsch: 14 Gesichtsbilder (Akne, Rosazea, periorale Dermatitis, Herpes labialis, seborrhoisches Ekzem am Brustbein) – im Glossar rot markiert, vor Nutzung verpixeln.",
     "quelle_key": "SCIN"
   },
   "ISIC Archive": {

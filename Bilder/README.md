@@ -24,7 +24,9 @@ Maschinenlesbar steht dasselbe in `bildindex.csv` (UTF-8, Semikolon).
 3. Visible Human: „Courtesy of the U.S. National Library of Medicine“ sichtbar angeben und keine
    Unterstützung durch die NLM andeuten.
 4. Keine Re-Identifizierung von Patientinnen und Patienten versuchen.
-5. Beschreibungen und Befunde vor der Veröffentlichung ärztlich gegenlesen. Die Beschreibungen sind
+5. Bilder mit **ACHTUNG** (im Glossar rot, Dateiname endet auf „-VERPIXELN“) zeigen Gesichtsanteile.
+   Sie erst nach dem Verpixeln verwenden und dann als bearbeitet kennzeichnen („Gesichtsanteile verpixelt“).
+6. Beschreibungen und Befunde vor der Veröffentlichung ärztlich gegenlesen. Die Beschreibungen sind
    KI-gestützt erstellt und visuell geprüft, aber nicht ärztlich freigegeben.
 
 Keine Rechtsberatung. Lizenzen können sich ändern.

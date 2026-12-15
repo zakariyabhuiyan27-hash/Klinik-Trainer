@@ -324,6 +324,269 @@ def main():
             url, dauer_datei = brugada_seite(e["rec"], raw, out)
         e["_out"], e["_url"], e["_dauer"] = out, url, dauer_datei
         print("gerendert:", out.name)
+    if not args.nur_render:
+        manifest(raw)
+
+
+# --------------------------------------------------------------------------- Texte und Manifest
+SCHLAF_MOD = ("Polysomnographie (Video-PSG im Schlaflabor, 256 Hz): 30-s-Epoche mit EEG F4–M1, C4–M1, O2–M1, "
+              "EOG E1–M2/E2–M2, Kinn-EMG und EKG, 10 mm/s")
+ATEM_MOD = ("Polysomnographie (Schlaflabor): 120-s-Fenster mit EEG, nasalem Atemfluss, Thorax- und Abdomen-"
+            "Atemgurt (relative Einheiten) und arterieller Sauerstoffsättigung (SaO2, Pulsoxymetrie, %)")
+TEXTE = {
+    ("SN011", 24750): dict(
+        titel="Polysomnographie: Wachstadium (W) mit Alpha-Rhythmus",
+        diagnose="Schlafstadium W (wach, Augen geschlossen) laut Expertenbewertung (AASM)",
+        beschreibung=(
+            "30-s-Epoche, 10 mm/s, EEG/EOG 10 µV/mm, Negativität nach oben. Durchgehender Alpha-Rhythmus um 10 Hz "
+            "mit Amplituden bis ca. 30–40 µV, in O2–M1 und C4–M1 am deutlichsten, frontal (F4–M1) schwächer. Die "
+            "EOG-Kanäle schreiben Alpha-Aktivität mit, zeigen aber keine Lidschläge und keine raschen "
+            "Augenbewegungen. Kinn-EMG mit hohem, kontinuierlichem Tonus; im EKG regelmäßige QRS-Komplexe."),
+        lernhinweise=(
+            "Stadium W wird bei mehr als 50 % Alpha-Rhythmus (okzipital, Augen geschlossen) gewertet; bei offenen "
+            "Augen fehlt Alpha, dann sprechen Lidschläge, rasche Augenbewegungen und hoher Muskeltonus für Wachheit. "
+            "Abgrenzung zu REM: dort fehlt der Kinn-EMG-Tonus."),
+        vielfalt="Typischer Fall des entspannten Wachzustands mit geschlossenen Augen (Alpha-dominant, hoher Muskeltonus); andere Aufnahme als die übrigen Stadien.",
+    ),
+    ("SN024", 24540): dict(
+        titel="Polysomnographie: Leichtschlaf N1",
+        diagnose="Schlafstadium N1 laut Expertenbewertung (AASM)",
+        beschreibung=(
+            "30-s-Epoche, 10 mm/s, EEG/EOG 10 µV/mm. Niedrigamplitudige, gemischtfrequente EEG-Aktivität "
+            "(überwiegend Theta, ca. 10–20 µV), ein durchgehender Alpha-Rhythmus fehlt. In E1–M2 wiederholt kleine "
+            "steile Transienten, in E2–M2 bei ca. 24 s eine langsame, breite Auslenkung (langsame Augenbewegung). "
+            "Keine Schlafspindeln, keine K-Komplexe. Kinn-EMG mit noch deutlichem, gegenüber dem Wachzustand "
+            "geringerem Tonus; EKG regelmäßig."),
+        lernhinweise=(
+            "N1: Alpha verschwindet, niedrigamplitudige Theta-Aktivität (4–7 Hz) überwiegt; typisch sind langsame, "
+            "rollende Augenbewegungen und Vertex-Wellen. Ab der ersten Spindel oder dem ersten K-Komplex wird N2 "
+            "gewertet."),
+        vielfalt="Übergangsstadium ohne markante Graphoelemente – im Vergleich zu W fehlt Alpha, im Vergleich zu N2 fehlen Spindeln/K-Komplexe; andere Aufnahme als die übrigen Stadien.",
+    ),
+    ("SN037", 19650): dict(
+        titel="Polysomnographie: Schlafstadium N2 mit K-Komplex und Spindeln",
+        diagnose="Schlafstadium N2 laut Expertenbewertung (AASM)",
+        beschreibung=(
+            "30-s-Epoche, 10 mm/s, EEG/EOG 10 µV/mm, Negativität nach oben. Hintergrund niedrigamplitudig und "
+            "gemischtfrequent (Theta). Bei ca. 10,5–11 s ein K-Komplex: steile negative (nach oben gerichtete) Welle "
+            "mit nachfolgender positiver Komponente, frontal (F4–M1) und zentral (C4–M1) am größten, okzipital "
+            "kleiner; anschließend und bei ca. 9,5 s sowie 27,5–28,5 s spindelförmige 12–14-Hz-Aktivität "
+            "(Schlafspindeln), frontozentral betont. EOG ohne Augenbewegungen (K-Komplex frontal mitgeschrieben), "
+            "Kinn-EMG niedrig, EKG regelmäßig."),
+        lernhinweise=(
+            "Graphoelemente von N2 sind Schlafspindeln (11–16 Hz, ≥ 0,5 s, zentral betont) und K-Komplexe (steile "
+            "negative Welle mit positiver Folgewelle, ≥ 0,5 s, frontal betont). Ein K-Komplex mit nachfolgender "
+            "Weckreaktion (Arousal) ist von einem isolierten K-Komplex zu unterscheiden."),
+        vielfalt="Typischer Fall für N2 mit beiden Graphoelementen (K-Komplex und Spindeln) in einer Epoche; andere Aufnahme als die übrigen Stadien.",
+    ),
+    ("SN068", 4440): dict(
+        titel="Polysomnographie: Tiefschlaf N3 (Slow-Wave-Schlaf)",
+        diagnose="Schlafstadium N3 (Tiefschlaf) laut Expertenbewertung (AASM)",
+        beschreibung=(
+            "30-s-Epoche, 10 mm/s, EEG/EOG 10 µV/mm. Über große Teile der Epoche hochamplitudige langsame Wellen "
+            "(Delta, ca. 0,5–2 Hz) mit Amplituden um 75–150 µV Spitze zu Spitze, frontal (F4–M1) am höchsten, "
+            "zentral und okzipital etwas niedriger. Die frontalen Deltawellen erscheinen auch in E1–M2 (EEG-"
+            "Fortleitung, keine Augenbewegungen). Kinn-EMG niedrig, EKG regelmäßig mit niedriger Frequenz."),
+        lernhinweise=(
+            "N3 wird gewertet, wenn ≥ 20 % der Epoche (≥ 6 s) aus langsamen Wellen 0,5–2 Hz mit > 75 µV "
+            "(frontal gemessen) besteht. Tiefschlaf überwiegt in der ersten Nachthälfte und nimmt mit dem Alter ab; "
+            "frontale Deltawellen im EOG nicht als Augenbewegungen deuten."),
+        vielfalt="Typischer Fall für Tiefschlaf aus der ersten Nachthälfte (ca. 74 min nach Aufnahmebeginn); andere Aufnahme als die übrigen Stadien.",
+    ),
+    ("SN052", 14970): dict(
+        titel="Polysomnographie: REM-Schlaf mit raschen Augenbewegungen",
+        diagnose="Schlafstadium R (REM-Schlaf) laut Expertenbewertung (AASM)",
+        beschreibung=(
+            "30-s-Epoche, 10 mm/s, EEG/EOG 10 µV/mm. Niedrigamplitudiges, gemischtfrequentes EEG ohne Spindeln und "
+            "K-Komplexe. In E1–M2 und E2–M2 wiederholt rasche, spiegelbildlich (gegenphasig) verlaufende "
+            "Auslenkungen bis ca. 100 µV, u. a. bei ca. 4,5, 5,5, 9,5–10, 15,5 und 17 s – rasche konjugierte "
+            "Augenbewegungen. Kinn-EMG sehr niedrig (Muskelatonie) mit kurzer phasischer Aktivierung am Epochenende "
+            "(ca. 29,5 s). EKG regelmäßig."),
+        lernhinweise=(
+            "REM: niedrigamplitudiges gemischtfrequentes EEG (oft Sägezahnwellen), rasche Augenbewegungen und "
+            "niedrigster Kinn-EMG-Tonus der Nacht. Gegenphasige Auslenkungen in E1/E2 sprechen für echte "
+            "Augenbewegungen (Elektroden an beiden äußeren Lidwinkeln); fehlende Atonie im REM ist ein Hinweis auf "
+            "eine REM-Schlaf-Verhaltensstörung."),
+        vielfalt="Typischer Fall für phasischen REM-Schlaf mit Augenbewegungssalven und Atonie; andere Aufnahme als die übrigen Stadien.",
+    ),
+    ("SN1", 8850): dict(
+        titel="Polysomnographie: wiederholte obstruktive Apnoen",
+        diagnose="Obstruktive Schlafapnoe: obstruktive Apnoen laut Konsens von 12 Scorern",
+        beschreibung=(
+            "120-s-Fenster, 2,5 mm/s. Der nasale Atemfluss zeigt wiederholte Phasen mit nahezu fehlendem Fluss "
+            "(u. a. ca. 40–68 s und am Fensterbeginn), während Thorax- und Abdomengurt weiter rhythmische "
+            "Atemexkursionen zeigen – die Atemanstrengung bleibt erhalten. Nach den Apnoen größere "
+            "Erholungsatemzüge (u. a. ca. 68–90 s). Die SaO2 schwankt zwischen ca. 95 % und 89 %, der Tiefpunkt "
+            "folgt der Apnoe zeitverzögert (um 90 s). EEG C4–M1 bei 20 µV/mm ohne grobe Veränderung."),
+        lernhinweise=(
+            "Obstruktive Apnoe: Flussreduktion ≥ 90 % für ≥ 10 s bei fortbestehender Atemanstrengung (Kollaps der "
+            "oberen Atemwege). Die Entsättigung erscheint wegen der Kreislaufzeit erst nach dem Ereignis; leichte "
+            "Entsättigungen schließen eine relevante Schlafapnoe nicht aus."),
+        vielfalt="Leichtere Ausprägung bei einer anderen Person als die übrigen Atmungsbeispiele: mehrere kürzere obstruktive Apnoen mit nur geringer Entsättigung (Tiefpunkt ca. 89 %).",
+    ),
+    ("SN3", 6680): dict(
+        titel="Polysomnographie: lange obstruktive Apnoe mit Sauerstoffentsättigung",
+        diagnose="Obstruktive Schlafapnoe: obstruktive Apnoe laut Konsens von 12 Scorern",
+        beschreibung=(
+            "120-s-Fenster, 2,5 mm/s. Der nasale Atemfluss ist von ca. 33 s bis ca. 88 s vollständig aufgehoben "
+            "(flache Linie, ca. 55 s), während Thorax- und Abdomengurt die ganze Zeit rhythmische Atembewegungen "
+            "zeigen (Atemanstrengung gegen den Verschluss). Am Fensterbeginn Ende einer vorausgehenden Apnoe mit "
+            "Erholungsatmung (ca. 17–33 s), ab ca. 90 s erneut große Erholungsatemzüge. SaO2: Tiefpunkt 86 % um "
+            "40–45 s (nach der vorausgehenden Apnoe), Erholung auf 97 % um 55–65 s, danach zeitverzögerter Abfall "
+            "bis 80 % am Fensterende."),
+        lernhinweise=(
+            "Lange obstruktive Apnoen führen zu tiefen, zeitverzögerten Entsättigungen und enden meist mit einer "
+            "Weckreaktion und Erholungsatmung. Wiederholte Zyklen Apnoe – Entsättigung – Erholung sind typisch für "
+            "eine schwere obstruktive Schlafapnoe (hoher AHI)."),
+        vielfalt="Schwere Ausprägung: eine einzelne, sehr lange obstruktive Apnoe (ca. 55 s) mit Entsättigung bis 80 % – Gegenstück zu den kurzen, mild entsättigenden Apnoen der anderen Aufnahme.",
+    ),
+    ("SN3", 7520): dict(
+        titel="Polysomnographie: zentrale Apnoen ohne Atemanstrengung",
+        diagnose="Zentrale Apnoen (periodisches Atemmuster) laut Konsens von 12 Scorern",
+        beschreibung=(
+            "120-s-Fenster, 2,5 mm/s. Drei Phasen mit fehlendem nasalem Atemfluss (ca. 17–30 s, 61–76 s und "
+            "100–115 s), in denen auch Thorax- und Abdomengurt keine Atemexkursionen zeigen – nur kleine, schnelle, "
+            "herzschlagsynchrone (kardiogene) Oszillationen. Dazwischen Phasen mit großen Atemzügen, sodass ein "
+            "periodisches Atemmuster entsteht. SaO2 zwischen ca. 96 % und 88 % (Tiefpunkt um 85–90 s)."),
+        lernhinweise=(
+            "Zentrale Apnoe: Fluss und Atemanstrengung fehlen gleichzeitig (kein Atemantrieb). Wiederkehrende "
+            "zentrale Apnoen mit an- und abschwellender Atmung finden sich z. B. bei Herzinsuffizienz "
+            "(Cheyne-Stokes-Atmung), nach Schlaganfall oder unter Opioiden; Therapie unterscheidet sich von der "
+            "obstruktiven Schlafapnoe."),
+        vielfalt="Gleiche Aufnahme wie die lange obstruktive und die gemischte Apnoe, hier aber zentrale Ereignisse – direkter Vergleich der Atemgurte (keine Anstrengung vs. erhaltene Anstrengung).",
+    ),
+    ("SN3", 14057): dict(
+        titel="Polysomnographie: gemischte Apnoe",
+        diagnose="Gemischte Apnoe laut Konsens von 12 Scorern",
+        beschreibung=(
+            "120-s-Fenster, 2,5 mm/s. Der nasale Atemfluss ist von ca. 32 s bis ca. 84 s aufgehoben. In der ersten "
+            "Hälfte dieser Phase (bis ca. 55 s) zeigen Thorax und Abdomen nur kleine kardiogene Oszillationen ohne "
+            "Atemanstrengung (zentraler Anteil), danach setzen zunehmende Atembewegungen ohne Fluss ein "
+            "(obstruktiver Anteil), bis die Atmung bei ca. 84 s mit großen Atemzügen wieder einsetzt. Ab ca. 97 s "
+            "erneute Flussaufhebung bei erhaltener Atemanstrengung. SaO2: Tiefpunkt 86 % um 35 s, Erholung auf 97 %, "
+            "danach Abfall bis 80 % um 110 s. Kurzes Artefakt am Fensterbeginn in C4–M1."),
+        lernhinweise=(
+            "Gemischte Apnoe: beginnt zentral (ohne Atemanstrengung) und endet obstruktiv (Anstrengung ohne Fluss). "
+            "Sie wird in der Auswertung meist der obstruktiven Schlafapnoe zugerechnet."),
+        vielfalt="Gleiche Aufnahme wie die zentrale und die lange obstruktive Apnoe; zeigt beide Mechanismen nacheinander in einem Ereignis.",
+    ),
+    ("841212", 0): dict(
+        titel="12-Kanal-EKG: Brugada-Muster Typ 1",
+        diagnose="Brugada-Syndrom (laut Datensatz), EKG mit ausgeprägtem Typ-1-Brugada-Muster",
+        beschreibung=(
+            "12-Kanal-EKG, 25 mm/s, 10 mm/mV, 3 × 4 Ableitungen plus Rhythmusstreifen II. Sinusrhythmus um ca. 70/min, "
+            "niedrige Amplituden in den Extremitätenableitungen. In V1 und V2 gewölbte („coved“), etwa 2 mm hohe "
+            "ST-Hebung, die bogenförmig in eine negative T-Welle übergeht; V3 ohne relevante ST-Hebung, V4–V6 "
+            "unauffällig mit positiven T-Wellen. Die Daten liegen nur mit 100 Hz vor, feine QRS-Details sind daher "
+            "geglättet."),
+        lernhinweise=(
+            "Typ-1-Brugada-Muster: gewölbte ST-Hebung ≥ 2 mm mit negativem T in ≥ 1 rechtspräkordialen Ableitung "
+            "(V1/V2, auch im 2./3. ICR). Differenzialdiagnosen: Rechtsschenkelblock, Vorderwandinfarkt, "
+            "Perikarditis, Hyperkaliämie; Fieber und bestimmte Medikamente können das Muster demaskieren."),
+        vielfalt="Typischer Fall mit niedriger Gesamtamplitude; Muster auf V1–V2 beschränkt.",
+    ),
+    ("3016396", 0): dict(
+        titel="12-Kanal-EKG: Brugada-Muster Typ 1 (zweiter Fall)",
+        diagnose="Brugada-Syndrom (laut Datensatz), EKG mit ausgeprägtem Typ-1-Brugada-Muster",
+        beschreibung=(
+            "12-Kanal-EKG, 25 mm/s, 10 mm/mV. Sinusrhythmus um ca. 60/min. In V1 gewölbte ST-Hebung (J-Punkt etwa "
+            "2–3 mm) mit bogenförmigem Übergang in eine negative T-Welle, in V2 ST-Hebung mit konvexem Verlauf; "
+            "V3 mit hohen R- und tiefen S-Zacken und aszendierender ST-Strecke, hohe R-Amplituden in V4–V5. "
+            "Extremitätenableitungen mit positiven T-Wellen in I, II und aVF. Abtastrate der Daten 100 Hz."),
+        lernhinweise=(
+            "Das Brugada-Muster kann im Verlauf wechseln (Typ 1 ↔ Typ 2 ↔ normal); nur das Typ-1-Muster ist "
+            "diagnostisch. Bei Synkopen oder überlebtem plötzlichen Herztod ist eine ICD-Versorgung zu prüfen."),
+        vielfalt="Zweiter Patient: höhere QRS-Amplituden präkordial (V3–V5) und ausgeprägtere ST-Hebung in V1 als im ersten Fall.",
+    ),
+}
+
+
+def konsens(rec: str, t0: float, dauer: float, raw) -> list[tuple[int, int, str, int, int]]:
+    """Atmungsereignisse (Scorer 1) im Fenster mit Anzahl übereinstimmender Scorer (gleicher Typ, Überlappung)."""
+    base = S3 + DB["psgipa"]["pfad"] + "Resp_events/Annotations/manual/"
+    alle = []
+    for s in range(1, 13):
+        ev = scoring(base + f"{rec}_Respiration_manual_scorer{s}.txt", raw / "psgipa" / f"{rec}_Resp_scorer{s}.txt")
+        alle.append([x for x in ev if "apnea" in x[2].lower() or "hypopnea" in x[2].lower()])
+    out = []
+    for o, d, a in alle[0]:
+        if o + d > t0 and o < t0 + dauer:
+            ag = sum(any(a2 == a and o2 < o + d and o < o2 + d2 for o2, d2, a2 in sc) for sc in alle)
+            out.append((int(round(o - t0)), int(round(o + d - t0)), a, ag, len(alle)))
+    return out
+
+
+def manifest(raw):
+    man = kt.Manifest(KEY)
+    erzeugt = set()
+    for e in AUSWAHL:
+        tx = TEXTE[(e["rec"], e["t0"])]
+        db = {"stadium": "hmc", "atmung": "psgipa", "brugada": "brugada"}[e["typ"]]
+        D = DB[db]
+        out, url = e["_out"], e["_url"]
+        erzeugt.add(str(out))
+        if e["typ"] == "stadium":
+            ev = scoring(S3 + D["pfad"] + f"recordings/{e['rec']}_sleepscoring.txt",
+                         raw / "hmc" / f"{e['rec']}_sleepscoring.txt")
+            st = {o: a for o, d, a in ev if a.startswith("Sleep stage")}
+            assert st[e["t0"]] == "Sleep stage " + e["stadium"], (e, st.get(e["t0"]))
+            nachbarn = [st.get(e["t0"] + k * 30, "?") for k in (-1, 1)]
+            label = (f"{e['rec']}_sleepscoring.txt: Recording onset {e['t0']} s, Duration 30 s, "
+                     f"\"{st[e['t0']]}\" (Epoche davor: {nachbarn[0]}, danach: {nachbarn[1]})")
+            oid = f"{e['rec']}.edf, Epoche {e['t0']}–{e['t0'] + 30} s ({hms(e['t0'])} ab Aufnahmebeginn)"
+            bearb = ("30-s-Epoche per HTTP-Range-Request aus der EDF-Datei (256 Hz) gelesen und gerendert: phasenneutrale "
+                     "Filter (EEG/EOG 0,3–35 Hz, Kinn-EMG 10–100 Hz, EKG 0,5–40 Hz, Notch 50 Hz, 5 s Vor-/Nachlauf), "
+                     "10 mm/s, EEG/EOG 10 µV/mm (Negativität nach oben), EMG 5 µV/mm, EKG 0,2 mV/mm; Kanal C3–M2 nicht "
+                     "dargestellt; 2040 px breit. Keine Stadienangabe, kein Datum, keine ID im Bild.")
+            hinw = ("Schlafstadien laut Expertenbewertung des Datensatzes (AASM-Regeln, Haaglanden Medisch Centrum); "
+                    "Beschreibung aus der Sichtung der gerenderten Epoche. Klinische Aufnahmen von Patientinnen und "
+                    "Patienten mit Verdacht auf Schlafstörungen (keine Gesunden-Kohorte).")
+            mod, mk, fach, reg = SCHLAF_MOD, "PSG-Schlaf", "Schlafmedizin; Neurologie", "Gehirn (EEG), Augen (EOG), Kinn (EMG), Herz (EKG)"
+        elif e["typ"] == "atmung":
+            ks = konsens(e["rec"], e["t0"], 120.0, raw)
+            label = (f"{e['rec']}_Respiration_manual_scorer1..12.txt, Ereignisse von Scorer 1 im Fenster (s ab "
+                     "Fensterbeginn, Typ, übereinstimmende Scorer): "
+                     + "; ".join(f"{a}–{b} s {t} ({n}/{m})" for a, b, t, n, m in ks))
+            oid = f"{e['rec']}_Respiration.edf, {e['t0']}–{e['t0'] + 120} s ({hms(e['t0'])} ab Aufnahmebeginn)"
+            bearb = ("120-s-Fenster per HTTP-Range-Request aus der EDF-Datei gelesen und gerendert: EEG (256 Hz) 0,3–35 Hz, "
+                     "Notch 50 Hz, 20 µV/mm; nasaler Atemfluss (256 Hz), Thorax- und Abdomengurt (32 Hz) 0,05–3 Hz "
+                     "phasenneutral gefiltert und je Kanal auf die Spannweite (2.–98. Perzentil) im Fenster skaliert "
+                     "(relative Einheiten), SaO2 (4 Hz) ungefiltert auf fester Skala 80–100 %; 2,5 mm/s, 2040 px breit. "
+                     "Keine Ereignismarkierung, kein Datum, keine ID im Bild.")
+            hinw = ("Ereignistypen laut unabhängiger Bewertung durch 12 Scorer (PSG-IPA-Studie, AASM-Regeln); gewählt "
+                    "wurden nur Ereignisse mit Übereinstimmung von mindestens 11 der 12 Scorer. Beschreibung aus der "
+                    "Sichtung; Zeitangaben gerundet. Sensortypen laut Kanalnamen (Resp nasal/chest/abdomen, SaO2).")
+            mod, mk, fach, reg = ATEM_MOD, "PSG-Atmung", "Schlafmedizin; Pneumologie", "Atemwege, Thorax und Abdomen; Blut (SaO2)"
+        else:
+            meta = pd.read_csv(raw / "brugada" / "metadata.csv", dtype={"patient_id": str}).set_index("patient_id")
+            m = meta.loc[e["rec"]]
+            assert m.brugada == 1 and m.basal_pattern == 2
+            label = (f"metadata.csv: brugada={m.brugada} (Brugada syndrome yes), basal_pattern={m.basal_pattern} "
+                     f"(prominent type I basal pattern), any_basal_pattern={m.any_basal_pattern}, "
+                     f"sudden_death={m.sudden_death}")
+            oid = f"files/{e['rec']}/{e['rec']}.dat/.hea (12 Ableitungen, 100 Hz, 12 s; dargestellt 0–10 s)"
+            bearb = ("Aus den WFDB-Rohdaten (100 Hz) gerendert: Hochpass 0,5 Hz phasenneutral, Standard-12-Kanal-Layout "
+                     "3 × 4 (je 2,5 s) plus 10-s-Rhythmusstreifen II, 25 mm/s, 10 mm/mV, Eichzacke 1 mV; ca. 2040 px "
+                     "breit. Keine Diagnose, kein Datum, keine ID im Bild.")
+            hinw = ("Diagnose und Musterkategorie laut metadata.csv des Datensatzes (verifizierte Diagnose); ob das EKG "
+                    "spontan oder medikamentös provoziert abgeleitet wurde, ist im Datensatz nicht angegeben. Abtastrate "
+                    "nur 100 Hz. CC BY-SA 4.0: Bearbeitungen (auch dieses Rendering) nur unter CC BY-SA 4.0 weitergeben.")
+            mod = "12-Kanal-Ruhe-EKG (Standardableitungen), 25 mm/s, 10 mm/mV"
+            mk, fach, reg = "EKG-12-Kanal", "Kardiologie; Notfallmedizin", "Herz"
+        man.add(
+            quelle_key=KEY, staging_datei=str(out), fachgebiet=fach, modalitaet=mod, modalitaet_kurz=mk,
+            koerperregion=reg, befund_kurz=e["befund_kurz"], titel=tx["titel"], diagnose=tx["diagnose"],
+            beschreibung=tx["beschreibung"], lernhinweise=tx["lernhinweise"], patient=D["patient"],
+            label_original=label, original_id=oid, original_url=url, datensatz_url=D["datensatz_url"],
+            lizenz=D["lizenz"], lizenz_url=kt.LIZENZ_URLS[D["lizenz"]], urheber=D["urheber"],
+            namensnennung=D["namensnennung"], zitation=D["zitation"], bearbeitung=bearb,
+            hinweise=hinw + f" Lizenz laut LICENSE.txt im Datenbankordner ({D['pfad']}).",
+            geprueft=GEPRUEFT, vielfalt=tx["vielfalt"],
+        )
+    for row in man.entries():
+        if row["staging_datei"] not in erzeugt:
+            man.remove(row["staging_datei"])
+    print("Manifest:", len(man.entries()), "Einträge")
 
 
 if __name__ == "__main__":

@@ -314,3 +314,280 @@ def cmd_vorschau():
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau":
     cmd_vorschau()
+
+
+# =========================================================================== Manifest
+GEPRUEFT = ("Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung, Kontaktbogen in nahezu Originalauflösung), "
+            "ärztliche Freigabe empfohlen")
+NAME = {ARC: "Aphasia Recovery Cohort (ARC)", SOOP: "Stroke Outcome Optimization Project (SOOP)",
+        GBM: "Multi-Institutional Glioblastoma MRI Dataset", MS: "MS cognitive impairment imaging dataset"}
+FACH = {ARC: "Radiologie; Neuroradiologie; Neurologie", SOOP: "Radiologie; Neuroradiologie; Neurologie; Notfallmedizin",
+        GBM: "Radiologie; Neuroradiologie; Neurochirurgie; Onkologie", MS: "Neurologie; Neuroradiologie; Radiologie"}
+HINW = {
+    ARC: ("Läsionsmaske des Datensatzes (manuell, auf T2w) nur zur Schichtwahl genutzt (Schicht mit größter "
+          "Läsionsfläche); Bild ohne Markierung. Anatomische Daten im Datensatz gesichtsbereinigt (Defacing); Schicht "
+          "oberhalb der Orbitae ohne Gesichtsprofil."),
+    SOOP: ("Akute Läsionsmaske des Datensatzes nur zur Schichtwahl genutzt; Bild ohne Markierung. Schichtdicke 5 mm, "
+           "geringe Ortsauflösung typisch für DWI; Schicht ohne Gesichtsprofil."),
+    GBM: ("Bild aus der vorverarbeiteten Ableitung des Datensatzes (MNI152-registriert, Schädel entfernt, "
+          "N4-Bias-korrigiert): Hirnform an den Atlas angeglichen, Kalotte und Gesicht nicht enthalten. Tumormaske "
+          "(MNI-Raum) nur zur Schichtwahl genutzt."),
+    MS: ("Keine Läsionsmasken im Datensatz; Herde durch KI-Sichtung identifiziert. Schicht oberhalb der Orbitae ohne "
+         "Gesichtsprofil (Daten im Datensatz gesichtsbereinigt)."),
+}
+T = {}
+T["ARC_sub-M2260_t2_axial"] = dict(
+    befund_kurz="Hirninfarkt-chronisch-links-frontoparietal", koerperregion="Gehirn, Höhe der Seitenventrikel",
+    titel="Chronischer Mediainfarkt links frontoparietal – MRT T2",
+    diagnose="Chronischer ischämischer Infarkt der linken Hemisphäre (Mediastromgebiet) mit Broca-Aphasie",
+    beschreibung=(
+        "Axiale T2-gewichtete MRT (3D-TSE, axial rekonstruiert) auf Höhe der Seitenventrikelkörper, radiologische "
+        "Darstellung (Patient rechts = Bild links). In der linken Hemisphäre frontoparietal an der lateralen "
+        "Konvexität ein ausgedehnter, liquorisointens heller Gewebedefekt (Enzephalomalazie) von Rinde und "
+        "subkortikalem Marklager mit erweiterten Sulci und gliotischen Randsäumen. Der linke Seitenventrikel ist "
+        "geringfügig weiter als der rechte (Ex-vacuo-Effekt). Rechte Hemisphäre unauffällig."),
+    lernhinweise=(
+        "Chronische Infarkte zeigen in T2 liquorähnliches Signal mit Volumenminderung und Ex-vacuo-Erweiterung "
+        "benachbarter Liquorräume – im Gegensatz zum akuten Infarkt ohne Raumforderung. Läsionen der linken "
+        "perisylvischen Region erklären die Broca-Aphasie (nicht-flüssige Sprachproduktion)."),
+    vielfalt=("Mann, 46 Jahre bei Schlaganfall, Broca-Aphasie (WAB-AQ 40,1); großer frontoparietaler Defekt an der "
+              "Konvexität (ca. 260 ml laut Maske) – Gegenstück zu den kleineren bzw. weiter dorsal gelegenen "
+              "ARC-Infarkten."))
+T["ARC_sub-M2268_t2_axial"] = dict(
+    befund_kurz="Hirninfarkt-chronisch-links-Haemosiderin", koerperregion="Gehirn, Höhe der Seitenventrikel",
+    titel="Chronischer Infarkt links frontoinsulär mit Hämosiderin – MRT T2",
+    diagnose="Chronischer ischämischer Infarkt links frontal/insulär (Mediastromgebiet) mit Broca-Aphasie",
+    beschreibung=(
+        "Axiale T2-gewichtete MRT auf Höhe der Seitenventrikelkörper, radiologische Darstellung. Links frontal und "
+        "insulär ein großer, überwiegend liquorisointenser Defekt mit erweiterten Sulci; entlang der Defektränder "
+        "streifige, sehr dunkle (hypointense) Signalanteile, vereinbar mit Hämosiderinablagerungen nach "
+        "hämorrhagischer Transformation. Der linke Seitenventrikel ist durch Volumenverlust erweitert. Rechts "
+        "unauffällige Hemisphäre mit regelrechter Rinden-Mark-Differenzierung."),
+    lernhinweise=(
+        "Dunkle T2-Säume in einem alten Infarkt sprechen für Hämosiderin nach Einblutung; am empfindlichsten sind "
+        "T2*- bzw. SWI-Sequenzen. Für die Sekundärprophylaxe (z. B. Antikoagulation) ist eine frühere Einblutung "
+        "relevant."),
+    vielfalt=("Mann, 67 Jahre bei Schlaganfall, Broca-Aphasie (WAB-AQ 31,5); im Unterschied zu den anderen "
+              "ARC-Bildern mit Hämosiderin-Säumen."))
+T["ARC_sub-M2001_t2_axial"] = dict(
+    befund_kurz="Hirninfarkt-chronisch-links-temporoparietal", koerperregion="Gehirn, Höhe der Seitenventrikel",
+    titel="Chronischer Infarkt links temporoparietal mit Ventrikelerweiterung – MRT T2",
+    diagnose="Chronischer ischämischer Infarkt links temporoparietal (hinteres Mediastromgebiet) mit amnestischer Aphasie",
+    beschreibung=(
+        "Axiale T2-gewichtete MRT auf Höhe der Seitenventrikel, radiologische Darstellung. Links temporoparietal ein "
+        "großer, homogen liquorisointenser zystischer Defekt (Enzephalomalazie), der bis an die Kalotte reicht. Der "
+        "linke Seitenventrikel ist deutlich weiter als der rechte (Ex-vacuo-Erweiterung) und zum Defekt hin "
+        "verzogen. Die rechte Hemisphäre zeigt eine regelrechte Rinden-Mark-Differenzierung."),
+    lernhinweise=(
+        "Die Ex-vacuo-Erweiterung zieht den Ventrikel zur Läsion hin – anders als ein Tumor oder ein akuter Infarkt, "
+        "die ihn verdrängen. Läsionen des hinteren linken Mediastromgebiets führen häufig zu flüssigen Aphasien mit "
+        "Wortfindungsstörungen."),
+    vielfalt=("Frau, 38 Jahre bei Schlaganfall, amnestische Aphasie (WAB-AQ 87,1); weiter dorsal gelegener "
+              "temporoparietaler Defekt mit ausgeprägter Ex-vacuo-Erweiterung."))
+T["ARC_sub-M2156_t2_axial"] = dict(
+    befund_kurz="Hirninfarkt-chronisch-links-parietal", koerperregion="Gehirn, hochparietale Schicht (Centrum semiovale)",
+    titel="Chronischer Infarkt links parietal – MRT T2",
+    diagnose="Chronischer ischämischer Infarkt links parietal (laut Datensatz ohne Aphasie im Test)",
+    beschreibung=(
+        "Axiale T2-gewichtete MRT einer hochparietalen Schicht oberhalb der Seitenventrikel, radiologische "
+        "Darstellung. Links parietal ein umschriebener, keilförmig bis zur Rinde reichender, liquorisointenser "
+        "Defekt von Rinde und subkortikalem Marklager mit glatter Begrenzung. Das übrige Marklager beider "
+        "Hemisphären ist unauffällig; Bild leicht unscharf (Bewegung bzw. Rekonstruktion)."),
+    lernhinweise=(
+        "Kortikale Keilinfarkte entsprechen meist einem embolischen Astverschluss. Bei jungen Schlaganfallpatientinnen "
+        "an seltene Ursachen denken (z. B. Dissektion, offenes Foramen ovale, Gerinnungsstörung)."),
+    vielfalt=("Frau, 31 Jahre bei Schlaganfall, ohne Aphasie im WAB (AQ 96,7); kleiner, hochparietaler kortikaler Defekt "
+              "– jüngste Person der ARC-Auswahl."))
+T["SOOP_sub-33_dwi_axial"] = dict(
+    befund_kurz="Hirninfarkt-akut-rechts-Media-DWI", koerperregion="Gehirn, Höhe Basalganglien/Inselrinde",
+    titel="Akuter Mediainfarkt rechts – MRT Diffusionswichtung (DWI)",
+    diagnose="Akuter ischämischer Schlaganfall im rechten Mediastromgebiet (Ätiologie laut Datensatz kryptogen)",
+    beschreibung=(
+        "Axiale diffusionsgewichtete MRT (Trace-Bild, b = 1000 s/mm²) auf Höhe der Basalganglien, radiologische "
+        "Darstellung. Rechts insulär, im frontalen Operkulum und im angrenzenden Marklager eine ausgedehnte, "
+        "gyriform-kortikale und subkortikale Hyperintensität (Diffusionsrestriktion) im Mediastromgebiet. Linke "
+        "Hemisphäre und Seitenventrikel unauffällig, keine wesentliche Mittellinienverlagerung. Typische DWI-Auflösung "
+        "(5-mm-Schichten)."),
+    lernhinweise=(
+        "Die DWI zeigt einen Infarkt schon Minuten nach Beginn; zur Bestätigung gehört eine erniedrigte ADC "
+        "(Abgrenzung vom T2-Durchscheineffekt). Inselrinde und Operkulum sind früh betroffene Areale bei "
+        "Media-Verschluss („insular ribbon sign“ im CT)."),
+    vielfalt=("Mann, 41 Jahre, NIHSS 14, laut Datensatz kryptogener Schlaganfall; akuter Infarkt (DWI) rechts – "
+              "Gegenstück zu den chronischen linksseitigen ARC-Infarkten (T2)."))
+T["SOOP_sub-2_dwi_axial"] = dict(
+    befund_kurz="Hirninfarkte-akut-embolisch-posterior-DWI", koerperregion="Gehirn, Höhe der Seitenventrikel (okzipital)",
+    titel="Akute embolische Infarkte okzipital beidseits – MRT Diffusionswichtung (DWI)",
+    diagnose=("Akute ischämische Infarkte in mehreren Gefäßterritorien (rechts parietookzipital, links okzipital), "
+              "Ätiologie laut Datensatz kardioembolisch"),
+    beschreibung=(
+        "Axiale diffusionsgewichtete MRT (Trace-Bild, b = 1000 s/mm²), radiologische Darstellung. Rechts "
+        "parietookzipital eine große, kortikal betonte Diffusionsrestriktion, zusätzlich links am Okzipitalpol ein "
+        "kleinerer hyperintenser Herd. Die Seitenventrikel und die äußeren Liquorräume sind altersentsprechend "
+        "erweitert (Hirnvolumenminderung). Frontale Hirnanteile ohne frische Läsion."),
+    lernhinweise=(
+        "Gleichzeitige Infarkte in mehreren Gefäßterritorien (hier beide Hemisphären) sprechen für eine "
+        "kardiale Embolie, z. B. bei Vorhofflimmern – Diagnostik mit Langzeit-EKG und Echokardiographie. Okzipitale "
+        "Infarkte verursachen Gesichtsfeldausfälle (homonyme Hemianopsie)."),
+    vielfalt=("Mann, 78 Jahre, NIHSS 17, kardioembolische Ätiologie laut Datensatz; posteriore, beidseitige Infarkte "
+              "statt eines einzelnen Mediainfarkts."))
+T["GBM_sub-KA44_t1km_axial"] = dict(
+    befund_kurz="Glioblastom-rechts-frontoparietal", koerperregion="Gehirn, Höhe Centrum semiovale",
+    titel="Glioblastom rechts frontoparietal mit Ringanreicherung – MRT T1 mit Kontrastmittel",
+    diagnose="Glioblastom (laut Datensatz), rechts frontoparietal",
+    beschreibung=(
+        "Axiale T1-gewichtete MRT nach Kontrastmittelgabe aus der vorverarbeiteten Ableitung (Atlas-registriert, "
+        "Schädel entfernt), radiologische Darstellung. Rechts frontoparietal an der lateralen Konvexität eine "
+        "ovale Raumforderung mit kräftiger, unregelmäßig dicker, girlandenförmiger Randanreicherung um ein zentral "
+        "nicht anreicherndes, nekrotisches Areal. Umgebend hypointenses perifokales Ödem im Marklager. Linke "
+        "Hemisphäre unauffällig; kortikale Gefäße und Falx als feine helle Linien."),
+    lernhinweise=(
+        "Unregelmäßig dicke Ringanreicherung mit zentraler Nekrose ist typisch für das Glioblastom; "
+        "Differenzialdiagnosen sind Metastase (oft mehrere, glattere Ringe), Abszess (Diffusionsrestriktion im "
+        "Zentrum) und Lymphom."),
+    vielfalt=("Frau, 71 Jahre, MGMT unmethyliert (laut Datensatz); einzelner, peripher gelegener Ringtumor rechts – "
+              "Gegenstück zu den linksseitigen Tumoren."))
+T["GBM_sub-KA106_t1km_axial"] = dict(
+    befund_kurz="Glioblastom-links-frontal-multilobuliert", koerperregion="Gehirn, Höhe Seitenventrikel",
+    titel="Multilobuliertes Glioblastom links frontal – MRT T1 mit Kontrastmittel",
+    diagnose="Glioblastom (laut Datensatz), links frontal",
+    beschreibung=(
+        "Axiale T1-gewichtete MRT nach Kontrastmittelgabe (Atlas-registriert, Schädel entfernt), radiologische "
+        "Darstellung. Links frontal eine multilobulierte Raumforderung aus mehreren aneinanderliegenden, "
+        "ringförmig anreichernden Anteilen mit zentralen Nekrosen sowie einem nodulären Anreicherungsherd nach "
+        "medial zum Vorderhorn hin. Ausgedehntes hypointenses Umgebungsödem, Kompression des linken Vorderhorns und "
+        "leichte Verlagerung der Mittellinie nach rechts."),
+    lernhinweise=(
+        "Ausdehnung nach medial Richtung Balken bzw. Ventrikel ist für die Operabilität entscheidend "
+        "(„Schmetterlingsgliom“ bei Balkenbefall). Die MGMT-Promotormethylierung ist prognostisch günstig und sagt "
+        "ein besseres Ansprechen auf Temozolomid voraus."),
+    vielfalt=("Mann, 73 Jahre, MGMT methyliert (laut Datensatz); multilobulierter Tumor mit mehreren Ringen und "
+              "Raumforderungseffekt – im Gegensatz zum solitären Ringtumor von sub-KA44."))
+T["GBM_sub-BO160_flair_axial"] = dict(
+    befund_kurz="Glioblastom-links-temporookzipital-FLAIR", koerperregion="Gehirn, Höhe Basalganglien/Thalamus",
+    titel="Glioblastom links temporookzipital mit Ödem – MRT FLAIR",
+    diagnose="Glioblastom (laut Datensatz), links temporookzipital",
+    beschreibung=(
+        "Axiale FLAIR-Aufnahme (Atlas-registriert, Schädel entfernt) auf Höhe von Basalganglien und Thalamus, "
+        "radiologische Darstellung. Links temporookzipital eine rundliche Raumforderung mit inhomogenem, zentral "
+        "gemischtem Signal, umgeben von einer ausgedehnten FLAIR-Hyperintensität des temporalen und okzipitalen "
+        "Marklagers bis zur Inselregion (Ödem bzw. infiltrierender Tumor). Das linke Hinterhorn ist komprimiert, die "
+        "rechte Hemisphäre ist unauffällig."),
+    lernhinweise=(
+        "FLAIR zeigt Ödem und nicht anreichernde Tumorinfiltration jenseits der Kontrastmittelanreicherung – "
+        "wichtig für die Bestrahlungsplanung und die Verlaufsbeurteilung (RANO-Kriterien). Die Anreicherung selbst "
+        "ist nur in T1 mit Kontrastmittel beurteilbar."),
+    vielfalt=("Mann, 62 Jahre, MGMT methyliert, 1,5-Tesla-Gerät (laut Datensatz); FLAIR statt T1-KM – zeigt das "
+              "Ödem; Tumor posterior temporookzipital."))
+T["MS_sub-0620_flair_axial"] = dict(
+    befund_kurz="Multiple-Sklerose-Marklagerherde", koerperregion="Gehirn, Höhe Centrum semiovale",
+    titel="Multiple Sklerose mit Marklagerherden – MRT FLAIR",
+    diagnose="Multiple Sklerose (Patientengruppe des Datensatzes)",
+    beschreibung=(
+        "Axiale 3D-FLAIR-Aufnahme (fettgesättigt, axial rekonstruiert) auf Höhe des Centrum semiovale knapp oberhalb "
+        "der Seitenventrikel, radiologische Darstellung. Im tiefen und periventrikulären Marklager beider "
+        "Hemisphären mehrere ovale bis streifige, scharf begrenzte Hyperintensitäten, rechts betont und teils "
+        "senkrecht zur Ventrikelwand ausgerichtet; links frontal zusätzlich ein kleiner rindennaher Herd. Rinde und "
+        "Liquorräume unauffällig."),
+    lernhinweise=(
+        "Ovale, senkrecht zu den Ventrikeln stehende Herde („Dawson-Finger“) sind typisch für MS. Für die räumliche "
+        "Dissemination (McDonald-Kriterien) zählen periventrikuläre, juxtakortikale/kortikale, infratentorielle und "
+        "spinale Läsionen."),
+    vielfalt="Frau, 48 Jahre; mehrere deutliche Marklagerherde auf Höhe des Centrum semiovale (ausgeprägtestes MS-Bild der Auswahl).")
+T["MS_sub-0040_flair_axial"] = dict(
+    befund_kurz="Multiple-Sklerose-periventrikulaere-Herde", koerperregion="Gehirn, Höhe der Seitenventrikelkörper",
+    titel="Multiple Sklerose mit periventrikulären Herden – MRT FLAIR",
+    diagnose="Multiple Sklerose (Patientengruppe des Datensatzes)",
+    beschreibung=(
+        "Axiale 3D-FLAIR-Aufnahme auf Höhe der Seitenventrikelkörper, radiologische Darstellung. Unmittelbar "
+        "periventrikulär entlang des rechten Seitenventrikels ein streifiger hyperintenser Herd, lateral des linken "
+        "Seitenventrikels ein ovaler hyperintenser Herd sowie einzelne kleine punktförmige Herde im tiefen "
+        "Marklager. Ventrikel normal weit, Rinde unauffällig."),
+    lernhinweise=(
+        "Periventrikuläre Herde, die direkt an die Ventrikelwand grenzen, sind ein Kernkriterium der MS. "
+        "Differenzialdiagnostisch sind vaskuläre Marklagerläsionen (eher subkortikal, nicht ventrikelständig) "
+        "abzugrenzen."),
+    vielfalt="Frau, 58 Jahre; wenige, typisch ventrikelständige Herde auf Höhe der Seitenventrikelkörper.")
+T["MS_sub-0708_flair_axial"] = dict(
+    befund_kurz="Multiple-Sklerose-dezente-Herde", koerperregion="Gehirn, Höhe Vorderhörner und Hinterhörner",
+    titel="Multiple Sklerose mit dezenten periventrikulären Veränderungen – MRT FLAIR",
+    diagnose="Multiple Sklerose (Patientengruppe des Datensatzes)",
+    beschreibung=(
+        "Axiale 3D-FLAIR-Aufnahme auf Höhe der Vorder- und Hinterhörner, radiologische Darstellung. Saumartige "
+        "periventrikuläre Hyperintensitäten an beiden Hinterhörnern und diskret an den Vorderhörnern; links "
+        "parietookzipital nahe dem Hinterhorn ein kleiner rundlicher Herd mit hellem Randsaum. Übriges Marklager "
+        "und Rinde ohne sichere weitere Läsion; die Befunde sind insgesamt dezent."),
+    lernhinweise=(
+        "Feine periventrikuläre Säume („caps“) kommen auch altersbedingt vor; MS-typisch sind ovale, scharf "
+        "begrenzte Herde. Leichte Befunde immer im Gesamtbild (Klinik, Liquor, weitere Läsionen, Verlauf) "
+        "bewerten."),
+    vielfalt="Frau, 39 Jahre; dezente Läsionslast – Gegenpol zu den deutlicheren Herden von sub-0620 und sub-0040.",
+    hinweis_extra="Herde dezent; Zuordnung durch KI-Sichtung – ärztliche Prüfung besonders empfohlen.")
+
+MODAL = {
+    ARC: "MRT Kopf axial, T2-gewichtet (3D-TSE/SPACE, 1 mm isotrop, axial rekonstruiert), {B} T",
+    SOOP: "MRT Kopf axial, diffusionsgewichtet (DWI, Trace-Bild b = 1000 s/mm², Schichtdicke 5 mm), {B} T",
+    GBM: "MRT Kopf axial, {S} (MNI152-registriert, Schädel entfernt, N4-korrigiert), {B} T",
+    MS: "MRT Kopf axial, 3D-FLAIR (SPACE, fettgesättigt, 0,8 mm, axial rekonstruiert), {B} T",
+}
+
+
+def sidecar_key(b, key):
+    if b["ds"] == GBM:
+        return f"{GBM}/{b['sub']}/anat/{b['sub']}_" + ("run-02_T1w.json" if b["seq"] == "t1ce" else "FLAIR.json")
+    return key.replace(".nii.gz", ".json")
+
+
+def cmd_render():
+    man = kt.Manifest(KEY)
+    for b in BILDER:
+        ds = b["ds"]
+        dd = beschreibung_json(ds)
+        if str(dd.get("License", "")).strip().upper() != "CC0":
+            raise SystemExit(f"{ds}: Lizenz nicht CC0: {dd.get('License')}")
+        img, txt, key = render_bild(b)
+        p = kt.save_png(img, STAGE / f"OpenNeuro_{b['id']}.png")
+        sc = json.loads(hole(sidecar_key(b, key)).read_text())
+        tn = teilnehmer(ds).get(b["sub"], {})
+        t = dict(T[b["id"]])
+        extra = t.pop("hinweis_extra", "")
+        feld = str(sc.get("MagneticFieldStrength", "?")).replace(".", ",")
+        seqname = "T1-gewichtet nach Kontrastmittel (T1-KM)" if b["seq"] == "t1ce" else "FLAIR"
+        autoren = dd.get("Authors") or []
+        aut = ", ".join(autoren[:3]) + (" et al." if len(autoren) > 3 else "")
+        doi = str(dd.get("DatasetDOI", "")).replace("doi:", "").strip()
+        if ds == ARC:
+            pat = f"{ {'M': 'männlich', 'F': 'weiblich'}[tn['sex']] }, {tn['age_at_stroke']} Jahre beim Schlaganfall".replace("{ ", "").replace(" }", "")
+            lab = (f"participants.tsv: sex {tn['sex']}, age_at_stroke {tn['age_at_stroke']}, wab_type {tn['wab_type']}, "
+                   f"wab_aq {tn['wab_aq']}; Läsionsmaske {arc_paar(b['sub'])[1].split('/')[-1]}")
+        elif ds == SOOP:
+            pat = f"{'männlich' if tn['sex'] == 'M' else 'weiblich'}, {tn['age']} Jahre"
+            lab = (f"participants.tsv: acuteischaemicstroke {tn['acuteischaemicstroke']}, nihss {tn['nihss']}, "
+                   f"etiology „{tn['etiology']}“; Maske {b['sub']}_space-TRACE_desc-lesionAcute_mask.nii.gz")
+        elif ds == GBM:
+            pat = f"{'männlich' if tn['sex'] == '1' else 'weiblich'}, {tn['age']} Jahre"
+            lab = (f"Glioblastom-Kollektion; participants.tsv: sex {tn['sex']} (1 = male, 0 = female), age {tn['age']}, "
+                   f"MGMT {tn['MGMT']} (1 = methyliert), field_strength {tn.get('field_strength')}; "
+                   f"Tumormaske {b['sub']}_MNI152_tumor-mask.nii.gz")
+        else:
+            pat = f"{'männlich' if tn['sex'] == 'M' else 'weiblich'}, {tn['age']} Jahre"
+            lab = f"participants.tsv: group {tn['group']} (Multiple Sklerose), age {tn['age']}, sex {tn['sex']}"
+        man.add(
+            quelle_key=KEY, staging_datei=str(p), fachgebiet=FACH[ds],
+            modalitaet=MODAL[ds].format(B=feld, S=seqname), modalitaet_kurz="MRT-Kopf", **t,
+            patient=pat, label_original=lab,
+            original_id=f"{key} ({txt.split('(')[1].split(',')[0]})",
+            original_url=S3 + key, datensatz_url=f"https://doi.org/{doi}" if doi else f"https://openneuro.org/datasets/{ds}",
+            lizenz="CC0 1.0", lizenz_url=kt.LIZENZ_URLS["CC0 1.0"],
+            urheber=f"{aut} ({dd.get('Name', NAME[ds])}, OpenNeuro {ds})",
+            namensnennung=f"Bild: {NAME[ds]}, OpenNeuro {ds} ({aut}), CC0 1.0, bearbeitet",
+            zitation=(f"{aut.rstrip('.')}. {dd.get('Name')}. OpenNeuro [Datensatz] {ds}. doi:{doi}"
+                      + (f". – {str(dd.get('HowToAcknowledge')).strip()}" if dd.get("HowToAcknowledge") else "")),
+            bearbeitung=txt + "; als 8-bit-PNG gespeichert",
+            hinweise=("CC0 1.0 (gemeinfrei; Quellenangabe empfohlen). " + HINW[ds] + (" " + extra if extra else "")),
+            geprueft=GEPRUEFT,
+        )
+        print("ok", p.name, img.size, flush=True)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
+    cmd_render()
