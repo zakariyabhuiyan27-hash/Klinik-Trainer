@@ -563,7 +563,8 @@ def cmd_staging():
     df = load_meta().set_index("img_id")
     index = json.loads((RAW / "part_index.json").read_text())
     man = kt.Manifest(KEY)
-    keep = {f"PAT_{a['id']}" for a in AUSWAHL}
+    # inkl. Nachtrag „VERPIXELN“ (Abschnitt unten), damit ein voller Lauf diese Einträge nicht löscht
+    keep = {f"PAT_{a['id']}" for a in AUSWAHL + AUSWAHL_VERPIXELN}
     for f in STAGING.glob("PAT_*"):  # nicht ausgewählte Sichtungs-Kopien entfernen
         if f.stem not in keep:
             f.unlink()
@@ -605,6 +606,128 @@ def cmd_staging():
             geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen",
         )
         print("ok", img_id, r["diagnostic"], bearb[:50])
+    _eintraege_verpixeln(man, df, index)  # Nachtrag 15.12.2026 (gesichtsnahe Bilder, vor Nutzung verpixeln)
+    print(len(man.entries()), "Einträge in", man.path)
+
+
+# =========================================================================================
+# NACHTRAG 15.12.2026 – GESICHTSNAHE LÄSIONEN: VOR NUTZUNG VERPIXELN
+# -----------------------------------------------------------------------------------------
+# Auf ausdrücklichen Wunsch der Nutzerin/des Nutzers werden hier Läsionen an Gesicht, Ohr,
+# Lippe, Nase und Kopfhaut aufgenommen, die oben (finale Auswahl) nur wegen erkennbarer
+# Gesichtsanteile ausgeschlossen wurden. Die Nutzerin/der Nutzer verpixelt die Gesichtsanteile
+# vor jeder Verwendung selbst. Kennzeichnung je Eintrag: Feld ``achtung``, ``befund_kurz`` endet
+# auf „-VERPIXELN“ (landet so im Dateinamen), Hinweis in ``hinweise``.
+# Weiterhin ausgeschlossen: Minderjährige (age < 18 laut metadata.csv).
+# Die bisherigen Einträge (AUSWAHL oben) bleiben unverändert.
+#
+#   python3 -I PAD-UFES-20.py kandidaten_verpixeln   # Kandidaten wählen, PNGs extrahieren, Kontaktbögen
+#   python3 -I PAD-UFES-20.py verpixeln              # nur die Einträge dieses Abschnitts -> Staging + Manifest
+# =========================================================================================
+REGIONEN_GESICHT = ["FACE", "EAR", "LIP", "NOSE", "SCALP"]
+# oben wegen Gesichtsanteilen ausgeschlossene Bilder -> hier erneut Kandidaten
+BISHER_AUSGESCHLOSSEN_GESICHT = [
+    "966_1825_546", "710_1330_243", "815_1534_411", "753_1428_451", "464_899_646", "220_338_339",
+    "844_1605_308", "377_1580_429", "155_238_413", "862_1643_386", "987_1859_724", "210_316_401",
+    "819_1541_727", "343_717_927", "220_1343_489",
+]
+
+
+def choose_candidates_gesicht(df: pd.DataFrame) -> pd.DataFrame:
+    """Gesichtsnahe Läsionen erwachsener Patient:innen (age >= 18), histologisch gesichert, je Läsion
+    ein Bild, je Diagnose verschiedene Patient:innen, gestreut über die Regionen. Nur Bilder aus den
+    inneren Archiven imgs_part_1/2 (bereits indiziert) -> Teil 3 (1,2 GB) muss nicht gestreamt werden."""
+    index = json.loads((RAW / "part_index.json").read_text())
+    d = df[df.region.isin(REGIONEN_GESICHT) & (df.age >= 18)].copy()
+    d["part"] = d.img_id.map(lambda i: index.get(i, "#").split("#")[0])
+    d = d[d.part.isin(PARTS[:2])]
+    one = d.sort_values("img_id").drop_duplicates("lesion_id")
+    gesichert = one[one.biopsed & one.gender.notna()]
+    picks = []
+    for dx, n_region in [("MEL", 99), ("NEV", 99), ("SEK", 99), ("BCC", 2), ("SCC", 2), ("ACK", 2)]:
+        s = gesichert[gesichert.diagnostic == dx].sample(frac=1.0, random_state=15).drop_duplicates("patient_id")
+        for _, g in s.groupby("region"):
+            picks.append(g.head(n_region))
+    frueher = one[one.img_id.isin([f"PAT_{i}.png" for i in BISHER_AUSGESCHLOSSEN_GESICHT])]
+    return pd.concat(picks + [frueher]).drop_duplicates("img_id")
+
+
+def cmd_kandidaten_verpixeln():
+    df = load_meta()
+    cand = choose_candidates_gesicht(df)
+    cand.to_csv(RAW / "kandidaten_verpixeln.csv", index=False)
+    print(cand.groupby(["diagnostic", "region"]).size().to_string(), flush=True)
+    extract(set(cand.img_id))
+    out = INTERN / "verpixeln"
+    out.mkdir(parents=True, exist_ok=True)
+    for dx, g in cand.groupby("diagnostic"):
+        rows = g.to_dict("records")
+        for k in range(0, len(rows), 9):
+            chunk = rows[k:k + 9]
+            labels = [f"{r['img_id'][4:-4]} {r['region']} {str(r['gender'])[:1]} {r['age']} {'B' if r['biopsed'] else 'kB'}"
+                      for r in chunk]
+            kt.contact_sheet([KAND / r["img_id"] for r in chunk], out / f"v_{dx}_{k // 9}.jpg", cols=3, cell=320,
+                             labels=labels)
+
+
+AUSWAHL_VERPIXELN: list[dict] = []
+
+
+def _eintraege_verpixeln(man: "kt.Manifest", df: pd.DataFrame, index: dict):
+    for a in AUSWAHL_VERPIXELN:
+        assert a["befund_kurz"].endswith("-VERPIXELN") and len(kt.slug(a["befund_kurz"], 99)) <= 48, a["befund_kurz"]
+        img_id = f"PAT_{a['id']}.png"
+        r = df.loc[img_id]
+        assert r["region"] in REGIONEN_GESICHT and r["age"] >= 18, img_id
+        dst, bearb = prepare(img_id)
+        biopsiert = bool(r["biopsed"])
+        diagnose = DIAGNOSE_DE[r["diagnostic"]] + (" (histologisch gesichert)" if biopsiert
+                                                    else " (klinische Diagnose, nicht biopsiert)")
+        sicherung = ("Diagnose histopathologisch gesichert (biopsed = True)." if biopsiert
+                     else "Diagnose klinisch gestellt, nicht biopsiert (biopsed = False).")
+        datenschutz = (
+            f"ACHTUNG – vor Nutzung verpixeln: {a['achtung_teile']} erkennbar. Das Bild wurde nur wegen "
+            "dieser Gesichtsanteile bisher ausgeschlossen und auf ausdrücklichen Wunsch mit diesem Vermerk "
+            "aufgenommen. Datenschutz: Die Fotos stammen von Patient:innen mit Einwilligung (Ethikvotum UFES "
+            "Nr. 500002/478, Plattform Brasil); CC BY 4.0 lizenziert keine Persönlichkeits-, Bild- oder "
+            "Datenschutzrechte (Lizenztext Abschnitt 2(b)(1)). Keine Versuche, die Person zu re-identifizieren "
+            "oder das Bild mit anderen Daten zu verknüpfen (Re-Identifizierungsverbot, LGPD/DSGVO). Nach dem "
+            "Verpixeln die Datei als bearbeitet kennzeichnen: Feld bearbeitung um „Gesichtsanteile verpixelt“ "
+            "ergänzen und Namensnennung mit „, bearbeitet“ (CC BY 4.0 Abschnitt 3(a)(1)(B)).")
+        hinweise = " ".join(x for x in (
+            datenschutz, a.get("hinweise", ""), sicherung, _klinik(r),
+            "Smartphone-Foto ohne Maßstab; Schärfe, Ausleuchtung und Farbwiedergabe variieren je nach Gerät.",
+            f"Bild liegt im inneren Archiv {index[img_id].split('#')[0]} des Mendeley-Gesamtarchivs.",
+            "Lizenz CC BY 4.0 laut Mendeley-Data-API (Feld data_licence) verifiziert.",
+        ) if x)
+        nn = "Bild: Pacheco et al., PAD-UFES-20, Mendeley Data (2020), CC BY 4.0"
+        nn += ", bearbeitet" if bearb != "unverändert" else ""
+        part, inner = index[img_id].split("#", 1)
+        man.add(
+            staging_datei=str(dst), fachgebiet=a["fachgebiet"],
+            modalitaet="Klinisches Foto mit Smartphone-Kamera, Nahaufnahme der Läsion ohne Dermatoskop",
+            modalitaet_kurz="Hautfoto",
+            koerperregion=a.get("koerperregion") or REGION_DE.get(r["region"], r["region"]),
+            befund_kurz=a["befund_kurz"], titel=a["titel"], diagnose=diagnose,
+            beschreibung=a["beschreibung"], lernhinweise=a["lernhinweise"],
+            patient=_patient(r), label_original=_label(r.to_dict() | {"img_id": img_id}),
+            original_id=img_id,
+            original_url=f"{ZIP_URL}#{part}/{inner}",
+            datensatz_url=DATASET_URL,
+            lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+            urheber=URHEBER, namensnennung=nn, zitation=ZITATION,
+            bearbeitung=bearb, hinweise=hinweise, geprueft=a["geprueft"],
+            vielfalt=a["vielfalt"],
+            achtung=f"{a['achtung_teile']} erkennbar – vor Nutzung verpixeln",
+        )
+        print("ok (verpixeln)", img_id, r["diagnostic"], r["region"], bearb[:40])
+
+
+def cmd_verpixeln():
+    df = load_meta().set_index("img_id")
+    index = json.loads((RAW / "part_index.json").read_text())
+    man = kt.Manifest(KEY)
+    _eintraege_verpixeln(man, df, index)
     print(len(man.entries()), "Einträge in", man.path)
 
 
@@ -612,6 +735,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "staging"
     if cmd == "kandidaten":
         cmd_kandidaten()
+    elif cmd == "kandidaten_verpixeln":
+        cmd_kandidaten_verpixeln()
+    elif cmd == "verpixeln":
+        cmd_verpixeln()
     elif cmd == "vorbereiten":  # nur Bilddateien (zur Sichtung), ohne Manifest
         for i in sys.argv[2:]:
             print(i, prepare(f"PAT_{i}.png")[1])

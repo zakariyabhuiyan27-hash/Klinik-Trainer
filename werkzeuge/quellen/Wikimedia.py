@@ -141,40 +141,43 @@ def lizenz_url(liz: str, e: dict) -> str:
 
 
 # --------------------------------------------------------------------------- Vorauswahl
-def _sheet(res: list[dict], name: str):
+def _sheet(res: list[dict], name: str, k: int = 4):
+    """Kontaktbogen zur Sichtung. thumb.wikimedia.org ist über den Proxy nicht erreichbar, daher werden die
+    ORIGINALE (upload.wikimedia.org) der ersten ``k`` lizenzkonformen Kandidaten (≤ 15 MB, Rastergrafik)
+    geladen und lokal verkleinert."""
     paths, labels = [], []
     for i, e in enumerate(res):
-        if not e["thumb"]:
+        if len(paths) >= k:
+            break
+        if not lizenz(e)[0] or (e.get("bytes") or 0) > 15_000_000 or \
+                e.get("mime") not in ("image/jpeg", "image/png", "image/gif", "image/tiff"):
             continue
-        ext = Path(e["thumb"]).suffix.lower() or ".jpg"
-        p = RAW / "thumbs" / f"{kt.slug(e['titel'], 90)}{ext}"
         try:
-            kt.download(e["thumb"], p)
-            time.sleep(0.3)
-            paths.append(p)
-            liz, _ = lizenz(e)
-            labels.append(f"{i} {liz or 'X:' + e['lizenz_kurz'][:14]} {e['breite']}x{e['hoehe']}")
+            paths.append(original_laden(e))
+            labels.append(f"{name[6:20]}#{i} {lizenz(e)[0]} {e['breite']}x{e['hoehe']}")
         except Exception as ex:  # noqa: BLE001
-            print("  Vorschau fehlt:", e["titel"], ex)
+            print("  Original fehlt:", e["titel"], ex)
     if paths:
-        kt.contact_sheet(paths, INTERN / f"{name}.jpg", cols=4, cell=330, labels=labels)
+        Image.MAX_IMAGE_PIXELS = 300_000_000
+        kt.contact_sheet(paths, INTERN / f"{name}.jpg", cols=min(4, len(paths)), cell=330, labels=labels)
 
 
-def _ausgabe(name: str, res: list[dict]):
+def _ausgabe(name: str, res: list[dict], k: int = 4):
     (RAW / "suche").mkdir(parents=True, exist_ok=True)
     (RAW / "suche" / f"{name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
-    print(f"== {name}: {len(res)} Dateien")
-    for i, e in enumerate(res):
-        liz, grund = lizenz(e)
-        print(f"  {i:2} {'OK ' if liz else 'X  '}{e['lizenz_kurz'][:16]:16} {e['breite']}x{e['hoehe']} "
-              f"{e['titel'][5:85]} | {e['artist'][:40]}")
-    _sheet(res, name)
+    ok = [(i, e) for i, e in enumerate(res) if lizenz(e)[0]]
+    print(f"== {name}: {len(res)} Dateien, {len(ok)} lizenzkonform")
+    for i, e in ok[:8]:
+        print(f"  {i:2} {e['lizenz_kurz'][:13]:13} {e['breite']}x{e['hoehe']} {e['titel'][5:70]} | {e['artist'][:30]}")
+    _sheet(res, name, k)
 
 
-def suchen(begriffe: list[str], n: int = 12):
+def suchen(begriffe: list[str], n: int = 12, k: int = 4):
+    """Volltextsuche im Datei-Namensraum (nur Rastergrafiken); Kontaktbogen aus den Originalen."""
     for b in begriffe:
-        res = _abfrage({"generator": "search", "gsrsearch": b, "gsrnamespace": "6", "gsrlimit": str(n)})
-        _ausgabe("suche_" + kt.slug(b), res)
+        res = _abfrage({"generator": "search", "gsrsearch": f"{b} filetype:bitmap", "gsrnamespace": "6",
+                        "gsrlimit": str(n)}, thumb=0)
+        _ausgabe("suche_" + kt.slug(b), res, k)
 
 
 def katsuche(prefixe: list[str]):

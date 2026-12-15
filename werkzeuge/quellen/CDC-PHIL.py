@@ -291,8 +291,9 @@ AUSWAHL: list[dict] = [
          beschreibung=(
              "Historisches klinisches Farbfoto (1958) mit Blick in die geöffnete Mundhöhle auf die "
              "Wangenschleimhaut am dritten Tag vor Ausbruch des Masernexanthems. Die Wange wird rechts im Bild mit "
-             "einem durchsichtigen Spatel abgehalten; links die Zunge, in der Mitte Backenzähne (einer mit dunkler "
-             "kariöser Läsion), oben und unten die Lippen. Die Wangenschleimhaut ist gerötet und zeigt zahlreiche "
+             "einem dunklen, durchscheinenden Spatel abgehalten; links die Zunge, in der Mitte zwei Backenzähne mit "
+             "dunkel verfärbten Fissuren (Karies), oben und unten die Lippen. Die Wangenschleimhaut ist gerötet und "
+             "zeigt mehrere "
              "kleine, hellrote Flecken, auf denen vereinzelt winzige weißliche Pünktchen zu erkennen sind; "
              "daneben feucht glänzende Lichtreflexe des Speichels. Die klassischen kalkspritzerartigen weißen "
              "Punkte sind in dieser Aufnahme nur zart ausgeprägt; kein Gesicht über die Lippen hinaus im Bild."),
@@ -301,7 +302,7 @@ AUSWAHL: list[dict] = [
              "Wangenschleimhaut gegenüber den Molaren (weiße Pünktchen auf rotem Grund, nicht abwischbar). "
              "DD: Soor (abwischbare Beläge), Aphthen, Fordyce-Drüsen."),
          patient="unbekannt",
-         extra="Befund fein: weiße Pünktchen nur bei Vergrößerung erkennbar; kariöser Zahn als Nebenbefund."),
+         extra="Befund fein: weiße Pünktchen nur bei Vergrößerung erkennbar; kariöse Zähne als Nebenbefund."),
     dict(pid=712, jahr="1978", historisch=True,
          fachgebiet="Infektiologie; Pädiatrie; Dermatologie",
          modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
@@ -323,13 +324,15 @@ AUSWAHL: list[dict] = [
     dict(pid=25240, jahr="1962", historisch=True,
          fachgebiet="Infektiologie; Dermatologie",
          modalitaet="Klinisches Farbfoto (historisches Diapositiv)", modalitaet_kurz="Hautfoto",
-         koerperregion="Rücken und Flanke, Schulter-Nacken-Bereich", befund_kurz="Varizellen-Erwachsene",
+         koerperregion="Rumpfrückseite (Rücken, Flanke, Hüftregion)", befund_kurz="Varizellen-Erwachsene",
          titel="Varizellen (Windpocken) am Rücken einer Erwachsenen, Tag 6",
          diagnose="Varizellen (Windpocken) am 6. Krankheitstag, Varizella-Zoster-Virus",
          beschreibung=(
-             "Historisches klinisches Farbfoto (1962) des Rückens und der Flanke einer auf der Seite liegenden "
-             "erwachsenen Frau mit dunkler Hautfarbe am 6. Krankheitstag; das blaue Hemd ist heruntergezogen, "
-             "weiße Unterlage. Über Nacken/Schulter, Rücken und Flanke verstreut zahlreiche Effloreszenzen "
+             "Historisches klinisches Farbfoto (1962) der Rumpfrückseite einer auf der Seite liegenden erwachsenen "
+             "Frau mit dunkler Hautfarbe am 6. Krankheitstag, weiße Unterlage. In der oberen Bildmitte quer "
+             "verlaufende Hautfalten, rechts eine gerundete Körperpartie mit feinen Dehnungsstreifen (Striae), um die "
+             "das heruntergezogene blaue Hemd liegt (am ehesten Hüft-/Gesäßregion; Perspektive nicht ganz eindeutig). "
+             "Über die gesamte sichtbare Haut verstreut zahlreiche Effloreszenzen "
              "verschiedener Stadien nebeneinander: kleine Papeln, einzelne weißliche Bläschen und vor allem "
              "dunkle, teils von einem hellen Hof umgebene Krusten. Die Läsionen sind locker und relativ "
              "gleichmäßig verteilt, ohne dermatombezogene Anordnung. Kein Gesicht im Bild."),
@@ -350,7 +353,7 @@ AUSWAHL: list[dict] = [
              "Gruppiert stehende, teils konfluierende rötlich-livide Papeln und Bläschen auf gerötetem Grund, "
              "angeordnet in einem quer bis leicht schräg verlaufenden, bandförmigen Areal, das laut "
              "Originalbeschreibung den Dermatomen Th10–Th11 entspricht. Oberhalb und unterhalb des Bandes ist die "
-             "Haut unauffällig. Keine Orientierungsmarken; kein Gesicht im Bild."),
+             "Haut unauffällig. Am unteren Bildrand ist ein dunkler Hosenbund angeschnitten; kein Gesicht im Bild."),
          lernhinweise=(
              "Herpes zoster: einseitige, dermatombezogene Gruppen von Bläschen auf gerötetem Grund, die die "
              "Mittellinie nicht überschreiten; oft gehen Schmerzen oder Parästhesien voraus. Frühe antivirale "
@@ -366,16 +369,18 @@ AUSWAHL: list[dict] = [
          beschreibung=(
              "Klinisches Farbfoto (1997) aus einer Ausbruchsuntersuchung in der Demokratischen Republik Kongo: "
              "Handrücken beider Hände und distale Unterarme einer Person mit dunkler Hautfarbe, die Hände werden "
-             "vor den Körper gehalten; im Hintergrund Rumpf mit heller Kleidung und Erdboden. Auf Handrücken, "
+             "vor den Körper gehalten; im Hintergrund unbekleideter Bauch (Nabel angeschnitten), helle Hose und "
+             "Erdboden. Auf Handrücken, "
              "Fingern und Unterarmen zahlreiche, ähnlich große, erhabene Papeln und Pusteln, teils mit zentraler "
              "Delle (Nabelung) oder Krusten, überwiegend im gleichen Entwicklungsstadium. Laut Datensatz "
-             "Abheilungsstadium. Kein Gesicht im Bild."),
+             "Abheilungsstadium. Alter nicht angegeben; die Körperproportionen sprechen eher für ein Kind oder eine "
+             "jugendliche Person. Kein Gesicht im Bild."),
          lernhinweise=(
              "Mpox: Läsionen durchlaufen weitgehend synchron die Stadien Makula–Papel–Vesikel–Pustel–Kruste, "
              "häufig mit Handflächen-/Fußsohlenbefall und ausgeprägter Lymphadenopathie (Unterschied zu Pocken). "
              "DD Varizellen (Läsionen verschiedener Stadien nebeneinander); seit 2022 weltweite Ausbrüche, oft mit "
              "genitaler/perianaler Lokalisation."),
-         patient="unbekannt (Ausbruchsuntersuchung DR Kongo, 1997)", extra=""),
+         patient="unbekannt (Alter nicht angegeben, möglicherweise Kind/Jugendliche:r; Ausbruchsuntersuchung DR Kongo, 1997)", extra=""),
     dict(pid=15381, jahr="1977", historisch=True,
          fachgebiet="Dermatologie; Infektiologie",
          modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme)", modalitaet_kurz="Hautfoto",
@@ -404,8 +409,9 @@ AUSWAHL: list[dict] = [
              "Historisches klinisches Farbfoto (1964) der linken Schulter in vorderer Schrägansicht bei einer "
              "Person mit dunkler Hautfarbe (laut Datensatz aus Neuguinea), Hochformat. Große, scharf begrenzte, "
              "bogig-polyzyklische Plaque über Schulter und proximalem Oberarm mit erhabenem, weißlich "
-             "schuppendem Randsaum und etwas dunklerem, weitgehend schuppenfreiem Zentrum. Die angrenzende Haut "
-             "ist unauffällig. Kein Gesicht im Bild."),
+             "schuppendem Randsaum und bräunlich-rötlich abgesetztem, weitgehend schuppenfreiem Zentrum. Die "
+             "angrenzende Haut ist bis auf zwei kleine Papeln am Brustansatz unauffällig; deutlicher Blaustich des "
+             "historischen Diapositivs. Kein Gesicht im Bild."),
          lernhinweise=(
              "Tinea corporis: randbetonte, zentrifugal wachsende, schuppende Herde mit zentraler Abheilung "
              "(„Ringelflechte“); Sicherung durch Nativpräparat (KOH) und Kultur vom Rand. DD: nummuläres Ekzem, "
@@ -420,8 +426,9 @@ AUSWAHL: list[dict] = [
          diagnose="Primäre Syphilis – Primäraffekt (Ulcus durum), Treponema pallidum",
          beschreibung=(
              "Historisches Schwarz-Weiß-Foto (1972), Nahaufnahme des Penis, der mit den Fingern gehalten wird; "
-             "unten die Oberschenkel. Auf der Außenseite der Vorhaut ein rundlich-ovales, laut Datensatz "
-             "1 × 1,5 cm großes Ulkus mit leicht erhabenem, wallartigem Rand und dunklem, glattem Grund; die "
+             "darunter Skrotum und Oberschenkel, oben links Schambehaarung. Auf der Außenseite der Vorhaut ein "
+             "rundlich-ovales, laut Datensatz "
+             "1 × 1,5 cm großes Ulkus mit leicht erhabenem, wallartigem Rand und dunklem, teils glänzendem, krustig wirkendem Grund; die "
              "umgebende Haut zeigt keine weiteren Läsionen. Die Aufnahme entstand fünf Tage nach Beginn der "
              "Penicillintherapie; Dunkelfeldmikroskopie positiv, Serologie zu diesem Zeitpunkt negativ. "
              "Kein Gesicht im Bild."),
@@ -459,8 +466,8 @@ AUSWAHL: list[dict] = [
              "Klinisches Farbfoto (1971) beider Fußsohlen von plantar, die Füße liegen auf einer weißen Unterlage. "
              "Auf beiden Sohlen zahlreiche unregelmäßig verteilte, runde bis ovale, bräunliche, teils leicht "
              "erhabene Flecken und Papeln mit feiner Schuppung (papulosquamöse Syphilide), verteilt über "
-             "Zehenballen, Fußgewölbe und Ferse. Die Hautfarbe der Sohlen ist sonst hell-gelblich, ohne "
-             "Bläschen oder Pusteln. Kein Gesicht im Bild."),
+             "Zehenballen, Fußgewölbe und Ferse. Die übrige Sohlenhaut ist hell-gelblich, trocken und von feinen, "
+             "netzartigen Schuppenrissen durchzogen, ohne Bläschen oder Pusteln. Kein Gesicht im Bild."),
          lernhinweise=(
              "Bräunlich-schuppende Herde an Fußsohlen und Handflächen bei Exanthem sollten immer an Syphilis II "
              "denken lassen – serologische Abklärung (TPPA/TPHA, VDRL/RPR) plus HIV-Test. DD: Psoriasis plantaris, "
@@ -600,7 +607,8 @@ AUSWAHL: list[dict] = [
              "Erythrozyten normaler Größe, viele davon mit zarten, ringförmigen Trophozoiten (Ringformen) mit "
              "einem oder zwei Chromatinpunkten; mehrere Erythrozyten sind mehrfach befallen, einzelne Ringe "
              "liegen dem Zellrand an (Accolé-Formen). Daneben zwei bananen- bzw. sichelförmige, violette "
-             "Gametozyten. Die befallenen Erythrozyten sind nicht vergrößert und zeigen keine Tüpfelung."),
+             "Gametozyten sowie links der Bildmitte ein kleines blauviolettes Körperchen (am ehesten Thrombozyt). Die "
+             "befallenen Erythrozyten sind nicht vergrößert und zeigen keine Tüpfelung."),
          lernhinweise=(
              "Hinweise auf P. falciparum: viele kleine Ringformen, Mehrfachbefall, Doppelchromatinpunkte, "
              "Accolé-Formen, normal große Erythrozyten und Sichelgametozyten. Parasitämie bestimmen – hohe "
@@ -645,6 +653,54 @@ AUSWAHL: list[dict] = [
          patient="unbekannt", extra=""),
 ]
 
+# Feld `vielfalt` (Nachtrag Vielfalt §1): Was unterscheidet das Bild von anderen Bildern derselben Diagnose?
+# Beruht auf der Einzelsichtung jedes Bildes (Dezember 2026) und den PHIL-Angaben.
+VIELFALT: dict[int, str] = {
+    9875: "Typischer Fall: klassisches Zielscheiben-Erythem (bull's eye) mit kräftigem Zentrum und äußerem Ring "
+          "bei einer erwachsenen Frau mit heller Haut, Oberarm-Rückseite; Farbfoto 2007.",
+    3168: "Typischer Fall: grobfleckig konfluierendes makulopapulöses Exanthem am 3. Exanthemtag, helle Haut, "
+          "Bauch; historisches Diapositiv (1958).",
+    6111: "Enanthem des Prodromalstadiums (3. präeruptiver Tag) an der Wangenschleimhaut; ergänzt das "
+          "Masernexanthem PHIL 3168 (anderer Patient). Befund hier eher zart ausgeprägt.",
+    712: "Typischer Fall bei einem Kleinkind (kein Gesicht im Bild): feinfleckiges, kaum konfluierendes Exanthem "
+         "am Rücken, helle Haut; Vergleichsbild zum gröber konfluierenden Masernexanthem PHIL 3168.",
+    25240: "Erwachsene Patientin mit dunkler Hautfarbe am 6. Krankheitstag: Läsionen verschiedener Stadien "
+           "(„Sternenhimmel“) auf dunkler Haut, auf der die Rötung kaum sichtbar ist.",
+    21507: "Typischer Fall: gruppierte Bläschen in einem Dermatomband (Th10–Th11) bei heller Haut; im Gegensatz "
+           "zu den disseminierten Varizellen (PHIL 25240) streng segmental.",
+    12763: "Mpox aus dem Kongobecken (Ausbruch 1997) bei dunkler Haut: monomorphe Läsionen an beiden Händen im "
+           "Abheilungsstadium; Person vermutlich Kind oder jugendlich (Alter nicht angegeben).",
+    15381: "Typischer Prädilektionsort (Interdigitalfalte) bei dunkler Haut; dezenter Befund, der zeigt, wie "
+           "unscheinbar Skabies-Papeln sein können.",
+    22843: "Typischer Fall: große anuläre Plaque mit schuppendem Randwall bei dunkler Haut (Schulter); "
+           "historisches Diapositiv (1964) mit Blaustich.",
+    32409: "Primärstadium (Ulcus durum) beim Mann, Schwarz-Weiß-Foto (1972); bildet mit PHIL 16975 (Handflächen) "
+           "und PHIL 3508 (Fußsohlen) eine Stadienreihe der Syphilis an drei verschiedenen Patienten.",
+    16975: "Sekundärstadium an den Handflächen (papulöse Syphilide mit Schuppenkrause), Farbfoto 1973; anderer "
+           "Patient als PHIL 32409 (Primäraffekt) und PHIL 3508 (Fußsohlen).",
+    3508: "Sekundärstadium an den Fußsohlen: bräunliche papulosquamöse Herde auf trockener, rissig schuppender "
+          "Haut, Farbfoto 1971; ergänzt PHIL 16975 (Handflächen, anderer Patient).",
+    1941: "Typischer Fall: ausgestanztes Ulkus mit breitem Randwall und Schuppenkrause am behaarten Unterschenkel, "
+          "helle Haut.",
+    26960: "Typischer Fall der tuberkuloiden Lepra: sehr große, zirzinäre Herde mit schmalem Randwall am Rumpf, "
+           "helle Haut; Diapositiv mit schwarzen Rändern.",
+    1962: "Typischer Fall bei einem Kind (kein Gesicht im Bild): makulös-petechiales Exanthem an Hand und "
+          "Unterarm, helle Haut.",
+    2033: "Typischer Fall: schwarzer, trockener Schorf mit livide-rötlicher Umgebung am Unterarm, helle Haut; "
+          "historisches Foto (1962).",
+    1669: "Vektor-Referenzbild: adultes, nicht vollgesogenes Weibchen von Ixodes scapularis in Rückenansicht.",
+    9534: "Vektor-Referenzbild: weibliche Aedes aegypti beim Blutsaugen mit weißer Leierzeichnung auf dem Thorax; "
+          "Gegenstück zu Anopheles gambiae (PHIL 17696).",
+    17696: "Vektor-Referenzbild: weibliche Anopheles gambiae in Seitenansicht, prall mit Blut gefüllt; zum "
+           "Vergleich mit Aedes aegypti (PHIL 9534).",
+    5856: "Typischer Fall: dünner Ausstrich mit hoher Parasitendichte – Ringformen (Mehrfachbefall, "
+          "Accolé-Formen) und sichelförmige Gametozyten in einem Gesichtsfeld.",
+    5789: "Typischer Fall: schlanke, teils granulierte säurefeste Stäbchen in der Ziehl-Neelsen-Färbung bei 1000×.",
+    4085: "Typischer Fall: Gram-gefärbter Urethralabstrich mit dicht gepackten Granulozyten, nur einzelne davon "
+          "mit vielen intrazellulären Diplokokken.",
+}
+
+
 LIZENZ_HINWEIS = (
     "Lizenz dieser Datei einzeln geprüft (PHIL-Detailseite, Feld „Copyright Restrictions“, abgerufen {datum}): "
     "„Permission is not required for public domain images, however, these images are provided by CDC …“ – "
@@ -681,7 +737,15 @@ def main():
         if a["extra"]:
             hinweise.append(a["extra"])
         hinweise.append("Datenschutz geprüft: kein Gesicht, keine Tätowierungen, keine Beschriftungen/IDs im Bild.")
-        m.add(
+        if "Kind" in a["patient"]:
+            hinweise.append("Kind (laut Datensatz bzw. Körperproportionen): nur eine Körperregion ohne Gesicht "
+                            "abgebildet, nicht identifizierbar.")
+        zusatz = {}                        # optionale Felder laut Nachtrag Vielfalt
+        if a.get("vielfalt") or VIELFALT.get(pid):
+            zusatz["vielfalt"] = a.get("vielfalt") or VIELFALT[pid]
+        if a.get("achtung"):
+            zusatz["achtung"] = a["achtung"]
+        m.add(**zusatz,
             staging_datei=d["staging"], fachgebiet=a["fachgebiet"], modalitaet=a["modalitaet"],
             modalitaet_kurz=a["modalitaet_kurz"], koerperregion=a["koerperregion"], befund_kurz=a["befund_kurz"],
             titel=a["titel"], diagnose=a["diagnose"], beschreibung=a["beschreibung"],
