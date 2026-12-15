@@ -85,7 +85,8 @@ def _eintrag(page: dict) -> dict | None:
     em = {k: v.get("value", "") for k, v in (ii.get("extmetadata") or {}).items()}
     return {
         "titel": page["title"], "index": page.get("index", 0),
-        "url": ii.get("url", ""), "seite": ii.get("descriptionurl", ""), "thumb": ii.get("thumburl", ""),
+        "url": ii.get("url", "").split("?")[0], "seite": ii.get("descriptionurl", "").split("?")[0],  # ohne utm_-Parameter
+         "thumb": ii.get("thumburl", ""),
         "breite": ii.get("width"), "hoehe": ii.get("height"), "bytes": ii.get("size"), "mime": ii.get("mime", ""),
         "lizenz_kurz": _strip(em.get("LicenseShortName", "")), "lizenz_url": em.get("LicenseUrl", ""),
         "lizenz_code": em.get("License", ""), "usage_terms": _strip(em.get("UsageTerms", "")),
