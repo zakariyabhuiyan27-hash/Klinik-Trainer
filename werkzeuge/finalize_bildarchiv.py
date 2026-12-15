@@ -36,6 +36,8 @@ GLOSSAR = REPO / "Klinik Trainer – Bildglossar.xlsx"
 QUELLLISTE = REPO / "Klinik Trainer – Frei nutzbare medizinische Datenbanken.xlsx"
 REGISTER = REPO / "werkzeuge" / "kt_id_register.json"
 STATUS = REPO / "werkzeuge" / "quellen_status.json"
+FREIGABE = REPO / "werkzeuge" / "freigegebene_quellen.json"  # nur diese Quellen kommen ins Archiv
+NUR_FREIGEGEBENE = True  # im Probelauf False: dann alle Staging-Quellen
 THUMBS = kt.SCRATCH / "thumbs"
 STAND = date.today().strftime("%d.%m.%Y")
 
@@ -131,9 +133,10 @@ def normiere_fachgebiete(text: str) -> str:
 # --------------------------------------------------------------------------- Manifeste
 def lade_eintraege() -> list[dict]:
     eintraege = []
+    frei = set(json.loads(FREIGABE.read_text(encoding="utf-8"))) if NUR_FREIGEGEBENE and FREIGABE.exists() else None
     for key, (nr, name) in sorted(kt.QUELLEN.items(), key=lambda kv: kv[1][0]):
         mpath = kt.STAGING_ROOT / key / "manifest.jsonl"
-        if not mpath.exists():
+        if not mpath.exists() or (frei is not None and key not in frei):
             continue
         for i, line in enumerate(mpath.read_text(encoding="utf-8").splitlines()):
             if not line.strip():
@@ -467,8 +470,9 @@ def schreibe_csv(eintraege: list[dict]) -> None:
 def main() -> None:
     # Probelauf: python3 -I werkzeuge/finalize_bildarchiv.py --probe <ordner>
     # schreibt Bilder, Glossar und ID-Register in <ordner> statt ins Repository.
-    global BILDER, GLOSSAR, REGISTER
+    global BILDER, GLOSSAR, REGISTER, NUR_FREIGEGEBENE
     if len(sys.argv) == 3 and sys.argv[1] == "--probe":
+        NUR_FREIGEGEBENE = False
         probe = Path(sys.argv[2]).resolve()
         if probe == REPO or REPO in probe.parents:
             sys.exit("Probelauf-Ordner muss außerhalb des Repositorys liegen.")

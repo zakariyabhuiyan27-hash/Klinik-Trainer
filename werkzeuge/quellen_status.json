@@ -163,5 +163,85 @@
     "ergebnis": "nicht genutzt",
     "begruendung": "Laut Ausgangsliste nicht kommerziell nutzbar (CC BY-NC-SA 3.0); nicht weiter geprüft.",
     "quelle_key": ""
+  },
+  "TCIA (The Cancer Imaging Archive)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "TCIA"
+  },
+  "TotalSegmentator CT-Datensatz": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "TotalSegmentator"
+  },
+  "OpenNeuro": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "OpenNeuro"
+  },
+  "Medical Segmentation Decathlon": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "MSD"
+  },
+  "FETAL_PLANES_DB": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "FetalPlanes"
+  },
+  "HC18 (fetaler Kopfumfang)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "HC18"
+  },
+  "PTB-XL": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "PTB-XL"
+  },
+  "MIT-BIH Arrhythmia Database": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "MIT-BIH"
+  },
+  "CirCor DigiScope (Herztöne)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "CirCor"
+  },
+  "CHB-MIT Scalp EEG Database": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "CHB-MIT"
+  },
+  "Visible Human Project (NLM)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "VisibleHuman"
+  },
+  "CDC Public Health Image Library (PHIL)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "CDC-PHIL"
+  },
+  "PMC Open Access Subset": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "PMC-OA"
+  },
+  "Wikimedia Commons": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "Wikimedia"
+  },
+  "PhysioNet (offene Datenbanken)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Bildauswahl und Lizenzprüfung laufen noch.",
+    "quelle_key": "PhysioNet"
+  },
+  "Open-i (NLM)": {
+    "ergebnis": "in Arbeit",
+    "begruendung": "Wird als Suchweg für das PMC Open Access Subset genutzt; Prüfung läuft.",
+    "quelle_key": ""
   }
 }

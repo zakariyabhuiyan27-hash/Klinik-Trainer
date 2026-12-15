@@ -648,21 +648,22 @@ T["LIDC-IDRI-0377_ct_axial"] = dict(
     modalitaet="CT Thorax, kontrastverstärkt, axial, Lungenfenster W1500/L-600",
     modalitaet_kurz="CT-Thorax", koerperregion="Thorax, Höhe des Aortenbogens",
     befund_kurz="Lungenrundherd",
-    titel="Solitärer Lungenrundherd im linken Oberlappen – CT",
+    titel="Lungenrundherd im linken Oberlappen – CT",
     diagnose=("Lungenadenokarzinom im linken Oberlappen, Stadium IA (LIDC-Diagnosedaten: primäres Lungenkarzinom, "
               "durch chirurgische Resektion gesichert)"),
     beschreibung=(
         "Axiale kontrastverstärkte CT des Thorax im Lungenfenster auf Höhe des Aortenbogens, radiologische Darstellung "
         "(Patient rechts = Bildseite links). Im dorsalen linken Oberlappen, an den großen Lappenspalt (Fissura "
         "obliqua) angrenzend, liegt ein solider, lobulierter Rundherd von etwa 1,8 × 1,3 cm mit leicht "
-        "unregelmäßiger, feinspikulierter Begrenzung. Das übrige Lungenparenchym ist beidseits regelrecht belüftet, "
-        "ohne weitere Herde, Infiltrate oder Pleuraerguss. Trachea frei, mediastinale Gefäße kontrastiert."),
+        "unregelmäßiger, feinspikulierter Begrenzung. Das übrige Lungenparenchym ist auf dieser Schicht beidseits "
+        "regelrecht belüftet, ohne weitere Herde, Infiltrate oder Pleuraerguss. Trachea frei, mediastinale Gefäße "
+        "kontrastiert."),
     lernhinweise=(
         "Ein solider Rundherd über 8 mm mit lobulierter oder spikulierter Kontur ist hochgradig malignitätsverdächtig "
         "(Fleischner-Empfehlungen, Lung-RADS); Abklärung durch PET-CT, Biopsie oder Resektion. Rundherde immer mit "
         "Voraufnahmen auf Wachstum vergleichen und die Lage nach Lappen und Segment angeben."))
 T["LIDC-IDRI-0377_ct_axial_markiert"] = dict(
-    T["LIDC-IDRI-0377_ct_axial"], titel="Solitärer Lungenrundherd im linken Oberlappen – Herd markiert",
+    T["LIDC-IDRI-0377_ct_axial"], titel="Lungenrundherd im linken Oberlappen – Herd markiert",
     farbschluessel=("gelb = Konsenskontur des Rundherds (Voxel, die mindestens 2 der 4 begutachtenden Radiologen im "
                     "LIDC-Leseprozess segmentiert haben)"))
 T["ReMIND-113_t1km_axial"] = dict(
@@ -935,15 +936,42 @@ T["FDG-PET-CT_ad7cd4a9d2_petct_axial"] = dict(
         "Mediastinale „bulky disease“ ist beim Hodgkin-Lymphom ein Risikofaktor und beeinflusst die Therapie."))
 
 
+def _original_id(b, r, name, bearb, zusatz):
+    """Kollektion / Patient / verwendete Serie(n) (Bildposition)."""
+    pos = ""
+    if b["art"] == "schicht":
+        pos = re.search(r"axiale Schicht \d+ von \d+", bearb).group(0)
+    elif b["art"] == "sagittal":
+        pos = f"sagittale Rekonstruktion, Bildspalte x={b['x']} der axialen Serie"
+    elif b["art"] == "mip":
+        pos = "koronare MIP über das gesamte PET-Volumen"
+    elif b["art"] == "fusion":
+        pos = ("CT-" + re.search(r"axiale Schicht \d+ von \d+", bearb).group(0) + ", "
+               + re.search(r"PET-Schicht \d+ von \d+", bearb).group(0))
+    s = f"{name} / {r.PatientID} / {'CT-' if b['art'] == 'fusion' else ''}SeriesInstanceUID {r.SeriesInstanceUID}"
+    if b["art"] == "fusion":
+        s += f" + PET-SeriesInstanceUID {zusatz[-1].SeriesInstanceUID}"
+    elif zusatz:
+        s += "; Konturen aus DICOM-SEG-Serie(n) " + ", ".join(x.SeriesInstanceUID for x in zusatz)
+    return s + (f" ({pos})" if pos else "")
+
+
 def cmd_render():
     man = kt.Manifest(KEY)
     ix = idc().index
     for b in BILDER:
         img, bearb, r = render_bild(b)
         p = kt.save_png(img, STAGE / f"TCIA_{b['id']}.png")
-        lizenzen = {r.license_short_name}
+        zusatz = []                       # weitere verwendete Serien (Segmentierung bzw. PET)
         if b.get("marken"):
-            lizenzen |= set(serien_aufloesen(b["fall"])["seg"].license_short_name)
+            t = serien_aufloesen(b["fall"])["seg"]
+            for quelle, rx, _ in b["marken"]:
+                tt = t[t.SeriesDescription.str.contains(rx, regex=True)] if quelle == "lidc_konsens" else t
+                zusatz += [x for _, x in tt.iterrows()
+                           if x.SeriesInstanceUID not in {z.SeriesInstanceUID for z in zusatz}]
+        if b["art"] == "fusion":
+            zusatz.append(_serie(b["fall"], "pet"))
+        lizenzen = {r.license_short_name} | {x.license_short_name for x in zusatz}
         if not lizenzen <= ERLAUBT or len(lizenzen) != 1:
             raise SystemExit(f"{b['id']}: Lizenz unzulässig/uneinheitlich: {lizenzen}")
         lizenz = lizenzen.pop()
@@ -965,10 +993,9 @@ def cmd_render():
             beschreibung=beschreibung,
             patient=PATIENT[b["fall"]],
             label_original=LABEL[b["fall"]],
-            original_id=(f"{name} / {r.PatientID} / SeriesInstanceUID {r.SeriesInstanceUID}"
-                         + (f" (Bild: {bearb.split('axiale Schicht ')[1].split(' (')[0]})" if "axiale Schicht" in bearb and b['art'] == "schicht" else "")),
+            original_id=_original_id(b, r, name, bearb, zusatz),
             original_url=(f"https://viewer.imaging.datacommons.cancer.gov/v3/viewer/?StudyInstanceUIDs={study}"
-                          f"&SeriesInstanceUIDs={r.SeriesInstanceUID}"),
+                          + ("" if b["art"] == "fusion" else f"&SeriesInstanceUIDs={r.SeriesInstanceUID}")),
             datensatz_url=f"https://doi.org/{doi}",
             lizenz=lizenz,
             lizenz_url=kt.LIZENZ_URLS[lizenz],
@@ -983,7 +1010,13 @@ def cmd_render():
 
 
 HINWEISE = {
-    "LIDC-IDRI-0377_ct_axial_markiert": "Kontur = Konsens aus 4 unabhängigen Radiologen-Segmentierungen (≥ 2 Leser).",
+    "LIDC-IDRI-0377_ct_axial": ("In benachbarten Schichten liegen zwei weitere kleine Rundherde von ca. 5–6 mm "
+                                "(LIDC „Nodule 2“ direkt dorsomedial des Herdes, „Nodule 3“ weiter ventral), die auf "
+                                "dieser Schicht nicht angeschnitten sind."),
+    "LIDC-IDRI-0377_ct_axial_markiert": ("Kontur = Konsens aus 4 unabhängigen Radiologen-Segmentierungen (≥ 2 Leser). "
+                                         "In benachbarten Schichten liegen zwei weitere kleine Rundherde von ca. "
+                                         "5–6 mm (LIDC „Nodule 2“ und „Nodule 3“), auf dieser Schicht nicht "
+                                         "angeschnitten."),
     "VS-SEG-010_t1km_axial": ("Ausschnitt der hinteren Schädelgrube (Gesichtsbereich nicht im Bild); Ohrmuscheln am "
                               "Bildrand angeschnitten."),
     "VS-SEG-010_t2_axial": ("Ausschnitt der hinteren Schädelgrube (Gesichtsbereich nicht im Bild); Ohrmuscheln am "
