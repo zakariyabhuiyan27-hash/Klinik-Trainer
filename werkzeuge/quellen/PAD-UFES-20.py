@@ -24,6 +24,8 @@ Aufruf (immer mit -I, da heruntergeladene Daten nicht vertrauenswürdig sind):
                                            # Kontaktbögen nach staging/PAD-UFES-20/_intern/
     python3 -I PAD-UFES-20.py vorbereiten 340_714_314 ...   # einzelne Bilder zur Sichtung nach Staging
     python3 -I PAD-UFES-20.py staging      # finale Auswahl (AUSWAHL unten) -> Staging + manifest.jsonl
+    python3 -I PAD-UFES-20.py kandidaten_verpixeln / verpixeln   # Nachtrag 15.12.2026: gesichtsnahe
+                                           # Läsionen (vor Nutzung verpixeln), siehe Dateiende
 """
 import sys; sys.path.insert(0, "/home/user/Klinik-Trainer/werkzeuge"); import kt_common as kt  # noqa: E401,E702
 
@@ -614,8 +616,8 @@ def cmd_staging():
 # NACHTRAG 15.12.2026 – GESICHTSNAHE LÄSIONEN: VOR NUTZUNG VERPIXELN
 # -----------------------------------------------------------------------------------------
 # Auf ausdrücklichen Wunsch der Nutzerin/des Nutzers werden hier Läsionen an Gesicht, Ohr,
-# Lippe, Nase und Kopfhaut aufgenommen, die oben (finale Auswahl) nur wegen erkennbarer
-# Gesichtsanteile ausgeschlossen wurden. Die Nutzerin/der Nutzer verpixelt die Gesichtsanteile
+# Lippe, Nase und Kopfhaut aufgenommen, die nach den Regeln der finalen Auswahl oben wegen erkennbarer
+# Gesichtsanteile grundsätzlich ausgeschlossen waren. Die Nutzerin/der Nutzer verpixelt die Gesichtsanteile
 # vor jeder Verwendung selbst. Kennzeichnung je Eintrag: Feld ``achtung``, ``befund_kurz`` endet
 # auf „-VERPIXELN“ (landet so im Dateinamen), Hinweis in ``hinweise``.
 # Weiterhin ausgeschlossen: Minderjährige (age < 18 laut metadata.csv).
@@ -670,7 +672,268 @@ def cmd_kandidaten_verpixeln():
                              labels=labels)
 
 
-AUSWAHL_VERPIXELN: list[dict] = []
+# Gesichtet (Kontaktbögen _intern/verpixeln/ und Einzelansichten), bewusst NICHT verwendet:
+#   - 219_337_358 (SCC Nase): gleiche Patientin wie der bestehende SCC-Eintrag PAT_219_336_376
+#   - 155_238_413 (AK Ohr): nur 235 × 235 px; 753_1428_451 (BCC Nase): Tumor im Bild nicht sicher abgrenzbar
+#   - 220_1343_489 (NEV Lippe): Bild (Kruste am Lippenrot) passt nicht zum Label Nävus
+#   - reine Hautausschnitte ohne erkennbare Gesichtsmerkmale (kein Verpixeln nötig, gehören nicht in diesen
+#     Nachtrag): u. a. 112_168_360, 563_1070_63, 256_394_449, 197_301_198, 491_934_46, 571_1097_652,
+#     921_1750_313, 920_1748_942, 320_681_410, 109_868_113, 352_729_947, 425_841_644, 672_1272_705,
+#     213_328_117, 958_1812_62, 625_1184_412, 504_953_569, 939_1791_329
+#   - unscharf/Befund überdeckt: 369_755_391, 361_1568_456, 437_857_425, 928_1764_426, 205_311_255 (zu klein)
+#   -> Nävus: kein erwachsener, histologisch gesicherter Nävus der Kopf-/Gesichtsregion mit
+#      Gesichtsanteilen im Bild vorhanden (Teil 1/2 des Archivs)
+G_EINZEL = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+
+AUSWAHL_VERPIXELN: list[dict] = [
+    # ------------------------------------------------------------------ Basalzellkarzinom
+    dict(
+        id="681_1299_458", befund_kurz="Basalzellkarzinom-nodulaer-Oberlippe-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Oberlippe (Hautanteil unter dem Schnurrbart)",
+        titel="Noduläres, teils pigmentiertes Basalzellkarzinom an der Oberlippe",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone, ohne Dermatoskop) der behaarten Oberlippe eines Mannes. Unter grau-weißen "
+            "Schnurrbarthaaren eine etwa 5 mm große, kuppelförmige, glatte, rosa-violette Papel mit perlmuttartigem "
+            "Glanz und feinen Gefäßen am Rand; zentral eine grau-blaue Verfärbung mit feiner Schuppung bzw. Kruste "
+            "(Pigment oder Kruste). Die umgebende Haut ist gerötet und lichtgeschädigt. Kleiner, aber scharfer "
+            "Bildausschnitt (360 × 360 px)."),
+        lernhinweise=(
+            "Perlmuttartig glänzende Papel mit randständigen Teleangiektasien ist das Leitbild des nodulären "
+            "Basalzellkarzinoms; grau-blaue Anteile sprechen für eine pigmentierte Variante (DD Melanom, blauer Nävus). "
+            "Im Gesicht ist die mikrographisch kontrollierte Exzision Standard."),
+        vielfalt=("Mann 71 Jahre, Fitzpatrick II: kleines noduläres BCC an der behaarten Oberlippe (Kernbild BCC im "
+                  "Gesicht) – im Unterschied zum ulzerierten Lippen-BCC (464_899_646) und den Krusten am Ohr (299_1455_759)."),
+        achtung_teile="Oberlippe und Schnurrbart", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        id="464_899_646", befund_kurz="Basalzellkarzinom-ulzeriert-Lippe-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Lippe (Übergang Lippenrot/Haut)",
+        titel="Ulzeriertes, blutendes Basalzellkarzinom am Lippenrand",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) der Lippenregion einer Frau. Am Übergang vom Lippenrot zur Haut eine "
+            "etwa 7 × 5 mm große, unregelmäßig begrenzte Ulzeration mit dunkelroter, hämorrhagischer Kruste, frischem "
+            "Blut und glänzendem Fibrin, umgeben von einem schmalen, leicht erhabenen, rosafarbenen Randsaum. Oben "
+            "feine helle Härchen der Hautlippe, unten der Lippenschluss mit Lippenrot. Kleiner Bildausschnitt "
+            "(352 × 352 px)."),
+        lernhinweise=(
+            "Ein nicht heilendes, immer wieder blutendes „Geschwür“ im Gesicht ist bis zum Beweis des Gegenteils ein "
+            "Basalzellkarzinom (Ulcus rodens) oder Plattenepithelkarzinom – Biopsie! Am Lippenrot selbst ist das "
+            "Plattenepithelkarzinom häufiger, Basalzellkarzinome sitzen typischerweise im Hautanteil der Oberlippe."),
+        vielfalt=("Frau 74 Jahre, Fitzpatrick III: ulzerierte, blutende Form an der Lippe – im Gegensatz zum geschlossenen, "
+                  "glänzenden Knötchen (681_1299_458)."),
+        achtung_teile="Lippen und Mundschluss", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        id="299_1455_759", befund_kurz="Basalzellkarzinom-Ohr-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Ohrmuschel",
+        titel="Basalzellkarzinom an der Ohrmuschel mit Krusten und Teleangiektasien",
+        beschreibung=(
+            "Klinisches Foto (Smartphone) der Ohrmuschel eines Mannes in Seitenansicht, im Hintergrund unscharf ein "
+            "Fenster. Auf lichtgeschädigter, rötlicher Haut zwei bräunlich-rote, flache Krusten bzw. oberflächliche "
+            "Erosionen von ca. 3 und 8 mm, daneben feine, verzweigte Teleangiektasien; kein deutlicher Knoten. "
+            "Ohrkontur und Hautfalten sind gut sichtbar."),
+        lernhinweise=(
+            "Die Ohrmuschel ist eine Sonnenterrasse – Basalzell- und Plattenepithelkarzinome sind hier häufig und "
+            "rezidivieren leichter. Flache, krustige Erosionen mit Teleangiektasien, die nicht abheilen, sind verdächtig; "
+            "DD aktinische Keratose, Chondrodermatitis nodularis helicis (schmerzhafter Knoten)."),
+        vielfalt="Mann 78 Jahre: flaches, krustiges BCC am Ohr – andere Lokalisation und Morphologie als die Lippen-BCC.",
+        achtung_teile="Ohrmuschel", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Plattenepithelkarzinom
+    dict(
+        id="844_1605_308", befund_kurz="Plattenepithelkarzinom-Unterlippe-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Unterlippe (Lippenrot)",
+        titel="Verhornendes Plattenepithelkarzinom am Unterlippenrot",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) des Mundes eines Mannes mit grau-weißem Bartschatten. Auf dem Lippenrot "
+            "der Unterlippe eine etwa 8 × 7 mm große, flach erhabene, gelblich-bräunliche, verhornte Plaque mit "
+            "krustiger Oberfläche und schmalem rosafarbenem Randsaum; die Lippenrot-Haut-Grenze ist dort verstrichen. "
+            "Oberlippe mit Schnurrbart und Kinnstoppeln sind sichtbar. Kleiner Bildausschnitt (305 × 305 px)."),
+        lernhinweise=(
+            "Das Lippenkarzinom ist fast immer ein Plattenepithelkarzinom und sitzt überwiegend an der Unterlippe "
+            "(UV-Licht, Rauchen); Vorläufer ist die aktinische Cheilitis. Jede persistierende Kruste oder Verhornung am "
+            "Lippenrot biopsieren und die Lymphknoten submental/submandibulär tasten."),
+        vielfalt=("Mann 63 Jahre: umschriebene, verhornte Plaque (Kernbild Lippen-SCC) – vgl. großflächig erodierte Form "
+                  "(220_338_339), multifokale Form bei aktinischer Cheilitis (989_1861_156) und SCC am Ohr (500_947_77)."),
+        achtung_teile="Mund (Ober- und Unterlippe), Schnurrbart und Bartstoppeln", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        id="220_338_339", befund_kurz="Plattenepithelkarzinom-Lippe-erodiert-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Unterlippe (Lippenrot)",
+        titel="Erosives Plattenepithelkarzinom der Unterlippe mit Krusten",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) des Mundes einer Frau. Fast das gesamte sichtbare Unterlippenrot wird von "
+            "einer etwa 17 × 15 mm großen, scharf begrenzten, roten, feucht glänzenden Erosion eingenommen, mit "
+            "gelblichen Krusten und weißlichen Schuppen am Rand und leicht erhabenem Randwall. Die Oberlippe zeigt "
+            "feine Schuppung und Fältelung (aktinische Cheilitis); unten die Haut des Kinns."),
+        lernhinweise=(
+            "Ausgedehnte, nicht heilende Erosionen am Unterlippenrot mit Krusten bei älteren, lichtexponierten Menschen: "
+            "an ein Plattenepithelkarzinom auf dem Boden einer aktinischen Cheilitis denken; DD Herpes labialis "
+            "(Bläschen, rasche Abheilung), Lichen planus, Pemphigus vulgaris – Histologie sichern."),
+        vielfalt=("Frau 67 Jahre: großflächige, erodierte Variante an der Unterlippe – im Unterschied zur kleinen "
+                  "verhornten Plaque (844_1605_308)."),
+        achtung_teile="Mund (Ober- und Unterlippe)", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        id="989_1861_156", befund_kurz="Plattenepithelkarzinom-Lippe-Cheilitis-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Unterlippe (Lippenrot)",
+        titel="Plattenepithelkarzinom der Unterlippe auf dem Boden einer aktinischen Cheilitis",
+        beschreibung=(
+            "Klinisches Foto (Smartphone) von Oberlippe, Mund und Unterlippe eines Mannes mit dunklem Schnurrbart; oben "
+            "ist der Naseneingang angeschnitten. Das Unterlippenrot ist auf ca. 18 mm Breite weißlich-grau verfärbt, "
+            "unscharf begrenzt und von mehreren gelb-braunen Krusten und kleinen Erosionen durchsetzt; die "
+            "Lippenrot-Haut-Grenze ist verwaschen. Kinnhaut mit hellen Bartstoppeln."),
+        lernhinweise=(
+            "Aktinische Cheilitis (weißlich, schuppend, verwaschene Lippengrenze) ist eine Präkanzerose; neue Krusten, "
+            "Erosionen oder Verhärtungen sprechen für den Übergang in ein Plattenepithelkarzinom. Auch jüngere Männer "
+            "mit viel Sonnenexposition sind betroffen – Lippenschutz mit UV-Filter empfehlen."),
+        vielfalt=("Mann 41 Jahre – jüngster Patient der Lippenkarzinome: multifokale, flache Läsionen auf aktinischer "
+                  "Cheilitis statt eines umschriebenen Tumors."),
+        achtung_teile="Mund, Lippen, Schnurrbart und Naseneingang", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        id="500_947_77", befund_kurz="Plattenepithelkarzinom-Ohr-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Ohrmuschel (Helix)",
+        titel="Plattenepithelkarzinom an der Helix mit zentraler, blutender Ulzeration",
+        beschreibung=(
+            "Klinisches Foto (Smartphone) der Ohrmuschel einer Frau; am oberen Bildrand eine weiße Haarschutzhaube "
+            "(Klinikumgebung). An der Helix eine etwa 13 × 8 mm große, gerötete, leicht erhabene Plaque mit zentraler, "
+            "hellroter, blutender Erosion bzw. Ulzeration und feinen weißlichen Schuppen am Rand. Ohrkontur und "
+            "angrenzende Haut sind sichtbar."),
+        lernhinweise=(
+            "Plattenepithelkarzinome am Ohr metastasieren häufiger als an anderen Hautstellen – rasch wachsende, "
+            "verhornende oder ulzerierende Knoten an der Helix zügig exzidieren. DD Chondrodermatitis nodularis "
+            "helicis, Keratoakanthom, Basalzellkarzinom."),
+        vielfalt="Frau 67 Jahre: SCC am Ohr statt an der Lippe; ulzerierte Plaque an der Helix.",
+        achtung_teile="Ohrmuschel", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Aktinische Keratose
+    dict(
+        id="883_1682_256", befund_kurz="Aktinische-Keratose-Lippe-VERPIXELN", fachgebiet=FACH_AK,
+        koerperregion="Oberlippe (Übergang Hautlippe/Lippenrot)",
+        titel="Hypertrophe aktinische Keratose am Oberlippenrand",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) der Mundregion eines Mannes mit grau-weißem Bartschatten. Am Übergang von "
+            "der Hautlippe zum Lippenrot der Oberlippe, unmittelbar über dem Lippenschluss, eine etwa 6 × 5 mm große, "
+            "erhabene, hornartige, gelblich-braune Keratose mit rötlich-brauner, teils hämorrhagischer Kruste. "
+            "Umgebende Haut gerötet und lichtgeschädigt; Unterlippe und Kinnstoppeln im unteren Bildteil."),
+        lernhinweise=(
+            "Hypertrophe aktinische Keratosen bilden dicke Hornauflagen und sind klinisch nicht sicher vom beginnenden "
+            "Plattenepithelkarzinom zu unterscheiden – bei Verhärtung, Schmerz oder Blutung biopsieren. Am Lippenrot "
+            "heißt die flächige Variante aktinische Cheilitis."),
+        vielfalt=("Mann 71 Jahre, Fitzpatrick II: dicke, hornartige Keratose an der Lippe (Kernbild AK im Gesicht) – im "
+                  "Unterschied zur flächigen AK der Kopfhaut (880_1675_704) und zur kleinen Kruste an der Helix (224_1340_142)."),
+        achtung_teile="Mund (Ober- und Unterlippe) und Bartstoppeln", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        id="880_1675_704", befund_kurz="Aktinische-Keratose-Kopfhaut-VERPIXELN", fachgebiet=FACH_AK,
+        koerperregion="Kopfhaut",
+        titel="Flächige aktinische Keratose der Kopfhaut mit gelblichen Hornauflagen",
+        beschreibung=(
+            "Klinisches Foto (Smartphone) der Kopfhaut einer Frau mit lichtem, grau-blondem Haar. Ein unscharf "
+            "begrenzter, rosa-roter, rauer Herd (laut Datensatz 35 × 40 mm) mit festhaftenden, gelblichen "
+            "Schuppenkrusten und kleinen hellen Hornauflagen in der Mitte, am Rand feinere Schuppung. Die Haare liegen "
+            "locker über dem Herd; die Kopfhaut ist dazwischen gut einsehbar."),
+        lernhinweise=(
+            "Bei gelichtetem Haar ist die Kopfhaut eine Sonnenterrasse; großflächige, schuppende Herde entsprechen oft "
+            "einer Feldkanzerisierung, die flächig behandelt wird (z. B. photodynamische Therapie, 5-Fluorouracil, "
+            "Imiquimod). Rauigkeit beim Tasten („Sandpapier“) ist ein frühes Zeichen."),
+        vielfalt=("Frau 83 Jahre: großflächige AK an der Kopfhaut (Feldkanzerisierung) – flacher und ausgedehnter als die "
+                  "hypertrophe Lippen-AK (883_1682_256)."),
+        achtung_teile="Kopfhaar und Frisur", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        id="224_1340_142", befund_kurz="Aktinische-Keratose-Helix-VERPIXELN", fachgebiet=FACH_AK,
+        koerperregion="Ohrmuschel (Helixrand)",
+        titel="Aktinische Keratose am Helixrand mit kleiner Kruste",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) des Helixrandes eines Mannes; im unteren Bildteil grau-weiße Bart- bzw. "
+            "Kotelettenhaare. Auf geröteter, lichtgeschädigter Haut des Helixrandes eine kleine (ca. 3 mm), "
+            "dunkelrot-braune, hämorrhagische Kruste, die umgebende Haut ist leicht rau und gerötet. Laut Datensatz "
+            "misst der Herd 30 × 20 mm; im Foto ist die Ausdehnung nur als diffuse Rötung zu erkennen."),
+        lernhinweise=(
+            "Der Helixrand ist bei Männern eine typische Lokalisation aktinischer Keratosen; immer wiederkehrende kleine "
+            "Krusten sollten auch an ein beginnendes Plattenepithel- oder Basalzellkarzinom denken lassen. "
+            "Lichtschutz (Hut mit Krempe) empfehlen."),
+        vielfalt=("Mann 71 Jahre: unscheinbare AK am Ohr mit kleiner Kruste – zeigt, wie dezent aktinische Keratosen "
+                  "aussehen können (vgl. hypertrophe Lippen-AK 883_1682_256)."),
+        achtung_teile="Ohrmuschel und Barthaare", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Melanom
+    dict(
+        id="710_1330_243", befund_kurz="Melanom-schwarz-praeaurikulaer-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Wange vor dem Ohr (präaurikulär)",
+        titel="Malignes Melanom vor dem Ohr – blauschwarze, rundliche Läsion",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) der präaurikulären Wange einer Frau; am linken Bildrand ist der vordere "
+            "Ohrrand angeschnitten, oben einzelne graue Haare. Etwa 10 × 9 mm große, rundliche, scharf begrenzte, "
+            "homogen blauschwarze bis schwarze Läsion mit leicht welliger, buckeliger Kontur, flach erhaben. "
+            "Umgebende Haut lichtgeschädigt mit Sommersprossen und feinen hellen Vellushaaren."),
+        lernhinweise=(
+            "Nicht jedes Melanom ist mehrfarbig: Eine neu aufgetretene, gleichmäßig blauschwarze Läsion erfüllt die "
+            "ABCD-Kriterien kaum, wohl aber „E“ (Evolution) und das „Ugly-Duckling“-Zeichen. DD blauer Nävus, "
+            "pigmentiertes Basalzellkarzinom, thrombosiertes Angiom, pigmentierte seborrhoische Keratose – "
+            "Dermatoskopie und Exzision."),
+        vielfalt=("Frau 53 Jahre, Fitzpatrick III: dunkle, eher symmetrische Form (Kernbild Melanom im Gesicht) – im "
+                  "Gegensatz zur unregelmäßigen, mehrfarbigen Läsion am Ohr (966_1825_546)."),
+        achtung_teile="Ohrrand und Haare", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        id="966_1825_546", befund_kurz="Melanom-unregelmaessig-Ohr-VERPIXELN", fachgebiet=FACH_MALIGNE,
+        koerperregion="Haut neben der Ohrmuschel (laut Datensatz Gesicht)",
+        titel="Malignes Melanom neben dem Ohr – unregelmäßig begrenzt und mehrfarbig",
+        beschreibung=(
+            "Klinisches Foto (Smartphone) der Region neben der Ohrmuschel einer Frau; links die Ohrmuschel, oben dunkles "
+            "Kopfhaar. Unmittelbar neben dem Ohr eine längliche, etwa 12 × 5 mm große, asymmetrische Pigmentläsion mit "
+            "unregelmäßiger, gezackter Begrenzung und mehreren Brauntönen bis grau-schwarz sowie streifigen "
+            "Pigmentausläufern nach oben. Umgebende Haut hell mit feinen Vellushaaren."),
+        lernhinweise=(
+            "Asymmetrie, unregelmäßige Begrenzung und mehrere Farben – klassische ABCD-Kriterien; im Gesicht auch an die "
+            "Lentigo maligna (Melanoma in situ) mit langsamem horizontalem Wachstum denken. DD pigmentierte "
+            "seborrhoische Keratose, solare Lentigo; Dermatoskopie, Exzision."),
+        vielfalt=("Frau 46 Jahre: unregelmäßige, mehrfarbige, streifige Form (laut Datensatz gewachsen) – Gegenstück zur "
+                  "kompakten, blauschwarzen Läsion (710_1330_243)."),
+        achtung_teile="Ohrmuschel und Kopfhaar", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Seborrhoische Keratose
+    dict(
+        id="819_1541_727", befund_kurz="Seborrhoische-Keratose-Ohrmuschel-VERPIXELN", fachgebiet=FACH_BENIGNE,
+        koerperregion="Ohrmuschel (Concha)",
+        titel="Flache seborrhoische Keratose in der Ohrmuschel (Concha)",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) der Ohrmuschel einer Frau mit Blick in die Concha; die Knorpelfalten "
+            "(Anthelix, Crus helicis) sind gut erkennbar. In der Concha eine etwa 15 × 10 mm große, scharf begrenzte, "
+            "flache, weißlich-rosa Plaque mit feiner, rissiger, weißlicher Hornschicht („Craquelé“-Muster) und einer "
+            "kleinen dunkelbraunen Kruste im unteren Anteil. Umgebende Haut rosig, einzelne feine Härchen."),
+        lernhinweise=(
+            "Seborrhoische Keratosen können flach, hell und schuppend sein und dann einer aktinischen Keratose oder einem "
+            "M. Bowen ähneln – hier erst histologisch gesichert (laut Datensatz blutend und erhaben). Hinweise sind die "
+            "scharfe, „aufgeklebte“ Begrenzung und die stumpfe, rissige Oberfläche."),
+        vielfalt=("Frau 77 Jahre: flache, helle, schuppende Variante in der Ohrmuschel (Kernbild SK im Gesicht) – "
+                  "Gegenstück zur kleinen dunklen, warzigen SK im Bartbereich (701_1321_156)."),
+        achtung_teile="Ohrmuschel", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        id="701_1321_156", befund_kurz="Seborrhoische-Keratose-Bartbereich-VERPIXELN", fachgebiet=FACH_BENIGNE,
+        koerperregion="Gesicht, behaarter Wangen-/Schläfenbereich",
+        titel="Kleine dunkle seborrhoische Keratose zwischen Barthaaren",
+        beschreibung=(
+            "Klinisches Nahfoto (Smartphone) behaarter Gesichtshaut eines Mannes mit dichten, grau-weißen Bart- bzw. "
+            "Kotelettenhaaren in der linken Bildhälfte. Zentral eine etwa 5 mm große, scharf begrenzte, leicht "
+            "erhabene, dunkelgrau-schwarze Papel mit warzig-körniger Oberfläche; rechts oben zwei hellbraune, flache, "
+            "verruköse Papeln (am ehesten ebenfalls seborrhoische Keratosen) und ein kleiner roter Punkt (am ehesten "
+            "Angiom). Umgebende Haut großporig und lichtgeschädigt."),
+        lernhinweise=(
+            "Dunkle, warzige, „aufgeklebt“ wirkende Papeln bei älteren Menschen sind meist seborrhoische Keratosen; bei "
+            "sehr dunkler Farbe ist die Abgrenzung zum Melanom klinisch schwierig – Dermatoskopie (Hornperlen, "
+            "komedoartige Öffnungen) bzw. Histologie. Ein plötzlicher eruptiver Ausbruch vieler SK (Leser-Trélat-"
+            "Zeichen) kann paraneoplastisch sein."),
+        vielfalt=("Mann 69 Jahre, Fitzpatrick II: kleine, dunkle, warzige SK zwischen Barthaaren mit weiteren SK in der "
+                  "Umgebung – im Unterschied zur hellen, flachen SK in der Ohrmuschel (819_1541_727)."),
+        achtung_teile="Bart- und Kotelettenhaare", hinweise="", geprueft=G_BOGEN,
+    ),
+]
 
 
 def _eintraege_verpixeln(man: "kt.Manifest", df: pd.DataFrame, index: dict):
@@ -686,10 +949,10 @@ def _eintraege_verpixeln(man: "kt.Manifest", df: pd.DataFrame, index: dict):
         sicherung = ("Diagnose histopathologisch gesichert (biopsed = True)." if biopsiert
                      else "Diagnose klinisch gestellt, nicht biopsiert (biopsed = False).")
         datenschutz = (
-            f"ACHTUNG – vor Nutzung verpixeln: {a['achtung_teile']} erkennbar. Das Bild wurde nur wegen "
-            "dieser Gesichtsanteile bisher ausgeschlossen und auf ausdrücklichen Wunsch mit diesem Vermerk "
-            "aufgenommen. Datenschutz: Die Fotos stammen von Patient:innen mit Einwilligung (Ethikvotum UFES "
-            "Nr. 500002/478, Plattform Brasil); CC BY 4.0 lizenziert keine Persönlichkeits-, Bild- oder "
+            f"ACHTUNG – vor Nutzung verpixeln: {a['achtung_teile']} erkennbar. Bilder mit erkennbaren "
+            "Gesichtsanteilen wurden bisher grundsätzlich ausgeschlossen; dieses Bild wurde auf ausdrücklichen "
+            "Wunsch mit diesem Vermerk aufgenommen. Datenschutz: Die Fotos stammen von Patient:innen mit Einwilligung (Ethikvotum UFES "
+            "Nr. 500002/478, Plataforma Brasil); CC BY 4.0 lizenziert keine Persönlichkeits-, Bild- oder "
             "Datenschutzrechte (Lizenztext Abschnitt 2(b)(1)). Keine Versuche, die Person zu re-identifizieren "
             "oder das Bild mit anderen Daten zu verknüpfen (Re-Identifizierungsverbot, LGPD/DSGVO). Nach dem "
             "Verpixeln die Datei als bearbeitet kennzeichnen: Feld bearbeitung um „Gesichtsanteile verpixelt“ "

@@ -24,6 +24,8 @@ Aufruf (immer mit -I, da heruntergeladene Daten nicht vertrauenswürdig sind):
     python3 -I SCIN.py kandidaten          # CSVs laden, Kandidaten wählen, Bilder laden, Kontaktbögen
     python3 -I SCIN.py vorbereiten <case_id>:<n> ...   # einzelne Bilder zur Sichtung nach Staging
     python3 -I SCIN.py staging             # finale Auswahl (AUSWAHL unten) -> Staging + manifest.jsonl
+    python3 -I SCIN.py kandidaten_verpixeln / verpixeln   # Nachtrag 15.12.2026: gesichtsnahe Bilder
+                                           # (vor Nutzung verpixeln), siehe Abschnitt am Dateiende
 """
 import sys; sys.path.insert(0, "/home/user/Klinik-Trainer/werkzeuge"); import kt_common as kt  # noqa: E401,E702
 
@@ -614,7 +616,7 @@ def _hinweise(a: dict, r) -> str:
     teile.append("Selbstauskunft: " + "; ".join(sa) + "." if sa else "Keine Selbstauskunft zu Ort, Symptomen und Dauer.")
     teile.append("Foto von der betroffenen Person selbst mit dem Smartphone aufgenommen (Bildspende an das "
                  "SCIN-Projekt, USA 2023); ohne Maßstab, Beleuchtung und Farbwiedergabe variieren.")
-    teile.append("SCIN Data Use License: Weitergabe und Bearbeitung erlaubt (keine Beschränkung auf "
+    teile.append(a.get("lizenzsatz") or "SCIN Data Use License: Weitergabe und Bearbeitung erlaubt (keine Beschränkung auf "
                  "nicht-kommerzielle Nutzung); Namensnennung mit Lizenzhinweis und Link erforderlich; Material "
                  "ohne Gewähr (Gewährleistungsausschluss, Section 5); Re-Identifizierung der abgebildeten Personen "
                  "verboten (Section 3(b)); Persönlichkeits- und Datenschutzrechte sind nicht mitlizenziert "
@@ -625,7 +627,8 @@ def _hinweise(a: dict, r) -> str:
 def cmd_staging():
     df = enrich(load_tables()).set_index("case_id")
     man = kt.Manifest(KEY)
-    keep = {f"SCIN_{a['case_id']}_bild{a['n']}" for a in AUSWAHL}
+    # inkl. Nachtrag „VERPIXELN“ (Abschnitt unten), damit ein voller Lauf diese Einträge nicht löscht
+    keep = {f"SCIN_{a['case_id']}_bild{a['n']}" for a in AUSWAHL + AUSWAHL_VERPIXELN}
     for f in STAGING.glob("SCIN_*"):  # nicht ausgewählte Sichtungs-Kopien entfernen
         if f.stem not in keep:
             f.unlink()
@@ -655,6 +658,406 @@ def cmd_staging():
             geprueft="Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen",
         )
         print("ok", a["case_id"], a["n"], r["top"], bearb)
+    _eintraege_verpixeln(man, df)  # Nachtrag 15.12.2026 (gesichtsnahe Bilder, vor Nutzung verpixeln)
+    print(len(man.entries()), "Einträge in", man.path)
+
+
+# =========================================================================================
+# NACHTRAG 15.12.2026 – GESICHTSNAHE BILDER: VOR NUTZUNG VERPIXELN
+# -----------------------------------------------------------------------------------------
+# Auf ausdrücklichen Wunsch der Nutzerin/des Nutzers werden hier Bilder aufgenommen, die nach den Regeln
+# der finalen Auswahl oben wegen erkennbarer Gesichtsanteile bzw. Schmuck grundsätzlich ausgeschlossen waren
+# (Akne, seborrhoisches Ekzem, Rosazea, periorale Dermatitis, Herpes labialis). Die
+# Nutzerin/der Nutzer verpixelt diese Teile vor jeder Verwendung selbst. Kennzeichnung je
+# Eintrag: Feld ``achtung``, ``befund_kurz`` endet auf „-VERPIXELN“ (landet so im Dateinamen),
+# Hinweis in ``hinweise``. Weiterhin ausgeschlossen: Kinder/Minderjährige – nur Fälle mit
+# angegebener Altersgruppe ab 18 Jahren (age_group AGE_18_TO_29 … ; AGE_UNKNOWN = weggelassen).
+# Diagnose-Kriterien wie oben: Hauptdiagnose im weighted_skin_condition_label >= 60 % und
+# Konfidenz >= 4 (helle/mittlere Haut) bzw. >= 50 % und >= 3 (FST V–VI bzw. Monk >= 6),
+# alle Dermatolog:innen „gradable“. Die bisherigen Einträge (AUSWAHL oben) bleiben unverändert.
+#
+#   python3 -I SCIN.py kandidaten_verpixeln   # Kandidaten wählen, alle Bilder laden, Kontaktbögen
+#   python3 -I SCIN.py verpixeln              # nur die Einträge dieses Abschnitts -> Staging + Manifest
+#
+# Gesichtet (Kontaktbögen _intern/verpixeln/), bewusst NICHT verwendet:
+#   - Akne: -209875406325111802 (DD irritatives Kontaktekzem 33 %, orangefarbene Verfärbung unklar),
+#     6886983180384047204 (Farbstich, Befund unscharf), 6857595741723301953 (sehr diskret),
+#     8370988571035598148 (Schulter, kaum Befund), -5764542088182767381 (Befund im Übersichtsbild nicht
+#     erkennbar), 8573385645834705493 (Lokalisation unklar, keine Gesichtsanteile)
+#   - Seborrhoisches Ekzem: -4299406694606216536 (Gesichtsbilder nur 254×297 bzw. 107×207 px),
+#     1684728242534015864 (atypisch verkrustet, DD Pemphigus 33 %, Krankenhausbett mit Sauerstoffbrille),
+#     -8368978379079502283 (Bart: Ekzem im Bild nicht sicher erkennbar)
+#   - Rosazea: -8383395647445023205 (fast vollständig abgedeckt), -5091992507627486589 (Rosazea nur 67 %,
+#     Befund diskret)
+#   - Periorale Dermatitis: -3399323628854326999 (perorale Hyperpigmentierung, Label unsicher),
+#     578470608580924545 (Schläfe, Label 55 %/Konfidenz 3, nicht perioral)
+#   - Herpes simplex außerhalb der Lippe (Hals, Finger, Rumpf, Genitale) – kein Herpes labialis
+#   - Impetigo im Gesicht: kein erwachsener Fall erfüllt die Label-Kriterien (einziger Fall am Bein)
+ZIEL_GESICHT = ["Acne", "Seborrheic Dermatitis", "Rosacea", "Perioral Dermatitis", "Herpes Simplex", "Impetigo"]
+
+
+def cmd_kandidaten_verpixeln():
+    df = enrich(load_tables())
+    erwachsen = df.age_group.isin(list(ALTER_DE))  # nur angegebene Altersgruppen ab 18 Jahren
+    dunkel_maske = (df.fst >= 4.5) | (df.monk >= 6)
+    label_ok = ((~dunkel_maske & (df.top_w >= 0.6) & (df.max_conf >= 4))
+                | (dunkel_maske & (df.top_w >= 0.5) & (df.max_conf >= 3)))
+    g = df[df.top.isin(ZIEL_GESICHT) & erwachsen & df.all_gradable & label_ok]
+    vorhanden = {a["case_id"] for a in AUSWAHL}
+    g = g[~g.case_id.isin(vorhanden)]
+    g[["case_id", "top", "top_w", "max_conf", "age_group", "sex_at_birth", "fst", "monk"]].to_csv(
+        RAW / "kandidaten_verpixeln.csv", index=False)
+    print(g.top.value_counts().to_string(), flush=True)
+    out = INTERN / "verpixeln"
+    out.mkdir(parents=True, exist_ok=True)
+    for cond, gg in g.groupby("top"):
+        items = []
+        for r in gg.to_dict("records"):
+            for n, p, shot in image_paths(r):  # alle Bilder je Fall (Nah-, Schräg-, Übersichtsaufnahme)
+                items.append((fetch(p), f"{r['case_id'][-6:]}:{n} {shot[:7]} {str(r['sex_at_birth'])[:1]} {r['age_group'][4:]}"))
+        for k in range(0, len(items), 9):
+            ch = items[k:k + 9]
+            kt.contact_sheet([a for a, _ in ch], out / f"v_{kt.slug(cond, 20)}_{k // 9}.jpg", cols=3, cell=320,
+                             labels=[b for _, b in ch])
+
+
+F_AKNE = "Dermatologie; Allgemeinmedizin"
+G_EINZEL = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
+
+AUSWAHL_VERPIXELN = [
+    # ------------------------------------------------------------------ Akne
+    dict(
+        case_id="8496458793428452573", n=3, befund_kurz="Akne-vulgaris-Wange-Mann-VERPIXELN", fachgebiet=F_AKNE,
+        diagnose="Acne vulgaris (Acne comedonica et papulopustulosa)", koerperregion="Wange (Gesicht, Seitenansicht)",
+        titel="Acne vulgaris an der Wange eines Mannes – Komedonen, Papeln und Pusteln",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto der Wange in Seitenansicht, intermediärer Hauttyp "
+            "(Fitzpatrick III–IV), glänzende, seborrhoische Haut mit erweiterten Poren. Über Wange und Schläfe "
+            "zahlreiche 1–2 mm kleine, hautfarbene bis weißliche Papeln (geschlossene Komedonen), dazwischen "
+            "mehrere entzündlich gerötete Papeln – zwei größere unterhalb der Abdeckung – und eine kleine "
+            "gelbliche Pustel an der unteren Wange. In der Wangen-Kiefer-Region bräunliche Flecken "
+            "(postinflammatorische Hyperpigmentierung). Ohr, Oberlippenbart, Lippen und ein Finger am Mund sind "
+            "sichtbar; Augen- und Nasenpartie sind vom SCIN-Team schwarz abgedeckt."),
+        lernhinweise=(
+            "Klassisches Nebeneinander von Komedonen (nicht entzündlich), Papeln und Pusteln (entzündlich) auf "
+            "seborrhoischer Haut – die Komedonen unterscheiden die Akne von Rosazea und Follikulitis. Frühzeitig "
+            "auf Narbenbildung achten; DD Pityrosporum-Follikulitis, steroidinduzierte Akne (monomorphe Papulopusteln)."),
+        vielfalt=("Mann 30–39 Jahre, Diagnose von drei Dermatolog:innen übereinstimmend gestellt: bestes Beispiel für "
+                  "das gemischte Bild aus Komedonen und entzündlichen Läsionen (Kernbild Akne)."),
+        achtung_teile="Lippen, Oberlippenbart und Ohr", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        case_id="-141393122114413977", n=1, befund_kurz="Akne-papulopustuloes-dunkle-Haut-VERPIXELN", fachgebiet=F_AKNE,
+        diagnose="Acne vulgaris (Acne papulopustulosa)", koerperregion="Wange und Unterkiefer (Gesicht)",
+        titel="Acne papulopustulosa an Wange und Kiefer bei dunkler Haut mit postinflammatorischer Hyperpigmentierung",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto von unterer Wange und Kieferpartie bei dunkelbrauner Haut "
+            "(Fitzpatrick V). Dicht verteilt zahlreiche 2–5 mm große, dunkelbraune bis violett-graue Flecken "
+            "(postinflammatorische Hyperpigmentierung), dazwischen mehrere entzündliche, teils livide-rötliche "
+            "Papeln, einzelne kleine Pusteln und punktförmige dunkle Follikelöffnungen (am ehesten offene "
+            "Komedonen). Am linken Bildrand ist der Nasenflügel angeschnitten. Augenpartie und ein Querstreifen "
+            "am Hals sind vom SCIN-Team schwarz abgedeckt; unten pinkfarbene Kleidung."),
+        lernhinweise=(
+            "Auf dunkler Haut hinterlassen Akneläsionen oft monatelang dunkle Flecken (postinflammatorische "
+            "Hyperpigmentierung), die Betroffene häufig mehr belasten als die Papeln selbst – früh und konsequent "
+            "behandeln, Lichtschutz. Typisch ist das Nebeneinander verschiedener Stadien; DD Rosazea (keine "
+            "Komedonen), Pseudofollikulitis barbae, Follikulitis."),
+        vielfalt=("Frau 18–29 Jahre mit dunkler Haut (Fitzpatrick V): Hyperpigmentierungen prägen das Bild, Rötung ist "
+                  "kaum sichtbar – Gegenstück zu den Akne-Bildern heller Haut (Fälle …452573, …353715)."),
+        achtung_teile="Wange, Kieferlinie und Nasenflügel", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        case_id="3265629636014353715", n=1, befund_kurz="Akne-papuloes-Wange-VERPIXELN", fachgebiet=F_AKNE,
+        diagnose="Acne vulgaris (Acne papulopustulosa, leichte Ausprägung)", koerperregion="Wange und Kieferwinkel (Gesicht)",
+        titel="Leichte papulöse Akne an der Wange mit rötlich-braunen Flecken",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto der seitlichen Wange bis zum Kieferwinkel, heller bis "
+            "intermediärer Hauttyp (dermatologisch Fitzpatrick IV geschätzt). Locker verstreut etwa 20 kleine "
+            "(1–4 mm), rötlich-braune Papeln und Flecken, vor allem in der Wangenmitte und vor dem Ohr; einzelne "
+            "Läsionen leicht erhaben und entzündlich gerötet, andere flach als abheilende Rötung bzw. "
+            "Pigmentierung. Keine Knoten, keine Narben erkennbar. Ohr und dunkles Haar rechts im Bild, am linken "
+            "Rand der Nasenflügel angeschnitten."),
+        lernhinweise=(
+            "Leichte Akne mit wenigen entzündlichen Papeln und abheilenden Flecken. Schweregrad nach Art und Zahl der "
+            "Läsionen einteilen (leicht: vorwiegend Komedonen/einzelne Papeln; mittel: zahlreiche Papulopusteln; "
+            "schwer: Knoten, Narben); bei leichter bis mittlerer Akne topisches Retinoid plus Benzoylperoxid."),
+        vielfalt=("Frau 30–39 Jahre, heller bis intermediärer Hauttyp: leichte Ausprägung mit überwiegend abheilenden "
+                  "Läsionen – im Gegensatz zur ausgeprägten Akne auf dunkler Haut (…413977) und zu den entzündlichen "
+                  "Knoten am Kinn (…063337)."),
+        achtung_teile="Wange, Ohr, Haar und Nasenflügel", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        case_id="-5482041191223063337", n=2, befund_kurz="Akne-tarda-Kinn-Frau-VERPIXELN", fachgebiet=F_AKNE,
+        diagnose="Acne vulgaris (klinisch Bild einer Spätakne der erwachsenen Frau, Acne tarda)",
+        koerperregion="Kinn und Unterkieferrand (Gesicht, Untersicht)",
+        titel="Spätakne am Kinn einer Frau – entzündliche Papeln und Knoten",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Foto von Kinn und Unterkieferrand in Untersicht, heller Hauttyp "
+            "(Fitzpatrick II). Über Kinn und Kieferrand verteilt etwa zehn entzündliche, rot-livide Papeln und "
+            "knotige Infiltrate von ca. 3–10 mm, teils mit zentraler Kruste oder Erosion (am ehesten aufgekratzt), "
+            "dazwischen bräunlich-rote Flecken abheilender Läsionen; Komedonen sind nicht sicher erkennbar. "
+            "Sichtbar sind außerdem Unterlippe, Hals mit Hautfalten, Ohrläppchen mit großen Creolen-Ohrringen, "
+            "Haare und gemusterte Kleidung."),
+        lernhinweise=(
+            "Entzündliche Papeln und tiefe, schmerzhafte Knoten an Kinn und Kieferlinie bei Frauen über 25 sprechen "
+            "für eine Spätakne (Acne tarda), oft prämenstruell verstärkt. An Hyperandrogenämie (z. B. PCOS: "
+            "Zyklusstörungen, Hirsutismus) und Manipulation (Acne excoriée) denken; DD periorale Dermatitis, Rosazea."),
+        vielfalt=("Frau 40–49 Jahre: Spätakne mit Betonung von Kinn und Kieferlinie und tiefer sitzenden Knoten – im "
+                  "Unterschied zur Wangen-Akne jüngerer Personen (…353715, …452573)."),
+        achtung_teile="Unterlippe, Kinnkontur und Ohrringe (Creolen)",
+        hinweise="Subtyp „Spätakne“ aus Bild und Altersangabe abgeleitet; Datensatz-Label lautet nur „Acne“.",
+        geprueft=G_BOGEN,
+    ),
+    dict(
+        case_id="-7657236532842762375", n=3, befund_kurz="Akne-comedonica-dunkle-Haut-VERPIXELN", fachgebiet=F_AKNE,
+        diagnose="Acne vulgaris (überwiegend Acne comedonica)", koerperregion="Schläfe und Wange (Gesicht)",
+        titel="Komedonenbetonte Akne an Schläfe und Wange bei dunkler Haut",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto von Schläfe und Wange bei dunkelbrauner Haut (Fitzpatrick V). "
+            "An Schläfe und oberer Wange zahlreiche dicht stehende, 1–2 mm kleine, hautfarbene bis etwas hellere, "
+            "halbkugelige Papeln (geschlossene Komedonen), an der unteren Wange vereinzelte kleine Papeln; deutliche "
+            "Entzündungszeichen oder Pusteln fehlen weitgehend. Haaransatz mit lockigem Haar, Ohr, Unterlippe und "
+            "Kinn sind sichtbar; Augen-, Nasen- und Mundpartie überwiegend schwarz abgedeckt (SCIN-Anonymisierung)."),
+        lernhinweise=(
+            "Geschlossene Komedonen („Whiteheads“) sind kleine hautfarbene Papeln ohne sichtbare Öffnung – auf dunkler "
+            "Haut leicht zu übersehen, im Streiflicht besser erkennbar. Mittel der Wahl sind topische Retinoide; nach "
+            "okklusiven Haarprodukten fragen (Pomaden-Akne an Stirn und Schläfe)."),
+        vielfalt=("Frau 18–29 Jahre mit dunkler Haut (Fitzpatrick V): fast rein komedonale Form ohne nennenswerte "
+                  "Entzündung – Gegenstück zur entzündlichen Akne mit Hyperpigmentierung (…413977)."),
+        achtung_teile="Ohr, Haaransatz, Unterlippe und Kinn", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Seborrhoisches Ekzem
+    dict(
+        case_id="-5641194784721271250", n=1, befund_kurz="Seborrhoisches-Ekzem-petaloid-Brust-VERPIXELN",
+        fachgebiet=F_ALLG, diagnose="Seborrhoische Dermatitis (seborrhoisches Ekzem), petaloide Form am Rumpf",
+        koerperregion="Vordere Brustwand, Schulter und Hals",
+        titel="Petaloides seborrhoisches Ekzem an Brust und Hals",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Foto von oberer Brust, Schulter und seitlichem Hals eines Mannes, heller "
+            "Hauttyp (Fitzpatrick II). Zahlreiche rundliche bis ovale, teils polyzyklisch-ringförmige, rosa-rote "
+            "Flecken und flache Plaques von ca. 0,5–4 cm mit zarter Schuppung, einige mit blasserem Zentrum "
+            "(blütenblattartig, „petaloid“), betont prästernal, unter dem Schlüsselbein und an der Schulter; am Hals "
+            "eine flächige, unscharf begrenzte Rötung. Daneben mehrere hellbraune Flecken (Lentigines) und eine "
+            "kleine hautfarbene Papel. Eine Halskette liegt auf der Haut, der Anhänger ist vom SCIN-Team schwarz "
+            "abgedeckt."),
+        lernhinweise=(
+            "Das seborrhoische Ekzem bevorzugt talgdrüsenreiche Areale – Kopfhaut, Augenbrauen, Nasolabialfalten, "
+            "Bart, aber auch die vordere und hintere „Schweißrinne“ des Rumpfes, dort oft als ringförmige, "
+            "blütenblattartige Herde mit feiner Schuppung. DD Pityriasis versicolor (KOH-Präparat), Pityriasis rosea, "
+            "Tinea corporis, Psoriasis; Therapie z. B. mit Ketoconazol-haltigen Waschlösungen oder Cremes."),
+        vielfalt=("Mann 50–59 Jahre: Rumpf- und Halsmanifestation (petaloide Form) statt des klassischen Gesichtsbefalls "
+                  "(Kernbild seborrhoisches Ekzem in diesem Nachtrag; die SCIN-Gesichtsbilder zu dieser Diagnose waren "
+                  "zu klein oder unklar)."),
+        achtung_teile="Halskette und Halspartie", hinweise="", geprueft=G_EINZEL,
+    ),
+    # ------------------------------------------------------------------ Rosazea
+    dict(
+        case_id="4243910607926677726", n=3, befund_kurz="Rosazea-papulopustuloes-Stirn-VERPIXELN", fachgebiet=F_ALLG,
+        diagnose="Rosazea (papulopustulöse Rosazea)", koerperregion="Stirn und Haaransatz (Gesicht)",
+        titel="Papulopustulöse Rosazea an der Stirn eines Mannes",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto der Stirn eines Mannes mit grauem Haar, heller Hauttyp "
+            "(Fitzpatrick II). Fleckig-flächiges, unscharf begrenztes Erythem über der gesamten Stirn bis zum "
+            "Haaransatz, darin zahlreiche 1–2 mm kleine rote Papeln, vereinzelte punktförmige Pusteln bzw. Krusten "
+            "und feine rote Pünktchen; keine Komedonen, keine Schuppung. Unten ein schwarzer Abdeckbalken über der "
+            "Augenpartie (SCIN-Anonymisierung) mit einer kleinen nicht abgedeckten Hautstelle; Haaransatz und "
+            "Frisur vollständig sichtbar."),
+        lernhinweise=(
+            "Rosazea: zentrofaziales Erythem mit Papeln und Pusteln, aber ohne Komedonen (wichtigster Unterschied zur "
+            "Akne), Beginn meist nach dem 30. Lebensjahr; Trigger wie Hitze, Alkohol, scharfe Speisen und UV-Licht "
+            "erfragen. Augenbeteiligung (Blepharitis, Konjunktivitis) mitbeurteilen; DD Steroid-Rosazea, "
+            "Lupus erythematodes, seborrhoisches Ekzem."),
+        vielfalt=("Mann 50–59 Jahre: Rosazea mit Schwerpunkt an der Stirn – typisches Alter und Bild (Kernbild Rosazea)."),
+        achtung_teile="Stirn, Haaransatz und Frisur", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        case_id="1253335730598037146", n=2, befund_kurz="Rosazea-Wange-junge-Frau-VERPIXELN", fachgebiet=F_ALLG,
+        diagnose="Rosazea (papulopustulöse Rosazea)", koerperregion="Wange und Kieferwinkel (Gesicht)",
+        titel="Rosazea an der Wange einer jungen Frau – Erythem mit kleinen Papeln",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto der seitlichen Wange bis zum Kieferwinkel, sehr heller Hauttyp "
+            "(Fitzpatrick I). Unscharf begrenztes, fleckiges Erythem der Wange mit zahlreichen 1–2 mm kleinen, roten "
+            "Papeln und feinen roten Pünktchen, vor allem in der Wangenmitte und zum Kieferwinkel hin; keine "
+            "Komedonen, keine Schuppung. Ohr, langes Haar und Kinnkontur sind sichtbar, die Augen-/Nasenpartie ist "
+            "schwarz abgedeckt; grauer Kapuzenpullover, grüner Hintergrund."),
+        lernhinweise=(
+            "Auch junge Frauen können an Rosazea erkranken; die Abgrenzung zur Akne gelingt über fehlende Komedonen, "
+            "das flächige Erythem und Flush-Episoden in der Anamnese. Therapie: Trigger meiden, topisch Ivermectin, "
+            "Metronidazol oder Azelainsäure, bei ausgeprägtem Befund niedrig dosiertes Doxycyclin."),
+        vielfalt=("Frau 18–29 Jahre, sehr heller Hauttyp: ungewöhnlich junge Patientin mit Wangenbefall – im Gegensatz zu "
+                  "den Stirnbefunden der 50- bis 59-Jährigen (…677726, …433016)."),
+        achtung_teile="Wange, Ohr, Haar und Kinnkontur", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        case_id="7288202075299433016", n=1, befund_kurz="Rosazea-zentrofazial-Frau-VERPIXELN", fachgebiet=F_ALLG,
+        diagnose="Rosazea (papulopustulöse Rosazea)", koerperregion="Stirn und Wangen (Gesicht, Frontalansicht)",
+        titel="Papulopustulöse Rosazea an Stirn und Wangen einer Frau",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Foto des Gesichts von vorn, heller Hauttyp (Fitzpatrick II). An der Stirn "
+            "locker verteilt etwa 15 kleine, rote Papeln, einzelne mit zentraler Pustel bzw. Kruste, auf leicht "
+            "gerötetem Grund; beide Wangen flächig gerötet mit weiteren Papeln, das Kinn ist weitgehend ausgespart. "
+            "Augen- und Nasenpartie sind vom SCIN-Team mit einem T-förmigen Balken abgedeckt; Mund, Kinn, Haaransatz "
+            "und Frisur sind vollständig sichtbar."),
+        lernhinweise=(
+            "Das symmetrische Muster an den konvexen Gesichtspartien (Stirn, Wangen, Nase, Kinn) ist typisch für "
+            "Rosazea. Abzugrenzen sind v. a. die Steroid-Rosazea nach topischen Kortikoiden und der kutane Lupus "
+            "erythematodes (Schmetterlingserythem ohne Papeln und Pusteln)."),
+        vielfalt=("Frau 50–59 Jahre in Frontalansicht: zeigt das zentrofaziale Verteilungsmuster (Stirn und beide Wangen) – "
+                  "im Unterschied zu den Ausschnitten von Stirn (…677726) bzw. Wange (…037146)."),
+        achtung_teile="Gesicht in Frontalansicht (Mund, Kinn, Haaransatz, Frisur)", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Periorale Dermatitis
+    dict(
+        case_id="8037566014716614102", n=2, befund_kurz="Periorale-Dermatitis-Kinn-VERPIXELN", fachgebiet=F_ALLG,
+        diagnose="Periorale Dermatitis", koerperregion="Kinn und seitliche Mundregion (Gesicht)",
+        titel="Periorale Dermatitis am Kinn – gruppierte Papeln auf gerötetem Grund",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto der unteren Gesichtshälfte in Schrägansicht, heller Hauttyp "
+            "(Fitzpatrick II) mit Sommersprossen. Unterhalb des Mundwinkels am seitlichen Kinn zwei unscharf "
+            "begrenzte, ca. 1,5–2 cm große, rote Plaques aus dicht gruppierten, 1–2 mm kleinen Papeln mit leicht "
+            "glänzender, feinschuppiger Oberfläche; ein schmaler Saum direkt am Lippenrot bleibt frei. Lippen, "
+            "Mundwinkel, Ohr mit kleinem Ohrstecker, Hals mit dünner Halskette und Haare sind sichtbar; die "
+            "Nasen-/Augenpartie ist schwarz abgedeckt."),
+        lernhinweise=(
+            "Periorale Dermatitis: kleine Papeln und Papulopusteln auf gerötetem Grund um Mund und Kinn mit freiem Saum "
+            "am Lippenrot, fast nur bei Frauen; oft ausgelöst durch topische Kortikoide oder viel Kosmetik. Therapie: "
+            "„Nulltherapie“ (alle Cremes absetzen, Kortikoide ausschleichen), ggf. Metronidazol topisch oder "
+            "Doxycyclin; DD Rosazea, Kontaktekzem, Akne."),
+        vielfalt=("Frau 50–59 Jahre: umschriebener Befall des seitlichen Kinns mit zwei kräftig roten Papelgruppen "
+                  "(Kernbild periorale Dermatitis)."),
+        achtung_teile="Lippen, Ohr mit Ohrstecker und Halskette", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        case_id="-5006397032245534570", n=1, befund_kurz="Periorale-Dermatitis-junge-Frau-VERPIXELN", fachgebiet=F_ALLG,
+        diagnose="Periorale Dermatitis", koerperregion="Mund-, Kinn- und Nasolabialregion (Gesicht, Untersicht)",
+        titel="Periorale Dermatitis um Mund und Kinn bei einer jungen Frau",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Foto der unteren Gesichtshälfte in Untersicht (Kopf auf einem Handtuch), "
+            "heller Hauttyp (Fitzpatrick III). Rund um den Mund zahlreiche 1–2 mm kleine, rote Papeln, betont am "
+            "Kinn, seitlich der Mundwinkel und in den Nasolabialfalten unter der Nase, teils zu unscharf begrenzten "
+            "roten Flecken gruppiert; das Lippenrot und ein schmaler Saum darum sind frei. Nase und Augen sind schwarz "
+            "abgedeckt, die Nasenlöcher bleiben als Aussparungen sichtbar; Mund, Kinn, Hals mit Halskette und ein "
+            "türkisfarbenes Handtuch sind abgebildet."),
+        lernhinweise=(
+            "Typisch ist die Anordnung um Mund, Kinn und Nasolabialfalten mit freiem Randsaum am Lippenrot; seltener "
+            "zusätzlich um die Augen (periorifizielle Dermatitis). Nach Kortikoid-Cremes, Fluorid-Zahnpasta und "
+            "okklusiver Kosmetik fragen; eher Brennen und Spannungsgefühl als Juckreiz."),
+        vielfalt=("Frau 18–29 Jahre: ausgedehnteres Bild um Mund, Kinn und Nasolabialfalten (Untersicht) – im Vergleich "
+                  "zum umschriebenen Kinnbefall (…614102) und zum dezenten Befund an der Nasolabialfalte (…846689)."),
+        achtung_teile="Mund, Kinn, Nasenlöcher und Halskette", hinweise="", geprueft=G_BOGEN,
+    ),
+    dict(
+        case_id="6296216387720846689", n=1, befund_kurz="Periorale-Dermatitis-Nasolabialfalte-VERPIXELN",
+        fachgebiet=F_ALLG, diagnose="Periorale Dermatitis",
+        koerperregion="Nasolabialfalte, Oberlippe und Mundwinkel (Gesicht)",
+        titel="Dezente periorale Dermatitis an Nasolabialfalte und Mundwinkel",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto von Wange, Nasolabialfalte und Mund, heller Hauttyp "
+            "(Fitzpatrick II), großporige Haut. Entlang der Nasolabialfalte und am Mundwinkel ein unscharf "
+            "begrenztes, zartes Erythem mit feiner Schuppung und vereinzelten, sehr kleinen (≤ 1 mm) roten Papeln; "
+            "ähnliche diskrete Rötung an Oberlippe und seitlichem Kinn; keine Pusteln. Lippen und Kinn sind "
+            "sichtbar, die Nasen-/Augenpartie ist schwarz abgedeckt; unten ein blaues Oberteil."),
+        lernhinweise=(
+            "Milde Formen zeigen nur feine Papeln und Schuppung in den Nasolabialfalten – leicht mit dem seborrhoischen "
+            "Ekzem zu verwechseln (dort fettige Schuppung auch an Augenbrauen und Haaransatz, keine Papeln). Topische "
+            "Kortikoide konsequent absetzen; anfangs ist eine vorübergehende Verschlechterung möglich."),
+        vielfalt=("Frau 30–39 Jahre: sehr milde, vorwiegend erythematosquamöse Ausprägung an der Nasolabialfalte – "
+                  "Gegenpol zu den papulösen Bildern (…614102, …534570)."),
+        achtung_teile="Lippen, Mund und Kinn", hinweise="", geprueft=G_BOGEN,
+    ),
+    # ------------------------------------------------------------------ Herpes labialis
+    dict(
+        case_id="3635622745075258323", n=1, befund_kurz="Herpes-labialis-Mundwinkel-VERPIXELN", fachgebiet=F_VIR,
+        diagnose="Herpes labialis (Herpes-simplex-Infektion der Lippe)",
+        koerperregion="Mundwinkel und Oberlippenrand (Gesicht)",
+        titel="Herpes labialis am Mundwinkel bei dunkler Haut – gruppierte Bläschen",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto des Mundwinkels eines Mannes mit graumeliertem Vollbart, "
+            "dunkelbraune Haut (Fitzpatrick V). Am Mundwinkel und am angrenzenden Oberlippenrand eine Gruppe aus "
+            "etwa 6–8 dicht stehenden, 1–2 mm großen, prallen, weißlich-gelblichen Bläschen (herpetiforme "
+            "Gruppierung) auf leicht geschwollenem Grund, daneben eine kleine gelbliche Kruste. Lippen (Mund leicht "
+            "geöffnet) und Bart sind vollständig sichtbar; oben links ein kleiner schwarzer Abdeckbalken, unten ein "
+            "weißes Oberteil."),
+        lernhinweise=(
+            "Herpes labialis: gruppierte Bläschen am Lippenrand nach Prodromi (Kribbeln, Brennen); Rezidive durch "
+            "Fieber, UV-Licht, Stress oder Menstruation. Früher Therapiebeginn mit Aciclovir/Valaciclovir verkürzt "
+            "die Episode; DD Impetigo contagiosa (honiggelbe Krusten), Mundwinkelrhagaden (Perlèche)."),
+        vielfalt=("Mann 18–29 Jahre mit dunkler Haut: frisches Bläschenstadium am Mundwinkel (Kernbild Herpes labialis) – "
+                  "im Vergleich zum dezenten Befund am Oberlippenrand einer Frau (…672214)."),
+        achtung_teile="Mund mit Lippen und Bart", hinweise="", geprueft=G_EINZEL,
+    ),
+    dict(
+        case_id="-8373370638802672214", n=3, befund_kurz="Herpes-labialis-Oberlippe-VERPIXELN", fachgebiet=F_VIR,
+        diagnose="Herpes labialis (Herpes-simplex-Infektion der Lippe)",
+        koerperregion="Oberlippenrand am Mundwinkel (Gesicht)",
+        titel="Herpes labialis am Oberlippenrand – dezenter Befund",
+        beschreibung=(
+            "Selbst aufgenommenes Smartphone-Nahfoto von Mundwinkel und Wange einer Frau, intermediärer Hauttyp "
+            "(Fitzpatrick IV). Am Lippenrand der Oberlippe nahe dem Mundwinkel ein ca. 5–8 mm großer, unscharf "
+            "begrenzter roter Herd mit winzigen Bläschen bzw. Erosionen, ein weiterer punktförmiger roter Fleck am "
+            "Unterlippenrand; insgesamt dezenter Befund. An der Wange zwei kleine, dunkelbraune, scharf begrenzte "
+            "Pigmentmale (melanozytäre Nävi) als individuelle Merkmale; oben links ein schwarzer Abdeckbalken."),
+        lernhinweise=(
+            "Herpes labialis rezidiviert typischerweise an derselben Stelle am Übergang Lippenrot/Haut; im Frühstadium "
+            "oft nur Rötung und Schwellung mit winzigen Bläschen. Laut Datensatz auch Differenzialdiagnose irritatives "
+            "Kontaktekzem – Anamnese (Prodromi, Rezidivmuster) ist entscheidend, die PCR aus dem Bläscheninhalt sichert."),
+        vielfalt=("Frau 30–39 Jahre, intermediärer Hauttyp: kleiner, dezenter Befund am Oberlippenrand – Gegenstück zur "
+                  "ausgeprägten Bläschengruppe am Mundwinkel (…258323)."),
+        achtung_teile="Lippen, Mundwinkel und zwei Pigmentmale an der Wange", hinweise="", geprueft=G_BOGEN,
+    ),
+]
+
+
+def _achtungssatz(teile: str) -> str:
+    return (f"ACHTUNG – vor Nutzung verpixeln: {teile} erkennbar. Bilder mit erkennbaren Gesichtsanteilen bzw. Schmuck "
+            "wurden bisher grundsätzlich ausgeschlossen; dieses Bild wurde auf ausdrücklichen Wunsch mit diesem Vermerk "
+            "aufgenommen.")
+
+
+LIZENZSATZ_VERPIXELN = ("SCIN Data Use License: Weitergabe und "
+            "Bearbeitung erlaubt (keine Beschränkung auf nicht-kommerzielle Nutzung); Namensnennung mit Lizenzhinweis "
+            "und Link erforderlich; Material ohne Gewähr (Section 5); Versuche, die abgebildete Person zu "
+            "re-identifizieren, sind verboten (Section 3(b)). Die Lizenz umfasst ausdrücklich KEINE Persönlichkeits-, "
+            "Bild- oder Datenschutzrechte (Section 2(b)(1)) – deshalb Gesichtsanteile bzw. Schmuck vor jeder Nutzung "
+            "unkenntlich machen. Nach dem Verpixeln die Datei als bearbeitet kennzeichnen: Feld bearbeitung um "
+            "„Gesichtsanteile verpixelt“ ergänzen und Namensnennung mit „, bearbeitet“ (Section 3(a)(1)(B)).")
+
+
+def _eintraege_verpixeln(man: "kt.Manifest", df: pd.DataFrame):
+    for a in AUSWAHL_VERPIXELN:
+        assert a["befund_kurz"].endswith("-VERPIXELN") and len(kt.slug(a["befund_kurz"], 99)) <= 48, a["befund_kurz"]
+        r = df.loc[a["case_id"]]
+        assert r["age_group"] in ALTER_DE, f"{a['case_id']}: keine Altersangabe ab 18 Jahren"
+        path = r[f"image_{a['n']}_path"]
+        shot = r[f"image_{a['n']}_shot_type"]
+        dst, bearb = prepare(a["case_id"], a["n"], path)
+        nn = (f"Bild: SCIN-Datensatz, Google Research (Fall {a['case_id']}), SCIN Data Use License "
+              f"({LIZENZ_URL}), ohne Gewähr")
+        nn += ", bearbeitet" if bearb != "unverändert" else ""
+        modal = {"CLOSE_UP": "Nahaufnahme", "AT_AN_ANGLE": "Schrägaufnahme", "AT_DISTANCE": "Übersichtsaufnahme"}[shot]
+        man.add(
+            staging_datei=str(dst), fachgebiet=a["fachgebiet"],
+            modalitaet=f"Klinisches Hautfoto, von der betroffenen Person selbst mit dem Smartphone aufgenommen ({modal})",
+            modalitaet_kurz="Hautfoto", koerperregion=a["koerperregion"], befund_kurz=a["befund_kurz"],
+            titel=a["titel"], diagnose=a["diagnose"], beschreibung=a["beschreibung"],
+            lernhinweise=a["lernhinweise"], patient=_patient(r), label_original=_label_original(r, a["n"]),
+            original_id=f"case_id {a['case_id']}, image_{a['n']} ({Path(path).name})",
+            original_url=BUCKET + path, datensatz_url=REPO_URL,
+            lizenz="SCIN Data Use License", lizenz_url=LIZENZ_URL,
+            urheber=URHEBER, namensnennung=nn, zitation=ZITATION,
+            bearbeitung=bearb, hinweise=_hinweise(a | {"hinweise": (_achtungssatz(a["achtung_teile"]) + " " + a["hinweise"]).strip(),
+                                         "lizenzsatz": LIZENZSATZ_VERPIXELN}, r),
+            geprueft=a["geprueft"], vielfalt=a["vielfalt"],
+            achtung=f"{a['achtung_teile']} erkennbar – vor Nutzung verpixeln",
+        )
+        print("ok (verpixeln)", a["case_id"], a["n"], r["top"], bearb)
+
+
+def cmd_verpixeln():
+    df = enrich(load_tables()).set_index("case_id")
+    man = kt.Manifest(KEY)
+    _eintraege_verpixeln(man, df)
     print(len(man.entries()), "Einträge in", man.path)
 
 
@@ -662,6 +1065,10 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "staging"
     if cmd == "kandidaten":
         cmd_kandidaten()
+    elif cmd == "kandidaten_verpixeln":
+        cmd_kandidaten_verpixeln()
+    elif cmd == "verpixeln":
+        cmd_verpixeln()
     elif cmd == "vorbereiten":  # nur Bilddateien (zur Sichtung), ohne Manifest: <case_id>:<n>
         tab = enrich(load_tables()).set_index("case_id")
         for arg in sys.argv[2:]:
