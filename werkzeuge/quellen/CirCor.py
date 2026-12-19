@@ -93,6 +93,11 @@ AUSWAHL = [
             "Im normalen Phonokardiogramm sind nur S1 (Schluss der AV-Klappen) und S2 (Schluss der "
             "Taschenklappen) zu sehen; die Systole ist kürzer als die Diastole. Jede anhaltende "
             "Schwingungsaktivität zwischen den Herztönen entspricht einem Geräusch."),
+        vielfalt=(
+            "Einzige Aufnahme ohne Herzgeräusch im Archiv und damit das Vergleichsbild zu den vier "
+            "Geräuschbeispielen: typischer Normalbefund mit nur S1 und S2 und stiller Systole/Diastole. Als "
+            "einziges der fünf Phonokardiogramme von einem Jungen, über dem Mitralareal (Herzspitze) und aus der "
+            "Kampagne 2014 aufgenommen (ca. 95/min)."),
     ),
     dict(
         pid=84949, ort="TV", t0=1.13, befund_kurz="Holosystolisches-Geraeusch-Plateau", fachgebiet=PAED,
@@ -110,6 +115,11 @@ AUSWAHL = [
             "Holosystolische Geräusche beginnen mit S1 und reichen bis S2 – typisch für einen Rückfluss "
             "oder Shunt während der gesamten Systole (z. B. Ventrikelseptumdefekt, Mitral- oder "
             "Trikuspidalinsuffizienz). Grad III/VI ist gut hörbar, aber ohne tastbares Schwirren."),
+        vielfalt=(
+            "Eines von zwei holosystolischen Geräuschen im Archiv (beide Mädchen im Kindesalter, "
+            "Trikuspidalareal, Grad III/VI laut Datensatz): hier gleichbleibend laute Plateau-Form mit rauem "
+            "Klang bei schnellerer Herzfrequenz (ca. 110/min); S1 und S2 heben sich noch ab. Das zweite Beispiel "
+            "(Patient 85031) ist spindelförmig, hauchend und langsamer."),
     ),
     dict(
         pid=85031, ort="TV", t0=1.49, befund_kurz="Holosystolisches-Geraeusch-spindelfoermig",
@@ -129,6 +139,11 @@ AUSWAHL = [
             "Lautstärkeverlauf und hilft bei der Zuordnung; die Einteilung nach Zeitpunkt (früh-, mittel-, "
             "spät-, holosystolisch) ist aber vorrangig. Ein lautes holosystolisches Geräusch beim Kind "
             "erfordert eine Echokardiographie."),
+        vielfalt=(
+            "Zweites holosystolisches Geräusch im Archiv: anders als das Plateau-Beispiel (Patient 84949) "
+            "spindelförmiger Lautstärkeverlauf und hauchender statt rauer Klang (laut Datensatz), langsamere "
+            "Herzfrequenz (ca. 66/min) mit langer Diastole; das Geräusch ist so laut, dass S1 und S2 im "
+            "Zeitsignal kaum abgrenzbar sind. Größeres Kind (139 cm, 40,8 kg)."),
     ),
     dict(
         pid=40840, ort="PV", t0=1.32, befund_kurz="Mesosystolisches-Austreibungsgeraeusch",
@@ -148,6 +163,10 @@ AUSWAHL = [
             "Austreibungsgeräusche, z. B. bei Pulmonal- oder Aortenstenose oder als Flussgeräusch "
             "beim Vorhofseptumdefekt. Die Lautstärke folgt dem Druckgradienten über der Klappe, "
             "deshalb das Maximum in der Mitte der Systole."),
+        vielfalt=(
+            "Einziges mesosystolisches Austreibungsgeräusch im Archiv – typischer Fall mit Spindel-/Rautenform "
+            "und Maximum in der Mitte der Systole, Punctum maximum über dem Pulmonalareal. Ältestes Kind der "
+            "Auswahl (Jugendliche, 147 cm, 36,1 kg), Herzfrequenz ca. 78/min."),
     ),
     dict(
         pid=68306, ort="PV", t0=5.98, befund_kurz="Fruehsystolisches-Geraeusch-Decrescendo", fachgebiet=PAED,
@@ -165,6 +184,11 @@ AUSWAHL = [
             "relevant ist – z. B. bei kleinem muskulärem Ventrikelseptumdefekt, der sich in der Systole "
             "verschließt. Auch akzidentelle (harmlose) Geräusche bei Kindern sind meist früh- bis "
             "mesosystolisch, aber leise (Grad I–II) und nicht rau."),
+        vielfalt=(
+            "Einziges frühsystolisches Decrescendo-Geräusch im Archiv – typischer Fall: Geräusch direkt nach S1, "
+            "vor S2 abgeklungen. Im Unterschied zu den übrigen Geräuschbeispielen mittelfrequent (laut "
+            "Datensatz; Energie überwiegend unter 400 Hz); jüngeres, kleines Kind (112 cm, 16,3 kg), "
+            "Pulmonalareal, ca. 87/min."),
     ),
 ]
 
@@ -320,6 +344,8 @@ def main():
                       "Alter nur als Altersgruppe angegeben, Körpergröße "
                       + f"{r.Height:g} cm, Gewicht {r.Weight:g} kg.".replace(".", ",").rstrip(",") + "."),
             geprueft=GEPRUEFT,
+            # VIELFALT 19.12.2026: Unterschiede zu den anderen Aufnahmen (Nachtrag-Spezifikation §1)
+            **({"vielfalt": e["vielfalt"]} if e.get("vielfalt") else {}),
         )
     if not args.nur_render:
         for row in man.entries():

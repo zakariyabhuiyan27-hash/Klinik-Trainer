@@ -43,20 +43,33 @@ EXT_FELDER = ("LicenseShortName|LicenseUrl|License|UsageTerms|AttributionRequire
               "NonFree|Artist|Credit|Attribution|ImageDescription|ObjectName|DateTimeOriginal|Categories")
 
 _letzter = [0.0]
+_API_S = None
 
 
 # --------------------------------------------------------------------------- höflicher API-Client
+def _api_sess() -> requests.Session:
+    """Eigene Session OHNE urllib3-Auto-Retry (seit 19.12.2026): ``kt._sess()`` würde bei HTTP 429 den
+    ``Retry-After`` still abwarten und wiederholen. Hier wird jede Drosselung sichtbar protokolliert."""
+    global _API_S
+    if _API_S is None:
+        _API_S = requests.Session()
+        _API_S.headers["User-Agent"] = kt.USER_AGENT   # ohne Kontaktdaten
+    return _API_S
+
+
 def api(params: dict) -> dict:
     p = {"format": "json", "formatversion": "2", "maxlag": "5", **params}
-    for versuch in range(10):
+    for versuch in range(6):
         warte = 3.0 - (time.time() - _letzter[0])
         if warte > 0:
             time.sleep(warte)
-        r = kt._sess().get(API, params=p, timeout=60)
+        r = _api_sess().get(API, params=p, timeout=60)
         _letzter[0] = time.time()
         if r.status_code == 429 or (r.status_code == 200 and r.text.startswith('{"error":{"code":"maxlag"')):
             ra = r.headers.get("retry-after", "")
             sek = int(ra) if ra.isdigit() else 30
+            if sek > 900:
+                raise RuntimeError(f"Commons-API: HTTP {r.status_code}, Retry-After {sek} s – aufgegeben")
             print(f"  API drosselt (HTTP {r.status_code}), warte {sek + 2} s", flush=True)
             time.sleep(sek + 2)
             continue
@@ -242,6 +255,7 @@ def _rohname(e: dict) -> str:
 
 _UPLOAD = None
 _letzter_dl = [0.0]
+_abstand = [12.0]   # Mindestabstand zwischen Downloads; wird nach HTTP 429 auf den Retry-After-Wert angehoben
 
 
 def original_laden(e: dict) -> Path:
@@ -249,7 +263,9 @@ def original_laden(e: dict) -> Path:
 
     Schonend (Dezember 2026 antwortete der Server zeitweise mit HTTP 429, ``Retry-After: 600``): eigene Session
     OHNE urllib3-Auto-Retry, Dateien strikt nacheinander mit ≥ 12 s Abstand, bei 429 wird ``Retry-After``
-    abgewartet (mindestens 30 s bzw. 60 s), höchstens 3 Versuche je Datei, danach Abbruch mit Fehlermeldung."""
+    abgewartet (mindestens 30 s bzw. 60 s), höchstens 3 Versuche je Datei, danach Abbruch mit Fehlermeldung.
+    Seit 19.12.2026: Nach einem 429 gilt der Retry-After-Wert auch als Mindestabstand vor der nächsten Datei
+    (der Server ließ etwa einen Download je 10 min zu), Zeitüberschreitungen zählen als Fehlversuch."""
     global _UPLOAD
     dst = RAW / "orig" / _rohname(e)
     if dst.exists() and dst.stat().st_size > 0:
@@ -259,10 +275,21 @@ def original_laden(e: dict) -> Path:
         _UPLOAD.headers["User-Agent"] = kt.USER_AGENT
     dst.parent.mkdir(parents=True, exist_ok=True)
     for versuch in range(3):
-        warte = 12 - (time.time() - _letzter_dl[0])
+        warte = (_abstand[0] if versuch == 0 else 12) - (time.time() - _letzter_dl[0])
         if warte > 0:
+            if warte > 15:
+                print(f"  schonender Abstand: warte {warte:.0f} s vor dem nächsten Download", flush=True)
             time.sleep(warte)
-        r = _UPLOAD.get(e["url"], timeout=(30, 120))
+        try:
+            r = _UPLOAD.get(e["url"], timeout=(30, 120))
+        except requests.RequestException as ex:      # Zeitüberschreitung/Verbindungsabbruch = Fehlversuch
+            _letzter_dl[0] = time.time()
+            if versuch == 2:
+                raise RuntimeError(f"Download {e['url']}: {type(ex).__name__} – aufgegeben") from ex
+            print(f"  upload.wikimedia.org: {type(ex).__name__}, warte {(30, 60)[versuch]} s "
+                  f"(Versuch {versuch + 1}/3)", flush=True)
+            time.sleep((30, 60)[versuch])
+            continue
         _letzter_dl[0] = time.time()
         if r.status_code == 200 and r.content:
             tmp = dst.with_suffix(dst.suffix + ".part")
@@ -273,6 +300,7 @@ def original_laden(e: dict) -> Path:
         if r.status_code != 429 or versuch == 2 or (ra.isdigit() and int(ra) > 900):
             raise RuntimeError(f"Download {e['url']}: HTTP {r.status_code} (Retry-After {ra!r}) – aufgegeben")
         sek = max((30, 60)[versuch], int(ra) if ra.isdigit() else 0)
+        _abstand[0] = max(_abstand[0], float(sek))   # gelernten Abstand auch vor der nächsten Datei einhalten
         print(f"  upload.wikimedia.org: HTTP 429, warte {sek} s (Versuch {versuch + 1}/3)", flush=True)
         time.sleep(sek)
     raise RuntimeError("unerreichbar")
@@ -336,6 +364,45 @@ def laden_und_vorschau(titel: list[str]):
             im.save(INTERN / f"pruef_{kt.slug(e['titel'][5:], 70)}.jpg", quality=90)
 
 
+def vorladen(args: list[str]):
+    """Kandidaten schonend vorladen (19.12.2026): strikt eine Datei nach der anderen; je Datei die Lizenz
+    unmittelbar vorher live aus der Commons-API prüfen, dann ``original_laden`` (≥ 12 s Abstand, Retry-After
+    beachten, höchstens 3 Versuche). Bleibt upload.wikimedia.org dabei (HTTP 429) -> gesamten Lauf abbrechen
+    (aufgeben und melden). Sichtkopie ≤ 1024 px nach _intern/sicht_<rohname>.jpg.
+    Argumente: „File:…“-Titel oder Indizes in raw/Wikimedia/suche/meta_kat.json (Kandidatenliste vom 15.12.2026)."""
+    meta = None
+    for a in args:
+        if a.isdigit():
+            if meta is None:
+                meta = json.loads((RAW / "suche" / "meta_kat.json").read_text())
+            titel = meta[int(a)]["titel"]
+        else:
+            titel = a
+        e = (info([titel]) or [None])[0]
+        if not e:
+            print("NICHT GEFUNDEN", titel, flush=True)
+            continue
+        liz, grund = lizenz(e)
+        print(f"[{time.strftime('%H:%M:%S')}] #{a} {titel} | LIZENZ live: {e['lizenz_kurz']!r} | UsageTerms "
+              f"{e['usage_terms']!r} | Artist {e['artist']!r} | Credit {e['credit'][:120]!r} | Restr "
+              f"{e['restrictions']!r} -> {liz} ({grund})", flush=True)
+        if not liz:
+            continue
+        try:
+            p = original_laden(e)
+        except RuntimeError as ex:
+            print(f"ABBRUCH: {ex}", flush=True)
+            sys.exit(3)
+        with Image.open(p) as im:
+            Image.MAX_IMAGE_PIXELS = 300_000_000
+            print(f"   OK {p.name} {im.format} {im.size} {im.mode} ({p.stat().st_size} B)", flush=True)
+            im = im.convert("RGB")
+            im.thumbnail((1024, 1024))
+            INTERN.mkdir(parents=True, exist_ok=True)
+            im.save(INTERN / f"sicht_{p.stem[:60]}.jpg", quality=85)
+    print("FERTIG", flush=True)
+
+
 # --------------------------------------------------------------------------- Auswahl + Manifest
 G_EINZELN = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
 G_BOGEN = "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"
@@ -393,17 +460,57 @@ AUSWAHL: list[dict] = [
      'patient': 'unbekannt',
      'vielfalt': 'Typischer Fall eines neuropathischen Ulkus an der Ferse mit Kallusrand; andere Lokalisation als '
                  'die häufigeren Vorfußulzera.'},
+    # ---- Ergänzung 19.12.2026: Originale einzeln und schonend vorgeladen (--vorladen), Lizenz je Datei live ----
+    {'datei': 'File:Chest radiograph of a lung with Kerley B lines - annotated.jpg',
+     'art': 'roentgen',
+     'geprueft': G_EINZELN,
+     'fachgebiet': 'Radiologie; Kardiologie; Innere Medizin',
+     'modalitaet': 'Röntgen-Thorax p.a. (Thoraxübersicht); Pfeile aus der Originaldatei',
+     'modalitaet_kurz': 'Roentgen-Thorax',
+     'koerperregion': 'Thorax',
+     'befund_kurz': 'Kerley-B-Linien',
+     'titel': 'Kerley-B-Linien bei Herzinsuffizienz (Röntgen-Thorax, Pfeile)',
+     'diagnose': 'Interstitielle Lungenstauung mit Kerley-B-Linien bei kongestiver Herzinsuffizienz (laut '
+                 'Dateibeschreibung Stadium II)',
+     'beschreibung': 'Posterior-anteriore Thoraxübersicht (Patient links = Bild rechts). Über dem oberen Mediastinum '
+                     'projizieren sich mehrere Drahtcerclagen nach medianer Sternotomie (Zustand nach '
+                     'Bypassoperation). Das Herz ist deutlich vergrößert, die Lungengefäße sind perihilär betont und '
+                     'die Lungenzeichnung ist beidseits vermehrt netzig-interstitiell. In der linken Lungenperipherie '
+                     'basal-lateral feine, kurze, waagerechte Linien, die bis an die Pleura heranreichen '
+                     '(Kerley-B-Linien); vier schwarze Pfeile am rechten Bildrand zeigen auf sie. Rechts ist die kleine '
+                     'Fissur als feine Linie verdickt abgrenzbar (laut Dateibeschreibung wenig Flüssigkeit im '
+                     'Interlobärspalt).',
+     'lernhinweise': 'Kerley-B-Linien sind 1–2 cm lange, waagerechte Linien in der basal-lateralen Lungenperipherie, '
+                     'die bis zur Pleura reichen: verdickte, flüssigkeitsgefüllte interlobuläre Septen beim '
+                     'interstitiellen Lungenödem. Stadien der Lungenstauung: Gefäßumverteilung, dann interstitielles '
+                     'Ödem (Kerley-Linien, verdickte Fissuren, peribronchiale Manschetten), dann alveoläres Ödem; '
+                     'Differenzialdiagnose u. a. Lymphangiosis carcinomatosa.',
+     'patient': 'männlich, 83 Jahre (laut Dateibeschreibung)',
+     'extra': 'Die vier Pfeile stammen aus der Originaldatei („annotated“).',
+     'vielfalt': 'Typischer Fall: Kerley-B-Linien links basal-lateral bei Kardiomegalie, Zustand nach '
+                 'Bypassoperation (Sternalcerclagen).'},
 ]  # AUSWAHL-ENDE
 
 
-def main():
+def _stem(a: dict) -> str:
+    return a.get("stem") or "WM-" + kt.slug(a["datei"][5:].rsplit(".", 1)[0], 60)
+
+
+def main(alle: bool = False):
+    """AUSWAHL verarbeiten. Einträge, deren Staging-Datei schon im Manifest steht, bleiben unverändert
+    (sonst würden Abrufdatum in ``hinweise``/``zitation`` und die Reihenfolge neu geschrieben); mit ``--alle``
+    werden alle Einträge neu geprüft und geschrieben."""
     datum = time.strftime("%d.%m.%Y")
     m = kt.Manifest(KEY)
-    meta = {e["titel"]: e for e in info([a["datei"] for a in AUSWAHL])}
+    vorhanden = {r["staging_datei"] for r in m.entries() if Path(r["staging_datei"]).exists()}
+    offen = [a for a in AUSWAHL if alle or not any(str(STAGING / f"{_stem(a)}{x}") in vorhanden
+                                                   for x in (".jpg", ".png"))]
+    print(f"{len(AUSWAHL) - len(offen)} Einträge bereits im Manifest (unverändert), {len(offen)} zu verarbeiten")
+    meta = {e["titel"]: e for e in info([a["datei"] for a in offen])} if offen else {}
     n = 0
-    for a in AUSWAHL:
+    for a in offen:
         e = meta.get(a["datei"])
-        stem = a.get("stem") or "WM-" + kt.slug(a["datei"][5:].rsplit(".", 1)[0], 60)
+        stem = _stem(a)
         liz, grund = lizenz(e) if e else (None, "Datei nicht gefunden")
         if not liz:
             print(f"{a['datei']}: VERWORFEN – {grund}")
@@ -440,7 +547,7 @@ def main():
                         f"Wikimedia Commons. {e['seite']} (abgerufen am {datum})."),
               bearbeitung=notiz, hinweise=" ".join(hinweise), geprueft=a.get("geprueft") or G_EINZELN)
         n += 1
-    print(f"{n} Einträge in {m.path}")
+    print(f"{n} Einträge geschrieben; Manifest {m.path}: {len(m.entries())} Einträge")
 
 
 if __name__ == "__main__":
@@ -464,5 +571,7 @@ if __name__ == "__main__":
             print(json.dumps(e, ensure_ascii=False, indent=1), lizenz(e))
     elif len(sys.argv) > 1 and sys.argv[1] == "--laden":
         laden_und_vorschau(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "--vorladen":
+        vorladen(sys.argv[2:])
     else:
-        main()
+        main(alle="--alle" in sys.argv[1:])

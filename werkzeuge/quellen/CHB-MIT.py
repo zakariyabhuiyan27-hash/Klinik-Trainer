@@ -182,6 +182,91 @@ AUSWAHL = [
     ),
 ]
 
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026
+# Drei weitere Patienten (Anfallsbeginn). Vorauswahl: alle Anfälle von chb01, chb03, chb05, chb08, chb10, chb15, chb18
+# per Range-Request bewertet (Leistung 2–20 Hz in 0–8 s und 8–20 s nach Beginn relativ zu −20…−5 s, Muskelanteil
+# 30–70 Hz, Verteilung je Kette), dann Sichtung von 7 Kandidatenseiten über Kontaktbögen à 2 Seiten
+# (staging/CHB-MIT/_intern/kand_1912/); verworfen chb18_35 (Elektrodenartefakt O1), chb05_16 und chb03_04
+# (Artefakte). Aufruf nur für diesen Abschnitt: python3 -I CHB-MIT.py --nur-1912
+AUSWAHL_1912 = [
+    dict(
+        rec="chb10_31", t0=3798, uv=30, lage="beginn",
+        befund_kurz="Anfallsbeginn-Delta-links-temporal",
+        titel="EEG: Anfallsbeginn mit rhythmischer Delta-Aktivität links temporal (Kleinkind)",
+        diagnose=("Iktales EEG: Anfallsbeginn mit rhythmischer Delta-Theta-Aktivität um 3–4 Hz, links temporal betont "
+                  "(laut Datensatz Anfall 3801–3877 s, auf der Seite ab 3 s)"),
+        beschreibung=(
+            "Bipolare Längsreihe, 30 mm/s, 30 µV/mm, Negativität nach oben. In den ersten 3 s unruhiger Hintergrund mit "
+            "hochfrequenten Muskelartefakten, vor allem frontal und temporal. Ab ca. 3,3 s setzen in der linken "
+            "temporalen Kette hochamplitudige, rhythmische Delta-Theta-Wellen um 3–4 Hz ein (F7–T7 und T7–P7 bis ca. "
+            "500 µV), die in F7–T7 und T7–P7 gegenphasig verlaufen (Phasenumkehr an T7, Maximum links mittel-temporal). "
+            "In den folgenden Sekunden breitet sich die rhythmische Aktivität auf die linke parasagittale Kette, "
+            "frontopolar und die Mittellinie (Fz–Cz) aus; rechts temporal ist sie geringer ausgeprägt."),
+        lernhinweise=(
+            "Bei Kleinkindern beginnen fokale Anfälle oft mit hochamplitudiger rhythmischer Delta-Theta-Aktivität; "
+            "entscheidend ist der Wechsel gegenüber dem Hintergrund (neu, rhythmisch, sich entwickelnd) und die "
+            "Lokalisation über die Phasenumkehr. Muskel- und Bewegungsartefakte vor dem Anfall können den Beginn "
+            "verschleiern."),
+        vielfalt=("Anfallsbeginn bei einem 3-jährigen Jungen (jüngster Patient der Anfallsseiten): fokal links temporal "
+                  "beginnende, hochamplitudige Delta-Theta-Aktivität (30 µV/mm) mit Phasenumkehr an T7 – im Unterschied "
+                  "zum bifrontalen Theta-Beginn von chb19 und den generalisierten Spike-Wave-Komplexen von chb24."),
+        hinweise_extra=("Annotierter Anfallsbeginn (3801 s, auf der Seite bei 3 s) und sichtbarer Beginn des rhythmischen "
+                        "Musters (ca. 3,3 s) stimmen weitgehend überein; Phasenumkehr zusätzlich über die Korrelation "
+                        "benachbarter Kanäle geprüft."),
+        geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
+    ),
+    dict(
+        rec="chb01_03", t0=2993, uv=20, lage="beginn",
+        befund_kurz="Anfallsbeginn-Theta-rechts-betont",
+        titel="EEG: Anfallsbeginn mit rhythmischer Theta-Aktivität, rechts betont",
+        diagnose=("Iktales EEG: Anfallsbeginn mit rhythmischer Theta-Aktivität um 5–6 Hz, rechts betont, mit Übergang in "
+                  "langsamere Wellen (laut Datensatz Anfall 2996–3036 s, auf der Seite ab 3 s)"),
+        beschreibung=(
+            "Bipolare Längsreihe, 30 mm/s, 20 µV/mm, Negativität nach oben. Ab ca. 2,5–3 s neu auftretende rhythmische "
+            "Theta-Aktivität um 5–6 Hz, beidseits frontal und rechts betont (Fp2–F4, F4–C4, T8–P8), links geringer. Ab "
+            "ca. 7,5 s Übergang in höheramplitudige, langsamere Wellen um 3 Hz mit Maximum rechts temporo-parietal bis "
+            "okzipital (T8–P8, P8–O2, P4–O2 bis ca. 400–460 µV); rechts frontotemporal (Fp2–F8, F8–T8) gleichzeitig "
+            "hochfrequente Muskelartefakte. Links temporal überwiegend unregelmäßige langsame Aktivität."),
+        lernhinweise=(
+            "Ein Anfallsmuster entwickelt sich typischerweise in Frequenz, Amplitude und Ausbreitung (Evolution) – hier "
+            "von einem Theta-Rhythmus zu langsameren, höheramplitudigen Wellen. Muskelartefakte im Anfallsverlauf können "
+            "auf motorische Begleitsymptome hinweisen; die Seitenbetonung gibt einen Hinweis auf den Anfallsursprung."),
+        vielfalt=("Anfallsbeginn bei einem 11-jährigen Mädchen: rhythmischer Theta-Beginn um 5–6 Hz wie bei chb19, aber "
+                  "rechts statt bifrontal betont und mit sichtbarer Evolution zu langsameren Wellen innerhalb der Seite "
+                  "(20 µV/mm)."),
+        hinweise_extra=("Annotierter Anfallsbeginn (2996 s, auf der Seite bei 3 s) und sichtbarer Beginn des Musters "
+                        "(ca. 2,5–3 s) stimmen überein."),
+        geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
+    ),
+    dict(
+        rec="chb08_05", t0=2851, uv=30, lage="beginn",
+        befund_kurz="Anfallsbeginn-schnelle-Aktivitaet-links-temporal",
+        titel="EEG: Anfallsbeginn mit rhythmischer schneller Aktivität links temporal (Kleinkind)",
+        diagnose=("Iktales EEG: Anfallsbeginn mit rhythmischer schneller Aktivität um 12–16 Hz links temporal (laut "
+                  "Datensatz Anfall 2856–3046 s, auf der Seite ab 5 s)"),
+        beschreibung=(
+            "Bipolare Längsreihe, 30 mm/s, 30 µV/mm, Negativität nach oben. In der ersten Seitenhälfte Hintergrund mit "
+            "einzelnen langsamen Auslenkungen um 1 s (am ehesten Augen- oder Bewegungsartefakte) und anhaltenden "
+            "hochfrequenten Muskelartefakten rechts frontal und temporal (Fp2–F4, F4–C4, F8–T8, T8–P8). Ab ca. 4,5–5 s "
+            "baut sich in der linken temporalen Kette (F7–T7, T7–P7, P7–O1) eine zunehmend höheramplitudige, rhythmische "
+            "schnelle Aktivität um 12–16 Hz auf (Spektralgipfel F7–T7 ca. 13 Hz, T7–P7 ca. 16 Hz), die bis zum "
+            "Seitenende anhält und zuletzt von langsameren Wellen überlagert wird. Übrige Ketten ohne vergleichbare "
+            "rhythmische Aktivität."),
+        lernhinweise=(
+            "Rhythmische schnelle Aktivität (Beta-Bereich) mit zunehmender Amplitude ist ein typisches Beginnmuster "
+            "fokaler Anfälle und wird leicht mit Muskelartefakten verwechselt: zerebrale Aktivität ist rhythmisch, hat "
+            "ein Feld über benachbarte Elektroden und entwickelt sich; Muskelartefakte sind unregelmäßiger, sehr schnell "
+            "und oft auf einzelne Kanäle begrenzt."),
+        vielfalt=("Anfallsbeginn bei einem 3½-jährigen Jungen mit schneller (Beta-)Aktivität statt Theta- oder "
+                  "Delta-Wellen – Gegenstück zum Delta-Beginn des 3-jährigen Jungen (chb10) auf derselben Seite (links "
+                  "temporal); rechts temporal gleichzeitig Muskelartefakte als Vergleich."),
+        hinweise_extra=("Annotierter Anfallsbeginn (2856 s, auf der Seite bei 5 s) und sichtbarer Beginn der rhythmischen "
+                        "schnellen Aktivität (ca. 4,5–5 s) stimmen überein. Seitenbeginn 5 s vor dem annotierten Beginn "
+                        "gewählt, damit ein großes Bewegungsartefakt ab ca. 2861,5 s nicht mehr auf der Seite liegt."),
+        geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
+    ),
+]
+
 
 def dez(x: float) -> str:
     return f"{x:g}".replace(".", ",")
@@ -275,11 +360,14 @@ def kennwerte(gruppen):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nur-render", action="store_true", help="nur Bilder erzeugen, kein Manifest")
+    ap.add_argument("--nur-1912", action="store_true",
+                    help="nur Abschnitt VIELFALT 19.12.2026 rendern/eintragen (bestehende Einträge unberührt)")
     args = ap.parse_args()
     raw = kt.raw_dir(KEY)
     man = kt.Manifest(KEY)
     erzeugt = set()
-    for e in AUSWAHL:
+    liste = AUSWAHL_1912 if args.nur_1912 else AUSWAHL + AUSWAHL_1912
+    for e in liste:
         pat = e["rec"].split("_")[0]
         anfaelle = summary_anfaelle(raw, pat, e["rec"] + ".edf")
         pruefe_lage(e, anfaelle)
@@ -337,17 +425,17 @@ def main():
                 "Beschreibung aus Sichtung sowie Amplituden- (2.–98. Perzentil) und Spektralanalyse des "
                 "gerenderten Ausschnitts. "
                 + e.get("hinweise_extra", "") + " " + LIZENZ_HINWEIS).replace("  ", " ").strip(),
-            geprueft=GEPRUEFT,
+            geprueft=e.get("geprueft", GEPRUEFT),
             vielfalt=e.get("vielfalt", ""),
         )
-    if not args.nur_render:
+    if not args.nur_render and not args.nur_1912:
         for row in man.entries():
             if row["staging_datei"] not in erzeugt:
                 man.remove(row["staging_datei"])
         for p in kt.staging_dir(KEY).glob("chbmit_*.png"):
             if str(p) not in erzeugt:
                 p.unlink()
-    print("fertig:", len(AUSWAHL), "EEG-Seiten")
+    print("fertig:", len(liste), "EEG-Seiten")
 
 
 if __name__ == "__main__":

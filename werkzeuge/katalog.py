@@ -17,17 +17,22 @@ Rohdaten (Metadaten-CSV, ZIP-Verzeichnislisten) liegen unter scratchpad/raw/<key
 Fehlende Verzeichnislisten werden per HTTP-Range-Request (ZIP-Zentralverzeichnis) bzw. als Datenstrom
 (tar.gz, inneres DEFLATE-ZIP) gelesen und dort als Textliste zwischengespeichert. Bilddaten werden dabei
 nicht aufbewahrt (das innere PBC-ZIP liegt nur kurz als Temporärdatei vor).
+ISIC: der erste Aufruf lädt die Metadaten aller CC-0/CC-BY-Bilder über die ISIC-API v2 (rund 3 300 Seiten à 100,
+sequenziell mit Pause, ca. 1 h) nach scratchpad/raw/ISIC/katalog/; ein Abbruch wird beim nächsten Aufruf fortgesetzt.
 Heruntergeladene Dateien gelten als nicht vertrauenswürdig: nur als Daten lesen, immer python3 -I.
 """
 import ast
 import collections
 import csv
+import gzip
 import json
+import os
 import re
 import shutil
 import sys
 import tarfile
 import time
+import urllib.parse
 import zipfile
 from pathlib import Path
 
@@ -847,6 +852,356 @@ def msd():
                    "CC BY-SA 4.0", f"{task}.tar/{n}", n)
 
 
+# =========================================================================== ISIC-Archiv
+# API v2: GET /api/v2/images/search/?query=<DSL>&limit=100[&cursor=…] – Cursor-Paginierung, höchstens 100 Bilder
+# je Seite ("limit" darüber wird gekappt), "count" nur auf Seite 1. Der Lizenzfilter steht in der Such-DSL.
+# Jede Rohseite wird gzip-komprimiert unter scratchpad/raw/ISIC/katalog/seiten/ abgelegt, der nächste Cursor in
+# stand.json -> ein Abbruch wird beim nächsten Aufruf fortgesetzt. Neu laden: Ordner katalog/ löschen.
+ISIC_SUCHE = "https://api.isic-archive.com/api/v2/images/search/"
+ISIC_Q = "copyright_license:CC-0 OR copyright_license:CC-BY"
+ISIC_OK = ("CC-0", "CC-BY")
+ISIC_SEITE = "https://api.isic-archive.com/images/{}/"  # stabile Bildseite (keine ablaufenden S3-Links)
+
+
+def _isic_ordner():
+    d = raw("ISIC") / "katalog"
+    (d / "seiten").mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _json_atomar(p, obj):
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(p)
+
+
+def _isic_get(sess, params, versuche=7):
+    fehler = ""
+    for i in range(versuche):
+        warte = 0
+        try:
+            r = sess.get(ISIC_SUCHE, params=params, timeout=90)
+            if r.status_code == 200:
+                return r.json()
+            fehler = f"HTTP {r.status_code}"
+            if r.status_code in (400, 401, 403, 404, 407):  # Sperre/Fehlbedienung: nicht wiederholen, keine Umwege
+                raise RuntimeError(f"ISIC-API {fehler}: {r.text[:200]!r} – Stand gespeichert, Abruf angehalten")
+            if r.status_code == 429:
+                ra = str(r.headers.get("Retry-After", "")).strip()
+                warte = int(ra) if ra.isdigit() else 0
+        except RuntimeError:
+            raise
+        except Exception as e:  # noqa: BLE001 – Netzfehler/JSON-Fehler: später erneut
+            fehler = repr(e)[:200]
+        warte = max(warte, min(300, 10 * 2 ** i))
+        print(f"  ISIC-Abruf: {fehler}, neuer Versuch in {warte} s", flush=True)
+        time.sleep(warte)
+    raise RuntimeError(f"ISIC-API antwortet nicht ({fehler}) – Stand gespeichert, später fortsetzen")
+
+
+def _isic_abruf(pause=0.8):
+    """Lädt die Metadaten aller CC-0/CC-BY-Bilder seitenweise (sequenziell, Pause je Seite; fortsetzbar)."""
+    d = _isic_ordner()
+    sp = d / "stand.json"
+    st = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    if st.get("query") != ISIC_Q:
+        st = {"query": ISIC_Q, "limit": 100, "seiten": 0, "cursor": None, "count": None, "fertig": False,
+              "begonnen": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if st["fertig"]:
+        return st
+    sperre = d / "abruf.lock"  # verhindert zwei gleichzeitige Abrufe (z. B. Hintergrundlauf + "alle")
+    try:
+        fd = os.open(sperre, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        pid = sperre.read_text().strip()
+        if pid.isdigit() and Path(f"/proc/{pid}").exists():
+            raise RuntimeError(f"ISIC-Abruf läuft bereits (PID {pid})") from None
+        sperre.unlink()
+        fd = os.open(sperre, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    sess, t0, n0 = kt.session(), time.time(), st["seiten"]
+    try:
+        while not st["fertig"]:
+            params = {"query": ISIC_Q, "limit": 100}
+            if st["cursor"]:
+                params["cursor"] = st["cursor"]
+            antwort = _isic_get(sess, params)
+            nr = st["seiten"] + 1
+            ziel = d / "seiten" / f"s{nr:05d}.json.gz"
+            tmp = ziel.with_name(ziel.name + ".tmp")
+            tmp.write_bytes(gzip.compress(json.dumps(antwort, ensure_ascii=False).encode("utf-8"), 6))
+            tmp.replace(ziel)
+            nxt = antwort.get("next") or ""  # nur den Cursor übernehmen, URL selbst bauen (Antwort nicht vertrauenswürdig)
+            cur = urllib.parse.parse_qs(urllib.parse.urlsplit(nxt).query).get("cursor", [None])[0] if nxt else None
+            if antwort.get("count") is not None:
+                st["count"] = antwort["count"]
+            st.update(seiten=nr, cursor=cur, fertig=cur is None, bilder_letzte_seite=len(antwort.get("results") or []),
+                      stand=time.strftime("%Y-%m-%d %H:%M:%S"))
+            _json_atomar(sp, st)
+            if nr % 100 == 0 or st["fertig"] or nr == n0 + 1:
+                ges = -(-(st["count"] or 0) // 100) or "?"
+                print(f"  ISIC: Seite {nr}/{ges} ({(time.time() - t0) / max(1, nr - n0):.2f} s/Seite)", flush=True)
+            if not st["fertig"]:
+                time.sleep(pause)
+    finally:
+        sperre.unlink(missing_ok=True)
+    return st
+
+
+# Feste Zuordnung der ISIC-Diagnose-Hierarchie (diagnosis_1…5, Werte wörtlich wie in der API) -> deutsch.
+# Unbekannte neue Werte erscheinen als "<Original> (engl.)" und sollten hier ergänzt werden.
+ISIC_DIGNITAET = {"Benign", "Malignant", "Indeterminate"}
+ISIC_DX_DE = {
+    # diagnosis_1 – Dignität
+    "Benign": "benigne", "Malignant": "maligne", "Indeterminate": "unklare Dignität",
+    # diagnosis_2 – Gruppe
+    "Benign melanocytic proliferations": "benigne melanozytäre Proliferation",
+    "Benign epidermal proliferations": "benigne epidermale Proliferation",
+    "Benign adnexal epithelial proliferations - Apocrine or Eccrine": "benigner Adnextumor (apokrin/ekkrin)",
+    "Benign adnexal epithelial proliferations - Follicular": "benigner Adnextumor (follikulär)",
+    "Benign adnexal epithelial proliferations - Sebaceous": "benigner Adnextumor (Talgdrüse)",
+    "Benign soft tissue proliferations - Fibro-histiocytic": "benigne Weichgewebsproliferation (fibrohistiozytär)",
+    "Benign soft tissue proliferations - Vascular": "benigne Gefäßproliferation",
+    "Benign soft tissue proliferations - Neural": "benigne Weichgewebsproliferation (neural)",
+    "Collision - Only benign proliferations": "Kollisionsläsion (nur benigne Anteile)",
+    "Collision - At least one malignant proliferation": "Kollisionsläsion (mind. ein maligner Anteil)",
+    "Exogenous": "exogene Veränderung",
+    "Flat melanotic pigmentations - not melanocytic nevus": "flache melanotische Pigmentierung (kein Nävus)",
+    "Hemorrhagic lesions": "hämorrhagische Läsion (Einblutung)",
+    "Inflammatory or infectious diseases": "entzündliche oder infektiöse Dermatose",
+    "Indeterminate epidermal proliferations": "epidermale Proliferation unklarer Dignität",
+    "Indeterminate melanocytic proliferations": "melanozytäre Proliferation unklarer Dignität",
+    "Malignant adnexal epithelial proliferations - Follicular": "maligner Adnextumor (follikulär)",
+    "Malignant epidermal proliferations": "maligne epidermale Proliferation",
+    "Malignant melanocytic proliferations (Melanoma)": "maligne melanozytäre Proliferation (Melanom)",
+    # diagnosis_3 – Diagnose
+    "Nevus": "melanozytärer Nävus",
+    "Melanoma Invasive": "invasives Melanom", "Melanoma in situ": "Melanoma in situ",
+    "Melanoma, NOS": "Melanom o. n. A.", "Melanoma metastasis": "Melanommetastase",
+    "Basal cell carcinoma": "Basalzellkarzinom", "Baso-squamous carcinoma": "basosquamöses Karzinom",
+    "Squamous cell carcinoma in situ": "Plattenepithelkarzinom in situ",
+    "Squamous cell carcinoma, Invasive": "invasives Plattenepithelkarzinom",
+    "Squamous cell carcinoma, NOS": "Plattenepithelkarzinom o. n. A.",
+    "Solar or actinic keratosis": "aktinische Keratose", "Seborrheic keratosis": "seborrhoische Keratose",
+    "Lichen planus like keratosis": "lichenoide Keratose (LPLK)", "Solar lentigo": "Lentigo solaris",
+    "Lentigo NOS": "Lentigo o. n. A.", "Lentigo simplex": "Lentigo simplex",
+    "Ink-spot lentigo": "Ink-spot-Lentigo (retikuläre schwarze Lentigo)",
+    "Mucosal melanotic macule": "melanotische Schleimhautmakula",
+    "Atypical intraepithelial melanocytic proliferation": "atypische intraepitheliale melanozytäre Proliferation (AIMP)",
+    "Atypical melanocytic neoplasm": "atypische melanozytäre Neoplasie", "Atypical Spitz tumor": "atypischer Spitz-Tumor",
+    "Atypical proliferative nodules in congenital melanocytic nevus":
+        "atypische proliferative Knoten in kongenitalem melanozytärem Nävus",
+    "Fibroepithelial polyp": "fibroepithelialer Polyp (Fibroma pendulans)", "Dermatofibroma": "Dermatofibrom",
+    "Verruca": "Verruca (Warze)", "Clear cell acanthoma": "Klarzellakanthom", "Large cell acanthoma": "Großzellakanthom",
+    "Epidermal nevus": "epidermaler Nävus", "Scar": "Narbe", "Neurofibroma": "Neurofibrom",
+    "Hemangioma": "Hämangiom", "Angiokeratoma": "Angiokeratom", "Angiofibroma": "Angiofibrom",
+    "Pyogenic granuloma": "Granuloma pyogenicum", "Hemorrhage": "Einblutung (Hämorrhagie)",
+    "Sebaceous hyperplasia": "Talgdrüsenhyperplasie", "Sebaceous adenoma": "Talgdrüsenadenom",
+    "Tattoo": "Tätowierung", "Foreign body granuloma": "Fremdkörpergranulom",
+    # diagnosis_4/5 – Subtyp
+    "Nevus, Atypical, Dysplastic, or Clark": "atypischer/dysplastischer Nävus (Clark-Nävus)",
+    "Nevus, Dysplastic": "dysplastischer Nävus", "Nevus, Clark": "Clark-Nävus", "Nevus, Atypical": "atypischer Nävus",
+    "Nevus, NOS, Compound": "Compound-Nävus", "Nevus, NOS, Dermal": "dermaler Nävus",
+    "Nevus, NOS, Junctional": "Junktionsnävus", "Nevus, Congenital": "kongenitaler Nävus",
+    "Nevus, Congenital, by histopathological pattern": "kongenitaler Nävus (nach histologischem Muster)",
+    "Nevus, Lentiginous": "lentiginöser Nävus", "Nevus, Recurrent or persistent": "Rezidivnävus (persistierender Nävus)",
+    "Nevus, Combined": "kombinierter Nävus", "Nevus, Spitz": "Spitz-Nävus",
+    "Nevus, Reed": "Reed-Nävus (pigmentierter Spindelzellnävus)", "Nevus, Halo": "Halo-Nävus",
+    "Nevus, Acral": "akraler Nävus", "Nevus, Spilus": "Naevus spilus",
+    "Blue nevus": "blauer Nävus (Naevus caeruleus)", "Blue nevus, Common": "gewöhnlicher blauer Nävus",
+    "Melanoma Invasive, Superficial spreading": "superfiziell spreitendes Melanom (SSM)",
+    "Melanoma Invasive, Nodular": "noduläres Melanom (NM)",
+    "Melanoma Invasive, On chronically sun-exposed skin or lentigo maligna melanoma":
+        "Lentigo-maligna-Melanom bzw. Melanom auf chronisch lichtgeschädigter Haut",
+    "Melanoma Invasive, Acral or Acral-lentiginous": "akrales/akrolentiginöses Melanom (ALM)",
+    "Melanoma Invasive, Associated with a nevus": "invasives Melanom, nävusassoziiert",
+    "Melanoma Invasive, Arising in a congenital nevus": "invasives Melanom auf kongenitalem Nävus",
+    "Melanoma Invasive, Nevoid": "nävoides Melanom",
+    "Melanoma in situ, Lentigo maligna type": "Lentigo maligna (Melanoma in situ vom Lentigo-maligna-Typ)",
+    "Melanoma in situ, Superficial spreading": "Melanoma in situ, superfiziell spreitend",
+    "Melanoma in situ, associated with a nevus": "Melanoma in situ, nävusassoziiert",
+    "Melanoma in situ, Recurrent or persistent": "Melanoma in situ, Rezidiv/persistierend",
+    "Basal cell carcinoma, Superficial": "superfizielles Basalzellkarzinom",
+    "Basal cell carcinoma, Nodular": "noduläres Basalzellkarzinom",
+    "Basal cell carcinoma, Infiltrating": "infiltratives Basalzellkarzinom",
+    "Basal cell carcinoma, Sclerosing or morpheaform": "sklerodermiformes Basalzellkarzinom",
+    "Basal cell carcinoma, Fibroeipthelial": "fibroepitheliales Basalzellkarzinom (Pinkus-Tumor)",  # sic (API)
+    "Basal cell carcinoma, Combined subtypes": "Basalzellkarzinom, Mischtyp",
+    "Squamous cell carcinoma in situ, Bowens disease": "Morbus Bowen",
+    "Squamous cell carcinoma, Invasive, Keratoacanthoma-type": "Plattenepithelkarzinom vom Keratoakanthom-Typ",
+    "Actinic keratosis, Hypertrophic": "hypertrophe aktinische Keratose",
+    "Actinic keratosis, Lichenoid": "lichenoide aktinische Keratose",
+    "Actinic keratosis, Bowenoid": "bowenoide aktinische Keratose",
+    "Actinic keratosis, Acantholytic": "akantholytische aktinische Keratose",
+    "Dermatofibroma, Cellular": "zelluläres Dermatofibrom", "Hemangioma, Cherry": "seniles Angiom (Cherry-Angiom)",
+    "Subcorneal and intracorneal hemorrhage": "subkorneale/intrakorneale Einblutung",
+}
+ISIC_ORT_DE = {
+    # anatom_site_1
+    "Head and neck": "Kopf/Hals", "Trunk": "Rumpf", "Upper extremity": "obere Extremität",
+    "Lower extremity": "untere Extremität", "Anogenital region": "Anogenitalregion",
+    # anatom_site_2
+    "Head": "Kopf", "Neck": "Hals", "Anterior trunk": "Rumpf vorn", "Posterior trunk": "Rücken",
+    "Lateral trunk": "Rumpf seitlich (Flanke)", "Shoulder": "Schulter", "Upper arm": "Oberarm", "Elbow": "Ellenbogen",
+    "Forearm": "Unterarm", "Wrist": "Handgelenk", "Hand": "Hand", "Buttock": "Gesäß", "Thigh": "Oberschenkel",
+    "Knee": "Knie", "Lower leg": "Unterschenkel", "Ankle": "Sprunggelenk/Knöchel", "Foot": "Fuß",
+    "Genital region": "Genitalregion",
+    # anatom_site_3
+    "Face": "Gesicht", "Scalp": "Kopfhaut", "Ear": "Ohr", "Nape of neck": "Nacken", "Front of neck": "Hals vorn",
+    "Side of neck": "Hals seitlich", "Supraclavicular region": "Supraklavikularregion",
+    "Anterior chest": "Brustwand vorn", "Lateral chest": "Brustwand seitlich", "Anterior abdomen": "Bauchwand vorn",
+    "Lateral abdomen": "Bauchwand seitlich", "Axilla": "Achselhöhle", "Upper back": "oberer Rücken",
+    "Mid back": "mittlerer Rücken", "Lower back": "unterer Rücken", "Anterior shoulder": "Schulter vorn",
+    "Posterior shoulder": "Schulter hinten", "Lateral shoulder": "Schulter seitlich",
+    "Posterior upper arm": "Oberarm hinten (Streckseite)", "Antecubital fossa": "Ellenbeuge",
+    "Dorsal wrist": "Handgelenk dorsal", "Volar wrist": "Handgelenk volar", "Dorsum of hand": "Handrücken",
+    "Palm of hand": "Handfläche", "Fingers and thumb": "Finger/Daumen", "Anterior thigh": "Oberschenkel vorn",
+    "Posterior thigh": "Oberschenkel hinten", "Lateral thigh": "Oberschenkel außen", "Medial thigh": "Oberschenkel innen",
+    "Lateral knee": "Knie außen", "Medial knee": "Knie innen", "Popliteal fossa": "Kniekehle",
+    "Shin": "Schienbeinregion", "Calf": "Wade", "Anterior ankle": "Sprunggelenk vorn",
+    "Lateral ankle": "Außenknöchel", "Medial ankle": "Innenknöchel", "Achilles region": "Achillessehnenregion",
+    "Dorsum of foot": "Fußrücken", "Sole of foot": "Fußsohle", "Toes": "Zehen",
+    "Perigenital region": "Perigenitalregion", "Scrotum": "Skrotum",
+    # anatom_site_4
+    "Forehead": "Stirn", "Temple": "Schläfe", "Cheek": "Wange", "Nose": "Nase", "Chin": "Kinn",
+    "Oral region": "Mundregion", "Orbital region": "Augenregion", "Pinna": "Ohrmuschel",
+    "Frontal scalp": "Kopfhaut frontal", "Parietal scalp": "Kopfhaut parietal", "Vertex of scalp": "Scheitel (Vertex)",
+    "Occipital scalp": "Kopfhaut okzipital", "Upper anterior chest": "obere Brustwand vorn",
+    "Lower anterior chest": "untere Brustwand vorn", "Breast": "Brust (Mamma)",
+    "Upper anterior abdomen": "Oberbauch", "Mid anterior abdomen": "Mittelbauch",
+    "Lower anterior abdomen": "Unterbauch", "Periumbilical region": "Periumbilikalregion",
+    "Suprapubic region": "Suprapubisch", "Paraspinal upper back": "oberer Rücken paravertebral",
+    "Lateral upper back": "oberer Rücken seitlich", "Lateral mid back": "mittlerer Rücken seitlich",
+    "Paraspinal lower back": "unterer Rücken paravertebral", "Lateral lower back": "unterer Rücken seitlich",
+    "Hip": "Hüfte", "Upper medial thigh": "Oberschenkel innen proximal", "Posterior calf": "Wade hinten",
+    "Lateral calf": "Wade außen", "Medial calf": "Wade innen", "Heel": "Ferse",
+    "Plantar surface of forefoot": "Vorfußsohle", "Thumb": "Daumen", "Index finger": "Zeigefinger",
+    "Middle finger": "Mittelfinger", "Great toe": "Großzehe", "Fourth toe": "4. Zehe", "Fifth toe": "Kleinzehe",
+    # anatom_site_5
+    "Upper cheek": "Wange oben", "Central cheek": "Wange Mitte", "Lower cheek": "Wange unten",
+    "Lateral cheek": "Wange seitlich", "Dorsum of nose": "Nasenrücken", "Tip of nose": "Nasenspitze",
+    "Ala nasi": "Nasenflügel", "Lateral side wall of nose": "Nasenseitenwand", "Perinasal region": "Perinasalregion",
+    "Nasolabial fold": "Nasolabialfalte", "Lip": "Lippe", "Upper lip": "Oberlippe", "Lower lip": "Unterlippe",
+    "Eyelid": "Augenlid", "Periorbital region": "Periorbitalregion", "Helix of pinna": "Helix (Ohrmuschelrand)",
+    "Clavicle": "Schlüsselbeinregion", "Infraclavicular region": "Infraklavikularregion",
+    "Presternal region": "Prästernalregion", "Areola": "Areola (Warzenhof)",
+    "Inframammary flexure": "Submammärfalte", "Mons pubis": "Mons pubis", "Inguinal region": "Leistenregion",
+    # anatom_site_special
+    "acral NOS": "akral o. n. A.", "acral palms or soles": "akral (Handfläche/Fußsohle)",
+    "oral or genital": "oral/genital",
+    # älteres Schema anatom_site_general
+    "head/neck": "Kopf/Hals", "anterior torso": "Rumpf vorn", "posterior torso": "Rücken",
+    "lateral torso": "Rumpf seitlich", "upper extremity": "obere Extremität", "lower extremity": "untere Extremität",
+    "palms/soles": "Handfläche/Fußsohle", "oral/genital": "oral/genital",
+}
+ISIC_KOPF = {"Head and neck", "head/neck"}
+ISIC_UEBERSICHT = {"clinical: overview", "TBP tile: overview"}
+ISIC_BILDTYP = {"dermoscopic": "dermatoskopisch", "clinical: close-up": "klinisch (Nahaufnahme)",
+                "clinical: overview": "klinisch (Übersicht)", "TBP tile: close-up": "3D-TBP-Kachel",
+                "TBP tile: overview": "3D-TBP-Übersichtskachel"}  # TBP = 3D-Ganzkörperfotografie, Ausschnitt
+ISIC_DERMTYP = {"contact non-polarized": "Kontakt, unpolarisiert", "contact polarized": "Kontakt, polarisiert",
+                "non-contact polarized": "kontaktfrei, polarisiert"}
+ISIC_TBP = {"3D: white": "Weißlicht", "3D: XP": "kreuzpolarisiert"}
+ISIC_SICHERUNG = {"histopathology": "histologisch gesichert", "single image expert consensus": "Expertenkonsens",
+                  "serial imaging showing no change": "Verlauf unverändert"}
+ISIC_BEARB = {"altered": "nachbearbeitet"}  # "instrument only" (nur geräteseitig) = Normalfall, nicht vermerkt
+ISIC_BEITRAG = {}  # lange attribution -> Kurzform (Volltext in README); sonst wörtlich
+
+
+def _isic_dx(c):
+    """(diagnose_original, diagnose_de) aus der Diagnose-Hierarchie diagnosis_1…5."""
+    ebenen = [str(c[f"diagnosis_{i}"]).strip() for i in range(1, 6) if c.get(f"diagnosis_{i}") not in (None, "")]
+    if not ebenen and c.get("diagnosis"):  # älteres Metadatenschema
+        ebenen = [str(c["diagnosis"]).strip()]
+    if not ebenen:
+        return "", "ohne Diagnose"
+
+    def de(t):
+        return ISIC_DX_DE.get(t) or f"{t} (engl.)"
+    if c.get("diagnosis_3"):
+        haupt = de(str(c["diagnosis_3"]).strip())
+    elif c.get("diagnosis_2"):
+        haupt = de(str(c["diagnosis_2"]).strip()) + " o. n. A."
+    else:
+        haupt = de(ebenen[0]) + (" o. n. A." if ebenen[0] in ISIC_DIGNITAET else "")
+    fein = next((str(c[f"diagnosis_{i}"]).strip() for i in (5, 4) if c.get(f"diagnosis_{i}")), "")
+    return " > ".join(ebenen), haupt + (f" – {de(fein)}" if fein else "")
+
+
+def _isic_ort(c):
+    teile = [str(c[f"anatom_site_{i}"]).strip() for i in range(1, 6) if c.get(f"anatom_site_{i}")]
+    if not teile and c.get("anatom_site_general"):  # älteres Metadatenschema
+        teile = [str(c["anatom_site_general"]).strip()]
+    ort = " > ".join(ISIC_ORT_DE.get(t) or f"{t} (engl.)" for t in teile)
+    sp = c.get("anatom_site_special")
+    if sp:
+        ort = j(ort, ISIC_ORT_DE.get(str(sp)) or f"{sp} (engl.)")
+    return ort, teile
+
+
+def _isic_zeile(r):
+    iid = r["isic_id"]
+    md = r.get("metadata") or {}
+    c, a = md.get("clinical") or {}, md.get("acquisition") or {}
+    do, dd = _isic_dx(c)
+    ort, teile = _isic_ort(c)
+    bt, dt, tt = (str(x or "") for x in (a.get("image_type"), a.get("dermoscopic_type"), c.get("tbp_tile_type")))
+    bild = ISIC_BILDTYP.get(bt, f"{bt} (engl.)" if bt else "Bildtyp k. A.")
+    if dt:
+        bild += f" ({ISIC_DERMTYP.get(dt, dt)})"
+    if tt:
+        bild += f" ({ISIC_TBP.get(tt, tt)})"
+    kopf = any(t in ISIC_KOPF for t in teile)
+    sicherung = str(c.get("diagnosis_confirm_type") or "")
+    alter, dicke = c.get("age_approx"), zahl(c.get("mel_thick_mm"))
+    attr = str(r.get("attribution") or "").strip()
+    mm = j(f"{alter} J." if alter not in (None, "") else "",
+           {"male": "m", "female": "w"}.get(str(c.get("sex", "")).lower(), ""),
+           f"Fitzpatrick {c['fitzpatrick_skin_type']}" if c.get("fitzpatrick_skin_type") else "",
+           ort or "Lokalisation k. A.", bild,
+           f"{a['pixels_x']}×{a['pixels_y']} px" if a.get("pixels_x") and a.get("pixels_y") else "",
+           ISIC_SICHERUNG.get(sicherung, f"Sicherung: {sicherung}") if sicherung else "",
+           f"Ø {zahl(c['clin_size_long_diam_mm'])} mm" if zahl(c.get("clin_size_long_diam_mm")) else "",
+           f"Breslow {dicke} mm" if dicke else "",
+           "ulzeriert" if c.get("mel_ulcer") is True else "",
+           f"Mitosen {str(c['mel_mitotic_index']).replace('^2', '²')}" if c.get("mel_mitotic_index") else "",
+           "Melanom in Eigenanamnese" if c.get("personal_hx_mm") is True else "",
+           "Melanom in Familienanamnese" if c.get("family_hx_mm") is True else "",
+           f"Aufnahmetag {c['acquisition_day']}" if c.get("acquisition_day") not in (None, "") else "",
+           ISIC_BEARB.get(str(a.get("image_manipulation") or ""), ""),
+           f"Läsion {c['lesion_id']}" if c.get("lesion_id") else "",
+           f"Beitrag: {ISIC_BEITRAG.get(attr, attr)}" if attr else "",
+           "vermutlich Dublette zu PAD-UFES-20" if "Espírito Santo" in attr or "UFES" in attr else "",
+           ("ACHTUNG Kopf/Hals – vor Nutzung prüfen/verpixeln" + ("" if kopf else " (Übersichtsaufnahme)"))
+           if kopf or bt in ISIC_UEBERSICHT else "")
+    return (iid, str(c.get("patient_id") or ""), do, dd, mm, str(r.get("copyright_license") or ""),
+            ISIC_SEITE.format(iid), iid)
+
+
+def _isic_zeilen(d=None):
+    """Alle Zeilen aus den Rohseiten (ohne Netz). Dubletten über isic_id entfernt, sortiert nach isic_id."""
+    d = d or _isic_ordner()
+    zeilen, n, fremd = {}, 0, collections.Counter()
+    for p in sorted((d / "seiten").glob("s*.json.gz")):
+        for r in json.loads(gzip.decompress(p.read_bytes())).get("results") or []:
+            n += 1
+            if r.get("copyright_license") not in ISIC_OK:  # Lizenz je Bild erneut prüfen (kein NC)
+                fremd[r.get("copyright_license")] += 1
+                continue
+            zeilen[r["isic_id"]] = _isic_zeile(r)
+    print(f"  ISIC: {n} Datensätze gelesen, {len(zeilen)} eindeutige Bilder, "
+          f"{n - len(zeilen) - sum(fremd.values())} Dubletten, verworfen (Lizenz): {dict(fremd) or 0}", flush=True)
+    return [zeilen[k] for k in sorted(zeilen)]
+
+
+def isic():
+    st = _isic_abruf()
+    zeilen = _isic_zeilen()
+    if st.get("count") and st["count"] != len(zeilen):
+        print(f"  Hinweis: API meldete {st['count']} Treffer, Katalog enthält {len(zeilen)}", flush=True)
+    yield from zeilen
+
 
 # =========================================================================== README
 DL = {  # Downloadweg je Quelle: (Archiv/Ort, Größe, Hinweis)
@@ -873,10 +1228,13 @@ DL = {  # Downloadweg je Quelle: (Archiv/Ort, Größe, Hinweis)
     "TotalSegmentator": ("https://zenodo.org/records/22688904 – Totalsegmentator_dataset_v300.zip", "s. Zenodo", "je Fall ct.nii.gz + Segmentierungen"),
     "MSD": ("https://msd-for-monai.s3-us-west-2.amazonaws.com/<Task>.tar (http://medicaldecathlon.com/)", "zusammen ca. 50 GB",
             "CC BY-SA 4.0 = Weitergabe unter gleicher Lizenz"),
+    "ISIC": ("Bildseite https://api.isic-archive.com/images/<bild_id>/ (Spalte download); Bilddatei über "
+             "https://api.isic-archive.com/api/v2/images/<bild_id>/ → files.full.url (Link jeweils frisch abrufen)",
+             "je Bild ca. 0,01–10 MB",
+             f"Massendownload mit dem offiziellen isic-cli, Suche `{ISIC_Q}`; Metadaten-Rohseiten in scratchpad/raw/ISIC/katalog/"),
 }
 UEBERSICHT = """| Quelle | Umfang (ca.) | Zugang | Lizenz |
 |---|---|---|---|
-| ISIC-Archiv | > 400 000 Bilder insgesamt, davon nur ein Teil CC0/CC BY (SLICE-3D-Bilder u. a. CC BY-NC) | API `https://api.isic-archive.com/api/v2/images/search/?query=(copyright_license:CC-0 OR copyright_license:CC-BY)` (seitenweise, 100 je Abruf) bzw. isic-cli | je Bild CC0/CC BY/CC BY-NC – nur CC0/CC BY nutzen |
 | TCIA | > 200 Sammlungen, viele TB | NBIA Data Retriever / TCIA-REST-API je Sammlung | je Sammlung (CC BY 4.0, CC BY-NC, eingeschränkt) – einzeln prüfen |
 | OpenNeuro | > 1 000 Datensätze (BIDS, MRT/EEG) | openneuro CLI oder `s3://openneuro.org/<ds>` | überwiegend CC0 |
 | CAMELYON16/17 | 399 + 1 000 Ganzschnitte (WSI), mehrere 100 GB | AWS Open Data `s3://camelyon-dataset` | CC0 |
@@ -911,9 +1269,13 @@ def readme():
             diag = collections.Counter(re.sub(r" \d+ %", "", t) for r in rs for t in r["diagnose_de"].split(" · ")[0].split(" + "))
         if k == "CHB-MIT":
             diag = collections.Counter("kein Anfall" if "kein" in r["diagnose_de"] else "mit Anfall" for r in rs)
+        if k == "ISIC":  # Hauptdiagnose (Ebene diagnosis_3) ohne Subtyp
+            diag = collections.Counter(r["diagnose_de"].split(" – ")[0] for r in rs)
         pats = {r["patient_id"] for r in rs if r["patient_id"]}
+        lz = collections.Counter(r["lizenz"] for r in rs)  # Lizenz je Bild (ISIC) -> Verteilung angeben
+        liz = lz.most_common(1)[0][0] if len(lz) == 1 else " / ".join(f"{a} {b:,}" for a, b in lz.most_common())
         zeilen.append((k, dict(n=len(rs), mb=p.stat().st_size / 1e6, pat=len(pats), arch=sum(1 for r in rs if r["im_archiv"]),
-                               top=diag.most_common(6), datei=p.name, liz=collections.Counter(r["lizenz"] for r in rs).most_common(1)[0][0])))
+                               top=diag.most_common(10 if k == "ISIC" else 6), datei=p.name, liz=liz)))
     gesamt = sum(z["n"] for _, z in zeilen if z)
     mb = sum(z["mb"] for _, z in zeilen if z)
     t = [f"""# Bildkataloge – alle zugänglichen Bilder je Datenbank
@@ -939,8 +1301,9 @@ Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **{gesamt:,} Zeilen** 
 | download | Pfad im Archiv (erste Komponente = Archivdatei, s. u.) oder direkte URL |
 | im_archiv | KT-ID(s), falls das Bild schon im Bildarchiv liegt (Abgleich über die Original-ID in `bildindex.csv`) |
 
-Zeilen mit **„ACHTUNG“** in `merkmale` (SCIN: Kopf/Hals; PAD-UFES-20: Gesicht, Nase, Ohr, Lippe, Hals, Kopfhaut) können
-Gesichtsanteile zeigen – vor Nutzung prüfen und ggf. verpixeln. Alters­angaben < 18 J. kennzeichnen Kinder (bei
+Zeilen mit **„ACHTUNG“** in `merkmale` (SCIN: Kopf/Hals; PAD-UFES-20: Gesicht, Nase, Ohr, Lippe, Hals, Kopfhaut;
+ISIC: Lokalisation Kopf/Hals sowie klinische Übersichtsaufnahmen) können Gesichtsanteile zeigen – vor Nutzung prüfen
+und ggf. verpixeln. Alters­angaben < 18 J. kennzeichnen Kinder (bei
 Gesichtsbildern ausschließen).
 
 ## Umfang je Quelle
@@ -957,7 +1320,9 @@ Gesichtsbildern ausschließen).
         if z:
             t.append(f"- **{k}**: " + "; ".join(f"{d} ({n:,})" for d, n in z["top"]) + "\n")
     t.append("\n(NIH, GRAZPEDWRI-DX, PTB-XL: Mehrfach-Labels einzeln gezählt; MIT-BIH: Rhythmen je Aufnahme; "
-             "CHB-MIT: EDF-Dateien mit/ohne Anfall.)\n\n## Alle Bilder in voller Zahl laden\n"
+             "CHB-MIT: EDF-Dateien mit/ohne Anfall; ISIC: Hauptdiagnose ohne Subtyp – in `diagnose_de` folgt der Subtyp "
+             "nach „–“; „benigne o. n. A.“ = im Archiv nur als benigne eingestuft, ohne nähere Diagnose.)\n\n"
+             "## Alle Bilder in voller Zahl laden\n"
              "Spalte `download` = Pfad innerhalb der unten genannten Archivdatei (bzw. URL); aus Platzgründen steht bei NIH nur das Archiv (Datei `images/<bild_id>`), bei NCT-CRC nur das ZIP (Pfad `<Set-Ordner>/<Klasse>/<bild_id>`, Klasse = diagnose_original) und bei Kermany-OCT nur `OCT2017.tar.gz` (Pfad `OCT2017/<Split>/<Klasse>/<bild_id>`; Spectralis-OCT der Makula). Große Archive am besten "
              "auf dem Mac (Google Drive for desktop o. ä.) laden und nur benötigte Dateien entpacken, z. B. "
              "`unzip archiv.zip 'pfad/datei.png'` bzw. `tar -xzf images_001.tar.gz images/00000001_000.png`.\n\n"
@@ -972,6 +1337,10 @@ Gesichtsbildern ausschließen).
 - MSD: **CC BY-SA 4.0** – abgeleitete Bilder unter gleicher Lizenz weitergeben.
 - SCIN: SCIN Data Use License – kommerziell erlaubt, Namensnennung; umfasst **keine** Persönlichkeits-/Bildrechte,
   Re-Identifikation verboten → Gesichtsanteile verpixeln.
+- ISIC: Lizenz **je Bild** (Spalte `lizenz` wörtlich aus dem API-Feld `copyright_license`: `CC-0` = CC0 1.0,
+  `CC-BY` = CC BY 4.0). Katalogisiert sind nur diese beiden; Bilder mit `CC-BY-NC` sind ausgeschlossen. Namensnennung:
+  `attribution` (in `merkmale` als „Beitrag: …“) + „ISIC Archive“ + Bild-ID; vor Übernahme Lizenz auf der Bildseite
+  erneut prüfen.
 - Labels stammen aus den Datensätzen (teils automatisch/NLP, z. B. NIH) – vor Lehreinsatz ärztlich prüfen.
 
 ## Weitere Quellen ohne Einzelbild-Katalog (Übersicht)
@@ -982,7 +1351,7 @@ Gesichtsbildern ausschließen).
 # =========================================================================== Steuerung
 QUELLEN = [("NIH-CXR14", nih), ("PAD-UFES-20", pad), ("FracAtlas", fracatlas), ("GRAZPEDWRI-DX", graz),
            ("HyperKvasir", hyperkvasir), ("FetalPlanes", fetalplanes), ("HC18", hc18), ("PTB-XL", ptbxl),
-           ("Kermany", kermany), ("PBC", pbc), ("NCT-CRC", nct), ("SCIN", scin), ("CirCor", circor),
+           ("Kermany", kermany), ("PBC", pbc), ("NCT-CRC", nct), ("SCIN", scin), ("ISIC", isic), ("CirCor", circor),
            ("MIT-BIH", mitbih), ("CHB-MIT", chbmit), ("TotalSegmentator", totalseg), ("MSD", msd)]
 
 

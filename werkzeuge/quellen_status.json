@@ -176,7 +176,7 @@
   },
   "OpenNeuro": {
     "ergebnis": "genutzt",
-    "begruendung": "Nur Datensätze mit „License“: „CC0“ in dataset_description.json (Skript prüft das bei jedem Lauf): ARC ds004884, SOOP ds004889, Glioblastom ds007045, MS ds007908. 12 MRT-Schichten von 12 Personen, ohne Gesichtsanteile.",
+    "begruendung": "Nur Datensätze mit „License“: „CC0“ in dataset_description.json (Skript prüft das bei jedem Lauf): ARC ds004884, SOOP ds004889, Glioblastom ds007045, MS ds007908. 12 MRT-Schichten von 12 Personen, ohne Gesichtsanteile. Nachtrag 19.12.2026: zusätzlich fokale kortikale Dysplasie ds004199 und TOF-MRA-Aneurysmen ds005096/ds003949, ebenfalls CC0 laut dataset_description.json.",
     "quelle_key": "OpenNeuro"
   },
   "Medical Segmentation Decathlon": {
@@ -236,7 +236,7 @@
   },
   "PhysioNet (offene Datenbanken)": {
     "ergebnis": "genutzt",
-    "begruendung": "Lizenz je Datenbank aus der LICENSE.txt im offenen S3-Spiegel: HMC Sleep Staging 1.1 und PSG-IPA 1.0.0 CC BY 4.0, Brugada-HUCA 2.0.0 CC BY-SA 4.0 (Renderings daher wieder CC BY-SA). Ältere Datenbanken ohne belegbare Lizenzdatei nicht genutzt. 11 Bilder: Schlafstadien, Apnoen, Brugada-Muster.",
+    "begruendung": "Lizenz je Datenbank aus der LICENSE.txt im offenen S3-Spiegel: HMC Sleep Staging 1.1 und PSG-IPA 1.0.0 CC BY 4.0, Brugada-HUCA 2.0.0 CC BY-SA 4.0 (Renderings daher wieder CC BY-SA). Ältere Datenbanken ohne belegbare Lizenzdatei nicht genutzt. 11 Bilder: Schlafstadien, Apnoen, Brugada-Muster. Nachtrag 19.12.2026: Siena Scalp EEG 1.0.0 (CC BY 4.0) und LUDB 1.0.1 (ODC-BY 1.0), jeweils laut LICENSE.txt im S3-Spiegel; weitere Bilder aus PSG-IPA (CC BY 4.0).",
     "quelle_key": "PhysioNet"
   },
   "Open-i (NLM)": {

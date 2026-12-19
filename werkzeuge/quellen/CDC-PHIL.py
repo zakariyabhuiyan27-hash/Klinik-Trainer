@@ -203,7 +203,9 @@ def als_jpeg(src: Path, dst: Path, crop=None) -> tuple[Path, str]:
         im.load()
         w0, h0 = im.size
         mode0 = im.mode
-        notiz = [f"Original-TIFF {w0}×{h0} px ({mode0}) in RGB-JPEG (Qualität 92) umgewandelt"]
+        # PHIL liefert unter der .tif-URL teils PNG-Dateien aus (Dezember 2026) -> tatsächliches Format nennen
+        fmt0 = "TIFF" if im.format == "TIFF" else f"{im.format} (unter .tif-URL ausgeliefert)"
+        notiz = [f"Original-{fmt0} {w0}×{h0} px ({mode0}) in RGB-JPEG (Qualität 92) umgewandelt"]
         if mode0 in ("RGBA", "LA"):
             a_min, a_max = im.getchannel("A").getextrema()
             if a_min == 255:
@@ -866,6 +868,99 @@ AUSWAHL: list[dict] = [
              "Schleimhautkontakt übertragen; seit 2022 weltweite Ausbrüche (Klade IIb), in Zentralafrika Klade I."),
          patient="kein Patient (Zellkultur)", extra="",
          vielfalt="Erregerbild in neuer Modalität (REM) – ergänzt das klinische Mpox-Bild PHIL 12763."),
+    # ---- Ergänzung 19.12.2026: fehlende Erreger/Krankheitsbilder (Filariose, Leishmaniose, Amöbiasis, Pneumocystis).
+    # Suche über --suchen bzw. werk/oc2/cdc_such.py, Lizenz je Bild live geprüft, Kernbilder einzeln gesichtet.
+    # Verworfen: PHIL 28600 (hochauflösende Datei serverseitig defekt: erste 512 KB Null-Bytes, zweimal identisch
+    # geladen), 28881 (gleicher Patient wie 28880), 27274 (weniger eindeutig als 28678), 21112 (Alternative zu 26051).
+    dict(pid=27002, jahr="1946", historisch=True, geprueft=G_EINZELN,
+         fachgebiet="Infektiologie; Tropenmedizin; Angiologie (Lymphologie)",
+         modalitaet="Klinisches Farbfoto, historisches Diapositiv (hochgelagertes Bein, Blick von der Fußseite)",
+         modalitaet_kurz="Hautfoto", koerperregion="Bein (Unterschenkel und Fuß), Seite nicht angegeben",
+         befund_kurz="Elephantiasis-Filariose",
+         titel="Elephantiasis des Beins bei lymphatischer Filariose (historisches Foto)",
+         diagnose="Lymphatische Filariose mit Elephantiasis (chronisches Lymphödem) des Beins",
+         beschreibung=(
+             "Historisches, farblich stark verblasstes Diapositiv (1946): ein auf weißen Tüchern und Kissen "
+             "hochgelagertes Bein, in Längsrichtung von der Fußseite aufgenommen. Unterschenkel und Fuß sind massiv, "
+             "säulenartig verdickt; die Haut ist derb, grob höckerig-verrukös und schuppig verändert (Pachydermie). "
+             "Über dem Sprunggelenk und am Fuß tiefe, quer verlaufende Hautfalten zwischen wulstigen Hautpolstern; die "
+             "Zehen wirken im Verhältnis klein und gedrungen. Vom Patienten ist außer dem Bein nichts zu sehen."),
+         lernhinweise=(
+             "Lymphatische Filariose (Wuchereria bancrofti, Brugia spp.; Übertragung durch Stechmücken) schädigt die "
+             "Lymphgefäße; nach Jahren entsteht ein chronisches Lymphödem mit Hautverdickung, Faltenbildung und "
+             "verruköser Oberfläche (Elephantiasis), oft mit wiederkehrenden Erysipelen. Nachweis: Mikrofilarien im "
+             "nachts entnommenen Blut bzw. Antigentest; Differenzialdiagnosen: Podokoniose, primäres Lymphödem, "
+             "chronisch-venöse Insuffizienz."),
+         patient="unbekannt",
+         extra="Farben des historischen Diapositivs stark verblasst; der Befund ist dennoch eindeutig erkennbar.",
+         vielfalt=("Typischer Fall einer fortgeschrittenen Elephantiasis des Beins mit Hautfalten und verruköser Haut; "
+                   "historisches Foto (1946).")),
+    dict(pid=28880, jahr="", historisch=True, geprueft=G_EINZELN,
+         fachgebiet="Infektiologie; Tropenmedizin; Dermatologie",
+         modalitaet="Klinisches Farbfoto, älteres Diapositiv (linker Arm von lateral)", modalitaet_kurz="Hautfoto",
+         koerperregion="Linker Ober- und Unterarm (lateral)", befund_kurz="Kutane-Leishmaniose",
+         titel="Kutane Leishmaniose: mehrere ulzerierte Knoten am linken Arm",
+         diagnose="Kutane Leishmaniose (Neuwelt-Leishmaniose aus Mittelamerika, Art nicht angegeben)",
+         beschreibung=(
+             "Klinisches Farbfoto (älteres Diapositiv) des linken Arms eines sitzenden Mannes von lateral; zwei Hände "
+             "halten Hemd und Ärmel zurück, im Hintergrund Holzstuhl und Fliesenboden, kein Gesicht im Bild. Entlang "
+             "der Außenseite von Oberarm, Ellenbogen und Unterarm liegen mehrere linsen- bis münzgroße, rötlich-livide "
+             "Knoten und Plaques hintereinander; mehrere sind zentral ulzeriert und mit kleinen dunklen Krusten bedeckt, "
+             "mit erhabenem Randwall. Die Haut dazwischen ist leicht gerötet und glänzend, sonst gebräunt."),
+         lernhinweise=(
+             "Kutane Leishmaniose (Übertragung durch Sandmücken) beginnt als Papel an der Stichstelle und entwickelt "
+             "sich über Wochen zu einem schmerzlosen Ulkus mit erhabenem Randwall; mehrere Herde entstehen durch "
+             "mehrere Stiche oder lymphogene („sporotrichoide“) Ausbreitung. Diagnose durch Erregernachweis aus dem "
+             "Ulkusrand (Abstrich, Biopsie, PCR); bei Neuwelt-Arten wie L. braziliensis auf Schleimhautbefall achten. "
+             "Differenzialdiagnosen: Sporotrichose, atypische Mykobakteriose, Ekthyma."),
+         patient="männlich, erwachsen (Alter unbekannt)",
+         extra="Gleicher Patient wie PHIL 28881 (Ansicht von medial); nur diese Ansicht aufgenommen.",
+         vielfalt=("Typischer Fall mehrerer ulzerierter Herde in Reihe am Arm (Neuwelt-Leishmaniose, Mittelamerika) "
+                   "bei gebräunter Haut.")),
+    dict(pid=28678, jahr="1967", historisch=True, geprueft=G_EINZELN,
+         fachgebiet="Mikrobiologie; Parasitologie; Infektiologie; Gastroenterologie",
+         modalitaet="Lichtmikroskopie, Trichrom-Färbung, 1150×", modalitaet_kurz="Mikroskopie-Trichrom",
+         koerperregion="nicht zutreffend (Trichrom-gefärbtes Präparat, laut PHIL nicht näher bezeichnet)",
+         befund_kurz="Entamoeba-histolytica-Trophozoit",
+         titel="Entamoeba histolytica: Trophozoit mit phagozytierten Erythrozyten (Trichrom-Färbung)",
+         diagnose="Amöbiasis – Trophozoit von Entamoeba histolytica mit Erythrophagozytose",
+         beschreibung=(
+             "Lichtmikroskopische Aufnahme (1967) eines Trichrom-gefärbten Präparats bei 1150-facher Vergrößerung, "
+             "Hintergrund bläulich-grau mit feinem Detritus. Bildmittig ein länglich-ovaler, amöboid geformter "
+             "Trophozoit mit fein granuliertem, blaugrünem Zytoplasma. Im rechten Abschnitt liegt ein runder, "
+             "ringförmig begrenzter Kern (laut Legende ein großer Einzelkern); im Zytoplasma fünf bis sechs dunkle, "
+             "runde Einschlüsse (phagozytierte Erythrozyten). Links oberhalb ein kleinerer, blasser ovaler Körper ohne "
+             "Einschlüsse. Das Bild ist leicht unscharf, die Merkmale sind aber erkennbar."),
+         lernhinweise=(
+             "Phagozytierte Erythrozyten (Erythrophagozytose) sprechen für die pathogene E. histolytica und gegen die "
+             "morphologisch gleiche, harmlose E. dispar; typisch ist ein Kern mit feinem peripherem Chromatin und "
+             "zentralem Karyosom. Klinisch: Amöbenruhr mit blutig-schleimigen Durchfällen, als Komplikation "
+             "Amöbenleberabszess; Diagnostik heute v. a. Antigen- bzw. PCR-Nachweis im Stuhl."),
+         patient="unbekannt (mikroskopisches Präparat)", extra="",
+         vielfalt=("Typischer Fall: einzelner Trophozoit mit mehreren phagozytierten Erythrozyten; historische "
+                   "Aufnahme (1967).")),
+    dict(pid=26051, jahr="1961", historisch=True, geprueft=G_EINZELN,
+         fachgebiet="Mikrobiologie; Pathologie; Infektiologie; Pneumologie",
+         modalitaet="Histologie, Methenamin-Silber-Färbung mit grüner Gegenfärbung, 512×",
+         modalitaet_kurz="Histologie-Silber",
+         koerperregion="Lunge (Alveolen; laut Bild – Gewebeart in PHIL nicht näher bezeichnet)",
+         befund_kurz="Pneumocystis-jirovecii-Zysten",
+         titel="Pneumocystis jirovecii: Zystennester im alveolären Exsudat (Silberfärbung)",
+         diagnose="Pneumocystis-Pneumonie (PcP) – Zysten von Pneumocystis jirovecii (früher P. carinii)",
+         beschreibung=(
+             "Mikroskopische Aufnahme (1961) eines mit Methenamin-Silber gefärbten Gewebeschnitts bei 512-facher "
+             "Vergrößerung, Gegenfärbung blassgrün. Die Alveolarräume sind von schaumig-wabigem, blassgrünem Material "
+             "ausgefüllt; darin liegen mehrere Nester dunkelbrauner bis schwarzer, runder bis becher- und "
+             "sichelförmiger Zysten, teils eingedellt („zerdrückter Tischtennisball“). Dazwischen zarte Alveolarsepten; "
+             "am unteren Bildrand schwarz imprägnierte Bindegewebsfasern."),
+         lernhinweise=(
+             "Pneumocystis jirovecii ist ein atypischer Pilz und verursacht bei Immunsuppression (HIV mit CD4 < 200/µl, "
+             "Transplantation, Steroide) eine interstitielle Pneumonie mit Belastungsdyspnoe, trockenem Husten und "
+             "Hypoxämie. Nachweis in BAL oder induziertem Sputum (Grocott-Silberfärbung, Immunfluoreszenz, PCR); "
+             "Therapie und Prophylaxe mit Cotrimoxazol."),
+         patient="unbekannt (Gewebepräparat)", extra="",
+         vielfalt=("Typischer Fall: Zystennester im schaumigen alveolären Exsudat in der Silberfärbung; historische "
+                   "Aufnahme (1961).")),
 ]
 
 # Feld `vielfalt` (Nachtrag Vielfalt §1): Was unterscheidet das Bild von anderen Bildern derselben Diagnose?
@@ -933,12 +1028,18 @@ def _urheber(d: dict) -> str:
     return prov
 
 
-def main():
+def main(alle: bool = False):
+    """AUSWAHL verarbeiten. Einträge, deren Staging-Datei schon im Manifest steht, bleiben unverändert (sonst würden
+    Abrufdatum in ``hinweise``/``zitation`` und die Reihenfolge neu geschrieben); ``--alle`` prüft und schreibt alle
+    neu (Lizenz jeder Datei erneut live)."""
     datum = time.strftime("%d.%m.%Y")
     m = kt.Manifest(KEY)
+    vorhanden = {r["staging_datei"] for r in m.entries() if Path(r["staging_datei"]).exists()}
     n = 0
     for a in AUSWAHL:
         pid = a["pid"]
+        if not alle and str(STAGING / f"PHIL-{pid}.jpg") in vorhanden:
+            continue                       # bestehender Eintrag bleibt unverändert
         d = vorbereiten(pid, a.get("crop"))  # Lizenz dieser Datei erneut live prüfen
         if not d.get("lizenz_ok"):
             m.remove(str(STAGING / f"PHIL-{pid}.jpg"))
@@ -978,7 +1079,7 @@ def main():
         )
         n += 1
         time.sleep(1)                      # Server schonen
-    print(f"{n} Einträge in {m.path}")
+    print(f"{n} Einträge geschrieben; Manifest {m.path}: {len(m.entries())} Einträge")
 
 
 if __name__ == "__main__":
@@ -995,4 +1096,4 @@ if __name__ == "__main__":
             print(json.dumps(d, ensure_ascii=False), lizenz_ok(d))
             time.sleep(0.5)
     else:
-        main()
+        main(alle="--alle" in sys.argv[1:])

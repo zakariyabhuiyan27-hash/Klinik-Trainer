@@ -602,6 +602,198 @@ AUSWAHL: list[dict] = [
              "Wahl, Therapie Antibiose plus Drainage, ggf. Nephrektomie."),
          patient="unbekannt (Übersichtsarbeit)",
          vielfalt="Typischer Fall mit Gas in Niere und Harnblase in drei Schnitten."),
+    # ---- Ergänzung 19.12.2026: bewusst Nicht-Radiologie (EKG, klinische Zeichen, Endoskopie, Fundus, Histologie,
+    # Dermatologie ohne Gesicht). Kandidaten aus Open-i (PMC8022430, PMC10324147, PMC5925210) bzw. – weil Open-i am
+    # 19.12.2026 „under maintenance“ war – aus einer PubMed-Suche; Lizenz je Artikel live am PMC-OA-Bestand (S3) geprüft.
+    # Alle Kernbilder einzeln gesichtet (werk/oc2/sicht). Verworfen: PMC7220012/PMC5070073/PMC2836895/PMC11309627
+    # (Kinder bzw. Jugendliche), PMC5965119 (Datum/Auftragsnummer im EKG eingebrannt, unscharf), PMC8830129
+    # (abfotografiertes, schlecht lesbares EKG), PMC3432362 (Endoskopie-Einblendungen mit Datum), PMC6861040/
+    # PMC4289324 (Fundus zu klein bzw. abfotografiert), PMC5538076/PMC10160420/PMC7069841 (Lizenz CC BY-NC[-ND]).
+    dict(pmcid="PMC8022430", fig="Fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Kardiologie; Notfallmedizin; Intensivmedizin",
+         modalitaet="12-Kanal-EKG (Standardformat 3 × 4 Ableitungen mit Rhythmusstreifen II, rosa Millimeterpapier)",
+         modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz", befund_kurz="Wellens-Muster",
+         titel="Wellens-Muster: tiefe symmetrische T-Negativierungen in V1–V4 (Pseudo-Wellens bei Sepsis)",
+         diagnose="Wellens-Muster (Typ B) – hier Pseudo-Wellens-Syndrom bei sepsisinduzierter Kardiomyopathie mit "
+                  "offenen Koronararterien (Fallbericht)",
+         beschreibung=(
+             "12-Kanal-EKG im Standardformat (drei Zeilen mit je vier Ableitungsgruppen, darunter ein Rhythmusstreifen "
+             "II) auf rosa Millimeterpapier mit Eichzacken am Zeilenanfang. Sinusrhythmus mit leicht wechselnden "
+             "RR-Abständen (laut Legende Sinusarrhythmie) und schmalen QRS-Komplexen. In den Brustwandableitungen V1–V3 "
+             "tiefe, symmetrische, spitz negative T-Wellen, am ausgeprägtesten in V2; laut Legende reichen die "
+             "T-Negativierungen bis V4. Keine ST-Hebungen und keine pathologischen Q-Zacken; Extremitätenableitungen "
+             "ohne wesentliche Veränderungen, leichte Grundlinienunruhe in III. Am Ende von V4–V6 und des "
+             "Rhythmusstreifens ein einzelner breiter, deformierter Komplex (am ehesten ventrikuläre Extrasystole)."),
+         lernhinweise=(
+             "Wellens-Muster = tiefe, symmetrische T-Negativierungen (Typ B) oder biphasische T-Wellen (Typ A) in V2–V3 "
+             "im schmerzfreien Intervall – klassisch Hinweis auf eine kritische proximale LAD-Stenose mit drohendem "
+             "Vorderwandinfarkt: kein Belastungstest, zeitnahe Koronarangiographie. Pseudo-Wellens-Bilder ohne "
+             "Stenose kommen u. a. bei Sepsis (wie hier), Takotsubo, Lungenembolie, Hirnblutung und Kokainkonsum vor."),
+         patient="weiblich, 62 Jahre (laut Fallbericht)",
+         extra="Ableitungsbeschriftungen aus der Originalpublikation; Diagnose laut Legende und Fallbericht.",
+         vielfalt=("Typischer Fall eines Wellens-Musters Typ B (tiefe symmetrische T-Negativierungen V1–V4); "
+                   "Besonderheit: Pseudo-Wellens ohne Koronarstenose bei septischer Kardiomyopathie.")),
+    dict(pmcid="PMC5925210", fig="fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Kardiologie; Notfallmedizin; Toxikologie",
+         modalitaet=("Zwei 12-Kanal-EKGs desselben Patienten übereinander: (a) bei Aufnahme, (b) am Folgemorgen; "
+                     "Standardformat 3 × 4 Ableitungen mit Rhythmusstreifen V1 und II"),
+         modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz", befund_kurz="Brugada-Muster-Phaenokopie",
+         titel="Brugada-Muster in V1–V2 nach Drogenkonsum und Normalisierung am Folgetag (Brugada-Phänokopie)",
+         diagnose="Brugada-Phänokopie: passageres Brugada-Muster nach Kokain-, Opioid- und Cannabiskonsum (Fallbericht)",
+         beschreibung=(
+             "Zwei übereinander angeordnete 12-Kanal-EKGs desselben Patienten auf rosa Millimeterpapier, jeweils drei "
+             "Zeilen à vier Ableitungen und zwei Rhythmusstreifen (V1, II), schmale QRS-Komplexe. Im oberen EKG (a, bei "
+             "Aufnahme) in V1 und V2 eine vom J-Punkt ausgehende, gewölbt (coved) absteigende ST-Hebung mit Übergang in "
+             "eine flache bis negative T-Welle; schwarze Pfeile markieren die Veränderung in V1 und V2. Im unteren EKG "
+             "(b, am Folgemorgen) ist der Befund verschwunden: V1 ohne ST-Hebung, V2 mit regelrechter positiver T-Welle. "
+             "Die übrigen Ableitungen beider EKGs zeigen keine wesentlichen Erregungsrückbildungsstörungen."),
+         lernhinweise=(
+             "Brugada-Typ-1-Muster = gewölbte ST-Hebung ≥ 2 mm mit negativer T-Welle in V1–V2; nur dieses Muster ist "
+             "diagnostisch, die Sattelform (Typ 2) nicht. Eine Brugada-Phänokopie hat einen reversiblen Auslöser "
+             "(Kokain, Hyperkaliämie, Fieber, Natriumkanalblocker, Ischämie) und verschwindet nach dessen Beseitigung – "
+             "daher Kontroll-EKG und Ursachensuche, bevor die Diagnose Brugada-Syndrom gestellt wird."),
+         patient="männlich, 49 Jahre (laut Fallbericht)",
+         extra=("Pfeile und Ableitungsbeschriftungen aus der Originalpublikation. Zwei EKGs desselben Patienten in einer "
+                "Abbildung – der Verlauf (Rückbildung) ist das Lernziel."),
+         vielfalt=("Vorher-nachher-Vergleich desselben Patienten (Lernziel: Reversibilität der Phänokopie); Auslöser "
+                   "Drogenkonsum statt Fieber oder Hyperkaliämie.")),
+    dict(pmcid="PMC10324147", fig="Fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Infektiologie; Kardiologie; Nephrologie; Dermatologie",
+         modalitaet=("Klinische Farbfotos, Collage A–D: beide Handflächen, Ausschnittvergrößerung des linken "
+                     "Daumenballens, Daumennägel im Seitenvergleich"),
+         modalitaet_kurz="Hautfoto", koerperregion="Hände beidseits (Handflächen, Daumenballen, Daumennägel)",
+         befund_kurz="Osler-Knoetchen-Janeway-Splitterblutungen",
+         titel="Osler-Knötchen, Janeway-Läsionen und Splitterblutungen an der linken Hand (Seitenvergleich)",
+         diagnose=("Einseitige Osler-Knötchen, Janeway-Läsionen und Splitterblutungen durch septische Embolien bei "
+                   "infizierter arteriovenöser Dialysefistel links (Fallbericht)"),
+         beschreibung=(
+             "Vierteilige Fotocollage auf grünem Abdecktuch, Patientin mit dunkler Haut. A: rechte Handfläche "
+             "unauffällig, am Handgelenksansatz bläulich durchscheinende Venen. B: linke Handfläche mit mehreren "
+             "kleinen, rötlich-violetten Flecken und Knötchen über Daumen- und Kleinfingerballen (weißer Pfeil); ein "
+             "schwarzer Rahmen markiert den vergrößerten Ausschnitt. C: Vergrößerung des Daumenballens mit leicht "
+             "erhabenen, livide-roten Knötchen (Osler-Knötchen, Pfeil) und flachen, unregelmäßigen rötlichen Flecken "
+             "(Janeway-Läsionen, Pfeilspitze). D: Daumennägel im Vergleich – rechts unauffällig, links kleine "
+             "rotbraune Einblutungen im distalen Nagelbett (Splitterblutungen, Pfeil)."),
+         lernhinweise=(
+             "Osler-Knötchen sind schmerzhafte, erhabene Knötchen an Finger- und Zehenkuppen bzw. Ballen, "
+             "Janeway-Läsionen schmerzlose, flache hämorrhagische Flecken an Handflächen und Fußsohlen, "
+             "Splitterblutungen längs verlaufende Einblutungen unter dem Nagel. Klassische, aber seltene Zeichen der "
+             "infektiösen Endokarditis – hier ausnahmsweise einseitig distal einer infizierten AV-Fistel; immer "
+             "Blutkulturen und Echokardiographie."),
+         patient="weiblich, 52 Jahre, Hämodialysepatientin (laut Fallbericht)",
+         extra="Pfeile, Rahmen und Beschriftungen („Right“, „Left“, A–D) aus der Originalabbildung.",
+         vielfalt=("Typischer Fall der embolischen Hautzeichen auf dunkler Haut; didaktisch wertvoller Seitenvergleich "
+                   "gesunde/betroffene Hand in einem Bild.")),
+    dict(pmcid="PMC3407736", fig="F3", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Gastroenterologie; Infektiologie; Chirurgie",
+         modalitaet="Koloskopie, Weißlicht-Endoskopie (Endoskop mit transparenter Aufsatzkappe)",
+         modalitaet_kurz="Endoskopie-Kolon", koerperregion="Kolon", befund_kurz="Pseudomembranoese-Kolitis",
+         titel="Pseudomembranöse Kolitis: dicke gelblich-weiße Beläge in der Koloskopie",
+         diagnose=("Fulminante pseudomembranöse Kolitis (Clostridioides-difficile-Infektion) nach "
+                   "Ileostoma-Rückverlagerung (Fallbericht)"),
+         beschreibung=(
+             "Endoskopisches Weißlichtbild mit Blick in das Kolonlumen; am Bildrand zieht der Ring einer transparenten "
+             "Aufsatzkappe des Endoskops entlang. Die Schleimhaut ist großflächig von dicken, gelblich-weißen, teils "
+             "konfluierenden, plaqueartigen Belägen (Pseudomembranen) bedeckt, besonders links im Bild und am unteren "
+             "Bildrand. Dazwischen ist die Mukosa fleckig gerötet und ödematös, eine normale Gefäßzeichnung ist nicht "
+             "erkennbar. Im Hintergrund das dunkle, weiterführende Lumen; keine Einblendungen im Bild."),
+         lernhinweise=(
+             "Pseudomembranen (gelblich-weiße Plaques auf entzündeter Schleimhaut) sind typisch für eine schwere "
+             "Clostridioides-difficile-Infektion, meist nach Antibiotikagabe. Diagnose primär über den Stuhltest "
+             "(GDH/Toxin, PCR); bei fulminantem Verlauf (toxisches Megakolon, Schock) kann eine Kolektomie nötig werden."),
+         patient="männlich, 69 Jahre (laut Fallbericht)",
+         vielfalt="Typischer Fall mit ausgedehnten, konfluierenden Pseudomembranen bei fulminanter Kolitis."),
+    dict(pmcid="PMC6749648", fig="Fig2", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Ophthalmologie; Neurologie; Infektiologie",
+         modalitaet="Fundusfotografie beider Augen (Farbaufnahmen nebeneinander)",
+         modalitaet_kurz="Fundusfoto", koerperregion="Augenhintergrund beidseits (Papille)",
+         befund_kurz="Stauungspapille-beidseits",
+         titel="Beidseitige Stauungspapille mit peripapillären Blutungen am linken Auge",
+         diagnose="Beidseitige Stauungspapille bei erhöhtem Hirndruck durch disseminierte Neurozystizerkose (Fallbericht)",
+         beschreibung=(
+             "Zwei Fundusfotos nebeneinander: links das rechte Auge (Papille rechts, Makula links im Bild), rechts das "
+             "linke Auge (Papille links im Bild); blaue Pfeile zeigen auf die Papillen. Beide Papillen sind deutlich "
+             "geschwollen, prominent und randunscharf, das Papillengewebe wirkt blass-weißlich ödematös und überdeckt "
+             "die Gefäße am Papillenrand; die Venen sind gestaut und geschlängelt. Am linken Auge zusätzlich zwei "
+             "dunkelrote peripapilläre Blutungen oberhalb und unterhalb der Papille. Die Aufnahmen sind etwas unscharf "
+             "und haben dunkle bzw. graue Ränder."),
+         lernhinweise=(
+             "Stauungspapille = beidseitige Papillenschwellung durch erhöhten Hirndruck: Randunschärfe, Prominenz, "
+             "gestaute Venen, peripapilläre Blutungen; der Visus bleibt anfangs oft erhalten. Vor einer Lumbalpunktion "
+             "immer Bildgebung (Raumforderung, Sinusvenenthrombose); Differenzialdiagnosen: Optikusneuritis (meist "
+             "einseitig, früher Visusverlust), Pseudopapillenödem (Drusen)."),
+         patient="männlich, 22 Jahre (laut Fallbericht)",
+         extra="Pfeile aus der Originalpublikation. Kleines Original (709 × 289 px), Bildqualität mäßig.",
+         vielfalt=("Typischer Fall einer beidseitigen Stauungspapille im ausgeprägten Stadium (Blutungen links); "
+                   "Seitenvergleich beider Augen in einem Bild.")),
+    dict(pmcid="PMC10172450", fig="ccr37339-fig-0003", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Pathologie; Pneumologie",
+         modalitaet="Histologie, HE-Färbung, Stanzbiopsie eines thorakalen Lymphknotens; links Übersicht, rechts stärkere "
+                    "Vergrößerung",
+         modalitaet_kurz="Histologie-HE", koerperregion="Lymphknoten (thorakal, Stanzbiopsie)",
+         befund_kurz="Sarkoidose-Granulome",
+         titel="Nicht verkäsende epitheloidzellige Granulome bei Sarkoidose (Lymphknoten, HE)",
+         diagnose="Sarkoidose: nicht nekrotisierende epitheloidzellige Granulome im Lymphknoten (Fallbericht: "
+                  "Lungensarkoidose nach COVID-19)",
+         beschreibung=(
+             "Zweiteiliges histologisches Bild in HE-Färbung. Links in Übersichtsvergrößerung ein schmaler "
+             "Stanzzylinder, dessen Lymphknotengewebe fast vollständig durch dicht gelagerte, scharf begrenzte, "
+             "rundliche Knötchen ersetzt ist, daneben ein kleineres Fragment. Rechts in stärkerer Vergrößerung mehrere "
+             "solcher Granulome aus blass-eosinophilen Epitheloidzellen mit länglichen, hellen Kernen, umgeben von einem "
+             "schmalen Saum kleiner, dunkler Lymphozyten; rote Pfeile markieren laut Legende Langhans-Riesenzellen bzw. "
+             "Lymphozyten am Granulomrand. Keine zentrale Nekrose (nicht verkäsend)."),
+         lernhinweise=(
+             "Sarkoidose-Granulome sind klein, kompakt, zahlreich und nicht verkäsend; Abgrenzung zur Tuberkulose "
+             "(zentrale verkäsende Nekrose, Erregernachweis), zu Pilzinfektionen, Fremdkörper- und "
+             "Berylliose-Granulomen. Die Diagnose Sarkoidose ist eine Zusammenschau aus Klinik, Bildgebung (bihiläre "
+             "Lymphadenopathie) und Histologie nach Ausschluss anderer Ursachen."),
+         patient="weiblich, 47 Jahre (laut Fallbericht)",
+         extra="Rote Pfeile aus der Originalpublikation.",
+         vielfalt="Typischer Fall: dicht gelagerte, nicht verkäsende Granulome in Übersicht und Detail."),
+    dict(pmcid="PMC6186885", fig="ccr31752-fig-0003", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Dermatologie; Allergologie; Gynäkologie und Geburtshilfe",
+         modalitaet="Klinisches Farbfoto (Schulter, Oberarm und oberer Rücken von hinten)",
+         modalitaet_kurz="Hautfoto", koerperregion="Schulter, Oberarm und oberer Rücken",
+         befund_kurz="Erythema-multiforme",
+         titel="Erythema multiforme mit schießscheibenartigen Herden an Schulter und Oberarm",
+         diagnose="Erythema multiforme, ausgelöst durch Enoxaparin (postpartal; Fallbericht)",
+         beschreibung=(
+             "Klinisches Farbfoto einer Schulter mit Oberarm und angrenzendem oberem Rücken von hinten; am Rücken ein "
+             "schwarzes Unterwäscheband, kein Gesicht im Bild. Auf heller Haut zahlreiche rundliche, scharf begrenzte, "
+             "teils polyzyklisch konfluierende erythematöse Plaques; mehrere Herde zeigen ein blasseres Zentrum mit "
+             "kräftig rotem Randsaum (schießscheibenartig, „targetoid“). Die Läsionen verteilen sich über Schulterhöhe, "
+             "Deltaregion und Oberarm, am Oberarm stellenweise feine weißliche Schuppung; Blasen oder Erosionen sind "
+             "nicht zu erkennen."),
+         lernhinweise=(
+             "Erythema multiforme zeigt fixe Kokarden mit drei Zonen (typische Targets) oder erhabene atypische "
+             "Targets, bevorzugt akral und an den Streckseiten; Auslöser meist Herpes-simplex-Virus oder Mykoplasmen, "
+             "seltener Medikamente. Abgrenzung zur Urtikaria (Quaddeln wechseln binnen 24 h den Ort) und zum "
+             "Stevens-Johnson-Syndrom (flache atypische Targets, Schleimhautbefall, Epidermisablösung)."),
+         patient="weiblich, 27 Jahre, postpartal (laut Fallbericht)",
+         extra="Kein Gesicht im Bild; nur Hals-/Haaransatz am oberen Rand angeschnitten (nicht identifizierend).",
+         vielfalt=("Medikamentös ausgelöstes Erythema multiforme mit ausgedehnten, teils konfluierenden Herden an "
+                   "Schulter und Oberarm bei heller Haut – nicht die klassische akrale Verteilung.")),
+    dict(pmcid="PMC7981773", fig="1", label="Figure 1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Dermatologie; Diabetologie; Endokrinologie",
+         modalitaet="Klinische Farbfotos (Collage A/B): rechter und linker Unterschenkel",
+         modalitaet_kurz="Hautfoto", koerperregion="Unterschenkel beidseits (prätibial)",
+         befund_kurz="Necrobiosis-lipoidica",
+         titel="Necrobiosis lipoidica: wachsartig glänzende Plaques an beiden Schienbeinen",
+         diagnose="Necrobiosis lipoidica (Patientin ohne Diabetes mellitus; Fallbericht)",
+         beschreibung=(
+             "Zweiteilige Fotocollage beider Unterschenkel bei hell-bräunlicher Haut; Beschriftungen „(A)“, „(B)“ und "
+             "„Fig. 1“ aus der Originalabbildung. A: am Schienbein eine unregelmäßig begrenzte Plaque (laut Fallbericht "
+             "5 × 4 cm) mit glänzendem, gelblich-weißlichem, atrophem Zentrum und erythematös-violettem, leicht "
+             "erhabenem Randsaum. B: am anderen Schienbein eine längliche, ovale Plaque (laut Fallbericht 5 × 2 cm) mit "
+             "wachsartig glänzender, rötlich-gelber Oberfläche, daneben eine kleinere rundliche Plaque. Keine "
+             "Ulzeration oder Krusten erkennbar."),
+         lernhinweise=(
+             "Necrobiosis lipoidica: scharf begrenzte, gelblich-braune, atrophe, wachsartig glänzende Plaques mit "
+             "Teleangiektasien und rot-violettem Randsaum, fast immer prätibial; Assoziation mit Diabetes mellitus "
+             "(HbA1c prüfen), kommt aber auch ohne Diabetes vor. Ulzerationsgefahr nach Bagatelltrauma; "
+             "Differenzialdiagnosen: Granuloma anulare, Sarkoidose, Morphea."),
+         patient="weiblich, 55 Jahre (laut Fallbericht)",
+         vielfalt="Typischer Fall mit beidseits prätibialen Plaques bei hell-bräunlicher Haut; Patientin ohne Diabetes."),
 ]
 
 
@@ -610,15 +802,21 @@ def _autoren_kurz(a: dict) -> str:
     return (", ".join(au[:6]) + (", et al." if len(au) > 6 else "")) if au else "unbekannt"
 
 
-def main():
+def main(alle: bool = False):
+    """AUSWAHL verarbeiten. Einträge, deren Staging-Datei schon im Manifest steht, bleiben unverändert (sonst würden
+    Abrufdatum in ``hinweise`` und die Reihenfolge neu geschrieben); ``--alle`` prüft und schreibt alle neu."""
     datum = time.strftime("%d.%m.%Y")
     m = kt.Manifest(KEY)
+    vorhanden = {r["staging_datei"] for r in m.entries() if Path(r["staging_datei"]).exists()}
     n = 0
     for e in AUSWAHL:
         a = artikel(e["pmcid"])                      # Lizenz des Artikels live prüfen
         liz, grund = lizenz(a)
         f = abbildung(a, e["fig"])
         stem = f"{e['pmcid']}_{kt.slug(f['label'] or f['id'], 20)}"
+        if not alle and any(str(STAGING / f"{stem}{x}") in vorhanden for x in (".jpg", ".png")):
+            print(f"{stem}: bereits im Manifest – unverändert")
+            continue
         if not liz or FREMDRECHTE.search(f["caption"] + " " + f["attrib"] + " " + f["permissions"]):
             print(f"{stem}: VERWORFEN – {grund if not liz else 'Hinweis auf Fremdrechte'}")
             for ext in (".png", ".jpg"):
@@ -627,6 +825,7 @@ def main():
         src = fig_datei(a, f)
         key = next(k for k in a["keys"] if Path(k).name == src.name)
         dst, notiz = aufbereiten(src, stem, e["art"], schwaerzen=e.get("schwaerzen"))
+        lab = e.get("label") or f["label"] or f["id"]   # optional lesbares Label für Textfelder (z. B. „Figure 1“)
         erster = a["autoren"][0][0] if a["autoren"] else "unbekannt"
         etal = " et al." if len(a["autoren"]) > 1 else ""
         bearb = not notiz.startswith("unverändert")
@@ -640,9 +839,9 @@ def main():
             hinweise.append(e["extra"])
         if liz.startswith("CC BY-SA"):
             hinweise.append("CC BY-SA: Bearbeitungen wieder unter CC BY-SA.")
-        zit = (f"{_autoren_kurz(a)}. {a['titel']}. {a['journal']}. {a['jahr']}"
+        zit = (f"{_autoren_kurz(a).rstrip('.')}. {a['titel']}. {a['journal']}. {a['jahr']}"   # kein „et al..“
                f"{';' + a['volume'] if a['volume'] else ''}{':' + a['seite'] if a['seite'] else ''}. "
-               f"doi:{a['doi']}. PMID {a['pmid']}; {e['pmcid']}. {f['label'] or f['id']}.")
+               f"doi:{a['doi']}. PMID {a['pmid']}; {e['pmcid']}. {lab}.")
         zusatz = {k: e[k] for k in ("vielfalt", "achtung") if e.get(k)}
         m.add(**zusatz,
               staging_datei=str(dst), fachgebiet=e["fachgebiet"], modalitaet=e["modalitaet"],
@@ -650,15 +849,15 @@ def main():
               titel=e["titel"], diagnose=e["diagnose"], beschreibung=e["beschreibung"],
               lernhinweise=e["lernhinweise"], patient=e["patient"],
               label_original=f"{f['label']}: {f['caption']}".strip(": "),
-              original_id=f"{e['pmcid']}, {f['label'] or f['id']} (Datei {src.name})",
+              original_id=f"{e['pmcid']}, {lab} (Datei {src.name})",
               original_url=f"{S3}/{key}", datensatz_url=f"https://pmc.ncbi.nlm.nih.gov/articles/{e['pmcid']}/",
               lizenz=liz, lizenz_url=kt.LIZENZ_URLS[liz], urheber="; ".join(f"{s} {g}".strip() for s, g in a["autoren"]),
-              namensnennung=(f"Bild: {erster}{etal}, {a['journal']} ({a['jahr']}), {f['label'] or 'Abbildung'}, "
+              namensnennung=(f"Bild: {erster}{etal}, {a['journal']} ({a['jahr']}), {lab}, "
                              f"{liz}{', bearbeitet' if bearb else ''}"),
               zitation=zit, bearbeitung=notiz, hinweise=" ".join(hinweise), geprueft=e["geprueft"])
         n += 1
         time.sleep(0.5)
-    print(f"{n} Einträge in {m.path}")
+    print(f"{n} Einträge geschrieben; Manifest {m.path}: {len(m.entries())} Einträge")
 
 
 if __name__ == "__main__":
@@ -669,4 +868,4 @@ if __name__ == "__main__":
     elif len(sys.argv) > 1 and sys.argv[1] == "--vorschau":
         vorschau(sys.argv[2:])
     else:
-        main()
+        main(alle="--alle" in sys.argv[1:])

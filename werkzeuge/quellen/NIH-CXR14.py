@@ -742,7 +742,215 @@ def vielfalt():
                     hinweise=hinweis + " Markierte Lösungsfassung zum Originalbild.")
     print(f"{len(man.entries())} Manifest-Einträge in {man.path}")
 
+# =========================================================================== VIELFALT 19.12.2026
+# Zweite Erweiterung: eindeutige Beispiele für Hiatushernie und Konsolidierung (höchstens 8 neue Einträge).
+# Dafür wurde zusätzlich der Archivteil images_004.tar.gz (3,84 GB) gestreamt – unter den noch nicht genutzten
+# Teilen der mit den meisten Einzel-Label-Hernien in p.a.-Technik (12 Bilder von 11 Patienten) und 26 p.a.-Bildern
+# mit Einzel-Label „Consolidation“. Das Archiv wird NICHT gespeichert; nur die Kandidaten-PNGs landen in
+# raw/NIH-CXR14/kandidaten/. Bestehende Einträge bleiben unverändert, nur ihr Feld „vielfalt“ wird bei Bedarf
+# aktualisiert (VIELFALT_UPDATE_1912). Aufruf:
+#     python3 -I NIH-CXR14.py v1912_extract   # images_004 streamen und Kandidaten entnehmen
+#     python3 -I NIH-CXR14.py v1912_sheets    # Kontaktbögen (≤ 12 Kacheln, ID in jeder Kachel)
+#     python3 -I NIH-CXR14.py vielfalt        # Erweiterungen vom 15.12. und 19.12.2026 (idempotent)
+V2_TEIL = 4
+
+
+def v1912_kandidaten() -> dict:
+    """Deterministische Kandidaten aus images_004: alle Bilder mit Label „Hernia“ (auch Mehrfach-Labels),
+    alle p.a.-Bilder mit Einzel-Label „Consolidation“, höchstens 12 a.p.-Bilder (über das Alter gestreut) und –
+    zweiter Durchlauf, weil unter den Einzel-Label-Bildern keine eindeutige Lappenkonsolidierung war – alle
+    p.a.-Bilder mit „Consolidation“ plus genau einem weiteren Label."""
+    de, _ = tabellen()
+    d = de[(de.teil == V2_TEIL) & ~de["Image Index"].isin(DUPLIKATE)]
+    hern = d[d["Finding Labels"].str.contains("Hernia")].sort_values(["Patient ID", "Image Index"])
+    kons = d[d["Finding Labels"] == "Consolidation"]
+    kpa = kons[kons["View Position"] == "PA"].sort_values(["Patient Age", "Image Index"])
+    kap = kons[kons["View Position"] == "AP"].sort_values(["Patient Age", "Image Index"])
+    if len(kap) > 12:
+        kap = kap.iloc[np.linspace(0, len(kap) - 1, 12).round().astype(int)]
+    k2 = d[d["Finding Labels"].str.contains("Consolidation") & (d.nlab == 2) & (d["View Position"] == "PA")]
+    k2 = k2.sort_values(["Finding Labels", "Patient Age", "Image Index"])
+    return {"hernie": list(hern["Image Index"]), "konsolidierung_pa": list(kpa["Image Index"]),
+            "konsolidierung_ap": list(kap["Image Index"]), "konsolidierung_2label_pa": list(k2["Image Index"])}
+
+
+def v1912_extract():
+    want = {n for v in v1912_kandidaten().values() for n in v if not (KAND / n).exists()}
+    print(f"Teil {V2_TEIL}: {len(want)} Kandidaten zu extrahieren", flush=True)
+    if not want:
+        return
+    stream = io.BufferedReader(ResumableStream(tar_url(V2_TEIL)), buffer_size=1 << 20)
+    with tarfile.open(fileobj=stream, mode="r|gz") as tf:
+        for m in tf:
+            name = Path(m.name).name
+            if m.isfile() and name in want:
+                (KAND / name).write_bytes(tf.extractfile(m).read())   # nur PNG-Bytes, keine tar-Pfade übernommen
+                want.discard(name)
+                print("  ", name, "– offen:", len(want), flush=True)
+                if not want:
+                    break
+    print(f"Teil {V2_TEIL}: fertig, fehlend: {len(want)}", flush=True)
+
+
+def v1912_sheets():
+    de, _ = tabellen()
+    d = de.set_index("Image Index")
+    for gname, imgs in v1912_kandidaten().items():
+        imgs = [n for n in imgs if (KAND / n).exists()]
+        for k in range(0, len(imgs), 12):
+            chunk = imgs[k:k + 12]
+            labels = [f"{n[:12]} {d.loc[n, 'View Position']} {d.loc[n, 'Patient Sex']}{d.loc[n, 'Patient Age']} "
+                      f"{d.loc[n, 'Finding Labels'][:26]}" for n in chunk]
+            out = INTERN / f"v1912_{gname}_{k // 12}.jpg"
+            kt.contact_sheet([KAND / n for n in chunk], out, cols=4, cell=330, labels=labels)
+            print(out, len(chunk))
+
+
+# Feste Auswahl. Sichtung: Kontaktbögen _intern/v1912_*.jpg, Ausschnitte der Retrokardialregion
+# (v1912_hernie_ausschnitt.jpg) bzw. der Unterfelder (v1912_konsolidierung_ausschnitt.jpg), danach jedes ausgewählte
+# Bild einzeln in voller Auflösung. Verworfen u. a.: Hernien 00008015_000, 00006713_017, 00006868_009, 00007712_002,
+# 00007894_005, 00008350_000, 00008694_000, 00008885_007, 00008994_000 (retrokardialer Befund nicht eindeutig),
+# 00008447_001 (Jugendliche), 00008508_003/004 (Kolon rechts subphrenisch, Abgrenzung zur Interposition unklar);
+# Konsolidierungen 00008369_000 (multifokal mit Herden/Katheter, unklar), 00006833_003, 00008295_033, 00009073_001
+# (eher Erguss bzw. Zwerchfellhochstand), 00009212_002 (unscharf, nicht eindeutig), 00008468_002, 00006763_007,
+# 00007520_004 (Minderjährige). Bei 00008678_006 und 00007534_034 ragen Kinn bzw. Unterkieferkontur in den oberen
+# Bildrand: die oberen 125 bzw. 100 Pixelzeilen werden abgeschnitten (keine Gesichtsanteile; Grenze in 4×-Vergrößerung
+# bestimmt, _intern/v1912_kinn_zoom*.png), sonst bleiben die Pixel unverändert.
+AUSWAHL_1912 = [
+    dict(id="00008328_000", befund="Hiatushernie-gross-mit-Spiegel", geprueft=GEPRUEFT,
+         fach="Radiologie; Gastroenterologie; Viszeralchirurgie",
+         titel="Große Hiatushernie mit Luft-Flüssigkeits-Spiegel hinter dem Herzen",
+         diagnose="Hiatushernie (große retrokardiale Hernie mit Spiegel)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau. Hinter dem Herzschatten projiziert sich eine große, rundlich-ovale, glatt begrenzte Verschattung, die den rechten Herzrand nach rechts überragt; in ihrem oberen Anteil ein scharfer horizontaler Luft-Flüssigkeits-Spiegel mit schmaler Luftsichel darüber – typisch für eine große Hiatushernie mit intrathorakal gelegenem Magenanteil. Der Aortenbogen ist prominent. Beide Lungen sind belüftet und eher transparent, ohne Infiltrate (laut Datensatz-Label zusätzlich Emphysem und Pleuraverdickung, im Bild nicht führend); Mammaschatten überlagern beide Unterfelder. Am unteren Bildrand ein runder Kleidungsknopf außerhalb des Körpers, Seitenmarker „L“ mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Leitzeichen der Hiatushernie im p.a.-Bild ist eine retrokardiale Struktur mit Luft oder Luft-Flüssigkeits-Spiegel in Projektion auf die Mittellinie. Große (paraösophageale) Hernien bis zum „Upside-down-Magen“ können zu Volvulus oder Inkarzeration führen. Differenzialdiagnosen: epiphrenisches Divertikel, Achalasie mit Spiegel im Ösophagus, Mediastinalabszess – Klärung durch Seitbild, Breischluck oder CT.",
+         vielfalt="Größte Hernie im Archiv (Frau, 59 J.): ovale Verschattung, die den rechten Herzrand überragt, mit Spiegel im oberen Anteil – im Gegensatz zu den kleineren retrokardialen Hernien mit Spiegel (Mann 56 J., Frauen 55 und 86 J.) und der Hernie ohne Spiegel (Frau 54 J.)."),
+    dict(id="00007352_000", befund="Hiatushernie-Spiegel-Port", geprueft=GEPRUEFT,
+         fach="Radiologie; Gastroenterologie; Viszeralchirurgie",
+         titel="Hiatushernie mit Luft-Flüssigkeits-Spiegel bei einem Mann mit Portkatheter",
+         diagnose="Hiatushernie",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines Mannes. Hinter dem Herzschatten, in Projektion auf die untere Herzhälfte links paravertebral, eine gasgefüllte Struktur mit scharfem horizontalem Luft-Flüssigkeits-Spiegel – typischer Befund einer Hiatushernie. Im rechten Mittelfeld projiziert sich die Kammer eines Portkatheter-Systems; der Katheter zieht bogenförmig nach kranial zur rechten Lungenspitze und von dort nach zentral. Lungen ohne Infiltrate, Herz nicht vergrößert, Zwerchfelle glatt begrenzt. Seitenmarker „L“ mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Ein Luft-Flüssigkeits-Spiegel in der Mittellinie hinter dem Herzen spricht zuerst für eine Hiatushernie – nicht mit einem Lungenabszess oder einer Kaverne verwechseln, die im Lungenparenchym liegen. Klinisch oft Reflux, Völlegefühl oder retrosternaler Druck; Bestätigung durch Seitbild, Breischluck oder CT.",
+         vielfalt="Einziger Mann der Hernien-Gruppe (56 J.): mittelgroße retrokardiale Hernie mit scharfem Spiegel, zusätzlich Portkatheter als Fremdmaterial."),
+    dict(id="00006624_000", befund="Hiatushernie-Spiegel-Kolon", geprueft=GEPRUEFT,
+         fach="Radiologie; Gastroenterologie; Viszeralchirurgie",
+         titel="Hiatushernie mit Spiegel und geblähten Kolonschlingen im linken Oberbauch",
+         diagnose="Hiatushernie",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau. Hinter dem Herzen, in Projektion auf die Herzmitte, ein querer Luft-Flüssigkeits-Spiegel in einer retrokardialen, gashaltigen Struktur – Hinweis auf eine Hiatushernie. Im linken Oberbauch unmittelbar unter der linken Zwerchfellkuppel stark gasgefüllte Kolonschlingen mit Haustrierung bis an den linken Bildrand. Lungen beidseits ohne Infiltrate (laut Datensatz-Label zusätzlich Atelektase, im Bild nicht eindeutig abgrenzbar), Herz nicht vergrößert; Mammaschatten beidseits. Seitenmarker „L“ mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Retrokardiale Spiegel gehören zur Hiatushernie; geblähte Kolonschlingen unter dem linken Zwerchfell sind dagegen meist ein abdomineller Nebenbefund. Entscheidend ist, ob Darmschlingen oberhalb oder unterhalb der Zwerchfellkontur liegen (Zwerchfellhernie bzw. Interposition vs. normale Lage) – bei Zweifel Seitbild oder CT.",
+         vielfalt="Hernie mit Spiegel bei einer 55-jährigen Frau, kombiniert mit stark geblähtem Kolon im linken Oberbauch – Lernbild für die Abgrenzung retrokardialer Hernie vs. subphrenischer Darmgasfüllung."),
+    dict(id="00008678_006", befund="Konsolidierung-links-ausgedehnt", geprueft=GEPRUEFT, oben_px=125,
+         fach="Radiologie; Pneumologie; Infektiologie",
+         titel="Ausgedehnte Konsolidierung der linken Lunge mit Silhouettenzeichen",
+         diagnose="Konsolidierung links (Mittel- und Unterfeld; laut Datensatz-Label mit Atelektase)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau (oberer Bildrand mit Kinnschatten abgeschnitten). Die linke Lunge ist im Mittel- und Unterfeld und teilweise im Oberfeld fleckig-konfluierend verdichtet; linker Herzrand und linke Zwerchfellkontur sind nicht mehr abgrenzbar (Silhouettenzeichen), innerhalb der Verdichtung einzelne lufthaltige Aussparungen im Sinne eines Aerobronchogramms. Die rechte Lunge ist frei belüftet. Rechts infraklavikulär ein Portkatheter-System mit nach zentral ziehendem Katheter; an der linken lateralen Thoraxwand bzw. Axilla kleine metallische Clips (Hinweis auf eine Voroperation). Im linken Oberbauch gasgefüllte Darmschlingen.",
+         lernhinweise="Konsolidierung bedeutet Ersatz der Alveolarluft durch Flüssigkeit, Zellen oder Gewebe; typisch sind Aerobronchogramm und Silhouettenzeichen (verlorener linker Herzrand → Lingula, verlorene Zwerchfellkontur → Unterlappen). Kommt eine Atelektase hinzu, zeigt sich zusätzlich Volumenminderung. Ursachen u. a. Pneumonie, tumoröse Bronchusobstruktion, Einblutung – bei liegendem Port an Grunderkrankung und Infektion denken.",
+         vielfalt="Ausgedehnteste und einzige linksseitige Konsolidierung im Archiv (Frau, 52 J., p.a.) mit Silhouettenzeichen an Herz und Zwerchfell – im Gegensatz zu den umschriebenen rechtsseitigen Konsolidierungen (Frau 68 J., Mann 26 J.)."),
+    dict(id="00007191_012", befund="Konsolidierung-rechts-mit-Erguss", geprueft=GEPRUEFT,
+         fach="Radiologie; Pneumologie; Infektiologie",
+         titel="Konsolidierung rechts mit Begleiterguss bei einem jungen Mann",
+         diagnose="Konsolidierung rechts mit Pleuraerguss",
+         beschreibung="Posterior-anteriore Thoraxaufnahme eines jungen Mannes. Die rechte Lunge ist ab dem Mittelfeld nach kaudal verschattet: perihilär und im Mittelfeld fleckig-konfluierende, unscharf begrenzte Verdichtungen (Konsolidierung), nach basal eine homogene dichte Verschattung, die rechte Zwerchfellkontur, Randwinkel und rechten Herzrand auslöscht (Begleiterguss). Rechts apikal-paramediastinal ein dünner, bogig verlaufender Katheter (am ehesten zentraler Venenkatheter). Die linke Lunge ist frei; unter dem linken Zwerchfell eine große Magenblase mit Luft-Flüssigkeits-Spiegel. Seitenmarker „L“ mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Konsolidierung und Erguss treten oft gemeinsam auf (parapneumonischer Erguss): die Konsolidierung ist fleckig und unscharf, der Erguss homogen, basal betont und löscht Zwerchfell und Randwinkel aus. Die Sonographie klärt Ergussmenge und Punktionsbedarf; bei Verdacht auf Empyem punktieren.",
+         vielfalt="Mischbild aus Konsolidierung und Begleiterguss rechts bei einem 30-jährigen Mann – im Gegensatz zu den Konsolidierungen ohne Erguss."),
+    dict(id="00008701_003", befund="Konsolidierungen-multifokal-beidseits", geprueft=GEPRUEFT,
+         fach="Radiologie; Pneumologie; Infektiologie",
+         titel="Multifokale Konsolidierungen beider Lungen",
+         diagnose="Multifokale Konsolidierungen beidseits (laut Datensatz-Label mit Infiltraten)",
+         beschreibung="Posterior-anteriore Thoraxaufnahme einer Frau. In beiden Lungen ausgedehnte fleckige bis konfluierende, unscharf begrenzte Verdichtungen, betont in den Mittel- und Unterfeldern beidseits; auch die Oberfelder sind teilweise betroffen. Rechts apikal ein schlingenförmig verlaufender dünner Katheter (am ehesten zentraler Venenkatheter) mit kleinem metallischem Verbindungsstück, im linken Oberfeld lateral mehrere kleine metallische Clips bzw. Klammernahtmaterial (Voroperation). Herz nicht vergrößert, Mammaschatten beidseits, unter dem linken Zwerchfell die Magenblase. Am unteren Bildrand auf der rechten Patientenseite ein gebogener Schlauch außerhalb des Thorax; Seitenmarker „L“ mit MTRA-Kürzel oben rechts.",
+         lernhinweise="Multifokale beidseitige Konsolidierungen haben eine breite Differenzialdiagnose: Bronchopneumonie (bei Immunsuppression auch opportunistische Erreger), organisierende Pneumonie, Aspiration, Vaskulitis mit Einblutung. Klinik, Immunstatus und Verlauf entscheiden; die CT hilft bei der Einordnung.",
+         vielfalt="Multifokale Konsolidierungen beider Lungen bei einer 46-jährigen Frau in p.a.-Technik mit Katheter und Clips nach Voroperation – im Gegensatz zur diffusen Intensiv-Variante (a.p., beatmet) und zu den einseitigen Konsolidierungen."),
+    dict(id="00007534_034", befund="Konsolidierungen-beidseits-beatmet", geprueft=GEPRUEFT, oben_px=100,
+         fach="Radiologie; Pneumologie; Intensivmedizin",
+         titel="Beidseitige Konsolidierungen beim beatmeten Intensivpatienten",
+         diagnose="Konsolidierungen beidseits",
+         beschreibung="Anterior-posteriore Bettaufnahme eines Mannes (oberer Bildrand mit Kinnschatten abgeschnitten). Beide Lungen zeigen ausgedehnte, fleckig-konfluierende, unscharf begrenzte Verdichtungen, betont in den Mittel- und Unterfeldern; die Zwerchfellkonturen sind nur unscharf abgrenzbar, die Herzgröße ist im Liegen nicht sicher beurteilbar. In der Trachea ein Endotrachealtubus, in der Mittellinie eine nach kaudal ziehende Sonde (am ehesten Magensonde); EKG-Elektroden und Kabel projizieren sich über Schultern und Thorax. Der Seitenmarker „R“ oben links ist durch den Zuschnitt bis auf einen Rest des Halters entfallen.",
+         lernhinweise="Beidseitige diffuse Konsolidierungen beim beatmeten Patienten sind vieldeutig: ARDS, beidseitige Pneumonie, Lungenödem oder Einblutung. Hilfreich sind Verteilung (zentral vs. peripher), Herzgröße, Ergüsse und Verlauf; Tubus-, Sonden- und Katheterlage immer mitbefunden.",
+         vielfalt="Einzige diffuse beidseitige Konsolidierung im Archiv: beatmeter 54-jähriger Mann in a.p.-Bettaufnahme mit Tubus und Sonde – Gegenstück zu den einseitigen p.a.-Befunden."),
+]
+
+# Aktualisierter Text im Feld „vielfalt“ bestehender Einträge (Schlüssel = Bild-ID), weil neue Vergleichsbilder
+# hinzugekommen sind. Ein vorhandener Zusatz zur markierten Fassung bleibt erhalten.
+VIELFALT_UPDATE_1912 = {
+    "00000111_000": "Hiatushernie mit Luft-Flüssigkeits-Spiegel bei einer 86-jährigen Frau – älteste Patientin der Hernien-Gruppe; weitere Hernien mit Spiegel zeigen ein 56-jähriger Mann mit Port, eine 55-Jährige mit geblähtem Kolon und eine sehr große Hernie einer 59-Jährigen.",
+    "00013716_000": "Retrokardiale Hiatushernie ohne deutlichen Spiegel bei einer 54-jährigen Frau – einzige Hernie der Gruppe ohne Spiegel und daher am schwersten zu erkennen.",
+    "00012028_006": "Umschriebene Konsolidierung im rechten Unterlappen bei einer 68-jährigen Frau (p.a.) – im Archiv daneben eine ausgedehnte linksseitige, eine multifokale und eine beidseitige Intensiv-Konsolidierung sowie ein Mischbild mit Erguss.",
+}
+
+
+def _vielfalt_neu(alt: str, text: str) -> str:
+    for zusatz in (" Markierte Lösungsfassung mit Radiologen-Box.", " Markierte Lösungsfassung."):
+        if alt.endswith(zusatz):
+            return text + zusatz
+    return text
+
+
+def vielfalt_1912():
+    """Baut AUSWAHL_1912 (gleiche Felder/Konventionen wie vielfalt()) und aktualisiert „vielfalt“ (idempotent)."""
+    de, bb = tabellen()
+    d = de.set_index("Image Index")
+    man = kt.Manifest(KEY)
+    rows = man.entries()
+    for r in rows:
+        bid = "_".join(Path(r["staging_datei"]).name.split("_")[1:3])
+        if bid in VIELFALT_UPDATE_1912:
+            r["vielfalt"] = _vielfalt_neu(r.get("vielfalt", ""), VIELFALT_UPDATE_1912[bid])
+    man.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    alt_pid = set(de[de["Image Index"].isin({a["id"] + ".png" for a in AUSWAHL + AUSWAHL_VIELFALT})]["Patient ID"])
+    for a in AUSWAHL_1912:
+        name = a["id"] + ".png"
+        r = d.loc[name]
+        assert int(r["Patient ID"]) not in alt_pid, ("Patient schon im Archiv", name)
+        assert int(r["teil"]) == V2_TEIL and name not in DUPLIKATE
+        src = KAND / name
+        with Image.open(src) as im:
+            assert im.size == (1024, 1024) and im.mode == "L", (name, im.size, im.mode)
+        sex = {"M": "männlich", "F": "weiblich"}[r["Patient Sex"]]
+        view = r["View Position"]
+        modal = ("Röntgen-Thorax p.a. (posterior-anterior, im Stehen)" if view == "PA"
+                 else "Röntgen-Thorax a.p. (anterior-posterior, mobile Bettaufnahme)")
+        boxes = bb[bb.img == name]
+        box_txt = "; ".join(f"BBox {b.finding} [x={b.x:.0f}, y={b.y:.0f}, w={b.w:.0f}, h={b.h:.0f} px]"
+                            for b in boxes.itertuples())
+        label = f"Finding Labels: {r['Finding Labels']}; View Position: {view}" + (f"; {box_txt}" if box_txt else "")
+        hinweis = ("Labels per NLP aus den Befundberichten extrahiert (laut Datensatz > 90 % korrekt, Fehler möglich); "
+                   "Befund visuell plausibilisiert. ")
+        hinweis += ("Radiologen-Bounding-Box vorhanden (BBox_List_2017.csv). " if box_txt else
+                    "Keine Radiologen-Box; Einzel-Label-Bild. " if "|" not in r["Finding Labels"] else
+                    "Keine Radiologen-Box; Mehrfach-Label-Bild. ")
+        hinweis += ("Im Bild nur technische Beschriftungen (Seitenmarker, MTRA-Kürzel bzw. 'PORTABLE/AP'), "
+                    "keine Patientendaten. Quelle muss mit Link, Dank an das NIH Clinical Center und Zitat des "
+                    "CVPR-2017-Artikels genannt werden (FAQ Q04). Vielfalts-Erweiterung vom 19.12.2026 "
+                    "(Archivteil images_004).")
+        base = dict(
+            quelle_key=KEY, fachgebiet=a["fach"], modalitaet=modal, modalitaet_kurz="Roentgen-Thorax",
+            koerperregion="Thorax", diagnose=a["diagnose"], lernhinweise=a["lernhinweise"],
+            patient=f"{sex}, {int(r['Patient Age'])} Jahre", label_original=label,
+            original_id=f"{name} (Patient ID {int(r['Patient ID'])}, Follow-up #{int(r['Follow-up #'])}, Archiv images_{V2_TEIL:03d}.tar.gz)",
+            original_url=f"{tar_url(V2_TEIL)}#images/{name}", datensatz_url=DATENSATZ_URL, lizenz=LIZENZ,
+            lizenz_url=LIZENZ_URL, urheber=URHEBER, zitation=ZITATION, geprueft=a["geprueft"],
+        )
+        dst = STAGE / f"NIH-CXR14_{a['id']}_{a['befund']}.png"
+        if a.get("oben_px"):            # Kinnschatten am oberen Rand entfernen (keine Gesichtsanteile)
+            with Image.open(src) as im:
+                zuschnitt = im.crop((0, a["oben_px"], im.width, im.height))
+                zuschnitt.load()
+            kt.save_png(zuschnitt, dst)
+            bearb = (f"oberer Bildrand ({a['oben_px']} Pixelzeilen mit Kinnschatten) abgeschnitten, damit keine "
+                     f"Gesichtsanteile im Bild sind; sonst unverändert (Original-PNG, 8 bit Graustufen), neue Größe "
+                     f"{zuschnitt.width} × {zuschnitt.height} px")
+            namens = NAMENSNENNUNG + ", bearbeitet"
+        else:
+            shutil.copyfile(src, dst)
+            bearb = "unverändert (Original-PNG des Datensatzes, 1024 × 1024 px, 8 bit Graustufen)"
+            namens = NAMENSNENNUNG
+        man.add(**base, staging_datei=str(dst), befund_kurz=a["befund"], titel=a["titel"],
+                beschreibung=a["beschreibung"], namensnennung=namens, vielfalt=a["vielfalt"], bearbeitung=bearb,
+                hinweise=hinweis + (" " + a["extra"] if a.get("extra") else ""))
+    print(f"{len(man.entries())} Manifest-Einträge in {man.path}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "build"
     {"meta": meta, "extract": extract, "sheets": sheets, "build": build,
-     "vielfalt_sheets": vielfalt_sheets, "vielfalt": lambda: vielfalt()}[cmd]()
+     "vielfalt_sheets": vielfalt_sheets, "vielfalt": lambda: (vielfalt(), vielfalt_1912()),
+     "v1912_extract": v1912_extract, "v1912_sheets": v1912_sheets}[cmd]()

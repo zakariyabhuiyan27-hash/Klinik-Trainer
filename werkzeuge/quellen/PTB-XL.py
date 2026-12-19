@@ -431,6 +431,86 @@ VIELFALT = [
 ]
 
 
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026
+# Feste Auswahl (5 weitere Patientinnen/Patienten, alle nicht schon im Archiv): Filter wie oben (validated_by_human,
+# keine Rausch-/Drift-/Elektrodenflags, kein Schrittmacher, 18–89 Jahre), Vorauswahl über 12SL-Messwerte (PTB-XL+):
+# akuter Hinterwandinfarkt = IMI 100 % + Infarktstadium I + ST-Hebung II/III/aVF ≥ 0,1 mV; alter Hinterwandinfarkt =
+# IMI 100 % + Stadium III + Q-Dauer III ≥ 40 ms/aVF ≥ 30 ms + |ST| < 0,1 mV; LAFB = einziges Label (außer SR) + Achse
+# ≤ −45° + QRS < 120 ms; WPW = PQ < 130 ms; Niedervoltage = QRS-Amplitude peripher < 0,5 mV und Brustwand < 1,0 mV.
+# Sichtung der Kandidaten über Kontaktbögen à 2 EKGs (staging/PTB-XL/_intern/vielfalt_1912/); verworfen u. a.
+# ecg_id 4827 (AV-Dissoziation im Rhythmusstreifen nicht sicher erkennbar), 10157/12536 (Artefakte), 1373, 16230, 19428.
+# 12SL-Messwerte der Auswahl in raw/PTB-XL/12sl_vielfalt.csv ergänzt (Auszug aus PLUS_12SL).
+# Aufruf nur für diesen Abschnitt: python3 -I PTB-XL.py --nur-1912
+KLASSEN_1912 = {
+    "IMI": dict(befund="Hinterwandinfarkt-inferior-ST-Hebung", fach=KARDIO_NOTF,
+                titel="12-Kanal-EKG: akuter Hinterwandinfarkt (inferiorer STEMI)",
+                diagnose="Akuter inferiorer Myokardinfarkt (Hinterwand-STEMI; laut Label IMI, Infarktstadium I)",
+                lern=("ST-Hebung in III stärker als in II mit spiegelbildlicher Senkung in I/aVL spricht eher für einen "
+                      "Verschluss der rechten Koronararterie als des R. circumflexus; ST-Senkungen in V1–V3 können eine "
+                      "posteriore Beteiligung anzeigen (V7–V9 ableiten). Rechtsventrikuläre Ableitungen (V4R) schreiben und "
+                      "auf AV-Blockierungen achten.")),
+    "IMI_ALT": dict(befund="Hinterwandinfarkt-alt-Q-Zacken", fach=KARDIO_AM,
+                    titel="12-Kanal-EKG: alter Hinterwandinfarkt mit Q-Zacken",
+                    diagnose="Abgelaufener inferiorer Myokardinfarkt (laut Label IMI, Infarktstadium III)",
+                    lern=("Pathologische Q-Zacken (≥ 40 ms oder tiefer als ein Viertel der folgenden R-Zacke) in mindestens "
+                          "zwei benachbarten Ableitungen (II, III, aVF) sprechen für eine Infarktnarbe; eine isolierte Q-Zacke "
+                          "nur in III kann lageabhängig normal sein. Das Infarktalter klären Vor-EKG und Klinik; Pseudo-Q-Zacken "
+                          "kommen z. B. beim WPW-Muster vor.")),
+    "LAFB": dict(befund="Linksanteriorer-Hemiblock", fach=KARDIO,
+                 titel="12-Kanal-EKG: linksanteriorer Hemiblock",
+                 diagnose="Linksanteriorer Hemiblock (laut Datensatz-Label LAFB) bei Sinusrhythmus",
+                 lern=("Linksanteriorer Hemiblock: überdrehter Linkstyp (QRS-Achse −45° bis −90°), qR in I/aVL, rS in II, III "
+                       "und aVF, QRS < 120 ms; Ursachen u. a. KHK, Hypertonie, degenerative Leitungsstörung. Zusammen mit "
+                       "Rechtsschenkelblock = bifaszikulärer Block; tiefe S-Zacken in V5/V6 nicht als Rechtsbelastung deuten.")),
+    "WPW": dict(befund="WPW-Muster", fach=KARDIO_NOTF,
+                titel="12-Kanal-EKG: WPW-Muster mit Pseudoinfarkt-Bild inferior",
+                diagnose="Ventrikuläre Präexzitation/WPW-Muster (laut Datensatz-Label WPW) bei Sinusrhythmus",
+                lern=("Negative Delta-Wellen in III und aVF können Q-Zacken eines Hinterwandinfarkts vortäuschen "
+                      "(Pseudoinfarkt-Muster); entlarvend sind die kurze PQ-Zeit und der träge QRS-Beginn. Die Polarität der "
+                      "Delta-Wellen erlaubt eine grobe Lokalisation der akzessorischen Bahn; bei präexzitiertem "
+                      "Vorhofflimmern keine AV-Knoten-blockierenden Medikamente.")),
+    "LVOLT": dict(befund="Niedervoltage", fach=KARDIO,
+                  titel="12-Kanal-EKG: Niedervoltage mit abgeflachten T-Wellen",
+                  diagnose=("Niedervoltage (laut Label LVOLT; Originalbefund: niedrige Amplituden der Extremitätenableitungen) "
+                            "mit unspezifischen T-Veränderungen (Label NDT)"),
+                  lern=("Niedervoltage: QRS < 0,5 mV in allen Extremitätenableitungen bzw. < 1,0 mV in allen "
+                        "Brustwandableitungen. An Perikarderguss (v. a. bei neuem Auftreten), Adipositas, Lungenemphysem, "
+                        "Hypothyreose oder Amyloidose denken; die Echokardiographie klärt die Ursache.")),
+}
+VIELFALT_1912 = [
+    dict(ecg_id=12899, k="IMI", sicht=("ST-Hebungen in II, III und aVF (automatisch gemessen 0,19/0,29/0,24 mV, in III am "
+         "höchsten) mit breiten, angehobenen T-Wellen; spiegelbildliche ST-Senkung in aVL (−0,20 mV) und I, laut Vermessung "
+         "leichte ST-Senkung in V2; übrige Brustwandableitungen ohne ST-Hebung. Saubere Aufzeichnung."),
+         viel=("Zweiter akuter Hinterwand-STEMI im Archiv, hier bei einer Frau (67 J.) statt einem Mann (51 J.); ST-Hebung in "
+               "III stärker als in II und deutliche reziproke ST-Senkung in aVL.")),
+    dict(ecg_id=627, k="IMI_ALT", sicht=("Q-Zacken in II, III und aVF (automatisch gemessen ca. 36/89/84 ms, in III und aVF "
+         "breit und tief) mit negativen T-Wellen in III und aVF; ST-Strecken isoelektrisch. Brustwandableitungen ohne "
+         "Infarktzeichen mit positiven T-Wellen; feine Muskelzitterüberlagerung in den Extremitätenableitungen."),
+         viel=("Abgelaufener statt akuter Hinterwandinfarkt (Stadium III laut Datensatz): Narbenzeichen mit Q-Zacken und "
+               "T-Negativierung inferior, aber ohne ST-Hebung – Vergleichsbild zu den akuten inferioren STEMI im Archiv.")),
+    dict(ecg_id=447, k="LAFB", sicht=("Überdrehter Linkstyp: in I und aVL kleine, überwiegend positive QRS-Komplexe (laut "
+         "Vermessung mit kleiner Q-Zacke, qR-Muster), in II, III und aVF rS-Komplexe mit tiefen S-Zacken bei kaum "
+         "verbreitertem QRS; in den Brustwandableitungen tiefe S-Zacken bis V5/V6 (R/S-Übergang "
+         "nach links verschoben). ST-Strecken isoelektrisch; leichte Muskelzitterüberlagerung in den Extremitätenableitungen."),
+         viel=("Einziger isolierter linksanteriorer Hemiblock im Archiv – typischer Fall mit sehr weit links gedrehter Achse "
+               "bei schmalem QRS; in anderen Archiv-EKGs kommt der Hemiblock nur als Nebenbefund vor (mit AV-Block I° bzw. "
+               "Linksherzhypertrophie)."),
+         geprueft="Ja – Befund im gerenderten EKG visuell nachvollzogen (KI-Sichtung, Extremitätenableitungen vergrößert), ärztliche Freigabe empfohlen",
+         hinweise_extra="Kernbild der Klasse: Extremitätenableitungen zusätzlich vergrößert gesichtet."),
+    dict(ecg_id=2145, k="WPW", sicht=("Kurze PQ-Zeit mit trägem, verbreitertem QRS-Beginn (Delta-Welle): hohe R-Zacken mit "
+         "langsamem Anstieg in I, aVL und V2–V4, tiefe, breite negative QRS-Komplexe in III und aVF (negative Delta-Wellen, "
+         "Pseudo-Q-Zacken), V1 überwiegend negativ; leichte sekundäre ST-Senkungen in I und aVL. Kein Originalbefundtext "
+         "vorhanden, Befund nur laut Label."),
+         viel=("Zweites WPW-Beispiel im Archiv, hier bei einer Frau (55 J.) mit Linkstyp, V1 überwiegend negativ (Typ B) und "
+               "Pseudoinfarkt-Bild inferior – anders als beim jungen Mann mit Rechtstyp und positivem V1 (Typ A).")),
+    dict(ecg_id=10094, k="LVOLT", sicht=("Durchgehend sehr kleine QRS-Amplituden in allen Extremitäten- und "
+         "Brustwandableitungen (automatisch gemessen max. 0,46 mV peripher und 0,90 mV in V4), schmale QRS-Komplexe, flache "
+         "T-Wellen; leichte Grundlinienschwankung und Muskelzittern in den Extremitätenableitungen."),
+         viel=("Zweites Niedervoltage-Beispiel im Archiv: ältere Frau statt jüngerer Mann, und anders als dort sind auch die "
+               "Brustwandableitungen klein (< 1 mV); zusätzlich abgeflachte T-Wellen (laut Originalbefund am ehesten ischämisch).")),
+]
+
+
 def lagetyp(a: float) -> str:
     if a < -30: return "überdrehter Linkstyp"
     if a < 30: return "Linkstyp"
@@ -494,12 +574,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nur-render", action="store_true", help="nur Bilder erzeugen, kein Manifest")
     ap.add_argument("--messwerte", action="store_true", help="12SL-Messwerte (PTB-XL+) ausgeben")
+    ap.add_argument("--nur-1912", action="store_true",
+                    help="nur Abschnitt VIELFALT 19.12.2026 rendern/eintragen (bestehende Einträge unberührt)")
     args = ap.parse_args()
     db = lade_metadaten()
     if args.messwerte:
         messwerte([e["ecg_id"] for e in AUSWAHL])
     man = kt.Manifest(KEY)
-    for e in AUSWAHL:
+    for e in ([] if args.nur_1912 else AUSWAHL):
         r = db.loc[e["ecg_id"]]
         assert r.validated_by_human, e["ecg_id"]
         out = render(db, e)
@@ -540,31 +622,35 @@ def main():
     if not args.nur_render:
         m12 = pd.read_csv(kt.raw_dir(KEY) / "12sl_vielfalt.csv", index_col="ecg_id")
         pats = set(db.loc[[e["ecg_id"] for e in AUSWAHL], "patient_id"])
-        for e in VIELFALT:
-            r, K = db.loc[e["ecg_id"]], KLASSEN[e["k"]]
-            assert r.validated_by_human and r.patient_id not in pats, e["ecg_id"]
-            pats.add(r.patient_id)
-            out = render(db, dict(ecg_id=e["ecg_id"], befund_kurz=K["befund"]))
-            beschr, lt = vielfalt_texte(e, m12.loc[e["ecg_id"]])
-            fn = r.filename_hr
-            man.add(
-                quelle_key=KEY, staging_datei=str(out), fachgebiet=K["fach"], modalitaet=MODALITAET,
-                modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz (Reizbildung und Erregungsleitung)",
-                befund_kurz=K["befund"], titel=K["titel"], diagnose=K["diagnose"], beschreibung=beschr,
-                lernhinweise=K["lern"], patient=patient_text(r),
-                label_original=(f"SCP-ECG-Codes (Likelihood %): {r.scp_codes}; heart_axis: {r.heart_axis}; "
-                                f"Befundtext (Original): \"{' '.join(str(r.report).split())}\""),
-                original_id=f"ecg_id {e['ecg_id']} ({fn})", original_url=BASE + fn + ".dat",
-                datensatz_url=DATENSATZ_URL, lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
-                urheber=URHEBER, namensnennung=NAMENSNENNUNG, zitation=ZITATION, bearbeitung=BEARBEITUNG,
-                hinweise=("Diagnose-Labels laut Datensatz (SCP-ECG-Statements, kardiologisch validiert). Zahlenwerte aus "
-                          "automatischer Vermessung (GE 12SL, PTB-XL+ 1.0.1, CC BY 4.0); Morphologie per Kontaktbogen "
-                          "gesichtet. Aufnahmedatum, Patienten- und Geräte-ID nicht im Bild."),
-                geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
-                vielfalt=f"{patient_text(r)}, {lt}, Kammerfrequenz ca. {int(round(m12.loc[e['ecg_id']].HR_Ventr_Global))}/min. " + e["viel"],
-            )
-            print("Vielfalt:", out.name)
-    print("fertig:", len(AUSWAHL), "EKGs +", len(VIELFALT), "Vielfalt")
+        for liste, klassen in ((VIELFALT, KLASSEN), (VIELFALT_1912, KLASSEN_1912)):
+            for e in liste:
+                r, K = db.loc[e["ecg_id"]], klassen[e["k"]]
+                assert r.validated_by_human and r.patient_id not in pats, e["ecg_id"]
+                pats.add(r.patient_id)
+                if args.nur_1912 and liste is VIELFALT:
+                    continue   # bestehende Vielfalt-Einträge nicht neu schreiben
+                out = render(db, dict(ecg_id=e["ecg_id"], befund_kurz=K["befund"]))
+                beschr, lt = vielfalt_texte(e, m12.loc[e["ecg_id"]])
+                fn = r.filename_hr
+                man.add(
+                    quelle_key=KEY, staging_datei=str(out), fachgebiet=K["fach"], modalitaet=MODALITAET,
+                    modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz (Reizbildung und Erregungsleitung)",
+                    befund_kurz=K["befund"], titel=K["titel"], diagnose=K["diagnose"], beschreibung=beschr,
+                    lernhinweise=K["lern"], patient=patient_text(r),
+                    label_original=(f"SCP-ECG-Codes (Likelihood %): {r.scp_codes}; heart_axis: {r.heart_axis}; "
+                                    f"Befundtext (Original): \"{' '.join(str(r.report).split())}\""),
+                    original_id=f"ecg_id {e['ecg_id']} ({fn})", original_url=BASE + fn + ".dat",
+                    datensatz_url=DATENSATZ_URL, lizenz="CC BY 4.0", lizenz_url=kt.LIZENZ_URLS["CC BY 4.0"],
+                    urheber=URHEBER, namensnennung=NAMENSNENNUNG, zitation=ZITATION, bearbeitung=BEARBEITUNG,
+                    hinweise=("Diagnose-Labels laut Datensatz (SCP-ECG-Statements, kardiologisch validiert). Zahlenwerte aus "
+                              "automatischer Vermessung (GE 12SL, PTB-XL+ 1.0.1, CC BY 4.0); Morphologie per Kontaktbogen "
+                              "gesichtet. Aufnahmedatum, Patienten- und Geräte-ID nicht im Bild."
+                              + (" " + e["hinweise_extra"] if e.get("hinweise_extra") else "")),
+                    geprueft=e.get("geprueft", "Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen"),
+                    vielfalt=f"{patient_text(r)}, {lt}, Kammerfrequenz ca. {int(round(m12.loc[e['ecg_id']].HR_Ventr_Global))}/min. " + e["viel"],
+                )
+                print("Vielfalt:", out.name)
+    print("fertig:", len(AUSWAHL), "EKGs +", len(VIELFALT) + len(VIELFALT_1912), "Vielfalt")
 
 
 if __name__ == "__main__":

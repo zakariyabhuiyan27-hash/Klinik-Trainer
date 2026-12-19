@@ -304,28 +304,313 @@ def brugada_kandidaten(raw):
     print("Kandidaten:", list(meta[meta.basal_pattern == 2].patient_id))
 
 
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026
+# Feste Auswahl (4 weitere Seiten), nur Datenbanken mit LICENSE.txt im S3-Ordner (Kopie in kt.raw_dir("PhysioNet")):
+#   - siena-scalp-eeg 1.0.0 -> „Creative Commons Attribution 4.0 International Public License“
+#   - ludb 1.0.1            -> „ODC Attribution License (ODC-By)“
+#   - psg-ipa 1.0.0 (Hypopnoe, wie oben)
+# Siena: Anfallsbeginne aller Patienten mit temporalem Fokus per Range-Request gelesen und nach Theta/Delta-Zunahme,
+#   Seitenbetonung und Muskelanteil bewertet; Sichtung von 8 Kandidatenseiten (staging/PhysioNet/_intern/siena_1912/),
+#   gewählt PN00-1 (rechts temporal) und PN13-1 (links temporal); verworfen u. a. PN12, PN06, PN09, PN17 (Artefakte,
+#   keine Seitenbetonung). Hypopnoe: Ereignis mit Übereinstimmung 12/12 Scorer. LUDB: normales EKG (Sinusrhythmus,
+#   Normaltyp, keine weiteren Diagnosen laut ludb.csv; unter 15 solchen EKGs das mit den größten P- und
+#   T-Amplituden in II) mit manuell annotierten Wellengrenzen; wegen kleiner Amplituden 20 mm/mV.
+# Aufruf nur für diesen Abschnitt: python3 -I PhysioNet.py --nur-1912
+DB["siena"] = dict(
+    pfad="siena-scalp-eeg/1.0.0/",
+    lizenz="CC BY 4.0",
+    datensatz_url="https://doi.org/10.13026/5d4a-j060",
+    urheber=("Detti P, Vatti G, Zabalo Manrique de Lara G (Universität Siena, Neurologie und klinische "
+             "Neurophysiologie); veröffentlicht über PhysioNet"),
+    namensnennung=("EEG: Siena Scalp EEG Database, Detti et al., PhysioNet, CC BY 4.0, bearbeitet (Ausschnitt aus "
+                   "Rohdaten gerendert)"),
+    zitation=("Detti P. Siena Scalp EEG Database (version 1.0.0). PhysioNet 2020. doi:10.13026/5d4a-j060. – Detti P, "
+              "Vatti G, Zabalo Manrique de Lara G. EEG Synchronization Analysis for Seizure Prediction: A Study on Data "
+              "of Noninvasive Recordings. Processes 2020;8(7):846. doi:10.3390/pr8070846. – " + PHYSIONET_ZIT),
+    patient=None,
+)
+DB["ludb"] = dict(
+    pfad="ludb/1.0.1/",
+    lizenz="ODC-BY 1.0",
+    datensatz_url="https://doi.org/10.13026/eegm-h675",
+    urheber=("Kalyakulina AI, Yusipov II, Moskalenko VA, Nikolskiy AV, Kozlov AA, Zolotykh NY, Ivanchenko MV "
+             "(Lobatschewski-Universität Nischni Nowgorod); veröffentlicht über PhysioNet"),
+    namensnennung=("EKG: Lobachevsky University Electrocardiography Database (LUDB), Kalyakulina et al., PhysioNet, "
+                   "ODC-BY 1.0, bearbeitet (gerendert, Wellengrenzen farbig markiert)"),
+    zitation=("Kalyakulina A, Yusipov I, Moskalenko V, Nikolskiy A, Kozlov A, Zolotykh N, Ivanchenko M. Lobachevsky "
+              "University Electrocardiography Database (version 1.0.1). PhysioNet 2021. doi:10.13026/eegm-h675. – "
+              "Kalyakulina AI et al. LUDB: A New Open-Access Validation Tool for Electrocardiogram Delineation "
+              "Algorithms. IEEE Access 2020;8:186181–186190. doi:10.1109/ACCESS.2020.3029211. – " + PHYSIONET_ZIT),
+    patient=None,
+)
+AUSWAHL_1912 = [
+    dict(typ="siena", rec="PN00-1", t0=1173, uv=15, befund_kurz="Fokaler-Anfall-temporal-rechts"),
+    dict(typ="siena", rec="PN13-1", t0=7088, uv=10, befund_kurz="Fokaler-Anfall-temporal-links"),
+    dict(typ="atmung", rec="SN1", t0=3215, befund_kurz="Hypopnoe"),
+    dict(typ="ludb", rec="162", t0=1, befund_kurz="EKG-Wellen-P-QRS-T-markiert"),
+]
+SIENA_ALT = {"T7": "T3", "P7": "T5", "T8": "T4", "P8": "T6"}   # Siena-Dateien: alte 10-20-Bezeichnungen
+
+
+def siena_anfall(rec: str, raw) -> dict:
+    """Anfall der Datei laut Seizures-list-PNxx.txt (Uhrzeiten) und subject_info.csv; Beginn in s ab Dateibeginn."""
+    import re
+    pid = rec.split("-")[0]
+    txt = kt.download(S3 + DB["siena"]["pfad"] + f"{pid}/Seizures-list-{pid}.txt", raw / "siena" / f"Seizures-list-{pid}.txt")
+    info = kt.download(S3 + DB["siena"]["pfad"] + "subject_info.csv", raw / "siena" / "subject_info.csv")
+    zeilen = [z.split(",") for z in info.read_text(encoding="latin-1").splitlines()[1:] if z.strip()]
+    pat = {z[0].strip(): [x.strip() for x in z] for z in zeilen}[pid]
+    f, st, out = None, None, []
+    for z in txt.read_text(encoding="latin-1").splitlines():
+        if m := re.search(r"File name:\s*(\S+)", z): f = m.group(1)
+        if m := re.search(r"Seizure start time:\s*([\d.:]+)", z): st = m.group(1)
+        if m := re.search(r"Seizure end time:\s*([\d.:]+)", z): out.append((f, st, m.group(1)))
+    treffer = [x for x in out if x[0] == f"{rec}.edf"]
+    assert len(treffer) == 1, (rec, out)
+    return dict(datei=treffer[0][0], beginn_uhr=treffer[0][1], ende_uhr=treffer[0][2], pat=pat)
+
+
+def siena_seite(e, raw, out, vorlauf=3.0):
+    def sek(t):
+        h, m, s = [int(x) for x in t.replace(":", ".").split(".")]
+        return h * 3600 + m * 60 + s
+    pid = e["rec"].split("-")[0]
+    url = S3 + DB["siena"]["pfad"] + f"{pid}/{e['rec']}.edf"
+    hf = kt.HttpRangeFile(url, block_size=1 << 18)
+    edf = bs.Edf(hf)
+    hf.seek(176)
+    start_uhr = hf.read(8).decode("latin-1").strip()
+    a = siena_anfall(e["rec"], raw)
+    beginn = (sek(a["beginn_uhr"]) - sek(start_uhr)) % 86400
+    ende = (sek(a["ende_uhr"]) - sek(start_uhr)) % 86400
+    assert beginn <= e["t0"] and e["t0"] + 10 <= ende, (e["rec"], beginn, ende)   # Seite liegt im annotierten Anfall
+    kan = sorted({"EEG " + SIENA_ALT.get(x, x) for g in bs.DOPPELBANANE for k in g for x in k.split("-")})
+    assert {edf.fs[edf.index(k)] for k in kan} == {512.0}
+    roh = edf.lese(kan, e["t0"] - vorlauf, 10.0 + 2 * vorlauf)
+    i0, n = int(vorlauf * 512), 10 * 512
+    gruppen = []
+    for g in bs.DOPPELBANANE:
+        gg = []
+        for k in g:
+            p1, p2 = ["EEG " + SIENA_ALT.get(x, x) for x in k.split("-")]
+            y = bs.filter_phasenneutral(roh[p1] - roh[p2], 512.0, hp=0.5, lp=70.0, notch=50.0)[i0:i0 + n]
+            assert len(y) == n and np.isfinite(y).all(), k
+            gg.append((bs.ableitungsname(k), y))
+        gruppen.append(gg)
+    fuss = f"30 mm/s · {dez(e['uv'])} µV/mm · Hochpass 0,5 Hz · Tiefpass 70 Hz · Notch 50 Hz"
+    bs.render_eeg(gruppen, 512.0, out, dauer_s=10.0, uv_pro_mm=e["uv"], titel="EEG · bipolare Längsreihe (Doppelbanane)",
+                  fusszeile=fuss)
+    from scipy.signal import welch
+    for g in gruppen:   # Kontrollausgabe: Spannweite (2.–98. Perzentil) und Spektralgipfel 1–30 Hz
+        print("   " + "  ".join(f"{nm}:{np.percentile(y, 98) - np.percentile(y, 2):.0f}µV/"
+                                f"{welch(y, fs=512, nperseg=1024)[0][2:61][np.argmax(welch(y, fs=512, nperseg=1024)[1][2:61])]:.1f}Hz"
+                                for nm, y in g))
+    e["_anfall"] = dict(a, beginn_s=beginn, ende_s=ende, start_uhr=start_uhr)
+    return url, edf.dauer_s
+
+
+LUDB_FARBEN = {"p": ("P-Welle", "#4c8fdb"), "N": ("QRS-Komplex", "#e8743b"), "t": ("T-Welle", "#4fa86a")}
+
+
+def ludb_wellen(pfad, ableitung: str) -> list[tuple[int, int, int, str]]:
+    """Manuell annotierte Wellen einer Ableitung: [(Beginn, Gipfel, Ende, 'p'|'N'|'t')] in Samples."""
+    import wfdb
+    ann = wfdb.rdann(str(pfad), ableitung)
+    s, sy = list(ann.sample), list(ann.symbol)
+    out = []
+    for i in range(1, len(sy) - 1):
+        if sy[i] in LUDB_FARBEN and sy[i - 1] == "(" and sy[i + 1] == ")":
+            out.append((s[i - 1], s[i], s[i + 1], sy[i]))
+    return out
+
+
+def ludb_seite(e, raw, out, dauer=5.0, speed=50.0, gain=20.0):
+    """Markierte Lehrseite: Ableitungen II und V5 (50 mm/s, 20 mm/mV) mit farbig hinterlegten P-, QRS- und
+    T-Abschnitten laut manueller Annotation; für einen Schlag zusätzlich PQ-, QRS- und QT-Klammern."""
+    import wfdb
+    from matplotlib.patches import Rectangle
+    d = raw / "ludb"
+    for ext in ("hea", "dat", "ii", "v5"):
+        kt.download(S3 + DB["ludb"]["pfad"] + f"data/{e['rec']}.{ext}", d / f"{e['rec']}.{ext}")
+    r = wfdb.rdrecord(str(d / e["rec"]))
+    fs = float(r.fs)
+    sig = bs.filter_ekg(r.p_signal, fs, hp=0.5, lp=150.0, notch=50.0)
+    a0, n = int(round(e["t0"] * fs)), int(round(dauer * fs))
+    x0, breite = 13.0, 13.0 + dauer * speed + 2.0
+    basen, hoehe = [38.0, 104.0], 150.0
+    p = bs.EkgPapier(breite, hoehe)
+    wellen = {}
+    for basis, abl in zip(basen, ("ii", "v5")):
+        y = sig[a0:a0 + n, [s.lower() for s in r.sig_name].index(abl)]
+        ws = [w for w in ludb_wellen(d / e["rec"], abl) if w[0] >= a0 and w[2] < a0 + n]
+        wellen[abl] = ws
+        for on, _, off, typ in ws:
+            p.ax.add_patch(Rectangle((x0 + (on - a0) / fs * speed, basis - 24.0), (off - on) / fs * speed, 34.0,
+                                     facecolor=LUDB_FARBEN[typ][1], alpha=0.28, edgecolor="none", zorder=3))
+        p.eichzacke(2.0, basis, gain=gain, speed=speed)
+        p.kurve(x0, basis, y, fs, gain=gain, speed=speed)
+        p.text(2.0, basis - 25.5, abl.upper())
+    # Klammern für den ersten vollständigen Schlag in II (P, QRS und T vorhanden)
+    ws = wellen["ii"]
+    for i in range(len(ws) - 2):
+        (p_on, _, p_off, t1), (q_on, _, q_off, t2), (t_on, _, t_off, t3) = ws[i:i + 3]
+        if (t1, t2, t3) == ("p", "N", "t"):
+            break
+    else:
+        raise RuntimeError("kein vollständiger Schlag in II")
+    xs = lambda s: x0 + (s - a0) / fs * speed
+    y_k = basen[0] + 14.0
+    for (s1, s2, name), dy in zip([(p_on, q_on, "PQ"), (q_on, q_off, "QRS"), (q_on, t_off, "QT")], (0.0, 4.5, 9.0)):
+        yk = y_k + dy
+        p.ax.plot([xs(s1), xs(s1), xs(s2), xs(s2)], [yk - 1.2, yk, yk, yk - 1.2], color="#1f3a93", lw=0.9, zorder=8)
+        p.text(xs(s2) + 1.0, yk + 0.2, name, size=7.5, gewicht="bold", farbe="#1f3a93", va="center")
+    for (s1, s2, name) in [(p_on, p_off, "P"), (q_on, q_off, "QRS"), (t_on, t_off, "T")]:
+        p.text((xs(s1) + xs(s2)) / 2, basen[0] - 26.5, name, size=8, gewicht="bold", farbe="#333333", ha="center")
+    # Legende und Fußzeile
+    lx = x0
+    for typ in ("p", "N", "t"):
+        name, farbe = LUDB_FARBEN[typ]
+        p.ax.add_patch(Rectangle((lx, hoehe - 14.0), 5.0, 3.5, facecolor=farbe, alpha=0.45, edgecolor="none", zorder=7))
+        p.text(lx + 6.5, hoehe - 12.2, name, size=8, gewicht="normal", va="center")
+        lx += 38.0
+    p.text(x0, hoehe - 5.0, "50 mm/s   20 mm/mV   Wellengrenzen: manuelle Annotation", size=8, gewicht="normal",
+           farbe="#333333")
+    p.speichern(out)
+    beat = dict(PQ=(q_on - p_on) / fs * 1000, QRS=(q_off - q_on) / fs * 1000, QT=(t_off - q_on) / fs * 1000)
+    e["_ludb"] = dict(wellen=wellen, beat=beat, fs=fs, a0=a0)
+    print("   Klammer-Schlag (ms):", {k: round(v) for k, v in beat.items()})
+    return S3 + DB["ludb"]["pfad"] + f"data/{e['rec']}.dat", r.sig_len / fs
+
+TEXTE_1912 = {
+    ("PN00-1", 1173): dict(
+        titel="EEG: fokaler Anfall mit rhythmischer Theta-Aktivität rechts frontotemporal",
+        diagnose=("Fokaler Anfall mit Bewusstseinsstörung (IAS) bei Temporallappenepilepsie rechts (laut Datensatz); "
+                  "iktales EEG-Muster 30–40 s nach annotiertem Anfallsbeginn"),
+        beschreibung=(
+            "Bipolare Längsreihe, 30 mm/s, 15 µV/mm, Negativität nach oben. In der rechten temporalen Kette (Fp2–F8, "
+            "F8–T8) durchgehend rhythmische, teils scharf konfigurierte Theta-Aktivität um 5–6 Hz mit eingestreuten "
+            "langsameren Wellen um 3–4 Hz und Amplituden bis ca. 170 µV; die Wellen verlaufen in Fp2–F8 und F8–T8 "
+            "weitgehend gegenphasig (Phasenumkehr an F8, Maximum rechts anterior-temporal). Weiter posterior (T8–P8, "
+            "P8–O2) und rechts parasagittal kleinere, unregelmäßige Theta-Delta-Aktivität. Links temporal nur "
+            "unregelmäßige langsamere Aktivität ohne vergleichbaren Rhythmus, in F7–T7 und T7–P7 von feinen "
+            "Muskelartefakten überlagert."),
+        lernhinweise=(
+            "Typisches Anfallsmuster einer Temporallappenepilepsie im Oberflächen-EEG: neu auftretende, rhythmische "
+            "Theta- (seltener Delta-) Aktivität über der betroffenen Schläfenregion, die sich in Frequenz und "
+            "Ausbreitung entwickelt. In der Längsreihe zeigt die Phasenumkehr zwischen zwei benachbarten Kanälen die "
+            "Elektrode mit dem Maximum (hier F8). Klinisch passen Aura, Innehalten, orale Automatismen und "
+            "Bewusstseinsstörung."),
+        vielfalt=(
+            "Einer von zwei fokalen Anfällen Erwachsener im Archiv (anders als die Kinder- und Jugendlichen-EEGs aus "
+            "CHB-MIT): Mann, 55 Jahre, rechts temporaler Ursprung mit Theta-Rhythmus um 5–6 Hz und Maximum an F8; das "
+            "zweite Beispiel (Patientin PN13, 34 Jahre) zeigt eine langsamere, links temporale Delta-Theta-Aktivität."),
+    ),
+    ("PN13-1", 7088): dict(
+        titel="EEG: fokaler Anfall mit rhythmischer Delta-Theta-Aktivität links temporal",
+        diagnose=("Fokaler Anfall mit Bewusstseinsstörung (IAS) bei Temporallappenepilepsie links (laut Datensatz); "
+                  "iktales EEG-Muster 26–36 s nach annotiertem Anfallsbeginn"),
+        beschreibung=(
+            "Bipolare Längsreihe, 30 mm/s, 10 µV/mm, Negativität nach oben. In der linken temporalen Kette "
+            "durchgehend hochamplitudige, sehr regelmäßige rhythmische Delta-Theta-Aktivität um 3 Hz (bis ca. 155 µV), "
+            "am ausgeprägtesten in F7–T7 und T7–P7, die gegenphasig verlaufen (Phasenumkehr an T7, Maximum links "
+            "mittel-temporal); in F7–T7 zusätzlich feine Muskelartefakte. Die rhythmische Aktivität greift "
+            "abgeschwächt auf die linke parasagittale Kette über (v. a. P3–O1), rechts temporal nur niedrigamplitudige, "
+            "unregelmäßige Aktivität. Bei ca. 2,2 s kurze frontopolare Auslenkung in mehreren Kanälen (am ehesten "
+            "Lidschlag- bzw. Bewegungsartefakt)."),
+        lernhinweise=(
+            "Auch rhythmische Delta-Aktivität kann ein Anfallsmuster sein, wenn sie neu auftritt, sich entwickelt und "
+            "lateralisiert ist; bei Temporallappenanfällen liegt das Maximum meist anterior- bis mittel-temporal "
+            "(F7/T7 bzw. F8/T8). Artefakte überlagern iktale Abschnitte häufig – Seitendifferenz und Phasenumkehr "
+            "helfen bei der Lokalisation."),
+        vielfalt=(
+            "Zweiter fokaler Anfall Erwachsener im Archiv: Frau, 34 Jahre, links statt rechts temporal, langsamere und "
+            "regelmäßigere Delta-Theta-Aktivität um 3 Hz mit Maximum an T7 – im Unterschied zum 5–6-Hz-Theta-Rhythmus "
+            "mit Maximum an F8 beim 55-jährigen Patienten (PN00)."),
+        geprueft="Ja – Kontaktbogen-Sichtung (KI), ärztliche Freigabe empfohlen",
+    ),
+    ("SN1", 3215): dict(
+        titel="Polysomnographie: Hypopnoe mit Sauerstoffentsättigung",
+        diagnose="Hypopnoe (übereinstimmend von 12 der 12 Scorer bewertet) mit Entsättigung um ca. 3 %",
+        beschreibung=(
+            "120-s-Fenster (2,5 mm/s) mit EEG C4–M1, nasalem Atemfluss, Thorax- und Abdomengurt (relative Einheiten) "
+            "und SaO2. Zwischen ca. 37 und 50 s ist der nasale Atemfluss deutlich abgeflacht (nur noch kleine "
+            "Auslenkungen), während Thorax- und Abdomengurt mit kleinerer Amplitude weiter atmen – die Atmung ist "
+            "vermindert, nicht aufgehoben. Ab ca. 51 s folgen mehrere tiefe Erholungsatemzüge mit großen Fluss- und "
+            "Gurtausschlägen. Die SaO2 fällt verzögert von ca. 93 % auf ein Minimum von ca. 90 % (um 70–75 s) und "
+            "erholt sich bis zum Fensterende wieder auf ca. 93 %."),
+        lernhinweise=(
+            "Hypopnoe (AASM): Abnahme des Atemflusses um mindestens 30 % für mindestens 10 s mit Entsättigung um "
+            "mindestens 3 % oder Arousal; bei der Apnoe fällt der Fluss um mindestens 90 %. Hypopnoen zählen wie "
+            "Apnoen zum Apnoe-Hypopnoe-Index (AHI); die Entsättigung folgt dem Ereignis typischerweise verzögert."),
+        vielfalt=(
+            "Einziges Hypopnoe-Beispiel im Archiv und Gegenstück zu den Apnoe-Seiten derselben Datenbank: Atemfluss "
+            "nur vermindert statt aufgehoben, Gurte atmen mit kleinerer Amplitude weiter, geringe Entsättigung (ca. 3 %). "
+            "Gleiche Aufnahme (SN1) wie eine der obstruktiven Apnoen, aber andere Nachtzeit."),
+    ),
+    ("162", 1): dict(
+        titel="EKG-Grundlagen: P-Welle, QRS-Komplex und T-Welle (markiert)",
+        diagnose=("Normales EKG (Sinusrhythmus, Normaltyp laut Datensatz) – Lehrbild zu EKG-Wellen und -Intervallen "
+                  "mit markierten Wellengrenzen"),
+        beschreibung=(
+            "Ausschnitt (5 s) der Ableitungen II und V5 eines normalen Ruhe-EKGs, 50 mm/s und 20 mm/mV (ein kleines "
+            "Kästchen = 20 ms bzw. 0,05 mV; Eichzacke 1 mV = 20 mm). P-Wellen (blau), QRS-Komplexe (orange) und "
+            "T-Wellen (grün) sind zwischen den von Fachleuten annotierten Beginn- und Endpunkten farbig hinterlegt; "
+            "jedem QRS-Komplex geht eine kleine positive P-Welle voraus (Sinusrhythmus, ca. 71/min). Am zweiten Schlag "
+            "in II sind P, QRS und T beschriftet und PQ-Intervall (ca. 190 ms), QRS-Dauer (ca. 100 ms) und "
+            "QT-Intervall (ca. 340 ms) als Klammern eingezeichnet. In V5 hohe R-Zacken mit kleiner S-Zacke und "
+            "positiver T-Welle; die annotierten Grenzen unterscheiden sich zwischen den Ableitungen leicht."),
+        lernhinweise=(
+            "Intervalle werden vom Beginn der ersten bis zum Ende der letzten Welle gemessen: PQ (Beginn P bis Beginn "
+            "QRS, normal 120–200 ms), QRS (normal unter 120 ms) und QT (Beginn QRS bis Ende T, frequenzabhängig – QTc "
+            "berechnen). Bei 50 mm/s entspricht ein kleines Kästchen 20 ms, bei 25 mm/s 40 ms; gemessen wird in der "
+            "Ableitung mit den deutlichsten Wellengrenzen."),
+        vielfalt=(
+            "Einziges markiertes EKG-Lehrbild im Archiv: anders als die übrigen EKG-Seiten mit 50 mm/s, doppelter "
+            "Verstärkung und farbig hinterlegten Wellengrenzen; Mann, 30 Jahre, ohne pathologischen Befund."),
+    ),
+}
+
+
+def datei_1912(e) -> "kt.Path":
+    st = kt.staging_dir(KEY)
+    if e["typ"] == "ludb":
+        return st / f"physionet_ludb_{e['rec']}_EKG-Wellen-P-QRS-T_markiert.png"
+    return st / f"physionet_{e['typ']}_{e['rec']}_{e['t0']:05d}_{kt.slug(e['befund_kurz'])}.png"
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nur-render", action="store_true")
     ap.add_argument("--kandidaten-brugada", action="store_true")
+    ap.add_argument("--nur-1912", action="store_true",
+                    help="nur Abschnitt VIELFALT 19.12.2026 rendern/eintragen (bestehende Einträge unberührt)")
     args = ap.parse_args()
     raw = kt.raw_dir(KEY)
     if args.kandidaten_brugada:
         brugada_kandidaten(raw)
         return
     st = kt.staging_dir(KEY)
-    for e in AUSWAHL:
-        out = st / f"physionet_{e['typ']}_{e['rec']}_{e['t0']:05d}_{kt.slug(e['befund_kurz'])}.png"
+    liste = AUSWAHL_1912 if args.nur_1912 else AUSWAHL + AUSWAHL_1912
+    for e in liste:
+        if any(e is x for x in AUSWAHL_1912):
+            out = datei_1912(e)
+        else:
+            out = st / f"physionet_{e['typ']}_{e['rec']}_{e['t0']:05d}_{kt.slug(e['befund_kurz'])}.png"
         if e["typ"] == "stadium":
             url, dauer_datei = stadium_seite(e, raw, out)
         elif e["typ"] == "atmung":
             url, dauer_datei = atmung_seite(e, raw, out)
         elif e["typ"] == "brugada":
             url, dauer_datei = brugada_seite(e["rec"], raw, out)
+        elif e["typ"] == "siena":
+            url, dauer_datei = siena_seite(e, raw, out)
+        elif e["typ"] == "ludb":
+            url, dauer_datei = ludb_seite(e, raw, out)
         e["_out"], e["_url"], e["_dauer"] = out, url, dauer_datei
         print("gerendert:", out.name)
     if not args.nur_render:
-        manifest(raw)
+        manifest(raw, liste, aufraeumen=not args.nur_1912)
 
 
 # --------------------------------------------------------------------------- Texte und Manifest
@@ -517,15 +802,16 @@ def konsens(rec: str, t0: float, dauer: float, raw) -> list[tuple[int, int, str,
     return out
 
 
-def manifest(raw):
+def manifest(raw, liste=None, aufraeumen=True):
     man = kt.Manifest(KEY)
     erzeugt = set()
-    for e in AUSWAHL:
+    for e in (AUSWAHL if liste is None else liste):
         tx = TEXTE[(e["rec"], e["t0"])]
-        db = {"stadium": "hmc", "atmung": "psgipa", "brugada": "brugada"}[e["typ"]]
+        db = {"stadium": "hmc", "atmung": "psgipa", "brugada": "brugada", "siena": "siena", "ludb": "ludb"}[e["typ"]]
         D = DB[db]
         out, url = e["_out"], e["_url"]
         erzeugt.add(str(out))
+        patient = D["patient"]
         if e["typ"] == "stadium":
             ev = scoring(S3 + D["pfad"] + f"recordings/{e['rec']}_sleepscoring.txt",
                          raw / "hmc" / f"{e['rec']}_sleepscoring.txt")
@@ -558,7 +844,7 @@ def manifest(raw):
                     "wurden nur Ereignisse mit Übereinstimmung von mindestens 11 der 12 Scorer. Beschreibung aus der "
                     "Sichtung; Zeitangaben gerundet. Sensortypen laut Kanalnamen (Resp nasal/chest/abdomen, SaO2).")
             mod, mk, fach, reg = ATEM_MOD, "PSG-Atmung", "Schlafmedizin; Pneumologie", "Atemwege, Thorax und Abdomen; Blut (SaO2)"
-        else:
+        elif e["typ"] == "brugada":
             meta = pd.read_csv(raw / "brugada" / "metadata.csv", dtype={"patient_id": str}).set_index("patient_id")
             m = meta.loc[e["rec"]]
             assert m.brugada == 1 and m.basal_pattern == 2
@@ -574,20 +860,75 @@ def manifest(raw):
                     "nur 100 Hz. CC BY-SA 4.0: Bearbeitungen (auch dieses Rendering) nur unter CC BY-SA 4.0 weitergeben.")
             mod = "12-Kanal-Ruhe-EKG (Standardableitungen), 25 mm/s, 10 mm/mV"
             mk, fach, reg = "EKG-12-Kanal", "Kardiologie; Notfallmedizin", "Herz"
+        elif e["typ"] == "siena":
+            a, pid = e["_anfall"], e["rec"].split("-")[0]
+            pt = a["pat"]
+            patient = f"{'männlich' if pt[2] == 'Male' else 'weiblich'}, {pt[1]} Jahre"
+            label = ("subject_info.csv (patient_id, age_years, gender, seizure, localization, lateralization, "
+                     f"eeg_channel, number_seizures, rec_time_minutes): {', '.join(pt)}; Seizures-list-{pid}.txt: "
+                     f"File name {a['datei']}, Registration start time {a['start_uhr']}, Seizure start time "
+                     f"{a['beginn_uhr']}, Seizure end time {a['ende_uhr']} (Beginn {a['beginn_s']} s, Ende {a['ende_s']} s "
+                     "ab Dateibeginn)")
+            oid = (f"{e['rec']}.edf, {e['t0']}–{e['t0'] + 10} s ({hms(e['t0'])} ab Aufnahmebeginn; "
+                   f"{e['t0'] - a['beginn_s']} s nach annotiertem Anfallsbeginn)")
+            bearb = ("10-s-Seite per HTTP-Range-Request aus der EDF-Datei (512 Hz, referenzielle Ableitung) gelesen und "
+                     "gerendert: bipolare Längsreihe (Doppelbanane, 18 Kanäle) aus den Referenzkanälen berechnet, "
+                     "phasenneutrale Filterung (Hochpass 0,5 Hz, Tiefpass 70 Hz, Notch 50 Hz, 3 s Vor- und Nachlauf), "
+                     f"30 mm/s, {dez(e['uv'])} µV/mm, Negativität nach oben, Sekunden- und 0,2-s-Linien, Skalenbalken "
+                     f"1 s / {dez(10 * e['uv'])} µV; Elektrodennamen in neuer 10-20-Schreibweise (Datei: T3/T4/T5/T6 -> "
+                     "Bild: T7/T8/P7/P8); ca. 2050 px breit. Keine Annotationen, keine Diagnose, kein Datum, keine ID im "
+                     "Bild.")
+            hinw = ("Anfallstyp (IAS = fokaler Anfall mit Bewusstseinsstörung), Lokalisation und Seite laut "
+                    "subject_info.csv, Anfallsbeginn und -ende laut Seizures-list-Datei (Uhrzeiten, in s ab Dateibeginn "
+                    "umgerechnet über die Startzeit im EDF-Kopf). Video-EEG-Monitoring Erwachsener (Universität Siena). "
+                    "Beschreibung aus Sichtung sowie Amplituden- (2.–98. Perzentil), Spektral- und Korrelationsanalyse "
+                    "benachbarter Kanäle des gerenderten Ausschnitts. PhysioNet-DOI nicht am Original geprüft "
+                    "(physionet.org in der Kurationsumgebung gesperrt).")
+            mod = ("Oberflächen-EEG (Video-EEG-Monitoring, Elektroden nach dem 10-20-System, 512 Hz); 10-s-Seite in "
+                   "bipolarer Längsreihe („Doppelbanane“, 18 Kanäle), 30 mm/s")
+            mk, fach, reg = "EEG", "Neurologie; Epileptologie", "Gehirn (Kopfhaut-EEG beider Hemisphären)"
+        elif e["typ"] == "ludb":
+            hea = (raw / "ludb" / f"{e['rec']}.hea").read_text(encoding="latin-1").splitlines()
+            kopf = {z.split(":")[0].strip("#<> "): z.split(":", 1)[1].strip() for z in hea if z.startswith("#<")}
+            patient = f"{'männlich' if kopf['sex'] == 'M' else 'weiblich'}, {kopf['age']} Jahre"
+            diag = " ".join(z.lstrip("#").strip() for z in hea if z.startswith("#") and not z.startswith("#<"))
+            b = e["_ludb"]["beat"]
+            label = (f"{e['rec']}.hea: diagnoses: {diag}; Annotationsdateien {e['rec']}.ii und {e['rec']}.v5 "
+                     "(Symbole „(“ Beginn, „p“/„N“/„t“ Gipfel von P/QRS/T, „)“ Ende)")
+            oid = (f"data/{e['rec']}.dat/.hea (12 Ableitungen, 500 Hz, 10 s; dargestellt {e['t0']}–{e['t0'] + 5} s der "
+                   f"Ableitungen II und V5) mit Annotationen {e['rec']}.ii/.v5")
+            bearb = ("Aus den WFDB-Rohdaten (500 Hz) gerendert: phasenneutrale Filterung (Hochpass 0,5 Hz, Tiefpass 150 Hz, "
+                     "Notch 50 Hz), 5-s-Ausschnitt der Ableitungen II und V5, 50 mm/s, 20 mm/mV (doppelte "
+                     "Standardverstärkung wegen kleiner Amplituden), Eichzacke 1 mV; P-Wellen, QRS-Komplexe und T-Wellen "
+                     "zwischen den annotierten Beginn- und Endpunkten farbig hinterlegt (je Ableitung eigene Annotation), "
+                     "am zweiten Schlag in II Beschriftung P/QRS/T und Klammern für PQ, QRS und QT, Legende und "
+                     "Fußzeile; ca. 2040 px breit. Keine Diagnose, kein Datum, keine ID im Bild.")
+            hinw = ("Wellengrenzen manuell annotiert (LUDB-Referenzannotation zur Prüfung von Delineations-Algorithmen); "
+                    f"Intervalle des markierten Schlags aus der Annotation berechnet (PQ {b['PQ']:.0f} ms, QRS "
+                    f"{b['QRS']:.0f} ms, QT {b['QT']:.0f} ms). Diagnosen laut .hea/ludb.csv. LUDB-Signale haben "
+                    "vergleichsweise kleine Amplituden, daher 20 mm/mV. Publikations-Zitation laut README im "
+                    "Datenbankordner; PhysioNet-DOI nicht am Original geprüft (physionet.org gesperrt).")
+            mod = ("Ruhe-EKG (Schiller Cardiovit AT-101, 500 Hz, 10 s), 5-s-Ausschnitt der Ableitungen II und V5, "
+                   "50 mm/s, 20 mm/mV, mit farbig markierten Wellengrenzen (P, QRS, T)")
+            mk, fach, reg = "EKG-Streifen", "Kardiologie; Innere Medizin; Allgemeinmedizin", "Herz (Reizbildung und Erregungsleitung)"
         man.add(
             quelle_key=KEY, staging_datei=str(out), fachgebiet=fach, modalitaet=mod, modalitaet_kurz=mk,
             koerperregion=reg, befund_kurz=e["befund_kurz"], titel=tx["titel"], diagnose=tx["diagnose"],
-            beschreibung=tx["beschreibung"], lernhinweise=tx["lernhinweise"], patient=D["patient"],
+            beschreibung=tx["beschreibung"], lernhinweise=tx["lernhinweise"], patient=patient,
             label_original=label, original_id=oid, original_url=url, datensatz_url=D["datensatz_url"],
             lizenz=D["lizenz"], lizenz_url=kt.LIZENZ_URLS[D["lizenz"]], urheber=D["urheber"],
             namensnennung=D["namensnennung"], zitation=D["zitation"], bearbeitung=bearb,
             hinweise=hinw + f" Lizenz laut LICENSE.txt im Datenbankordner ({D['pfad']}).",
-            geprueft=GEPRUEFT, vielfalt=tx["vielfalt"],
+            geprueft=tx.get("geprueft", GEPRUEFT), vielfalt=tx["vielfalt"],
         )
-    for row in man.entries():
-        if row["staging_datei"] not in erzeugt:
-            man.remove(row["staging_datei"])
+    if aufraeumen:
+        for row in man.entries():
+            if row["staging_datei"] not in erzeugt:
+                man.remove(row["staging_datei"])
     print("Manifest:", len(man.entries()), "Einträge")
+
+
+TEXTE.update(TEXTE_1912)   # VIELFALT 19.12.2026 (Texte oben im Abschnitt)
 
 
 if __name__ == "__main__":
