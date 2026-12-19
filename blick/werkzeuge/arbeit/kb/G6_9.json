@@ -1,0 +1,244 @@
+{
+"images": [
+{
+ "kt": "KT-0054",
+ "entity": "normalbefund-roentgen-unterarm-handgelenk",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Unauffälliger Unterarm eines Erwachsenen mit Ellenbogen und Handgelenk: Radius und Ulna sind über die ganze Länge glatt, ohne Stufe oder Achsabweichung; Ellenbogen, distales Radioulnargelenk und Handwurzel stehen regelrecht.",
+ "merkmale": [
+  "Radius und Ulna über die gesamte Länge glatt konturiert",
+  "Keine Kortikalisunterbrechung, Stufe oder Achsabweichung",
+  "Trochlea, Capitulum humeri und Radiusköpfchen artikulieren regelrecht",
+  "Distales Radioulnargelenk und Handwurzel ohne Fehlstellung",
+  "Wachstumsfugen geschlossen, Weichteile unauffällig"
+ ],
+ "hinweise": [
+  "Verfolge beide Unterarmknochen vom Ellenbogen bis zur Handwurzel.",
+  "Prüfe, ob die Speichenachse auf das Oberarmköpfchen zeigt.",
+  "Kortikalis überall glatt, Gelenke kongruent, Fugen geschlossen."
+ ],
+ "beschreibung": {"lokalisation": "Unterarm mit Ellenbogen und Handgelenk (Erwachsener)", "morphologie": "Glatte Kortikalis, kongruente Gelenke", "verteilung": "—", "groesse": "—", "besonderheiten": "Gebeugter Ellenbogen; laut Datensatz seitliche Projektion"}
+},
+{
+ "kt": "KT-0055",
+ "entity": "normalbefund-roentgen-sprunggelenk-fuss",
+ "frage": "Wie lautet dein Befund?",
+ "neben": ["Aufnahme in deutlicher Plantarflexion (Fuß nach unten gestreckt)", "Heller Einblendungsstreifen am oberen Bildrand"],
+ "schwierigkeit": 2,
+ "befund": "Unauffälliges Sprunggelenk mit Fuß seitlich: Der Talus steht kongruent unter der Tibia, Talus und Kalkaneus sind regelrecht konturiert, Fußwurzel und Mittelfuß zeigen keine Bruchlinie.",
+ "merkmale": [
+  "Tibia und Fibula ohne Kortikalisunterbrechung",
+  "Talus steht kongruent unter der distalen Tibia",
+  "Talus und Kalkaneus mit regelrechter Kontur und Bälkchenstruktur",
+  "Fußwurzel, Mittelfuß und Zehen ohne Bruchlinie",
+  "Fersen- und Achillessehnenweichteile unauffällig"
+ ],
+ "hinweise": [
+  "Beginne an der Knöchelgabel und arbeite dich zu Ferse und Mittelfuß vor.",
+  "Prüfe Tibiahinterkante, Talusrolle, Fersenbein und Basis des fünften Mittelfußknochens.",
+  "Alles ist kongruent und glatt – der Fuß ist nur stark nach unten gestreckt."
+ ],
+ "beschreibung": {"lokalisation": "Distaler Unterschenkel, oberes Sprunggelenk und Fuß (Erwachsener)", "morphologie": "Glatte Kortikalis, kongruentes oberes Sprunggelenk", "verteilung": "—", "groesse": "—", "besonderheiten": "Aufnahme in deutlicher Plantarflexion; Einblendungsstreifen oben"}
+},
+{
+ "kt": "KT-0271",
+ "entity": "distale-radiusfraktur",
+ "neben": ["Abrissfraktur des Processus styloideus ulnae", "Fast geschlossene Wachstumsfugen (15 Jahre)"],
+ "schwierigkeit": 2,
+ "befund": "Handgelenk a.p. eines 15-Jährigen: Etwa 1,5–2 cm oberhalb der Radiusgelenkfläche zieht ein queres Verdichtungsband durch die distale Radiusmetaphyse – Zeichen eingestauchter, sich überlagernder Fragmente. Zusätzlich ist die Spitze des Griffelfortsatzes der Elle abgerissen.",
+ "merkmale": [
+  "Quere Frakturzone in der distalen Radiusmetaphyse etwa 1,5–2 cm oberhalb der Gelenkfläche",
+  "Bandförmige Verdichtung durch Überlagerung oder Einstauchung der Fragmente",
+  "Gelenkfläche nicht erkennbar beteiligt",
+  "Spitze des Processus styloideus ulnae als kleines unregelmäßiges Fragment abgelöst",
+  "Distale Wachstumsfugen fast geschlossen"
+ ],
+ "hinweise": [
+  "Schau auf die Speiche kurz oberhalb des Handgelenks und auf die Spitze der Elle.",
+  "Ein querer heller Streifen (Verdichtungsband) zieht durch das Speichenende.",
+  "Zusätzlich ist der Griffelfortsatz der Elle als kleines Stück abgelöst – die Abkippung zeigt erst die zweite Ebene."
+ ],
+ "beschreibung": {"lokalisation": "Linker distaler Radius (Metaphyse) und Processus styloideus ulnae", "morphologie": "Quere Frakturzone mit Verdichtungsband; kleines abgelöstes Ulnafragment", "verteilung": "Radius und Ulnaspitze betroffen, Handwurzel regelrecht", "groesse": "Frakturzone etwa 1,5–2 cm proximal der Gelenkfläche", "besonderheiten": "15-Jähriger mit fast geschlossenen Fugen; Fehlstellung erst in der Seitaufnahme beurteilbar"}
+},
+{
+ "kt": "KT-0273",
+ "entity": "distale-radiusfraktur",
+ "neben": ["Pronator-quadratus-Zeichen (palmarer Fettstreifen ausgelöscht, Weichteile vorgewölbt)"],
+ "schwierigkeit": 1,
+ "befund": "Seitliche Aufnahme desselben Handgelenks: Das distale Radiusfragment mit der Gelenkfläche ist nach dorsal (handrückenwärts) verschoben und abgekippt, palmar springt die Bruchkante stufenförmig vor. Der palmare Fettstreifen ist ausgelöscht und die Weichteile sind vorgewölbt – Pronator-quadratus-Zeichen.",
+ "merkmale": [
+  "Komplette Fraktur der distalen Radiusmetaphyse",
+  "Distales Fragment mit Gelenkfläche nach dorsal verschoben und abgekippt (Extensionstyp)",
+  "Palmar stufenförmig vorspringende Bruchkante des proximalen Fragments",
+  "Palmarer Pronator-quadratus-Fettstreifen nicht mehr abgrenzbar, Weichteile vorgewölbt"
+ ],
+ "hinweise": [
+  "Schau seitlich auf das handgelenknahe Speichenende und die Weichteile an der Hohlhandseite.",
+  "Die Gelenkfläche der Speiche zeigt nicht mehr leicht nach palmar, sondern ist zum Handrücken gekippt.",
+  "Palmar eine Stufe und ein ausgelöschter Fettstreifen über dem quadratischen Einwärtsdreher."
+ ],
+ "beschreibung": {"lokalisation": "Linker distaler Radius (Metaphyse), seitliche Projektion", "morphologie": "Komplette Fraktur mit dorsaler Abkippung und palmarer Stufe", "verteilung": "Radius betroffen, Ulna teilweise überlagert", "groesse": "Deutliche dorsale Verschiebung und Abkippung", "besonderheiten": "Pronator-quadratus-Zeichen durch das Frakturhämatom; gleiche Untersuchung wie die a.p.-Aufnahme"}
+},
+{
+ "kt": "KT-0275",
+ "entity": "wulstfraktur",
+ "neben": ["Mitbeteiligung der distalen Ulna (leichte Einknickung der Kortikalis)"],
+ "schwierigkeit": 3,
+ "befund": "Handgelenk a.p. eines 10-jährigen Mädchens: Etwa 2 cm oberhalb der Wachstumsfuge wölbt sich die radiale Kortikalis des Speichenendes stufenförmig vor, ohne durchgehende Bruchlinie. Auf ähnlicher Höhe ist auch die Elle leicht eingeknickt; keine Verschiebung, kein Achsknick.",
+ "merkmale": [
+  "Kleine stufenförmige Vorwölbung der radialen Kortikalis der distalen Radiusmetaphyse",
+  "Lage etwa 2 cm proximal der Wachstumsfuge",
+  "Keine durchgehende Frakturlinie",
+  "Zur Speiche gewandte Kortikalis der distalen Ulna leicht eingeknickt",
+  "Keine Achsabweichung, keine Verschiebung; Fugen offen und regelrecht"
+ ],
+ "hinweise": [
+  "Fahre die äußere Kortikalis beider Unterarmknochen oberhalb der Wachstumsfugen ab.",
+  "An der Daumenseite der Speiche ist die glatte Kontur durch eine kleine Stufe unterbrochen.",
+  "Eine kleine Vorwölbung der Kortikalis ohne Bruchlinie und ohne Achsknick – auch die Elle ist leicht eingeknickt."
+ ],
+ "beschreibung": {"lokalisation": "Linke distale Radius- und Ulnametaphyse (Kind)", "morphologie": "Stufenförmige Kortikalisvorwölbung am Radius, leichte Einknickung an der Ulna", "verteilung": "Radius und Ulna auf ähnlicher Höhe", "groesse": "Klein, etwa 2 cm proximal der Fuge", "besonderheiten": "Keine Achsabweichung; offene, regelrechte Wachstumsfugen"}
+},
+{
+ "kt": "KT-0277",
+ "entity": "salter-harris-ii-fraktur",
+ "neben": ["Laut Datensatz begleitender Abriss des Processus styloideus ulnae (in dieser Projektion nicht abgrenzbar)"],
+ "schwierigkeit": 2,
+ "befund": "Seitliche Aufnahme des Handgelenks eines 13-jährigen Jungen: Die distale Radiusepiphyse ist samt Wachstumsfuge nach dorsal verschoben und leicht abgekippt. Dorsal hängt ein dreieckiges Knochenstück aus der Metaphyse an der Epiphyse (Thurston-Holland-Fragment) – der Bruch läuft durch die Fuge und tritt dorsal durch die Metaphyse aus.",
+ "merkmale": [
+  "Distale Radiusepiphyse mit Wachstumsfuge gegenüber der Metaphyse nach dorsal verschoben und leicht abgekippt",
+  "Dreieckiges metaphysäres Fragment dorsal an der Epiphyse (Thurston-Holland-Fragment)",
+  "Bruchverlauf durch die Fuge mit Austritt dorsal durch die Metaphyse",
+  "Handwurzel folgt der verschobenen Epiphyse"
+ ],
+ "hinweise": [
+  "Schau auf die Wachstumsfuge der Speiche und die Knochenkante dahinter.",
+  "Das Knochenende sitzt nicht mehr gerade auf dem Schaft, sondern ist zum Handrücken verschoben.",
+  "An der verschobenen Epiphyse hängt ein dreieckiger Knochenkeil aus der Metaphyse."
+ ],
+ "beschreibung": {"lokalisation": "Linker distaler Radius, Wachstumsfuge und dorsale Metaphyse (Kind)", "morphologie": "Epiphysenverschiebung mit dreieckigem metaphysärem Keil", "verteilung": "Einzelne Fugenverletzung, Handwurzel folgt der Epiphyse", "groesse": "Deutliche dorsale Verschiebung, leichte Abkippung", "besonderheiten": "Abriss des Ulnagriffelfortsatzes laut Datensatz, hier nicht abgrenzbar"}
+},
+{
+ "kt": "KT-0279",
+ "entity": "fraktur-in-heilung",
+ "frage": "Was zeigt diese Aufnahme?",
+ "neben": ["Komplette metaphysäre Fraktur von distalem Radius und distaler Ulna", "Osteopenie (aufgelockerte Knochenstruktur, z. B. nach Ruhigstellung)"],
+ "schwierigkeit": 3,
+ "befund": "Verlaufskontrolle am Handgelenk eines 8-jährigen Jungen: Distale Radius- und Ulnametaphyse zeigen je eine quere Frakturzone mit Randsklerose, die Spalten sind noch teilweise sichtbar. Entlang der äußeren Kortikalis beider Knochen liegt eine feine, parallele neue Knochenschicht – Periostreaktion als Zeichen der Kallusbildung.",
+ "merkmale": [
+  "Quere Frakturzonen in distaler Radius- und Ulnametaphyse mit unregelmäßigen Aufhellungen",
+  "Randsklerose, Frakturspalten noch teilweise abgrenzbar",
+  "Feine, parallel verlaufende periostale Knochenneubildung entlang der äußeren Kortikalis von Radius und Ulna",
+  "Aufgelockerte Knochenstruktur (Osteopenie)",
+  "Offene Wachstumsfugen"
+ ],
+ "hinweise": [
+  "Schau neben die Bruchzonen auf die äußere Kontur von Speiche und Elle.",
+  "Parallel zur Kortikalis zieht eine feine zusätzliche Knochenlinie.",
+  "Verdichtete Bruchränder plus neue Knochenschicht der Knochenhaut: Der Bruch ist nicht mehr frisch."
+ ],
+ "beschreibung": {"lokalisation": "Linke distale Radius- und Ulnametaphyse (Kind)", "morphologie": "Quere Frakturzonen mit Randsklerose, feine lamelläre Periostreaktion", "verteilung": "Radius radialseitig und Ulna ulnarseitig, jeweils proximal der Fraktur", "groesse": "Schmale periostale Knochenneubildung", "besonderheiten": "Vierte Untersuchung derselben Verletzung; Osteopenie laut Datensatz"}
+},
+{
+ "kt": "KT-0281",
+ "entity": "weichteilschwellung-ohne-fraktur",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 3,
+ "befund": "Seitliche Aufnahme des rechten Handgelenks eines 9-jährigen Mädchens: Dorsal über dem distalen Radius sind die Weichteile auf etwa 4 cm verbreitert und vorgewölbt. Radius, Ulna und Handwurzel zeigen keine Kortikalisunterbrechung, keinen Wulst und keine Stufe, die Fugen sind gleichmäßig weit.",
+ "merkmale": [
+  "Dorsale Weichteile über dem distalen Radius auf etwa 4 cm verbreitert und vorgewölbt",
+  "Keine Kortikalisunterbrechung, kein Wulst, keine Stufe an Radius und Ulna",
+  "Wachstumsfugen offen und gleichmäßig weit",
+  "Handwurzel regelrecht"
+ ],
+ "hinweise": [
+  "Schau nicht nur auf die Knochen, sondern auch auf die Weichteile am Handrücken.",
+  "Über dem Speichenende ist der Weichteilschatten dorsal deutlich dicker als gewohnt.",
+  "Die Knochenkonturen und Fugen sind dagegen überall glatt und gleich weit."
+ ],
+ "beschreibung": {"lokalisation": "Rechter distaler Unterarm, dorsale Weichteile über dem Radius (Kind)", "morphologie": "Umschriebene Verbreiterung und Vorwölbung der Weichteile", "verteilung": "Nur dorsal, Knochen ohne Befund", "groesse": "Etwa 4 cm lang", "besonderheiten": "Grenzfall: möglicher einziger Hinweis auf eine okkulte Fraktur"}
+},
+{
+ "kt": "KT-0283",
+ "entity": "distale-radiusfraktur",
+ "frage": "Welche Verletzung wird hier im Gips kontrolliert?",
+ "neben": ["Zirkulärer Kunststoffgips mit Gittermuster", "Abriss des Processus styloideus ulnae", "Laut Klassifikation Fugenverletzung (Salter-Harris II), hier nur als feine Linie an der Fuge sichtbar"],
+ "schwierigkeit": 3,
+ "befund": "Kontrolle eines 16-Jährigen im Gips: Unmittelbar an der fast geschlossenen Wachstumsfuge zieht eine feine quere Frakturlinie durch das distale Speichenende, die Stellung ist achsengerecht. Die Spitze des Griffelfortsatzes der Elle ist abgelöst; das Gittermuster des Gipses ist kein Befund.",
+ "merkmale": [
+  "Feine quere Frakturlinie in der distalen Radiusmetaphyse direkt an der fast geschlossenen Fuge",
+  "Achsengerechte Stellung (keine sekundäre Verschiebung)",
+  "Spitze des Processus styloideus ulnae als kleines Fragment abgelöst",
+  "Strahlendichter Mantel mit feinem Gittermuster durch den Kunststoffgips"
+ ],
+ "hinweise": [
+  "Lass dich vom Gittermuster des Gipses nicht ablenken und schau auf das Speichenende.",
+  "Direkt an der fast geschlossenen Fuge zieht eine feine quere Linie durch die Speiche.",
+  "Die Stellung ist gerade, und auch an der Ellenspitze fehlt ein kleines Stück."
+ ],
+ "beschreibung": {"lokalisation": "Linker distaler Radius an der Wachstumsfuge und Processus styloideus ulnae", "morphologie": "Feine quere Frakturlinie; kleines abgelöstes Ulnafragment", "verteilung": "Radius und Ulnaspitze, Handwurzel regelrecht", "groesse": "Feine Linie, achsengerechte Stellung", "besonderheiten": "Zirkulärer Kunststoffgips mindert den Kontrast; dritte Untersuchung derselben Verletzung"}
+},
+{
+ "kt": "KT-0284",
+ "entity": "distale-radiusfraktur",
+ "frage": "Welche Fraktur wurde hier versorgt?",
+ "neben": ["Zwei Kirschner-Drähte über den Processus styloideus radii, Drahtenden außen umgebogen", "Inkomplette Fraktur der distalen Ulnametaphyse ohne Fehlstellung (laut Klassifikation)"],
+ "schwierigkeit": 1,
+ "befund": "Handgelenk a.p. eines 9-jährigen Jungen nach Operation: Zwei Kirschner-Drähte ziehen von der Daumenseite schräg durch Wachstumsfuge und quere Frakturzone der distalen Radiusmetaphyse bis zur Gegenkortikalis. Der Radius steht achsengerecht; an der Ulna liegt auf gleicher Höhe laut Klassifikation eine inkomplette Fraktur ohne Fehlstellung.",
+ "merkmale": [
+  "Zwei Kirschner-Drähte von radial-distal über den Processus styloideus radii schräg nach proximal-ulnar",
+  "Drähte kreuzen Wachstumsfuge und Frakturzone und enden an der Gegenkortikalis",
+  "Quere Aufhellung der Frakturlinie in der distalen Radiusmetaphyse noch sichtbar",
+  "Achsengerechte Stellung",
+  "Außen hakenförmig umgebogene Drahtenden"
+ ],
+ "hinweise": [
+  "Verfolge die beiden Metalldrähte: Welchen Knochenabschnitt überbrücken sie?",
+  "Die Drähte ziehen durch eine quere Aufhellung im Speichenende oberhalb der Fuge.",
+  "Die Speiche ist dort quer gebrochen und von der Daumenseite her mit zwei Drähten fixiert."
+ ],
+ "beschreibung": {"lokalisation": "Rechter distaler Radius (Metaphyse) und distale Ulnametaphyse (Kind)", "morphologie": "Quere Frakturlinie, zwei Kirschner-Drähte durch Fuge und Fraktur", "verteilung": "Radius komplett, Ulna inkomplett auf gleicher Höhe", "groesse": "Achsengerecht eingerichtet", "besonderheiten": "Postoperative Kontrolle; glatte Drähte dürfen die offene Fuge kreuzen"}
+},
+{
+ "kt": "KT-0285",
+ "entity": "distale-radiusfraktur",
+ "frage": "Welche Fraktur wurde mit der Platte versorgt?",
+ "neben": ["Winkelstabile Platte am distalen Radius", "Kahnbeinfraktur der Taille mit Schraubenosteosynthese", "Abriss des Processus styloideus ulnae", "Osteopenie laut Datensatz"],
+ "schwierigkeit": 2,
+ "befund": "Handgelenk a.p. eines 16-Jährigen nach Operation: Am distalen Radius liegt eine anatomisch geformte winkelstabile Platte, die quere Frakturzone in der Metaphyse ist noch als Aufhellung sichtbar. Zusätzlich steckt eine Schraube quer zur Bruchebene in der Kahnbeintaille, und die Spitze des Griffelfortsatzes der Elle ist abgelöst.",
+ "merkmale": [
+  "Anatomisch geformte winkelstabile Platte mit Schrauben bzw. Stiften knapp unter der Radiusgelenkfläche und drei Schaftschrauben",
+  "Quere Aufhellung der Frakturzone in der distalen Radiusmetaphyse",
+  "Schräge Schraube im Kahnbein quer zur Frakturebene der Taille",
+  "Kleines abgerundetes Fragment des Processus styloideus ulnae",
+  "Wachstumsfugen weitgehend geschlossen"
+ ],
+ "hinweise": [
+  "Schau, welchen Knochen die große Platte schient.",
+  "Unter der Platte ist im Speichenende noch eine quere Aufhellung zu sehen.",
+  "Die Platte versorgt einen Bruch der Speiche wenige Zentimeter über dem Gelenk – im Kahnbein steckt zusätzlich eine Schraube."
+ ],
+ "beschreibung": {"lokalisation": "Rechter distaler Radius, Kahnbein und Processus styloideus ulnae", "morphologie": "Winkelstabile Plattenosteosynthese, Kahnbeinschraube, abgelöste Ulnaspitze", "verteilung": "Drei Verletzungen am selben Handgelenk", "groesse": "Frakturzone am Radius noch als Aufhellung sichtbar", "besonderheiten": "Vierte Untersuchung derselben Verletzung; Jugendlicher mit weitgehend geschlossenen Fugen"}
+},
+{
+ "kt": "KT-0286",
+ "entity": "normalbefund-roentgen-handgelenk-kind",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Unauffälliges Handgelenk eines 9-jährigen Mädchens a.p.: Die Wachstumsfugen von Radius, Ulna und Mittelhand sind offen, glatt begrenzt und gleichmäßig breit, die Handwurzelknochen altersentsprechend verknöchert und noch rundlich. Die Kortikalis ist überall glatt.",
+ "merkmale": [
+  "Wachstumsfugen von distalem Radius und distaler Ulna offen, glatt begrenzt und gleichmäßig breit",
+  "Fugen der Mittelhandknochen offen (distal an II–V, proximal am ersten Mittelhandknochen)",
+  "Handwurzelknochen altersentsprechend verknöchert und noch rundlich",
+  "Kortikalis von Radius und Ulna glatt, ohne Wulst oder Stufe"
+ ],
+ "hinweise": [
+  "Unterscheide die dunklen Bänder an den Knochenenden von echten Bruchlinien.",
+  "Alle Fugen sind glatt begrenzt und überall gleich breit.",
+  "Die Kortikalis der Metaphysen ist glatt, ohne Vorwölbung, Knick oder Stufe."
+ ],
+ "beschreibung": {"lokalisation": "Rechtes Handgelenk mit Mittelhand und distalem Unterarm (Kind)", "morphologie": "Glatte Kortikalis, offene regelrechte Fugen", "verteilung": "—", "groesse": "—", "besonderheiten": "9-jähriges Mädchen mit breit offenen Fugen; rundliche Handwurzelknochen"}
+}
+]
+}

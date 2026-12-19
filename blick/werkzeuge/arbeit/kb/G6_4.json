@@ -1,0 +1,112 @@
+{
+"entities": [
+{
+ "id": "wulstfraktur",
+ "art": "krankheit",
+ "name": "Wulstfraktur",
+ "synonyme": ["Torusfraktur", "Stauchungsfraktur", "Wulstbruch", "Stauchungsbruch", "Buckle fracture", "Torus fracture"],
+ "teilrichtig": ["Inkomplette Fraktur", "Kindliche Fraktur", "Distale Unterarmfraktur", "Distale Radiusfraktur", "Unterarmfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Kindliche Frakturen",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Kleine stufen- oder wulstförmige Vorwölbung der Kortikalis in der kindlichen Metaphyse, meist am distalen Radius, ohne durchgehende Bruchlinie und ohne Achsknick.",
+ "merkmale": [
+  "Umschriebene Vorwölbung (Wulst) oder kleiner Knick der Kortikalis in der Metaphyse, meist wenige Zentimeter oberhalb der Wachstumsfuge",
+  "Keine durchgehende Frakturlinie, Gegenkortikalis intakt",
+  "Keine oder kaum Achsabweichung, keine Verschiebung",
+  "Oft Radius und Ulna auf gleicher Höhe betroffen",
+  "Häufig nur in einer Ebene gut sichtbar"
+ ],
+ "pathophysiologie": "Beim Sturz auf die ausgestreckte Hand wird der kindliche Knochen in Längsrichtung gestaucht. Die Metaphyse hat eine dünne, elastische Kortikalis und weichen Bälkchenknochen: Sie bricht nicht durch, sondern wird wie eine Säule gestaucht und wölbt sich wulstartig vor (Torus = Wulst). Weil die Kortikalis ringsum verbunden bleibt, ist der Bruch stabil.",
+ "ddx": [
+  {"name": "Grünholzfraktur", "abgrenzung": "Bei der Grünholzfraktur ist der Knochen abgeknickt: eine Kortikalisseite bricht ein, die Gegenseite verbiegt sich, es entsteht ein Achsknick. Die Wulstfraktur zeigt nur eine kleine Vorwölbung ohne Achsknick."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Bei der kompletten Fraktur ist der Knochen ganz durchtrennt, oft mit Verschiebung und Verdichtungsband. Bei der Wulstfraktur fehlt eine durchgehende Bruchlinie."},
+  {"name": "Normalbefund kindliches Handgelenk", "abgrenzung": "Die normale Metaphyse hat eine glatte, gleichmäßig geschwungene Kortikalis ohne Stufe. Schon eine kleine Vorwölbung oder Knickstelle ist die Fraktur."},
+  {"name": "Weichteilschwellung ohne Frakturnachweis", "abgrenzung": "Dabei sind nur die Weichteile verbreitert, die Kortikalis ist überall glatt. Bei der Wulstfraktur ist die Kortikalis selbst vorgewölbt."}
+ ],
+ "klinik": "Schmerzen und umschriebener Druckschmerz am distalen Unterarm nach Sturz auf die Hand, oft nur geringe Schwellung und keine Fehlstellung. Kinder bewegen die Hand manchmal noch erstaunlich gut, deshalb wird der Bruch leicht als Verstauchung verkannt.",
+ "diagnostik": "Röntgen des Handgelenks in zwei Ebenen; die Kortikalis in beiden Ebenen lückenlos nachfahren, weil der Wulst oft nur in einer Ebene sichtbar ist. Erfahrene Untersucher können Wulstbrüche auch mit Ultraschall erkennen. Röntgenkontrollen im Verlauf sind bei reiner Wulstfraktur meist nicht nötig.",
+ "therapie": "Kurze Ruhigstellung für etwa 3 Wochen in einer abnehmbaren Schiene oder einem Unterarmgips, Schmerzmittel bei Bedarf. Der Bruch ist stabil und heilt praktisch immer folgenlos; Reposition oder Operation sind nicht nötig.",
+ "pruefung": [
+  "Sehr häufige kindliche Fraktur am distalen Unterarm nach Sturz auf die Hand",
+  "Stabil, weil die Kortikalis nicht durchtrennt ist: kurze Ruhigstellung reicht",
+  "Abgrenzung zur Grünholzfraktur: kein Achsknick, Gegenkortikalis intakt",
+  "Kortikalis in beiden Ebenen nachfahren, der Wulst ist oft nur in einer Ebene sichtbar"
+ ],
+ "merksatz": "Wulst = gestauchte Getränkedose: eingedellt, aber nicht gerissen – stabil, kurz ruhigstellen, fertig.",
+ "fall": {
+  "leitsymptom": "Ein 8-jähriges Mädchen klagt nach einem Sturz beim Rollschuhfahren über Schmerzen am linken Handgelenk.",
+  "anamnese": ["Auf die ausgestreckte linke Hand gefallen", "Schont die Hand, bewegt sie aber noch", "Keine Vorerkrankungen"],
+  "befund": ["Leichte Schwellung am handgelenknahen Unterarm, keine Fehlstellung", "Umschriebener Druckschmerz an der Speiche etwa 2 cm oberhalb des Handgelenks", "Durchblutung, Motorik und Gefühl der Hand intakt", "Tabatière (Grube an der Daumenseite) nicht druckschmerzhaft"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Handgelenk in zwei Ebenen", "ok": true, "warum": "Bei umschriebenem Knochendruckschmerz nach Sturz Standard; der Bruch ist oft nur in einer Ebene zu sehen."},
+   {"t": "Keine Bildgebung, Diagnose Verstauchung", "ok": false, "warum": "Knochendruckschmerz beim Kind nach Sturz spricht für einen Bruch; ohne Bild wird er übersehen."},
+   {"t": "CT des Handgelenks", "ok": false, "warum": "Unnötige Strahlenbelastung; Röntgen oder Ultraschall reichen."},
+   {"t": "MRT in Sedierung", "ok": false, "warum": "Aufwendig und nicht nötig, um einen einfachen Stauchungsbruch nachzuweisen."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine kleine Vorwölbung der Speichenkortikalis ohne Achsknick. Wie behandelst du?", "optionen": [
+   {"t": "Ruhigstellung für etwa 3 Wochen in Schiene oder Unterarmgips, ohne Röntgenkontrolle", "ok": true, "warum": "Stabiler Bruch: kurze Ruhigstellung reicht, er heilt praktisch immer folgenlos."},
+   {"t": "Reposition in Narkose", "ok": false, "warum": "Es gibt keine Fehlstellung, die eingerichtet werden müsste."},
+   {"t": "Kirschner-Draht-Osteosynthese", "ok": false, "warum": "Ein stabiler Wulstbruch braucht keine Operation."},
+   {"t": "Oberarmgips für 8 Wochen mit wöchentlichem Röntgen", "ok": false, "warum": "Viel zu lange Ruhigstellung und unnötige Strahlung bei einem stabilen Bruch."}
+  ]}
+ }
+},
+{
+ "id": "gruenholzfraktur",
+ "art": "krankheit",
+ "name": "Grünholzfraktur",
+ "synonyme": ["Biegungsfraktur", "Biegungsbruch", "Grünholzbruch", "Greenstick fracture"],
+ "teilrichtig": ["Inkomplette Fraktur", "Kindliche Fraktur", "Distale Unterarmfraktur", "Unterarmfraktur", "Distale Radiusfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Kindliche Frakturen",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Inkompletter Bruch des kindlichen Röhrenknochens mit Achsknick: Der Knochen ist abgeknickt wie ein grüner Zweig, die Kortikalis ist auf einer Seite eingeknickt oder gebrochen, auf der Gegenseite noch verbunden.",
+ "merkmale": [
+  "Achsknick (Abwinkelung) des Knochens, am besten in der Seitaufnahme messbar",
+  "Kortikalis auf einer Seite eingeknickt oder gebrochen, auf der Gegenseite verbogen, aber nicht durchtrennt",
+  "Keine komplette Trennung in zwei Fragmente",
+  "Häufig Radius und Ulna gemeinsam betroffen"
+ ],
+ "pathophysiologie": "Kindlicher Knochen ist elastischer und hat eine dicke, feste Knochenhaut (Periost). Wird er gebogen, bricht er wie ein frischer grüner Zweig: Eine Seite gibt nach, die andere verbiegt sich, und das Periost hält die Teile zusammen. Weil der Knochen elastisch ist, kann der Achsknick nach der Reposition wieder zurückfedern.",
+ "ddx": [
+  {"name": "Wulstfraktur", "abgrenzung": "Nur eine kleine Vorwölbung der Kortikalis durch Stauchung, ohne Achsknick. Bei der Grünholzfraktur ist der Knochen sichtbar abgewinkelt."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Bei der kompletten Fraktur sind beide Kortikalisseiten durchtrennt und die Fragmente oft gegeneinander verschoben. Bei der Grünholzfraktur hängen die Teile auf einer Seite noch zusammen."},
+  {"name": "Plastische Verbiegung (Bowing fracture)", "abgrenzung": "Der Knochen ist nur bogenförmig verbogen, ohne umschriebene Knick- oder Bruchstelle. Bei der Grünholzfraktur sieht man eine deutliche Knickstelle der Kortikalis."},
+  {"name": "Normalbefund kindliches Handgelenk", "abgrenzung": "Normal verlaufen Radius und Ulna gerade, die Kortikalis ist glatt. Ein Knick der Kortikalis mit Achsabweichung ist immer krankhaft."}
+ ],
+ "klinik": "Schmerz, Schwellung und oft sichtbarer Knick am Unterarm nach Sturz auf die Hand. Die Hand ist meist gut durchblutet; trotzdem DMS (Durchblutung, Motorik, Sensibilität) prüfen und dokumentieren.",
+ "diagnostik": "Röntgen in zwei Ebenen mit den angrenzenden Gelenken; den Achsknick in der Seitaufnahme ausmessen. Wie viel Achsknick toleriert werden kann, hängt vom Alter und vom Abstand zur Wachstumsfuge ab.",
+ "therapie": "Kleiner Achsknick bei jungen Kindern: Gips, den Rest korrigiert das Wachstum. Deutlicher Achsknick: Reposition in Narkose und Gips mit Röntgenkontrolle nach etwa einer Woche, weil Grünholzbrüche zum erneuten Abkippen neigen. Bei Instabilität Kirschner-Drähte oder elastische Nägel im Markraum.",
+ "pruefung": [
+  "Typische Fraktur des elastischen kindlichen Knochens: inkomplett mit Achsknick",
+  "Wulst ohne Achsknick, Grünholz mit Achsknick, komplette Fraktur mit Durchtrennung beider Kortikalisseiten",
+  "Je jünger das Kind und je näher an der Wachstumsfuge, desto mehr Fehlstellung korrigiert das Wachstum",
+  "Neigt nach der Reposition zum erneuten Abkippen: Röntgenkontrolle im Gips",
+  "Drehfehler werden durch Wachstum nicht korrigiert"
+ ],
+ "merksatz": "Grünes Holz bricht nicht durch, es knickt: Wulst = Delle, Grünholz = Knick, komplett = Durchbruch.",
+ "fall": {
+  "leitsymptom": "Ein 5-jähriger Junge wird nach einem Sturz vom Fahrrad mit einem schmerzhaften, leicht abgeknickten linken Unterarm gebracht.",
+  "anamnese": ["Mit der ausgestreckten Hand abgefangen", "Weint, bewegt die Finger aber", "Keine Vorerkrankungen"],
+  "befund": ["Von der Seite gesehen leichter Knick am handgelenknahen Unterarm", "Schwellung und Druckschmerz an Speiche und Elle", "Finger warm, Gefühl und Fingerbewegung erhalten", "Ellenbogen frei beweglich"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Unterarm mit Handgelenk in zwei Ebenen", "ok": true, "warum": "Zeigt Bruchform und Achsknick, der für die Entscheidung über eine Reposition ausgemessen wird."},
+   {"t": "Nur Ultraschall", "ok": false, "warum": "Bei sichtbarem Knick muss der Winkel im Röntgen ausgemessen werden."},
+   {"t": "CT des Unterarms", "ok": false, "warum": "Unnötige Strahlenbelastung beim Kind; das Röntgen beantwortet die Frage."},
+   {"t": "Keine Bildgebung, nur Schiene", "ok": false, "warum": "Ein sichtbarer Knick nach Sturz muss abgeklärt und vermessen werden."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt einen inkompletten Bruch beider Unterarmknochen mit deutlichem Achsknick. Wie behandelst du?", "optionen": [
+   {"t": "Reposition in Narkose, Gips und Röntgenkontrolle nach etwa einer Woche", "ok": true, "warum": "Ein deutlicher Achsknick wird eingerichtet; weil Grünholzbrüche zurückfedern können, wird die Stellung im Gips kontrolliert."},
+   {"t": "Nur elastische Binde", "ok": false, "warum": "Ein Achsknick braucht Ruhigstellung, sonst bleibt oder verstärkt sich die Fehlstellung."},
+   {"t": "Plattenosteosynthese beider Knochen", "ok": false, "warum": "Beim Kleinkind fast nie nötig; die geschlossene Behandlung reicht meist."},
+   {"t": "Abwarten ohne Behandlung", "ok": false, "warum": "Schmerz und deutlicher Achsknick erfordern Ruhigstellung; nur kleine Winkel gleicht das Wachstum von selbst aus."}
+  ]}
+ }
+}
+]
+}

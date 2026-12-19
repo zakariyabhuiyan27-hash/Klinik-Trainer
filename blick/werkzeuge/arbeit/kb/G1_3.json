@@ -1,0 +1,249 @@
+{
+  "entities": [
+    {
+      "id": "pneumonie",
+      "art": "krankheit",
+      "name": "Pneumonie",
+      "synonyme": ["Lungenentzündung", "Lobärpneumonie", "Bronchopneumonie", "Herdpneumonie", "pneumonisches Infiltrat", "ambulant erworbene Pneumonie", "pneumonia"],
+      "teilrichtig": ["Infiltrat", "Konsolidierung", "Verdichtung", "Verschattung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "infekt"],
+      "gruppe": "Lungenverdichtungen",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Unscharf begrenzte, fleckige bis flächig-konfluierende Verdichtung, oft auf einen Lappen oder ein Segment begrenzt, häufig mit Aerobronchogramm und Silhouettenzeichen.",
+      "merkmale": [
+        "Unscharf begrenzte, fleckig-konfluierende Verdichtung (Infiltrat)",
+        "Lappen- oder segmentbezogene Konsolidierung (luftleere Lunge) bei erhaltenem Volumen",
+        "Aerobronchogramm: dunkle, luftgefüllte Bronchien in der weißen Lunge",
+        "Silhouettenzeichen: Mittellappen löscht den rechten Herzrand aus, Unterlappen das Zwerchfell",
+        "Gelegentlich kleiner begleitender (parapneumonischer) Erguss"
+      ],
+      "pathophysiologie": "Erreger – am häufigsten Pneumokokken, außerdem z. B. Haemophilus, Mykoplasmen oder Viren – gelangen über die Atemwege in die Lungenbläschen (Alveolen). Die Entzündung füllt die Alveolen mit Flüssigkeit, Eiweiß und Abwehrzellen, die Luft wird verdrängt, und das Gewebe erscheint im Röntgen weiß (Konsolidierung). Die Bronchien bleiben oft luftgefüllt und zeichnen sich als dunkle Äste ab (Aerobronchogramm). Begünstigt wird das durch Alter, Rauchen, Lungenvorerkrankungen, Bettlägerigkeit, Aspiration und eingeschränkte Atemmechanik, z. B. nach Operationen.",
+      "ddx": [
+        {"name": "Atelektase", "abgrenzung": "Eine Atelektase ist scharf begrenzt und volumengemindert: Lappenspalten, Hilus und Mediastinum werden zur kranken Seite gezogen, ein Aerobronchogramm fehlt meist."},
+        {"name": "Pleuraerguss", "abgrenzung": "Ein Erguss ist homogen und lageabhängig, steigt mit Meniskus an der seitlichen Brustwand an und füllt den Randwinkel; kein Aerobronchogramm."},
+        {"name": "Lungenödem", "abgrenzung": "Das Ödem ist beidseits symmetrisch und perihilär betont, oft mit großem Herzen, Kerley-B-Linien und Ergüssen – eine einseitige Lappenverdichtung passt nicht dazu."},
+        {"name": "Bronchialkarzinom", "abgrenzung": "Ein Tumor ist eher rundlich und schärfer begrenzt oder verursacht eine Atelektase hinter einem verschlossenen Bronchus; eine Verdichtung, die nach Antibiotika bleibt, muss deshalb kontrolliert werden."},
+        {"name": "Lungeninfarkt", "abgrenzung": "Ein Infarkt bei Lungenembolie liegt keilförmig an der Pleura mit Spitze zum Hilus, meist mit plötzlichem Brustschmerz und Thrombosezeichen statt hohem Fieber."}
+      ],
+      "klinik": "Typisch sind Fieber, Schüttelfrost, Husten mit eitrigem Auswurf, Atemnot und atemabhängiger Brustschmerz. Bei der Untersuchung: beschleunigte Atmung, feinblasige ohrnahe Rasselgeräusche, Bronchialatmen und gedämpfter Klopfschall über dem betroffenen Lappen. Ältere Menschen zeigen oft nur Verwirrtheit, Schwäche oder Stürze, manchmal ohne Fieber.",
+      "diagnostik": "Die Diagnose stützt sich auf typische Klinik plus neues Infiltrat im Röntgen-Thorax. Labor: CRP (C-reaktives Protein), Leukozyten, ggf. PCT (Procalcitonin, Marker für bakterielle Infektion). Den Schweregrad schätzt man mit CRB-65 (Verwirrtheit, Atemfrequenz ab 30/min, niedriger Blutdruck, Alter ab 65) und der Sauerstoffsättigung ab. Bei stationärer Aufnahme Blutkulturen, Sputum und Urin-Antigentests (Pneumokokken, Legionellen). Bei Risikopatienten nach Abheilung Röntgenkontrolle, um einen Tumor nicht zu übersehen.",
+      "therapie": "Kalkulierte Antibiotikatherapie nach Schweregrad, Begleiterkrankungen und Risiko für resistente Erreger: ambulant bei Leichtkranken ohne Begleiterkrankung Amoxicillin; stationär z. B. Aminopenicillin mit Betalaktamase-Hemmer, bei schwerer Erkrankung zusätzlich ein Makrolid. Dazu Sauerstoff nach Bedarf, Flüssigkeit, frühe Mobilisation und Atemtherapie. Therapiedauer meist etwa 5 Tage bei klinischer Stabilisierung; Ansprechen nach 48–72 Stunden prüfen. Vorbeugung: Pneumokokken- und Grippeimpfung.",
+      "pruefung": [
+        "CRB-65: Confusion (Verwirrtheit), Respiratory rate (Atemfrequenz ≥ 30/min), Blood pressure (systolisch < 90 oder diastolisch ≤ 60 mmHg), Alter ≥ 65 – je 1 Punkt; 0 Punkte → meist ambulante Therapie.",
+        "Häufigster Erreger der ambulant erworbenen Pneumonie: Streptococcus pneumoniae (Pneumokokken).",
+        "Silhouettenzeichen: Fehlt der rechte Herzrand → Mittellappen; fehlt das Zwerchfell bei erhaltenem Herzrand → Unterlappen.",
+        "Aerobronchogramm spricht für gefüllte Alveolen bei offenen Bronchien (Pneumonie) und gegen einen zentralen Bronchusverschluss.",
+        "Bei Rauchern über 50 Jahren nach Abheilung Röntgenkontrolle: Eine bleibende Verdichtung kann ein Tumor sein."
+      ],
+      "merksatz": "Weiße Lunge mit schwarzen Ästen: Bläschen voll, Bronchien frei – das Aerobronchogramm ruft „Pneumonie“.",
+      "fall": {
+        "leitsymptom": "Ein 67-jähriger Mann kommt mit seit drei Tagen hohem Fieber, Schüttelfrost und Husten mit gelb-grünem Auswurf.",
+        "anamnese": [
+          "Schmerzen links im Brustkorb beim tiefen Einatmen",
+          "Typ-2-Diabetes, ehemaliger Raucher",
+          "keine Reise, kein Krankenhausaufenthalt in den letzten Monaten"
+        ],
+        "befund": [
+          "Temperatur 39,2 °C, Atemfrequenz 24/min, SpO₂ (Sauerstoffsättigung) 92 %",
+          "Blutdruck 125/75 mmHg, wach und orientiert",
+          "links basal feinblasige Rasselgeräusche und Bronchialatmen",
+          "CRP (C-reaktives Protein) 180 mg/l, Leukozyten 16/nl"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax in zwei Ebenen, Blutkulturen und Schweregradeinschätzung mit CRB-65", "ok": true, "warum": "Das Bild bestätigt und lokalisiert das Infiltrat; Blutkulturen werden vor der ersten Antibiotikagabe abgenommen, der Score hilft bei der Entscheidung ambulant oder stationär."},
+            {"t": "CT-Angiographie (Computertomographie mit Kontrastmittel) der Lungenarterien", "ok": false, "warum": "Fieber, eitriger Auswurf und Rasselgeräusche sprechen klar für eine Infektion; eine Lungenembolie ist hier nicht führend."},
+            {"t": "Bronchoskopie als erste Untersuchung", "ok": false, "warum": "Die Spiegelung ist invasiv und nur bei Therapieversagen oder Verdacht auf Tumor oder Fremdkörper nötig."},
+            {"t": "Antibiotika erst nach Erregernachweis im Sputum beginnen", "ok": false, "warum": "Die Therapie wird kalkuliert sofort begonnen; Abwarten verschlechtert die Prognose."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild zeigt eine Verdichtung im linken Unterfeld. CRB-65 = 1 Punkt (Alter), Sättigung 92 %, Begleiterkrankung Diabetes. Wie behandelst du?",
+          "optionen": [
+            {"t": "Stationäre Aufnahme, Sauerstoff und kalkuliertes Antibiotikum (z. B. Aminopenicillin mit Betalaktamase-Hemmer)", "ok": true, "warum": "Sauerstoffbedarf und Begleiterkrankung sprechen für eine stationäre Behandlung; das Antibiotikum erfasst Pneumokokken und Haemophilus."},
+            {"t": "Nur fiebersenkende Mittel und Hustensaft", "ok": false, "warum": "Eine bakterielle Lungenentzündung braucht Antibiotika."},
+            {"t": "Hochdosiertes Kortison als alleinige Therapie", "ok": false, "warum": "Kortison behandelt die Infektion nicht und kann sie verschlechtern."},
+            {"t": "Thoraxdrainage links", "ok": false, "warum": "Eine Drainage ist nur bei Empyem oder großem kompliziertem Erguss nötig."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "bilaterale-infiltrate",
+      "art": "befundmuster",
+      "name": "Bilaterale Infiltrate",
+      "synonyme": ["beidseitige Infiltrate", "bilaterale Verdichtungen", "beidseitige Verdichtungen", "bilateral infiltrates", "diffuse beidseitige Infiltrate"],
+      "teilrichtig": ["ARDS", "Pneumonie beidseits", "Lungenödem", "Infiltrat", "Verschattung"],
+      "fach": "radio",
+      "faecher": ["radio", "anaest", "pneumo", "infekt"],
+      "gruppe": "Lungenverdichtungen",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Fleckige bis konfluierende Verdichtungen in beiden Lungen, oft auf einer Liegendaufnahme der Intensivstation – ein Muster mit mehreren möglichen Ursachen.",
+      "merkmale": [
+        "Verdichtungen in beiden Lungen, fleckig bis zusammenfließend",
+        "Oft perihilär sowie in Mittel- und Unterfeldern betont",
+        "Zwerchfell- und Gefäßkonturen unscharf",
+        "Häufig a.p.-Liegendaufnahme (von vorn nach hinten): Herzgröße nur eingeschränkt beurteilbar",
+        "Hinweise auf Intensivtherapie: Tubus, Katheter, EKG-Elektroden"
+      ],
+      "pathophysiologie": "Bedeutung: „Bilaterale Infiltrate“ beschreibt nur das Bild, nicht die Ursache. In beiden Lungen ist die Luft in den Alveolen durch Flüssigkeit, Eiter, Blut oder Zellen ersetzt. Die wichtigsten Ursachen sind beidseitige Pneumonie, kardiales Lungenödem, ARDS (akutes Atemnotsyndrom: Lungenschaden durch Entzündung mit undichten Kapillaren), Aspiration und Lungenblutung. Das Muster ist klinisch wichtig, weil beidseitige, nicht anders erklärbare Verschattungen ein Kriterium der Berlin-Definition des ARDS sind.",
+      "ddx": [
+        {"name": "Lungenfibrose", "abgrenzung": "Die Fibrose ist chronisch: Netzzeichnung, basal und randständig betont, mit Volumenverlust und Honigwaben – nicht fleckig-zusammenfließend und nicht akut."},
+        {"name": "Pleuraerguss", "abgrenzung": "Ergüsse sind homogen und lageabhängig; im Liegen erzeugen sie einen gleichmäßigen Schleier, durch den die Gefäße sichtbar bleiben, aber keine fleckigen Herde."},
+        {"name": "Lungenmetastasen", "abgrenzung": "Metastasen sind runde, eher scharf begrenzte Herde unterschiedlicher Größe, keine unscharf zusammenfließenden Flecken."},
+        {"name": "Normalbefund Röntgen-Thorax", "abgrenzung": "Auf Liegendaufnahmen wirken die Lungen durch flache Einatmung dichter; echte Infiltrate verwischen aber Gefäß- und Zwerchfellkonturen."}
+      ],
+      "klinik": "Die Betroffenen sind meist schwer krank: Atemnot, niedrige Sauerstoffsättigung trotz Sauerstoffgabe, oft beatmet. Die Begleitumstände weisen auf die Ursache: Fieber und Infekt (Pneumonie, Sepsis), bekannte Herzschwäche oder Überwässerung (Lungenödem), Erbrechen oder Bewusstseinsstörung (Aspiration), Bluthusten oder Blutungsneigung (Lungenblutung).",
+      "diagnostik": "Das Röntgenbild allein klärt die Ursache nicht. Echokardiographie und NT-proBNP (Laborwert für Herzbelastung) grenzen ein kardiales Ödem ab. Entzündungswerte, Blutkulturen und Atemwegsmaterial, z. B. aus einer BAL (bronchoalveoläre Lavage, Spülung der Bronchien), suchen Erreger. Die Blutgasanalyse liefert den Horovitz-Quotienten (paO₂/FiO₂: Sauerstoffdruck im Blut geteilt durch Sauerstoffanteil der Atemluft). Lungensonographie und CT (Computertomographie) ergänzen.",
+      "therapie": "",
+      "pruefung": [
+        "Bilaterale Infiltrate sind ein Bildmuster, keine Diagnose – Differenzialdiagnosen: Pneumonie, kardiales Ödem, ARDS (akutes Atemnotsyndrom), Aspiration, Blutung.",
+        "ARDS nach Berlin-Definition: Beginn innerhalb einer Woche, beidseitige Verschattungen, nicht allein durch Herzschwäche oder Überwässerung erklärt, Horovitz-Quotient ≤ 300 mmHg bei PEEP (positiver endexspiratorischer Druck) ≥ 5 cmH₂O.",
+        "Schweregrade nach Horovitz: mild 201–300, moderat 101–200, schwer ≤ 100 mmHg.",
+        "Für ein kardiales Ödem sprechen großes Herz, Ergüsse, Kerley-B-Linien und erhöhtes NT-proBNP."
+      ],
+      "merksatz": "Beidseits weiß ist nur ein Muster: Wasser (Ödem), Eiter (Pneumonie), Blut (Blutung) oder Leck (ARDS) – Herz, Fieber und Verlauf entscheiden."
+    },
+    {
+      "id": "plattenatelektase",
+      "art": "krankheit",
+      "name": "Plattenatelektase",
+      "synonyme": ["Plattendystelektase", "Dystelektase", "Streifenatelektase", "Fleischner-Linie", "plate atelectasis", "discoid atelectasis"],
+      "teilrichtig": ["Atelektase", "Minderbelüftung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "anaest"],
+      "gruppe": "Lungenverdichtungen",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Wenige Millimeter breiter, mehrere Zentimeter langer, meist waagerechter Streifen in den Unterfeldern knapp über dem Zwerchfell.",
+      "merkmale": [
+        "Dünne, streifenförmige Verdichtung von wenigen Millimetern Breite",
+        "Mehrere Zentimeter lang, meist waagerecht oder leicht schräg",
+        "Lage in den Unterfeldern oberhalb des Zwerchfells",
+        "Kein Volumenverlust eines ganzen Lappens, keine Verlagerung",
+        "Wechselt rasch und verschwindet bei tiefer Atmung"
+      ],
+      "pathophysiologie": "Wird die Lunge in den unteren Abschnitten zu flach belüftet – bei Schonatmung nach Operationen, Schmerzen, Zwerchfellhochstand, Bettlägerigkeit oder kleinen Ergüssen –, fallen schmale, scheibenförmige Bereiche von Lungenbläschen zusammen. Kleine Bronchien werden durch Schleim verlegt, die Luft dahinter wird aufgenommen. Diese luftleeren „Platten“ erscheinen im Röntgen als dünne weiße Streifen; sie bilden sich bei tiefer Atmung und Mobilisation zurück.",
+      "ddx": [
+        {"name": "Narbenstrang", "abgrenzung": "Narben verlaufen oft schräg, ziehen an Pleura oder Hilus und bleiben über Monate unverändert; Plattenatelektasen liegen waagerecht und wechseln rasch."},
+        {"name": "Lappenspalt", "abgrenzung": "Der kleine Lappenspalt rechts ist eine haarfeine Linie in Höhe des rechten Hilus, kein mehrere Millimeter breiter Streifen direkt über dem Zwerchfell."},
+        {"name": "Pneumonie", "abgrenzung": "Ein Infiltrat ist flächig, unscharf und fleckig, oft mit Aerobronchogramm – kein schmaler, scharf begrenzter Streifen."},
+        {"name": "Unterlappenatelektase", "abgrenzung": "Beim Kollaps eines ganzen Lappens entsteht eine dreieckige, dichte Verschattung mit Volumenminderung und ausgelöschter Zwerchfellkontur statt eines dünnen Streifens."}
+      ],
+      "klinik": "Meist keine eigenen Beschwerden. Oft liegen typische Begleitumstände vor: frische Bauch- oder Thoraxoperation, Rippenschmerzen, Bettlägerigkeit, Übergewicht. Bei ausgedehnter Minderbelüftung leicht erniedrigte Sauerstoffsättigung und basal abgeschwächtes Atemgeräusch.",
+      "diagnostik": "Meist Zufallsbefund im Röntgen-Thorax, häufig auf Bettaufnahmen nach Operationen. Die typische Form und der rasche Wandel sichern den Befund. Die Lungensonographie zeigt kleine Verdichtungen unter der Pleura. Bei Fieber, Infektzeichen oder Zunahme muss eine Pneumonie ausgeschlossen werden.",
+      "therapie": "Atemtherapie (tiefes Durchatmen, Atemtrainer, Abhusten), frühe Mobilisation und ausreichende Schmerztherapie, damit tief geatmet werden kann. Ursachen wie Schmerz oder Zwerchfellhochstand behandeln. Eine spezielle medikamentöse Therapie ist nicht nötig.",
+      "pruefung": [
+        "Plattenatelektasen = Zeichen der Minderbelüftung: typisch nach Operationen und bei Schonatmung, meist harmlos.",
+        "Typisch: waagerechter, wenige Millimeter breiter Streifen in den Unterfeldern.",
+        "Vorbeugung nach Operationen: frühe Mobilisation, Atemtraining, gute Schmerztherapie.",
+        "Abzugrenzen sind Narbenstränge (bleiben unverändert) und Infiltrate (flächig, unscharf)."
+      ],
+      "merksatz": "Flach geatmet, flach gefallen: Der Strich über dem Zwerchfell ist die Quittung für Schonatmung.",
+      "fall": {
+        "leitsymptom": "Eine 70-jährige Patientin hat am zweiten Tag nach einer Operation am Oberbauch leichte Luftnot und atmet sehr flach.",
+        "anamnese": [
+          "Wundschmerz beim Atmen und Husten",
+          "liegt bisher überwiegend im Bett",
+          "kein Fieber, kein eitriger Auswurf"
+        ],
+        "befund": [
+          "SpO₂ (Sauerstoffsättigung) 93 % bei Raumluft, Temperatur 37,1 °C",
+          "basal beidseits abgeschwächtes Atemgeräusch, keine Rasselgeräusche",
+          "Leukozyten und CRP (C-reaktives Protein) im erwarteten Bereich nach der Operation"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax als Bettaufnahme bzw. Lungensonographie", "ok": true, "warum": "Die Bildgebung zeigt Minderbelüftungen und schließt Erguss, Infiltrat oder Pneumothorax aus."},
+            {"t": "Sofortige Bronchoskopie", "ok": false, "warum": "Eine Spiegelung ist nur bei großem Lappenkollaps durch Schleimpfropf nötig, nicht als erster Schritt."},
+            {"t": "Blutkulturen und Breitbandantibiotikum", "ok": false, "warum": "Es gibt keine Infektzeichen; Antibiotika ohne Infektion sind nicht angezeigt."},
+            {"t": "Echokardiographie zur Suche nach einer Endokarditis", "ok": false, "warum": "Kein Fieber, kein neues Herzgeräusch – dafür gibt es keinen Anhalt."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild zeigt einen dünnen waagerechten Streifen links basal, sonst keine Auffälligkeiten. Wie behandelst du?",
+          "optionen": [
+            {"t": "Bessere Schmerztherapie, Atemtraining und frühe Mobilisation", "ok": true, "warum": "So kann die Patientin tief durchatmen, und die minderbelüfteten Abschnitte entfalten sich wieder."},
+            {"t": "Antibiotikatherapie für sieben Tage", "ok": false, "warum": "Es liegt keine Infektion vor."},
+            {"t": "Thoraxdrainage", "ok": false, "warum": "Es gibt weder Erguss noch Pneumothorax, der abgeleitet werden müsste."},
+            {"t": "Strenge Bettruhe", "ok": false, "warum": "Liegen verschlechtert die Belüftung der Unterfelder zusätzlich."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "unterlappenatelektase",
+      "art": "krankheit",
+      "name": "Unterlappenatelektase",
+      "synonyme": ["Unterlappenkollaps", "Lappenatelektase", "Lobäratelektase", "lobäre Atelektase", "lower lobe collapse", "lower lobe atelectasis"],
+      "teilrichtig": ["Atelektase", "Konsolidierung", "retrokardiale Verdichtung", "Minderbelüftung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "anaest", "chir"],
+      "gruppe": "Lungenverdichtungen",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Dreieckige, dichte Verschattung hinter dem Herzen bzw. basal-medial mit ausgelöschter Zwerchfellkontur und Volumenminderung – links typisch nach Herzoperationen.",
+      "merkmale": [
+        "Dichte, dreieckige Verschattung retrokardial (hinter dem Herzen) bzw. basal-medial",
+        "Mediale Zwerchfellkontur ausgelöscht (Silhouettenzeichen)",
+        "Untere Brustwirbel hinter dem Herzen erscheinen zu dicht (normale Aufhellung nach unten fehlt)",
+        "Volumenminderung: Hilus nach unten gezogen, Mediastinum zur kranken Seite verlagert",
+        "Kein Meniskus, kein Aerobronchogramm erforderlich"
+      ],
+      "pathophysiologie": "Eine Atelektase ist ein luftleerer, zusammengefallener Lungenabschnitt. Beim Lappenkollaps ist meist der Lappenbronchus verlegt (Schleimpfropf, Tumor, Fremdkörper), sodass die Luft dahinter aufgenommen wird, oder die Lunge wird von außen zusammengedrückt (Erguss). Nach Herzoperationen ist der linke Unterlappen besonders oft betroffen: Druck auf die Lunge während der Operation, eingeschränkte Zwerchfellbeweglichkeit, Schmerzen und Schleimstau. Weil das Volumen schrumpft, werden benachbarte Strukturen zur kranken Seite gezogen.",
+      "ddx": [
+        {"name": "Pneumonie", "abgrenzung": "Eine Pneumonie behält ihr Volumen (keine Verlagerung von Hilus oder Mediastinum), ist unschärfer begrenzt und zeigt oft ein Aerobronchogramm, dazu Fieber und Entzündungszeichen."},
+        {"name": "Pleuraerguss", "abgrenzung": "Ein Erguss steigt mit Meniskus nach lateral an, ist lageabhängig und verdrängt das Mediastinum eher zur Gegenseite; die Sonographie zeigt Flüssigkeit."},
+        {"name": "Plattenatelektase", "abgrenzung": "Eine Plattenatelektase ist nur ein dünner waagerechter Streifen ohne Volumenverlust des ganzen Lappens."},
+        {"name": "Hiatushernie", "abgrenzung": "Eine Hernie ist rundlich, liegt median hinter dem Herzen und enthält oft Luft mit Spiegel; die seitliche Zwerchfellkontur bleibt erhalten."}
+      ],
+      "klinik": "Je nach Ausmaß Atemnot, flache Atmung und Abfall der Sauerstoffsättigung, häufig in den ersten Tagen nach Thorax- oder Bauchoperationen. Über dem betroffenen Lappen abgeschwächtes Atemgeräusch und gedämpfter Klopfschall. Leichtes Fieber ist möglich, hohes Fieber spricht eher für eine Infektion.",
+      "diagnostik": "Röntgen-Thorax (immer gezielt hinter das Herz schauen) und Lungensonographie am Bett. Die CT (Computertomographie) zeigt die Ursache, z. B. einen zentralen Tumor. Bei Verdacht auf Schleimpfropf oder Fremdkörper Bronchoskopie (Spiegelung der Bronchien), die gleichzeitig behandeln kann.",
+      "therapie": "Atem- und Physiotherapie, Mobilisation, Sekretlösung (Inhalation, Abhusten) und gute Schmerztherapie; ggf. Maskenbeatmung bzw. CPAP (kontinuierlicher positiver Atemwegsdruck), um die Lunge wieder zu öffnen. Bei Schleimpfropf Absaugen per Bronchoskopie. Ursachen wie Tumor oder Fremdkörper gezielt behandeln.",
+      "pruefung": [
+        "Zeichen jeder Atelektase: Volumenminderung mit Verlagerung von Lappenspalt, Hilus, Mediastinum und Zwerchfell zur kranken Seite.",
+        "Die linksseitige Unterlappenatelektase ist die häufigste Lungenkomplikation nach Herzoperationen.",
+        "Retrokardiale Verdichtung: linke Zwerchfellkontur medial verschwunden, Wirbelkörper hinter dem Herzen nicht aufgehellt.",
+        "Neue Lappenatelektase beim Erwachsenen ohne Operation: an ein zentrales Bronchialkarzinom denken – Bronchoskopie."
+      ],
+      "merksatz": "Atelektase zieht, Erguss schiebt: Der Lappenkollaps holt sich Hilus und Herz auf seine Seite.",
+      "fall": {
+        "leitsymptom": "Eine 50-jährige Frau ist am dritten Tag nach einer Bypass-Operation am Herzen zunehmend kurzatmig.",
+        "anamnese": [
+          "atmet wegen Schmerzen am Brustbein sehr flach",
+          "hustet kaum ab, zäher Schleim",
+          "bisher wenig mobilisiert"
+        ],
+        "befund": [
+          "SpO₂ (Sauerstoffsättigung) 90 % unter 2 l/min Sauerstoff, Temperatur 37,6 °C",
+          "links basal abgeschwächtes Atemgeräusch und gedämpfter Klopfschall",
+          "EKG (Elektrokardiogramm) unverändert, kein Brustschmerz",
+          "CRP (C-reaktives Protein) im erwarteten Bereich nach der Operation, kein eitriger Auswurf"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax und Lungensonographie am Bett", "ok": true, "warum": "Damit lassen sich Kollaps, Erguss, Infiltrat und Pneumothorax schnell unterscheiden."},
+            {"t": "Sofortige erneute Eröffnung des Brustbeins", "ok": false, "warum": "Es gibt keinen Hinweis auf Blutung oder Tamponade; zuerst wird die Lunge untersucht."},
+            {"t": "Koronarangiographie wegen Bypassverschluss", "ok": false, "warum": "Kein Brustschmerz, EKG unverändert – die Befunde zeigen auf die linke Lunge."},
+            {"t": "Lungenszintigraphie als erste Untersuchung", "ok": false, "warum": "Die Szintigraphie ist für die Embolie-Frage gedacht und am Krankenbett nicht verfügbar; Röntgen und Sonographie sind schneller und passender."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild zeigt eine dreieckige, dichte Verschattung hinter dem Herzen mit Volumenminderung links. Wie behandelst du?",
+          "optionen": [
+            {"t": "Intensive Atem- und Physiotherapie, Sekretlösung, Schmerztherapie, ggf. CPAP; bei Schleimpfropf Bronchoskopie", "ok": true, "warum": "So wird der verlegte Lappen wieder belüftet; die Bronchoskopie entfernt hartnäckige Schleimpfropfen."},
+            {"t": "Thoraxdrainage links", "ok": false, "warum": "Eine Drainage leitet Luft oder Flüssigkeit ab, öffnet aber keinen kollabierten Lappen."},
+            {"t": "Breitbandantibiotika als alleinige Therapie", "ok": false, "warum": "Es gibt keine sicheren Infektzeichen, und Antibiotika belüften die Lunge nicht."},
+            {"t": "Bettruhe und stärkere Sedierung", "ok": false, "warum": "Flache Atmung und Liegen verschlimmern den Kollaps."}
+          ]
+        }
+      }
+    }
+  ]
+}

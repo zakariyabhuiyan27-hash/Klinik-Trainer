@@ -1,0 +1,434 @@
+{
+ "images": [
+  {
+   "kt": "KT-0706",
+   "entity": "basophiler-granulozyt",
+   "schwierigkeit": 1,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle (etwa 1,3-facher Erythrozytendurchmesser), deren Kern und Zytoplasma vollständig von groben, dunkelviolett-schwarzen Granula überdeckt sind; die Kontur ist durch randständige Granula leicht höckerig.",
+   "merkmale": [
+    "Grobe, dunkelviolett-schwarze Granula über der ganzen Zelle",
+    "Kern vollständig verdeckt, nicht abgrenzbar",
+    "Leicht höckerige Kontur durch randständige Granula",
+    "Etwa 1,3-facher Erythrozytendurchmesser"
+   ],
+   "hinweise": [
+    "Wie viel vom Kern kannst du erkennen?",
+    "Nichts – grobe, fast schwarze Körnchen bedecken die ganze Zelle bis an den höckerigen Rand.",
+    "Granula mit Histamin und Heparin, die den Kern völlig verdecken – unter 1 % der weißen Blutzellen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Dicht granulierte Zelle mit groben dunkelviolett-schwarzen Granula, Kern verdeckt",
+    "verteilung": "Einzelzelle in der Bildmitte zwischen normochromen Erythrozyten",
+    "groesse": "Etwa 1,3-facher Erythrozytendurchmesser",
+    "besonderheiten": "Sehr dicht granulierte Form mit vollständig verdecktem Kern"
+   }
+  },
+  {
+   "kt": "KT-0707",
+   "entity": "basophiler-granulozyt",
+   "neben": [
+    "Mehrere kleine Thrombozyten rechts oben und rechts neben der Zelle"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle mit violetten, unterschiedlich groben Granula, durch die der rundliche, blass violette Kern teilweise durchscheint; am Rand stehen einzelne Granula ab.",
+   "merkmale": [
+    "Violette, unterschiedlich grobe Granula",
+    "Rundlicher, blass violetter Kern scheint teilweise durch",
+    "Einzelne abstehende Granula am Zellrand",
+    "Kleine Thrombozyten daneben als Größenvergleich"
+   ],
+   "hinweise": [
+    "Schau, ob die Körnchen den Kern ganz verdecken oder nur teilweise.",
+    "Grobe violette Granula liegen über einem blass durchscheinenden Kern; am Rand stehen einzelne Granula ab.",
+    "Granula grob und dunkel statt fein und rosa, Kernsegmente kaum sichtbar – keine toxische Granulation, sondern ein eigener Zelltyp."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Locker granulierte Zelle, grobe violette Granula, teilweise sichtbarer blass violetter Kern",
+    "verteilung": "Einzelzelle, Thrombozyten rechts daneben",
+    "groesse": "Etwas größer als ein Erythrozyt",
+    "besonderheiten": "Kern meist zwei- bis dreilappig, aber durch die Granula schwer zu sehen"
+   }
+  },
+  {
+   "kt": "KT-0708",
+   "entity": "eosinophiler-granulozyt",
+   "neben": [
+    "Angeschnittene granulierte Zelle am linken oberen Bildrand",
+    "Einzelne Thrombozyten"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Granulozyt mit drei rundlichen, durch schmale Chromatinbrücken verbundenen Kernlappen und dicht mit groben, orangeroten Granula gefülltem Zytoplasma.",
+   "merkmale": [
+    "Drei rundliche Kernlappen mit schmalen Chromatinbrücken",
+    "Zytoplasma dicht mit groben, orangeroten Granula gefüllt",
+    "Gleichmäßig große Granula",
+    "Runde Zelle in der Bildmitte"
+   ],
+   "hinweise": [
+    "Konzentriere dich auf Farbe und Größe der Granula, nicht nur auf die Kernlappen.",
+    "Die Granula sind grob und orangerot; der Kern hat hier drei statt der üblichen zwei Lappen.",
+    "Grobe orangerote Granulation bestimmt den Zelltyp – drei Lappen sind bei dieser Zelle seltener, aber normal."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Dreilappiger Kern, dichte grobe orangerote Granula",
+    "verteilung": "Zelle in der Bildmitte, weitere granulierte Zelle am Rand angeschnitten",
+    "groesse": "Etwa 1,5- bis 2-facher Erythrozytendurchmesser",
+    "besonderheiten": "Dreilappige statt der typischen zweilappigen Kernform"
+   }
+  },
+  {
+   "kt": "KT-0709",
+   "entity": "eosinophiler-granulozyt",
+   "neben": [
+    "Kleiner Thrombozyt unten"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle mit dichtem orangerotem Granulafeld und C- bzw. hufeisenförmig gebogenem, nicht segmentiertem Kern mit grobem Chromatin.",
+   "merkmale": [
+    "Dichtes Feld grober, orangeroter Granula",
+    "C- bzw. hufeisenförmig gebogener, nicht segmentierter Kern",
+    "Grobes Chromatin",
+    "Normochrome Erythrozyten ringsum"
+   ],
+   "hinweise": [
+    "Die Kernform erinnert an eine Stabform – schau trotzdem auf die Granula.",
+    "Die Granula sind grob und orangerot, nicht fein und blassrosa.",
+    "Auch diese Zellreihe durchläuft eine Stabkern-Stufe; zugeordnet wird über die Granula, nicht über die Kernform."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Hufeisenförmiger, nicht segmentierter Kern, dichte orangerote Granula",
+    "verteilung": "Einzelzelle zwischen normochromen Erythrozyten",
+    "groesse": "Etwa 1,5- bis 2-facher Erythrozytendurchmesser",
+    "besonderheiten": "Unreifere, stabkernige Kernform; DD stabkerniger Neutrophiler (feine, blassrosa Granula)"
+   }
+  },
+  {
+   "kt": "KT-0710",
+   "entity": "erythroblast",
+   "neben": [
+    "Angeschnittener Granulozyt am linken Bildrand (Größenvergleich)"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Rechts der Bildmitte eine runde Zelle mit zentralem, rundem Kern mit radspeichenartig verklumptem Chromatin und schmalem graublauem Zytoplasmasaum – ein polychromatischer Erythroblast; links ist ein Granulozyt angeschnitten.",
+   "merkmale": [
+    "Runde Zelle mit zentralem, rundem Kern",
+    "Radspeichenartig verklumptes Chromatin",
+    "Schmaler graublauer (polychromatischer) Zytoplasmasaum ohne Granula"
+   ],
+   "hinweise": [
+    "Vergleiche die runde Zelle rechts mit dem angeschnittenen Granulozyten links.",
+    "Der Kern ist rund, zentral und radspeichenartig verklumpt; das Zytoplasma ist graublau ohne Körnchen.",
+    "Graublaues Zytoplasma zeigt beginnende Hämoglobinbildung – eine mittlere Reifungsstufe der roten Reihe."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Zentraler runder Kern mit Radspeichenchromatin, schmaler graublauer Saum",
+    "verteilung": "Zelle rechts der Bildmitte, Granulozyt links angeschnitten",
+    "groesse": "Kleiner als der benachbarte Granulozyt",
+    "besonderheiten": "Mittlere (polychromatische) Reifungsstufe; im Blut Erwachsener pathologisch"
+   }
+  },
+  {
+   "kt": "KT-0711",
+   "entity": "erythroblast",
+   "neben": [
+    "Angeschnittene kernhaltige Zelle am unteren Bildrand"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Zwei kernhaltige Zellen mit kleinem, rundem, dunklem, dicht verklumptem Kern und blass graublauem bis grauviolettem Zytoplasma; die obere ist etwas größer mit breiterem Zytoplasmasaum.",
+   "merkmale": [
+    "Zwei Zellen mit kleinem, rundem, dunklem, dicht verklumptem Kern",
+    "Blass graublaues bis grauviolettes Zytoplasma ohne Granula",
+    "Obere Zelle etwas größer mit breiterem Saum (Abstufung der Reifung)"
+   ],
+   "hinweise": [
+    "Hier sind zwei ähnliche Zellen – vergleiche ihre Kerne und ihr Zytoplasma.",
+    "Beide haben einen kleinen, runden, sehr dichten Kern und graublaues Zytoplasma ohne Körnchen.",
+    "Kleiner dichter Kern in einer Zelle, deren Zytoplasma sich schon der Farbe der Erythrozyten nähert – mehrere davon sprechen für gesteigerte Blutbildung."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Kleine runde dichte Kerne, graublaues bis grauviolettes agranuläres Zytoplasma",
+    "verteilung": "Zwei Zellen im Bildfeld, eine weitere am unteren Rand angeschnitten",
+    "groesse": "Unterschiedlich groß, obere Zelle größer",
+    "besonderheiten": "Mehrere im Feld: Hämolyse, Thalassämie oder Knochenmarkinfiltration bedenken"
+   }
+  },
+  {
+   "kt": "KT-0712",
+   "entity": "unreifer-granulozyt",
+   "neben": [
+    "Kühler, bläulicher Färbeton des Hintergrunds"
+   ],
+   "schwierigkeit": 4,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Große runde Zelle (etwa doppelter Erythrozytendurchmesser) mit exzentrischem, breit-ovalem Kern mit feinem bis mäßig verdichtetem Chromatin und blau-violettem Zytoplasma mit azurophilen Granula, besonders am Rand – eine frühe Granulozytenvorstufe, deren genaue Stufe der Datensatz nicht angibt.",
+   "merkmale": [
+    "Große runde Zelle, etwa doppelter Erythrozytendurchmesser",
+    "Exzentrischer, breit-ovaler Kern ohne Segmentierung",
+    "Feines bis mäßig verdichtetes Chromatin",
+    "Blau-violettes Zytoplasma mit feinen bis mittelgroßen azurophilen (violetten) Granula, besonders am Rand"
+   ],
+   "hinweise": [
+    "Wie reif wirkt der Kern – segmentiert, eingebuchtet oder rund?",
+    "Großer, ovaler, nicht segmentierter Kern mit noch lockerem Chromatin; das bläuliche Zytoplasma enthält violette Granula.",
+    "Eine granulierte Frühform aus dem Knochenmark – im Blut Gesunder kommt sie praktisch nicht vor."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Großer exzentrischer ovaler Kern mit feinem Chromatin, blau-violettes Zytoplasma mit azurophilen Granula",
+    "verteilung": "Einzelzelle zentral",
+    "groesse": "Etwa doppelter Erythrozytendurchmesser",
+    "besonderheiten": "Unterform im Datensatz nicht angegeben; frühe Stufe mit azurophiler Granulation; abweichender bläulicher Färbeton"
+   }
+  },
+  {
+   "kt": "KT-0713",
+   "entity": "myelozyt",
+   "schwierigkeit": 3,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle mit rundlich-ovalem, leicht exzentrischem Kern mit mäßig grobem Chromatin ohne Einkerbung; blassrosa-violettes Zytoplasma mit feinen rötlich-violetten Granula, am linken Rand dichter.",
+   "merkmale": [
+    "Rundlich-ovaler, leicht exzentrischer Kern ohne Einkerbung",
+    "Mäßig grobes Chromatin",
+    "Blassrosa-violettes Zytoplasma mit feinen rötlich-violetten Granula",
+    "Granula am linken Zellrand dichter"
+   ],
+   "hinweise": [
+    "Prüfe, ob der Kern eine Einbuchtung oder Segmente hat.",
+    "Der Kern ist rundlich-oval ohne Einkerbung; das Zytoplasma ist blassrosa mit feinen Granula.",
+    "Kein Nierenkern, kein Stab, keine Segmente, aber schon spezifische Granula: eine teilungsfähige Vorstufe, die im Blut Gesunder fehlt."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Rundlich-ovaler Kern ohne Einkerbung, mäßig grobes Chromatin, feine spezifische Granula",
+    "verteilung": "Einzelzelle zwischen normochromen Erythrozyten",
+    "groesse": "Etwa 1,5-facher Erythrozytendurchmesser",
+    "besonderheiten": "Im Blut Zeichen einer pathologischen Linksverschiebung"
+   }
+  },
+  {
+   "kt": "KT-0714",
+   "entity": "lymphozyt",
+   "neben": [
+    "Angeschnittenes violettes Material links unten (vermutlich Zellfragment)"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Rundliche Zelle, etwas größer als ein Erythrozyt, mit großem, rundem bis leicht ovalem Kern mit dichtem, scholligem Chromatin und schmalem hellblauem Zytoplasmasaum, der rechts oben etwas breiter ist.",
+   "merkmale": [
+    "Etwas größer als ein Erythrozyt",
+    "Großer, runder bis leicht ovaler Kern mit dichtem, schollig verklumptem Chromatin",
+    "Schmaler hellblauer Zytoplasmasaum ohne Granula, rechts oben etwas breiter",
+    "Hohe Kern-Plasma-Relation"
+   ],
+   "hinweise": [
+    "Achte auf das Verhältnis von Kern zu Zytoplasma.",
+    "Der Kern ist groß, rund und dicht; nur ein schmaler hellblauer Rand ohne Granula umgibt ihn.",
+    "Hohe Kern-Plasma-Relation, dichtes Chromatin, agranuläres hellblaues Zytoplasma – eine Zelle der adaptiven Abwehr."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Runder dichter Kern, schmaler hellblauer agranulärer Saum",
+    "verteilung": "Einzelzelle zwischen Erythrozyten",
+    "groesse": "Mittelgroß, etwas größer als ein Erythrozyt",
+    "besonderheiten": "Mittelgroße Form zwischen der kleinen und der großen Variante"
+   }
+  },
+  {
+   "kt": "KT-0715",
+   "entity": "lymphozyt",
+   "neben": [
+    "Einzelner Thrombozyt links oben (Größenvergleich)"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Kleine runde Zelle etwa von Erythrozytengröße mit rundem, dichtem Kern, der fast die ganze Zelle ausfüllt; nur ein sehr schmaler hellblauer Rand mit einer kleinen Ausstülpung am oberen Pol.",
+   "merkmale": [
+    "Etwa erythrozytengroß",
+    "Runder, dichter Kern füllt fast die ganze Zelle",
+    "Sehr schmaler hellblauer Zytoplasmarand",
+    "Kleine Zytoplasmaausstülpung am oberen Zellpol"
+   ],
+   "hinweise": [
+    "Vergleiche die Zelle mit dem winzigen Gebilde links oben und den roten Blutkörperchen.",
+    "Die Zelle ist so groß wie ein Erythrozyt und besteht fast nur aus einem runden, dichten Kern.",
+    "Runder dichter Kern mit minimalem blauem Saum – die kleine Ausstülpung ist meist nur ein Präparationsartefakt."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Runder dichter Kern, minimaler hellblauer Saum mit kleiner Ausstülpung",
+    "verteilung": "Einzelzelle zwischen Erythrozyten",
+    "groesse": "Etwa erythrozytengroß",
+    "besonderheiten": "Ausstülpung meist Artefakt; viele haarförmige Fortsätze an vielen Zellen ließen an eine Haarzellleukämie denken"
+   }
+  },
+  {
+   "kt": "KT-0716",
+   "entity": "monozyt",
+   "schwierigkeit": 1,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Große ovale Zelle (etwa doppelter Erythrozytendurchmesser) mit großem, gefaltetem bis nierenförmigem Kern mit lockerem, netzartigem Chromatin und breitem, graublauem, mattem Zytoplasma mit staubfeiner Granulation.",
+   "merkmale": [
+    "Große ovale Zelle, etwa doppelter Erythrozytendurchmesser",
+    "Gefalteter bis nierenförmig eingebuchteter Kern",
+    "Lockeres, netzartiges Chromatin",
+    "Breites, graublaues, mattes Zytoplasma („Milchglas“) mit feiner, staubartiger Granulation",
+    "Keine Vakuolen"
+   ],
+   "hinweise": [
+    "Wie groß ist diese Zelle, und wie ist ihr Kern geformt?",
+    "Der Kern ist gefaltet und locker strukturiert; das breite Zytoplasma ist graublau und matt.",
+    "Groß, graublau, gefalteter Kern – die größte normale weiße Blutzelle."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Gefalteter nierenförmiger Kern mit netzartigem Chromatin, graublaues Milchglas-Zytoplasma",
+    "verteilung": "Einzelzelle zwischen dicht liegenden Erythrozyten",
+    "groesse": "Etwa doppelter Erythrozytendurchmesser",
+    "besonderheiten": "Deutlich gefalteter Kern, keine Vakuolen"
+   }
+  },
+  {
+   "kt": "KT-0717",
+   "entity": "monozyt",
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Große Zelle mit unregelmäßig ausgezogener, gelappter Kontur (pseudopodienartige Ausläufer), blassblauem Zytoplasma mit mehreren klaren Vakuolen und gefaltetem, eingekerbtem Kern mit netzartigem Chromatin.",
+   "merkmale": [
+    "Unregelmäßig ausgezogene, gelappte Zytoplasmakontur mit Ausläufern",
+    "Blassblaues Zytoplasma mit mehreren klaren Vakuolen",
+    "Gefalteter bzw. eingekerbter Kern mit netzartigem Chromatin",
+    "Zelle überlagert teilweise benachbarte Erythrozyten"
+   ],
+   "hinweise": [
+    "Lass dich von der unregelmäßigen Form nicht verunsichern – schau auf Kern und Zytoplasma.",
+    "Der Kern ist gefaltet mit netzartigem Chromatin, das blassblaue Zytoplasma enthält Vakuolen.",
+    "Amöboide Ausbreitung im Ausstrich ist bei dieser großen Zelle normal und kein Malignitätszeichen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Amöboid ausgezogene Zelle, gefalteter Kern mit netzartigem Chromatin, vakuolisiertes blassblaues Zytoplasma",
+    "verteilung": "Einzelzelle, die benachbarte Erythrozyten überlagert",
+    "groesse": "Groß, deutlich größer als die Erythrozyten",
+    "besonderheiten": "Vakuolen bei Infektion oder als Lagerungsartefakt im EDTA-Blut"
+   }
+  },
+  {
+   "kt": "KT-0718",
+   "entity": "neutrophiler-granulozyt-segmentkernig",
+   "neben": [
+    "Kleiner Thrombozyt links oben"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle mit blassrosa, fein granuliertem Zytoplasma und langgestrecktem, S-förmig gewundenem Kern aus vier bis fünf Segmenten, die über schmale Chromatinbrücken verbunden sind.",
+   "merkmale": [
+    "Kern aus vier bis fünf Segmenten",
+    "Segmente über schmale Chromatinbrücken verbunden, S-förmig gewunden",
+    "Blassrosa, fein granuliertes Zytoplasma",
+    "Segmentzahl noch im Normbereich (bis fünf)"
+   ],
+   "hinweise": [
+    "Zähle die Kernsegmente.",
+    "Vier bis fünf Segmente sind über schmale Fäden verbunden; das Zytoplasma ist blassrosa und fein gekörnt.",
+    "Bis fünf Segmente sind normal; erst ab sechs spräche man von Hypersegmentierung (Vitamin-B12- oder Folsäuremangel)."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "S-förmig gewundener Kern mit vier bis fünf Segmenten, blassrosa fein granuliertes Zytoplasma",
+    "verteilung": "Einzelzelle zwischen Erythrozyten",
+    "groesse": "Etwa doppelter Erythrozytendurchmesser",
+    "besonderheiten": "Eine einzelne Zelle mit vielen Segmenten beweist noch keinen Vitaminmangel"
+   }
+  },
+  {
+   "kt": "KT-0719",
+   "entity": "neutrophiler-granulozyt-segmentkernig",
+   "neben": [
+    "Kleines dunkles Partikel unterhalb der Zelle"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Runde Zelle mit hell-lila, fein granuliertem Zytoplasma und kompaktem, dunkelviolettem, mehrfach eingeschnürtem Kern (Segmentierung angedeutet) bei kühlem, bläulichem Färbeton des Ausstrichs.",
+   "merkmale": [
+    "Kompakter, dunkelvioletter, mehrfach eingeschnürter Kern (angedeutete Segmentierung)",
+    "Hell-lila, fein granuliertes Zytoplasma",
+    "Runde Zellform",
+    "Abweichender, kühl bläulicher Färbeton mit blassen Erythrozyten"
+   ],
+   "hinweise": [
+    "Lass dich vom bläulichen Farbton nicht täuschen – achte auf Kernform und Granulation.",
+    "Der Kern ist mehrfach eingeschnürt, das Zytoplasma fein gekörnt ohne grobe Granula.",
+    "Der Färbeton schwankt mit Charge, pH-Wert und Gerät – zugeordnet wird über Kernform und feine Granulation."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Kompakter, mehrfach eingeschnürter Kern, hell-lila fein granuliertes Zytoplasma",
+    "verteilung": "Einzelzelle zwischen blassen Erythrozyten",
+    "groesse": "Etwa 1,5- bis 2-facher Erythrozytendurchmesser",
+    "besonderheiten": "Unterform im Datensatz nicht angegeben; Beispiel für Schwankungen der Färbung"
+   }
+  },
+  {
+   "kt": "KT-0720",
+   "entity": "thrombozyt",
+   "schwierigkeit": 2,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Unterhalb der Bildmitte ein rundlicher Thrombozyt mit violettem, körnigem Granulomer und blassem Hyalomer, etwa ein Drittel so groß wie ein Erythrozyt; rechts oben zwei kleinere, dunklere Thrombozyten.",
+   "merkmale": [
+    "Rundlicher, kernloser Körper mit violettem, körnigem Granulomer und blassem Randsaum (Hyalomer)",
+    "Etwa ein Drittel so groß wie ein Erythrozyt",
+    "Zwei kleinere, dunklere Exemplare rechts oben (Größenvarianz)",
+    "Normochrome Erythrozyten mit zentraler Aufhellung ringsum"
+   ],
+   "hinweise": [
+    "Suche die kleinen violetten Gebilde zwischen den roten Blutkörperchen.",
+    "Sie sind kernlos, körnig im Zentrum, haben einen blassen Rand und sind unterschiedlich groß.",
+    "Kernlose Fragmente der Megakaryozyten; große Exemplare sprechen für einen gesteigerten Umsatz."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Kernlose Körper mit violettem Granulomer und blassem Hyalomer",
+    "verteilung": "Einer unterhalb der Bildmitte, zwei kleinere rechts oben",
+    "groesse": "Etwa ein Drittel eines Erythrozyten und kleiner",
+    "besonderheiten": "Sichtbare Größenvarianz"
+   }
+  },
+  {
+   "kt": "KT-0721",
+   "entity": "thrombozyt",
+   "schwierigkeit": 1,
+   "frage": "Welche Zelle ist zu sehen?",
+   "befund": "Einzelner runder, kernloser Thrombozyt in der Bildmitte mit dichter, violetter, körniger Granulomere und schmalem hellem Randsaum, deutlich kleiner als die umgebenden Erythrozyten.",
+   "merkmale": [
+    "Runder, kernloser Körper in der Bildmitte",
+    "Dichte, violette, körnige Granulomere",
+    "Schmaler heller Randsaum (Hyalomer)",
+    "Deutlich kleiner als die normochromen Erythrozyten"
+   ],
+   "hinweise": [
+    "Was liegt da so klein in der Bildmitte?",
+    "Kein Kern, ein körniges violettes Zentrum und ein heller Rand – viel kleiner als ein Erythrozyt.",
+    "Granulomer mit Gerinnungsfaktoren, ADP (Adenosindiphosphat) und Serotonin – das Werkzeug der primären Blutstillung."
+   ],
+   "beschreibung": {
+    "lokalisation": "Peripheres Blut (Ausstrich, May-Grünwald-Giemsa-Färbung)",
+    "morphologie": "Runder kernloser Körper mit dichter violetter Granulomere und hellem Saum",
+    "verteilung": "Einzeln in der Bildmitte, keine weiteren Zellen im Feld",
+    "groesse": "Deutlich kleiner als ein Erythrozyt",
+    "besonderheiten": "Normale Zahl im Ausstrich: etwa 8–20 pro Ölimmersionsfeld"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "images": [
+  {
+   "kt": "KT-0455", "entity": "thorax-lungenhili", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Kein Pleura- oder Perikarderguss, keine vergrößerten Lymphknoten"],
+   "befund": "Kontrastverstärkte CT etwa 1 cm unterhalb der Aufzweigung der Luftröhre: zentral die runde Aorta ascendens, vorne links davon rechtsventrikuläre Ausflussbahn bzw. Truncus pulmonalis, rechts die V. cava superior; dahinter der linke Vorhof mit einmündenden oberen Lungenvenen, links vor der Wirbelsäule die Aorta descendens, davor der Ösophagus. Normalbefund.",
+   "merkmale": ["Runde Aorta ascendens zentral im vorderen Mediastinum", "Truncus pulmonalis bzw. rechtsventrikuläre Ausflussbahn vorne links", "Linker Vorhof mit einmündenden oberen Lungenvenen", "Aorta descendens links vor der Wirbelsäule, Ösophagus davor", "Hilus- und Segmentgefäße beidseits"],
+   "hinweise": ["Querschnitt durch den Brustkorb – die Lungen sind im Weichteilfenster schwarz.", "Im Mediastinum mehrere große runde Gefäße und Lungenvenen, die in einen Vorhof münden.", "Gefäße und Bronchien treten hier gerade in die Lungen ein – knapp unterhalb der Aufzweigung der Luftröhre."],
+   "beschreibung": {"lokalisation": "Thorax, etwa 1 cm unterhalb der Trachealbifurkation", "morphologie": "Normale Mediastinalgefäße, linker Vorhof, Lungenvenen", "verteilung": "Vorne die großen Gefäße, hinten Vorhof, Ösophagus und Aorta descendens", "groesse": "Normale Gefäßweiten, keine vergrößerten Lymphknoten", "besonderheiten": "Kontrastmittel (portalvenöse Phase), Weichteilfenster; radiologische Darstellung (Patient rechts = Bild links)"}
+  },
+  {
+   "kt": "KT-0457", "entity": "oberbauch-pankreas", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Linke Kolonflexur angeschnitten", "Rechte Niere liegt tiefer und ist nicht angeschnitten"],
+   "befund": "Kontrastverstärkte CT auf Höhe LWK 1: rechts die Leber mit V. cava inferior und rechter Nebenniere, vor der Wirbelsäule die Aorta mit linker Nebenniere daneben; das Pankreas zieht mit Korpus und Schwanz bogenförmig zum Milzhilus, an seiner Rückseite die V. lienalis; vorne der Magen, links Niere und Milz. Normalbefund.",
+   "merkmale": ["Pankreas mit Korpus und Kauda bogenförmig zum Milzhilus", "V. lienalis an der Rückseite des Pankreas", "Nebennieren als schmale V- bzw. Y-förmige Strukturen", "Leber rechts, Milz und linke Niere links, Magen vorne"],
+   "hinweise": ["Querschnitt durch den Oberbauch, Höhe des ersten Lendenwirbels.", "Ein drüsiges Organ zieht bogenförmig quer vor der Wirbelsäule nach links.", "Folge der Milzvene an seiner Rückseite bis zum Milzhilus."],
+   "beschreibung": {"lokalisation": "Oberbauch, Höhe LWK 1 (1. Lendenwirbelkörper)", "morphologie": "Homogene Leber, schlankes Pankreas, schmale Nebennieren", "verteilung": "Pankreas quer vor Aorta und V. cava inferior, Milz links hinten außen", "groesse": "Normale Organgrößen", "besonderheiten": "Portalvenöse Phase; rechte Niere in dieser Schicht nicht angeschnitten"}
+  },
+  {
+   "kt": "KT-0459", "entity": "becken-hueftkoepfe", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Keine freie Flüssigkeit, keine vergrößerten Lymphknoten"],
+   "befund": "Kontrastverstärkte CT des männlichen Beckens: in der Mitte die mäßig gefüllte, dünnwandige Harnblase, dahinter Prostatabasis bzw. Samenblasen und das Rektum; beidseits Hüftköpfe regelrecht im Acetabulum, vorne die äußeren Iliakalgefäße innen neben dem M. iliopsoas. Normalbefund.",
+   "merkmale": ["Beidseits Hüftköpfe im Acetabulum", "Harnblase in der Mitte, glatt und dünnwandig", "Prostatabasis bzw. Samenblasen und Rektum dahinter", "Iliakalgefäße vorne neben dem M. iliopsoas", "Gesäßmuskulatur hinten außen, Steißbeinspitze hinten mittig"],
+   "hinweise": ["Unterer Rumpf – beidseits zwei runde Gelenkköpfe.", "In der Mitte eine flüssigkeitsgefüllte Blase, dahinter der Enddarm.", "Gelenkköpfe in ihren Pfannen; zwischen Blase und Rektum liegen männliche Drüsen."],
+   "beschreibung": {"lokalisation": "Kleines Becken (Mann), Höhe der Gelenkköpfe", "morphologie": "Flüssigkeitsgefüllte Harnblase, Prostatabasis/Samenblasen, Rektum mit Stuhl und Luft", "verteilung": "Von vorne nach hinten: Blase – Prostata/Samenblasen – Rektum", "groesse": "Harnblase mäßig gefüllt", "besonderheiten": "Kontrastmittel (portalvenöse Phase), Weichteilfenster"}
+  },
+  {
+   "kt": "KT-0461", "entity": "thorax-herzhoehe", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Hautmarker bzw. Elektroden an der vorderen Brustwand rechts", "Kein Erguss"],
+   "befund": "Kontrastverstärkte CT des unteren Thorax: Das Herz liegt linksbetont vorne im Mediastinum, dahinter Ösophagus und links vor der Wirbelsäule die Aorta descendens; rechts sind Mittel- und Unterlappen, links Lingula und Unterlappen angeschnitten. Normalbefund.",
+   "merkmale": ["Herz linksbetont vorne im Mediastinum", "Ösophagus hinten, Aorta descendens links vor der Wirbelsäule", "Rechts Mittel- und Unterlappen, links Lingula und Unterlappen", "Brustwirbelkörper mit Rückenmark, Rippen"],
+   "hinweise": ["Querschnitt durch den unteren Brustkorb.", "Das vordere Mediastinum wird linksbetont von einem großen muskulären Organ eingenommen.", "Seitlich liegen rechts Mittel- und Unterlappen, links Lingula und Unterlappen nebeneinander."],
+   "beschreibung": {"lokalisation": "Unterer Thorax, Höhe der Herzkammern", "morphologie": "Herz, Ösophagus, Aorta descendens, belüftete Lungen", "verteilung": "Herz linksbetont vorne", "groesse": "Oberste Schicht des Scans", "besonderheiten": "Hautmarker bzw. Elektroden rechts vorne; kein Erguss"}
+  },
+  {
+   "kt": "KT-0463", "entity": "oberbauch-pankreas", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "befund": "Kontrastverstärkte Oberbauch-CT: rechts die Leber, links die Milz; das Pankreas zieht bogenförmig zum Milzhilus, an seiner Rückseite die V. lienalis bzw. der Konfluens (Zusammenfluss zur Pfortader); vor der Wirbelsäule Aorta und V. cava inferior, beidseits Nebennieren und obere Nierenpole. Normalbefund.",
+   "merkmale": ["Bogenförmiges Pankreas von rechts innen zum Milzhilus", "V. lienalis bzw. Konfluens an der Rückseite des Pankreas", "Aorta und V. cava inferior vor der Wirbelsäule", "Nebennieren und obere Nierenpole beidseits"],
+   "hinweise": ["Oberbauchquerschnitt mit Leber rechts und Milz links.", "Zwischen ihnen zieht ein schlankes Organ quer vor den großen Gefäßen.", "Hinter diesem Organ verläuft die Milzvene zum Zusammenfluss mit der oberen Mesenterialvene."],
+   "beschreibung": {"lokalisation": "Oberbauch, Höhe Korpus und Schwanz der Bauchspeicheldrüse", "morphologie": "Homogene Leber und Milz, schlankes Pankreas, schmale Nebennieren", "verteilung": "Pankreas quer, große Gefäße vor der Wirbelsäule", "groesse": "Normale Organgrößen", "besonderheiten": "Portalvenöse Phase; männliches Gegenstück zur weiblichen Oberbauchschicht"}
+  },
+  {
+   "kt": "KT-0465", "entity": "becken-hueftkoepfe", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "befund": "Kontrastverstärkte CT des weiblichen Beckens: vorne die gut gefüllte Harnblase, dahinter eine weichteildichte Struktur in der Mittellinie (Zervix bzw. Vagina) und das Rektum; beidseits Femurköpfe in den Acetabula, vorne die Iliakalgefäße mit dem M. iliopsoas.",
+   "merkmale": ["Femurköpfe beidseits in den Acetabula", "Gut gefüllte, flüssigkeitsdichte Harnblase vorne", "Zervix bzw. Vagina als weichteildichte Struktur dahinter", "Rektum und Steißbein hinten", "A. und V. iliaca externa mit M. iliopsoas vorne"],
+   "hinweise": ["Unterer Rumpf mit zwei Gelenken an den Seiten.", "Von vorne nach hinten: Blase – Weichteilstruktur – Darm.", "Gelenkköpfe in ihren Pfannen; zwischen Blase und Rektum liegen hier weibliche Organe."],
+   "beschreibung": {"lokalisation": "Kleines Becken (Frau), Höhe der Gelenkköpfe", "morphologie": "Flüssigkeitsdichte Harnblase, weichteildichte Zervix/Vagina, Rektum", "verteilung": "Von vorne nach hinten: Blase – Zervix/Vagina – Rektum", "groesse": "Harnblase gut gefüllt", "besonderheiten": "Die weiblichen Genitalorgane müssen selbst zugeordnet werden"}
+  },
+  {
+   "kt": "KT-0513", "entity": "kopf-basalganglien", "schwierigkeit": 2,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Stirnhöhle mit Septum (blau)", "Vorder- und Hinterhörner der Seitenventrikel schmal angeschnitten"],
+   "befund": "Axialer Kryoschnitt (Gefrierschnitt eines Körperspenders) des Kopfes, Ansicht von unten: Nucleus caudatus, Putamen, Globus pallidus und Thalamus mit der V-förmigen Capsula interna (Crus anterius, Knie, Crus posterius), schlitzförmiger III. Ventrikel, Inselrinde und Fissura lateralis; vorne die Stirnhöhle.",
+   "merkmale": ["V-förmige Capsula interna mit Crus anterius, Knie und Crus posterius", "Nucleus caudatus und Thalamus innen, Putamen und Globus pallidus außen", "Schlitzförmiger III. Ventrikel zwischen den Thalami", "Inselrinde und Fissura lateralis", "Graue Substanz bräunlich, Marklager blassgelb"],
+   "hinweise": ["Querschnitt durch das Großhirn eines Körperspenders – achte auf die Kerngebiete in der Tiefe.", "Eine helle, V-förmige Faserbahn liegt zwischen grauen Kernen innen und außen.", "Innen Schweifkern und Thalamus, außen der Linsenkern – dazwischen die innere Kapsel."],
+   "beschreibung": {"lokalisation": "Kopf, Höhe der tiefen Kerngebiete und der inneren Kapsel", "morphologie": "Graue Kerne bräunlich, Marklager blassgelb, V-förmige Capsula interna", "verteilung": "Symmetrisch beidseits der Mittellinie", "groesse": "—", "besonderheiten": "Kryoschnitt, Ansicht von unten (Patient rechts = Bild links); Stirnhöhle blau"}
+  },
+  {
+   "kt": "KT-0514", "entity": "kopf-basalganglien", "schwierigkeit": 3,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "befund": "Axiale T2-gewichtete MRT des Kopfes (am Körperspender vor dem Gefrieren aufgenommen): Liquor ist hell – III. Ventrikel in der Mittellinie, Hinterhörner der Seitenventrikel, Fissura lateralis und Sulci; der Grau-Weiß-Kontrast ist nur schwach; vorne die lufthaltige Stirnhöhle schwarz.",
+   "merkmale": ["Heller Liquor im schlitzförmigen III. Ventrikel", "Hinterhörner bzw. Trigona der Seitenventrikel hinten", "Fissura lateralis und Hirnfurchen hell", "Signalfreie (schwarze) Stirnhöhle vorne"],
+   "hinweise": ["MRT-Querschnitt – Liquor ist hell, Luft schwarz.", "In der Mittellinie ein schmaler heller Spalt zwischen zwei tiefen grauen Kernen.", "Höhe des III. Ventrikels mit den Kerngebieten der Bewegungssteuerung und der inneren Kapsel."],
+   "beschreibung": {"lokalisation": "Kopf, Höhe des III. Ventrikels und der tiefen Kerngebiete", "morphologie": "T2: Liquor hell, schwacher Grau-Weiß-Kontrast", "verteilung": "Symmetrisch", "groesse": "Geringe Ortsauflösung (Bildpunkte etwa 1 mm)", "besonderheiten": "Postmortale Aufnahme; Gegenstück zum Kryoschnitt gleicher Höhe"}
+  },
+  {
+   "kt": "KT-0515", "entity": "hals-ringknorpel", "schwierigkeit": 3,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Asymmetrische Haltung: Humeruskopf und M. deltoideus links angeschnitten"],
+   "befund": "Axialer Kryoschnitt durch den unteren Hals, Ansicht von unten: vorne der Kehlkopf auf Höhe des Ringknorpels mit dreieckigem, blau erscheinendem Lumen, seitlich die Halsgefäße und die Mm. sternocleidomastoidei, hinten der Halswirbelkörper mit Rückenmark, außen die Mm. trapezii.",
+   "merkmale": ["Kehlkopf mit dreieckigem, blau erscheinendem Lumen vorne", "Halsgefäße (dunkle Lumina) beidseits unter den Mm. sternocleidomastoidei", "Halswirbelkörper mit Spinalkanal und Rückenmark hinten", "Mm. trapezii breit nach außen"],
+   "hinweise": ["Querschnitt durch den Hals – vorne liegt ein Atemweg.", "Der Atemweg ist von einem vollständig geschlossenen Knorpel umgeben.", "Einziger geschlossener Knorpelring der Atemwege – etwa auf Höhe des 6. Halswirbels."],
+   "beschreibung": {"lokalisation": "Unterer Hals und Schultergürtel, etwa HWK 6 (6. Halswirbelkörper)", "morphologie": "Kehlkopf mit Knorpelring, Gefäße, Wirbelkörper, Muskulatur", "verteilung": "Vorne Atemweg, seitlich Gefäße, hinten Wirbelsäule", "groesse": "—", "besonderheiten": "Kryoschnitt, Ansicht von unten; Lumen blau; asymmetrische Haltung"}
+  },
+  {
+   "kt": "KT-0516", "entity": "hals-ringknorpel", "schwierigkeit": 3,
+   "frage": "Welche Region und Schnitthöhe zeigt das Bild?",
+   "neben": ["Humeruskopf links mit hellem Aufhärtungsartefakt"],
+   "befund": "Native CT (ohne Kontrastmittel) auf Höhe des Ringknorpels: Der verkalkte, geschlossene Ring umgibt das schwarze, lufthaltige Lumen; seitlich die Gefäß-Nerven-Straßen, hinten der Halswirbelkörper mit Quer- und Dornfortsätzen.",
+   "merkmale": ["Verkalkter, geschlossener Ringknorpel um das lufthaltige Lumen", "Gefäß-Nerven-Straßen seitlich", "Halswirbelkörper mit Quer- und Dornfortsätzen", "Homogen weichteildichte Nacken- und Schultermuskulatur"],
+   "hinweise": ["CT-Querschnitt durch den unteren Hals.", "Ein heller, verkalkter Knorpel umschließt die Luft vollständig.", "Der geschlossene Ring markiert den Übergang vom Kehlkopf zur Luftröhre."],
+   "beschreibung": {"lokalisation": "Unterer Hals, etwa HWK 6", "morphologie": "Verkalkter Knorpelring, lufthaltiges Lumen, Weichteile", "verteilung": "Symmetrisch bis auf den Schultergürtel links", "groesse": "—", "besonderheiten": "Native postmortale CT; Aufhärtungsartefakt am Humeruskopf"}
+  }
+ ]
+}

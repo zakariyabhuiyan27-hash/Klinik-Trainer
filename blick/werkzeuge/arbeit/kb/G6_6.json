@@ -1,0 +1,132 @@
+{
+"entities": [
+{
+ "id": "fraktur-in-heilung",
+ "art": "befundmuster",
+ "name": "Heilende Fraktur mit Kallusbildung",
+ "synonyme": ["Fraktur in Heilung", "Heilende Fraktur", "Frakturheilung", "Kallusbildung", "Kallus", "Fraktur mit Kallus", "Konsolidierende Fraktur", "Periostreaktion bei Frakturheilung", "Healing fracture", "Callus formation"],
+ "teilrichtig": ["Periostreaktion", "Alte Fraktur", "Distale Unterarmfraktur", "Distale Radiusfraktur", "Unterarmfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir"],
+ "gruppe": "Frakturheilung und Komplikationen",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Frakturspalt noch teilweise sichtbar, aber mit verdichteten Rändern und neuem Knochen: feine Knochenschicht parallel zur Kortikalis (Periostreaktion) oder wolkiger Kallus um den Bruch.",
+ "merkmale": [
+  "Frakturspalt mit unscharfen, teils sklerosierten (verdichteten) Rändern",
+  "Feine, parallel zur Kortikalis verlaufende periostale Knochenneubildung (Periostreaktion)",
+  "Später wolkiger oder spindelförmiger Kallus, der den Bruch überbrückt",
+  "Oft aufgelockerte Knochenstruktur (Osteopenie) nach Ruhigstellung"
+ ],
+ "pathophysiologie": "Bedeutung: Knochen heilt in Stufen. Zuerst entsteht ein Bluterguss, dann weicher Kallus aus Bindegewebe und Knorpel, der nach und nach verkalkt (harter Kallus) und schließlich zu normalem Knochen umgebaut wird. Die Knochenhaut (Periost) bildet dabei neue Knochenschichten, die beim Kind meist nach 7–14 Tagen als feine Linie neben der Kortikalis sichtbar werden. Kallus ist also ein gutes Zeichen: Er beweist, dass der Knochen heilt, und kann eine zunächst übersehene Fraktur nachträglich sichtbar machen.",
+ "ddx": [
+  {"name": "Osteomyelitis", "abgrenzung": "Bei der Knochenentzündung entsteht eine Periostreaktion ohne passenden Unfall, oft mit Fieber, erhöhten Entzündungswerten und unscharfen Knochendefekten (Osteolysen). Bei der Frakturheilung liegt die Knochenneubildung genau um eine bekannte Bruchlinie."},
+  {"name": "Knochentumor mit Periostreaktion", "abgrenzung": "Bösartige Tumoren zeigen unregelmäßige, zwiebelschalen- oder strahlenförmige Periostreaktionen mit Knochenzerstörung und Weichteiltumor. Heilungskallus ist gleichmäßig und liegt um eine Bruchlinie."},
+  {"name": "Implantatversagen (Marknagelbruch)", "abgrenzung": "Dort gibt es zwar viel Kallus, aber keine knöcherne Überbrückung, und das Implantat ist gebrochen – ein Zeichen gestörter Heilung. Bei normaler Heilung schließt sich der Spalt schrittweise."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Eine frische Fraktur hat scharfe Bruchränder ohne Randsklerose und ohne neuen Knochen entlang der Kortikalis. Verdichtete Ränder und Periostreaktion zeigen, dass der Bruch schon einige Zeit heilt."}
+ ],
+ "klinik": "Typisch bei Kontrolluntersuchungen nach einer Fraktur: Die Schmerzen nehmen ab, der Bruch ist nicht mehr druckschmerzhaft und nicht mehr beweglich (klinische Festigkeit). Beim Kind kann eine Periostreaktion einige Tage nach einem scheinbar harmlosen Sturz eine zunächst unsichtbare (okkulte) Fraktur beweisen. Eine Periostreaktion ohne passenden Unfall muss an Osteomyelitis, Tumor oder Kindesmisshandlung denken lassen.",
+ "diagnostik": "Röntgen-Verlaufskontrolle in zwei Ebenen: Stellung, Breite des Frakturspalts, Kallus und Überbrückung der Kortikalis beurteilen. Eine Fraktur gilt als knöchern durchbaut, wenn Kallus den Spalt in mehreren Kortikalisanteilen überbrückt. Zusammen mit der Klinik (kein Druck- und Bewegungsschmerz) wird entschieden, wann Gips oder Schiene abgenommen werden.",
+ "therapie": "",
+ "pruefung": [
+  "Phasen der Frakturheilung: Bluterguss und Entzündung, weicher Kallus, harter Kallus, Umbau",
+  "Beim Kind ist die Periostreaktion meist nach 7–14 Tagen sichtbar und kann eine okkulte Fraktur nachträglich beweisen",
+  "Kallus ohne Überbrückung über Monate spricht für verzögerte Heilung oder Pseudarthrose (Falschgelenk)",
+  "Periostreaktion ohne Trauma: an Osteomyelitis, Tumor oder Misshandlung denken",
+  "Sekundäre Heilung mit Kallus bei Gips, Nagel oder Fixateur; primäre Heilung ohne sichtbaren Kallus bei absolut stabiler Plattenosteosynthese"
+ ],
+ "merksatz": "Kallus ist der Klebstoff der Natur: erst Blut, dann weich, dann hart, dann Umbau."
+},
+{
+ "id": "implantatversagen",
+ "art": "krankheit",
+ "name": "Implantatversagen (Marknagelbruch)",
+ "synonyme": ["Implantatversagen", "Implantatbruch", "Marknagelbruch", "Nagelbruch", "Materialbruch", "Osteosyntheseversagen", "Implantatbruch bei Pseudarthrose", "Implant failure", "Hardware failure", "Broken intramedullary nail"],
+ "teilrichtig": ["Pseudarthrose", "Hypertrophe Pseudarthrose", "Verzögerte Frakturheilung", "Femurschaftfraktur", "Zustand nach Marknagelung"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "chir"],
+ "gruppe": "Frakturheilung und Komplikationen",
+ "stufe": "vertiefung",
+ "relevanz": 2,
+ "kurzbild": "Nach einer Osteosynthese ist das Implantat gebrochen, typischerweise auf Höhe eines nicht knöchern überbrückten Frakturspalts – oft mit viel wolkigem Kallus, aber ohne Durchbau.",
+ "merkmale": [
+  "Unterbrechung des Implantats (Nagel, Platte oder Schraube), oft mit Versatz der Bruchenden",
+  "Implantatbruch genau auf Höhe des Frakturspalts",
+  "Frakturspalt nach Monaten nicht knöchern überbrückt",
+  "Bei Instabilität oft überschießender, wolkiger Kallus ohne Brücke (hypertroph)",
+  "Eventuell Lockerungssäume (Aufhellungen) um Schrauben und Achsabweichung"
+ ],
+ "pathophysiologie": "Ein Marknagel oder eine Platte soll den Knochen nur so lange schienen, bis die Fraktur verheilt ist. Heilt der Bruch nicht rechtzeitig (verzögerte Heilung; ohne Durchbau nach etwa 6 Monaten spricht man von Pseudarthrose, einem Falschgelenk), trägt das Implantat die Last dauerhaft allein. Durch die ständige Wechselbelastung ermüdet das Metall und bricht – wie ein Draht, den man immer wieder hin und her biegt. Viel Kallus ohne Brücke zeigt: Die Heilungskraft ist da, aber der Bruch ist zu instabil (hypertrophe Pseudarthrose).",
+ "ddx": [
+  {"name": "Heilende Fraktur mit Kallusbildung", "abgrenzung": "Bei normaler Heilung schließt der Kallus den Spalt schrittweise, und das Implantat bleibt unversehrt. Beim Implantatversagen ist das Metall selbst durchgebrochen und der Spalt nicht überbrückt."},
+  {"name": "Periimplantäre Fraktur", "abgrenzung": "Dabei bricht der Knochen neu am Ende oder neben einem intakten Implantat, meist nach einem Sturz. Beim Implantatversagen ist das Implantat selbst gebrochen."},
+  {"name": "Implantatlockerung", "abgrenzung": "Breiter Aufhellungssaum um Schrauben oder Nagel, das Implantat ist aber durchgehend. Beim Implantatbruch ist das Metall unterbrochen."},
+  {"name": "Infektpseudarthrose", "abgrenzung": "Bei einer Infektion sieht man zusätzlich Knochenauflösung (Osteolyse), abgestorbene Knochenstücke (Sequester) und klinisch Rötung, Fistel oder erhöhte Entzündungswerte. Ein reiner Ermüdungsbruch des Implantats entsteht ohne diese Zeichen."}
+ ],
+ "klinik": "Oft Wochen bis Monate nach der Operation erneute Schmerzen unter Belastung, manchmal plötzlicher Schmerz mit Knacken bei Alltagsbewegungen. Das Bein kann sich verbiegen oder verkürzen, die Belastbarkeit nimmt ab. Manchmal fällt der Bruch erst in einer Routinekontrolle auf.",
+ "diagnostik": "Röntgen in zwei Ebenen: das Implantat auf ganzer Länge verfolgen (Bruch, Lockerungssäume, Schraubenwanderung), Frakturspalt und Kallus beurteilen. Bei unklarer Überbrückung CT (Computertomographie). Immer eine Infektion ausschließen: Entzündungswerte wie CRP (C-reaktives Protein), bei der Revision Gewebeproben für die Mikrobiologie.",
+ "therapie": "Fast immer Revisionsoperation: Entfernung des gebrochenen Implantats und stabilere Neuversorgung, z. B. Wechsel auf einen dickeren, aufgebohrten Marknagel oder zusätzliche Platte. Bei schlechter Heilungskraft oder Knochendefekt zusätzlich Anlagerung von Eigenknochen (Spongiosaplastik). Ursachen wie Infektion, Rauchen oder Stoffwechselstörungen mitbehandeln.",
+ "pruefung": [
+  "Implantate brechen durch Materialermüdung, wenn die Fraktur nicht rechtzeitig knöchern heilt",
+  "Pseudarthrose: keine knöcherne Heilung nach etwa 6 Monaten",
+  "Hypertrophe Pseudarthrose (viel Kallus, kein Durchbau) = Instabilität: mehr Stabilität schaffen; atrophe Pseudarthrose (kaum Kallus) = schlechte Biologie: zusätzlich Knochen anlagern",
+  "In Kontrollröntgen nach Osteosynthese immer auf Durchbau, Lockerungssäume und Implantatbrüche achten",
+  "Vor jeder Revision eine Infektion ausschließen"
+ ],
+ "merksatz": "Heilt der Knochen nicht, trägt das Metall allein – und Metall wird müde.",
+ "fall": {
+  "leitsymptom": "Ein 42-jähriger Mann stellt sich 7 Monate nach einer Operation am linken Oberschenkel mit zunehmenden Belastungsschmerzen vor.",
+  "anamnese": ["Damals Oberschenkelschaftbruch nach Verkehrsunfall, versorgt mit einem Implantat im Markraum", "Starker Raucher", "Seit gestern nach einem Knacken beim Treppensteigen deutlich stärkere Schmerzen"],
+  "befund": ["Leichte Fehlstellung und Verkürzung des linken Oberschenkels", "Druck- und Bewegungsschmerz in Oberschenkelmitte", "Narben reizlos, kein Fieber", "CRP (C-reaktives Protein) im Normbereich"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen des Oberschenkels in zwei Ebenen mit Hüft- und Kniegelenk", "ok": true, "warum": "Zeigt Implantat, Frakturspalt, Kallus und Stellung auf ganzer Länge."},
+   {"t": "Schmerzmittel und Kontrolle in 3 Monaten", "ok": false, "warum": "Neue Fehlstellung und Schmerzen nach einem Knacken müssen sofort abgeklärt werden."},
+   {"t": "Knochenszintigraphie als erste Untersuchung", "ok": false, "warum": "Zuerst wird geröntgt; Spezialverfahren nur bei unklaren Fragen, etwa nach einer Infektion."},
+   {"t": "Ultraschall des Oberschenkels", "ok": false, "warum": "Ultraschall kann Implantat und Knochenheilung nicht ausreichend beurteilen."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt viel wolkigen Kallus ohne knöcherne Brücke und einen durchgebrochenen Nagel auf Höhe des Frakturspalts. Wie behandelst du?", "optionen": [
+   {"t": "Revision: gebrochenen Nagel entfernen, stabiler neu versorgen (z. B. dickerer aufgebohrter Nagel), Gewebeproben zum Infektausschluss", "ok": true, "warum": "Die hypertrophe Pseudarthrose braucht vor allem mehr Stabilität; eine Infektion muss dabei ausgeschlossen werden."},
+   {"t": "Nur Entlastung an Unterarmgehstützen", "ok": false, "warum": "Ein gebrochener Nagel stabilisiert nicht mehr; ohne neue Stabilität heilt die Pseudarthrose nicht."},
+   {"t": "Nagel entfernen ohne neue Versorgung", "ok": false, "warum": "Ohne Implantat wäre der nicht verheilte Bruch völlig instabil."},
+   {"t": "Antibiotika für 6 Wochen ohne Operation", "ok": false, "warum": "Es gibt keinen Hinweis auf eine Infektion, und Antibiotika beheben weder Instabilität noch Implantatbruch."}
+  ]}
+ }
+},
+{
+ "id": "weichteilschwellung-ohne-fraktur",
+ "art": "befundmuster",
+ "name": "Weichteilschwellung ohne Frakturnachweis",
+ "synonyme": ["Weichteilschwellung", "Weichteilschwellung ohne Fraktur", "Schwellung ohne Fraktur", "Posttraumatische Weichteilschwellung", "Weichteilödem ohne Fraktur", "Soft tissue swelling"],
+ "teilrichtig": ["Prellung", "Kontusion", "Verstauchung", "Distorsion", "Verdacht auf okkulte Fraktur", "Okkulte Fraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Umschriebene Verbreiterung und Vorwölbung der Weichteile über dem Knochen nach einem Unfall, während Kortikalis, Gelenke und Wachstumsfugen glatt und unverletzt aussehen.",
+ "merkmale": [
+  "Umschriebene Verbreiterung und Vorwölbung der Weichteile über dem Knochen",
+  "Kortikalis ohne Unterbrechung, Wulst oder Stufe",
+  "Wachstumsfugen gleichmäßig weit, Epiphysen nicht verschoben",
+  "Fettstreifen eventuell verschoben oder verwaschen"
+ ],
+ "pathophysiologie": "Bedeutung: Nach einem Sturz sammeln sich Blut und Gewebewasser in den Weichteilen, die dadurch im Röntgen verbreitert und vorgewölbt erscheinen. Die Schwellung zeigt, wo die Kraft eingewirkt hat. Sie kann eine reine Prellung oder Verstauchung bedeuten, aber auch der einzige Hinweis auf eine Fraktur sein, die im Röntgen (noch) nicht sichtbar ist – etwa eine unverschobene Fugenlösung (Salter-Harris I) oder eine Kahnbeinfraktur.",
+ "ddx": [
+  {"name": "Wulstfraktur", "abgrenzung": "Hier ist zusätzlich die Kortikalis vorgewölbt oder eingeknickt. Bei reiner Weichteilschwellung ist die Kortikalis überall glatt."},
+  {"name": "Epiphysenlösung ohne Verschiebung (Salter-Harris I)", "abgrenzung": "Sie kann im Röntgen unauffällig sein oder nur eine leicht verbreiterte Fuge zeigen; typisch ist Druckschmerz direkt über der Fuge. Ist die Fuge gleich weit und der Druckschmerz anderswo, ist eine Prellung wahrscheinlicher – im Zweifel wie eine Fraktur behandeln."},
+  {"name": "Normalbefund kindliches Handgelenk", "abgrenzung": "Beim Normalbefund sind die Weichteile schlank und die Fettstreifen schmal. Bei der Weichteilschwellung sind die Weichteile umschrieben verbreitert und vorgewölbt."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Bei der Fraktur sieht man neben der Schwellung eine Bruchlinie, ein Verdichtungsband oder eine Abkippung. Bei der reinen Weichteilschwellung fehlt jede Knochenveränderung."}
+ ],
+ "klinik": "Nach einem Sturz Schmerzen, Schwellung und Druckschmerz, oft mit eingeschränkter Beweglichkeit. Entscheidend ist, wo genau es wehtut: Druckschmerz direkt über der Wachstumsfuge oder in der Tabatière (Grube an der Daumenseite über dem Kahnbein) spricht für eine okkulte (verborgene) Fraktur.",
+ "diagnostik": "Röntgen in zwei Ebenen, dabei die Weichteile immer mitbeurteilen. Bei anhaltendem Knochendruckschmerz trotz unauffälliger Knochen: Ruhigstellung und Kontrolle nach etwa 7–10 Tagen, gegebenenfalls erneutes Röntgen (dann ist eine Periostreaktion sichtbar) oder MRT (Magnetresonanztomographie), die okkulte Frakturen direkt zeigt. Ohne Knochendruckschmerz genügt eine Behandlung der Beschwerden.",
+ "therapie": "",
+ "pruefung": [
+  "Weichteile gehören zu jeder Skelettbefundung: Eine Schwellung kann das einzige Röntgenzeichen einer Fraktur sein",
+  "Typische okkulte Frakturen am Handgelenk: Kahnbeinfraktur und unverschobene Fugenlösung (Salter-Harris I)",
+  "Bei Druckschmerz und unauffälligem Röntgen: wie eine Fraktur ruhigstellen und nach 7–10 Tagen kontrollieren",
+  "Indirekte Frakturzeichen: Weichteilschwellung und Pronator-quadratus-Zeichen am Handgelenk, Fettpolsterzeichen am Ellenbogen"
+ ],
+ "merksatz": "Wo die Weichteile schwellen, schau zweimal auf den Knochen – und tut es weiter weh, schau nach einer Woche noch einmal."
+}
+]
+}

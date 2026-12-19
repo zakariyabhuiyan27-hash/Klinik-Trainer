@@ -1,0 +1,167 @@
+{
+"entities": [
+{
+ "id": "pertrochantaere-femurfraktur",
+ "art": "krankheit",
+ "name": "Pertrochantäre Femurfraktur",
+ "synonyme": ["Per-/subtrochantäre Femurfraktur", "Pertrochantäre Fraktur", "Trochantäre Femurfraktur", "Intertrochantäre Femurfraktur", "Pertrochanteric fracture", "Intertrochanteric fracture", "Trochanteric fracture", "AO 31-A-Fraktur"],
+ "teilrichtig": ["Proximale Femurfraktur", "Hüftgelenknahe Femurfraktur", "Hüftfraktur", "Hip fracture", "Femurfraktur", "Oberschenkelbruch", "Subtrochantäre Femurfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "chir", "notfall"],
+ "gruppe": "Frakturen der unteren Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch durch die Trochanterregion (Rollhügel) des oberen Oberschenkels: Kortikalis unterbrochen, Schaft nach oben verschoben und das Bein dadurch verkürzt, der Hüftkopf bleibt in der Pfanne.",
+ "merkmale": [
+  "Frakturlinie zwischen Trochanter major (großer Rollhügel) und Trochanter minor (kleiner Rollhügel), also außerhalb der Gelenkkapsel",
+  "Femurschaft nach proximal (oben) verschoben, Fragmente überlappen: Verkürzung",
+  "Abgesprengte Fragmente von Trochanter major oder minor",
+  "Femurkopf steht weiter in der Hüftpfanne (keine Luxation)",
+  "Im Seitenvergleich veränderte Kontur von Schenkelhals und Trochanteren, unterbrochene Shenton-Ménard-Linie"
+ ],
+ "pathophysiologie": "Meist ein einfacher Sturz auf die Hüfte bei älteren Menschen mit Osteoporose (Knochenschwund). Die Trochanterregion besteht aus viel spongiösem Knochen (Bälkchenknochen), der bei Osteoporose besonders schwach wird. Bei jungen Menschen braucht es dafür ein Hochrasanztrauma. Der Zug der Hüftmuskeln am Schaft und an den Rollhügeln führt zu Verkürzung und Außenrotation des Beins.",
+ "ddx": [
+  {"name": "Schenkelhalsfraktur", "abgrenzung": "Die Bruchlinie liegt weiter oben im Schenkelhals, also innerhalb der Gelenkkapsel zwischen Kopf und Rollhügeln. Bei der pertrochantären Fraktur verläuft der Bruch durch die Trochanterregion, der Schenkelhals bleibt Teil des Kopffragments."},
+  {"name": "Hüftgelenkluxation", "abgrenzung": "Bei einer Luxation steht der Femurkopf außerhalb der Pfanne, der Knochen ist oft nicht gebrochen. Hier steht der Kopf regelrecht in der Pfanne, gebrochen ist die Trochanterregion."},
+  {"name": "Beckenringfraktur", "abgrenzung": "Bei einer Beckenfraktur sind Scham- oder Sitzbeinäste, Darmbein oder Iliosakralgelenke unterbrochen. Hier ist der Beckenring intakt, die Fraktur liegt am Oberschenkelknochen."},
+  {"name": "Femurschaftfraktur", "abgrenzung": "Eine Schaftfraktur liegt deutlich weiter unten in der Mitte des Oberschenkels. Hier liegt der Bruch hüftnah an den Rollhügeln."}
+ ],
+ "klinik": "Nach dem Sturz starke Leistenschmerzen, Aufstehen und Gehen sind meist nicht möglich. Typisch ist ein verkürztes und außenrotiertes Bein. Häufig Bluterguss über dem großen Rollhügel; durch den Blutverlust in den Oberschenkel fällt oft das Hämoglobin (roter Blutfarbstoff) ab.",
+ "diagnostik": "Röntgen in zwei Ebenen: Beckenübersicht a.p. (von vorne) und axiale Aufnahme der Hüfte, immer mit Seitenvergleich. Bei unauffälligem Röntgen und anhaltenden Schmerzen CT (Computertomographie) oder MRT (Magnetresonanztomographie). Vor der Operation Labor (Blutbild, Gerinnung, Blutgruppe) und Abklärung der Sturzursache.",
+ "therapie": "Fast immer operativ und möglichst innerhalb von 24 Stunden, um Folgen der Bettlägerigkeit (Thrombose, Lungenentzündung, Druckgeschwüre) zu vermeiden. Standard ist ein proximaler Femurnagel (Marknagel mit Klinge oder Schraube in den Schenkelhals), bei stabilen Frakturen alternativ eine dynamische Hüftschraube (DHS). Danach sofortige Belastung, Thromboseprophylaxe und Behandlung der Osteoporose.",
+ "pruefung": [
+  "Verkürztes, außenrotiertes Bein nach Sturz: Leitbefund jeder hüftgelenknahen Femurfraktur",
+  "Pertrochantäre Frakturen liegen extrakapsulär (außerhalb der Gelenkkapsel): Hüftkopfnekrose selten, deshalb kopferhaltend mit Nagel versorgen",
+  "Schenkelhalsfraktur dagegen intrakapsulär: beim älteren Menschen meist Endoprothese",
+  "Operation innerhalb von 24 Stunden senkt Komplikationen und Sterblichkeit",
+  "Typische Osteoporose-Fraktur: nach der Versorgung Knochendichte messen und Osteoporose behandeln"
+ ],
+ "merksatz": "Hals in der Kapsel: beim Alten Prothese. Trochanter draußen: Nagel rein.",
+ "fall": {
+  "leitsymptom": "Eine 83-jährige Frau wird nach einem Sturz in der Wohnung mit Schmerzen in der rechten Leiste gebracht und kann nicht mehr aufstehen.",
+  "anamnese": ["Nachts auf dem Weg zur Toilette gestolpert und auf die rechte Seite gefallen", "Bekannte Osteoporose, nimmt ein Blutdruckmittel", "Kein Bewusstseinsverlust, keine Brustschmerzen vor dem Sturz"],
+  "befund": ["Rechtes Bein verkürzt und nach außen gedreht", "Druck- und Stauchungsschmerz an der rechten Hüfte, Bluterguss seitlich über dem großen Rollhügel", "Durchblutung, Motorik und Sensibilität am Fuß intakt", "Blutdruck 145/80 mmHg, Puls 92/min, Hämoglobin leicht erniedrigt"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Beckenübersicht und Hüfte axial (zwei Ebenen)", "ok": true, "warum": "Standard bei Verdacht auf hüftnahe Fraktur: sichert die Diagnose, zeigt Bruchhöhe und Verschiebung und dient der OP-Planung."},
+   {"t": "MRT der Hüfte als erste Untersuchung", "ok": false, "warum": "Die MRT ist nur nötig, wenn das Röntgen unauffällig ist und der Verdacht bleibt (okkulte Fraktur)."},
+   {"t": "Ultraschall der Hüfte", "ok": false, "warum": "Ultraschall zeigt allenfalls einen Gelenkerguss, erlaubt aber keine sichere Frakturbeurteilung."},
+   {"t": "Schmerzmittel geben und mobilisieren", "ok": false, "warum": "Ein verkürztes, außenrotiertes Bein nach Sturz muss immer bildgebend abgeklärt werden; Mobilisieren ohne Diagnose ist gefährlich."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine verschobene Fraktur durch die Rollhügelregion. Wie behandelst du?", "optionen": [
+   {"t": "Operation innerhalb von 24 Stunden mit proximalem Femurnagel", "ok": true, "warum": "Kopferhaltende, sofort belastbare Versorgung; die frühe Operation senkt Komplikationen und Sterblichkeit."},
+   {"t": "Hüft-Totalendoprothese", "ok": false, "warum": "Die Prothese ist die typische Versorgung der verschobenen Schenkelhalsfraktur beim älteren Menschen, nicht der Trochanterfraktur."},
+   {"t": "Bettruhe mit Extension für 6 Wochen", "ok": false, "warum": "Lange Bettlägerigkeit führt zu Thrombose, Lungenentzündung, Druckgeschwüren und hoher Sterblichkeit; konservativ nur bei nicht operationsfähigen Patienten."},
+   {"t": "Geplante Operation in 2 Wochen nach Osteoporose-Abklärung", "ok": false, "warum": "Operiert wird so früh wie möglich; die Osteoporose wird erst danach abgeklärt und behandelt."}
+  ]}
+ }
+},
+{
+ "id": "proximale-humerusfraktur",
+ "art": "krankheit",
+ "name": "Proximale Humerusfraktur",
+ "synonyme": ["Subkapitale Humerusfraktur", "Humeruskopffraktur", "Collum-chirurgicum-Fraktur", "Fraktur des Collum chirurgicum", "Oberarmkopfbruch", "Proximal humerus fracture", "Proximal humeral fracture"],
+ "teilrichtig": ["Humerusfraktur", "Oberarmfraktur", "Oberarmbruch", "Schulterfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "chir", "notfall"],
+ "gruppe": "Frakturen der oberen Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch knapp unterhalb des Oberarmkopfes, meist im Collum chirurgicum (chirurgischer Hals): Kortikalis unterbrochen, Schaft gegen den Kopf versetzt oder in ihn eingestaucht, der Kopf steht meist in der Pfanne.",
+ "merkmale": [
+  "Frakturlinie quer oder schräg durch das Collum chirurgicum (Übergang vom Kopf zum Schaft)",
+  "Schaft gegen den Kopf versetzt oder in ihn eingestaucht",
+  "Abgegrenzte Fragmente der Tubercula (Knochenhöcker, an denen die Rotatorenmanschette ansetzt)",
+  "Humeruskopf meist zentriert in der Glenoidpfanne (Schulterpfanne); eine Luxation muss immer ausgeschlossen werden"
+ ],
+ "pathophysiologie": "Typisch ist ein Sturz auf den ausgestreckten Arm oder direkt auf die Schulter bei älteren Menschen mit Osteoporose (Knochenschwund). Der Übergang vom Kopf zum Schaft (Collum chirurgicum) ist eine Schwachstelle. Die Muskeln der Rotatorenmanschette ziehen an den Tubercula, der große Brustmuskel (M. pectoralis major) zieht den Schaft nach innen – so entstehen die typischen Verschiebungen der Fragmente.",
+ "ddx": [
+  {"name": "Schulterluxation", "abgrenzung": "Bei einer Luxation steht der Humeruskopf außerhalb der Pfanne (meist vorne unten), oft ohne Frakturlinie. Hier steht der Kopf zentriert, gebrochen ist der Hals darunter."},
+  {"name": "Klavikulafraktur", "abgrenzung": "Bei der Schlüsselbeinfraktur ist die Klavikula unterbrochen, meist im mittleren Drittel. Hier sind Klavikula und Schultereckgelenk intakt, der Bruch liegt im Oberarmknochen."},
+  {"name": "Humerusschaftfraktur", "abgrenzung": "Eine Schaftfraktur liegt weiter unten in der Mitte des Oberarms. Hier liegt der Bruch direkt unter dem Kopf."},
+  {"name": "Isolierte Tuberculum-majus-Fraktur", "abgrenzung": "Dabei ist nur der große Knochenhöcker seitlich am Kopf abgerissen, der chirurgische Hals ist intakt. Hier verläuft der Bruch quer durch den Hals."}
+ ],
+ "klinik": "Schmerzen und Schwellung an der Schulter, der Arm wird am Körper gehalten und kaum bewegt. Nach einigen Tagen großer Bluterguss am Oberarm, oft bis zur Brustwand. Immer Durchblutung und Nerven prüfen, besonders den N. axillaris (Achselnerv: Gefühl an der Schulteraußenseite, Abspreizen des Arms).",
+ "diagnostik": "Röntgen in mindestens zwei Ebenen: Schulter a.p. (von vorne) und Y-Aufnahme oder axiale Aufnahme, damit eine Luxation nicht übersehen wird. Einteilung nach Neer: Zahl der verschobenen Segmente (Kopf, Tuberculum majus, Tuberculum minus, Schaft). Bei Mehrfragmentbrüchen CT (Computertomographie) zur OP-Planung.",
+ "therapie": "Die meisten Frakturen sind nicht oder wenig verschoben und werden konservativ behandelt: kurze Ruhigstellung im Gilchrist-Verband (Schulter-Arm-Bandage), dann früh Pendelübungen und Physiotherapie gegen eine Schultersteife. Verschobene Brüche bei aktiven Menschen: winkelstabile Platte oder Marknagel. Bei zertrümmertem Kopf im höheren Alter: inverse Schulterprothese.",
+ "pruefung": [
+  "Typische Osteoporose-Fraktur des älteren Menschen nach Sturz auf den ausgestreckten Arm",
+  "Neer-Einteilung: ein Segment gilt als verschoben bei mehr als 1 cm Versatz oder mehr als 45° Abkippung",
+  "Immer zwei Ebenen: eine begleitende Luxation ist im a.p.-Bild leicht zu übersehen",
+  "N. axillaris prüfen (Gefühl über dem Deltamuskel an der Schulteraußenseite)",
+  "Die Mehrzahl heilt konservativ mit früher Bewegungstherapie"
+ ],
+ "merksatz": "Vier Teile hat die Schulter – Kopf, zwei Höcker, Schaft: Neer zählt, was mehr als 1 cm oder 45° wandert.",
+ "fall": {
+  "leitsymptom": "Eine 76-jährige Frau stellt sich nach einem Sturz mit starken Schmerzen in der linken Schulter vor.",
+  "anamnese": ["Auf nassem Gehweg ausgerutscht und auf den ausgestreckten linken Arm gefallen", "Bekannte Osteoporose", "Rechtshänderin, lebt allein"],
+  "befund": ["Arm wird am Körper gehalten, aktive Bewegung schmerzbedingt kaum möglich", "Schwellung und beginnender Bluterguss am Oberarm", "Gefühl an der Schulteraußenseite intakt, Radialispuls tastbar", "Schulterkontur erhalten, Pfanne nicht leer tastbar"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Schulter a.p. und Y-Aufnahme (zwei Ebenen)", "ok": true, "warum": "Standard: zeigt Bruchverlauf und Verschiebung und schließt eine begleitende Luxation sicher aus."},
+   {"t": "Nur Röntgen a.p., das reicht zur Einteilung", "ok": false, "warum": "In einer Ebene werden Luxationen und Verschiebungen leicht übersehen; für die Neer-Einteilung braucht man zwei Ebenen."},
+   {"t": "MRT der Schulter als erste Untersuchung", "ok": false, "warum": "Die MRT ist für Sehnen- und Weichteilfragen gedacht, nicht für die Basisdiagnostik einer Fraktur."},
+   {"t": "Sofortige Reposition ohne Bildgebung", "ok": false, "warum": "Ohne Bild ist unklar, ob ein Bruch oder eine Luxation vorliegt; ein Einrenkversuch kann Fragmente verschieben."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine kaum verschobene Fraktur am chirurgischen Hals. Wie behandelst du?", "optionen": [
+   {"t": "Kurz Gilchrist-Verband, dann frühe Physiotherapie", "ok": true, "warum": "Wenig verschobene Brüche heilen konservativ gut; frühe Bewegung verhindert eine Schultersteife."},
+   {"t": "Inverse Schulterprothese", "ok": false, "warum": "Eine Prothese ist für zertrümmerte, nicht rekonstruierbare Brüche gedacht, nicht für kaum verschobene."},
+   {"t": "Oberarmgips für 8 Wochen", "ok": false, "warum": "Lange Ruhigstellung lässt die Schulter einsteifen; ein Gips ist hier nicht üblich."},
+   {"t": "Notfall-Plattenosteosynthese innerhalb von 6 Stunden", "ok": false, "warum": "Operiert werden vor allem deutlich verschobene Brüche; ohne Gefäß- oder Nervenschaden ist keine Notfall-OP nötig."}
+  ]}
+ }
+},
+{
+ "id": "humerusschaftfraktur",
+ "art": "krankheit",
+ "name": "Humerusschaftfraktur",
+ "synonyme": ["Oberarmschaftfraktur", "Oberarmschaftbruch", "Humerusschaftbruch", "Diaphysäre Humerusfraktur", "Humeral shaft fracture"],
+ "teilrichtig": ["Humerusfraktur", "Oberarmfraktur", "Oberarmbruch"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Frakturen der oberen Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch im mittleren Abschnitt des Oberarmknochens, quer, schräg oder spiralförmig, oft mit Stufe und Achsknick; beim Kind häufig schon im Gips abgebildet.",
+ "merkmale": [
+  "Frakturlinie im Schaft (Diaphyse) des Humerus, fern von Schulter- und Ellenbogengelenk",
+  "Quer-, Schräg- oder Spiralverlauf",
+  "Stufenbildung oder Achsabweichung der Fragmente",
+  "Beim Kind: offene Wachstumsfugen; ein Gips zeichnet sich als breiter Mantel um den Arm ab"
+ ],
+ "pathophysiologie": "Entsteht durch einen direkten Schlag oder einen Sturz auf den Arm; Drehkräfte führen zu Spiralbrüchen. Der N. radialis (Speichennerv) verläuft in einer Rinne direkt am Knochen und wird deshalb leicht mitverletzt. Beim Kind ist das Periost (Knochenhaut) dick und die Umbaufähigkeit des Knochens hoch, daher gleichen sich kleine Fehlstellungen durch Wachstum aus.",
+ "ddx": [
+  {"name": "Proximale Humerusfraktur", "abgrenzung": "Sie liegt direkt unter dem Oberarmkopf im chirurgischen Hals. Bei der Schaftfraktur liegt der Bruch in der Mitte des Knochens."},
+  {"name": "Suprakondyläre Humerusfraktur", "abgrenzung": "Sie liegt ganz unten, knapp oberhalb des Ellenbogens, und ist typisch für Kinder. Bei der Schaftfraktur liegt der Bruch im mittleren Knochenabschnitt."},
+  {"name": "Pathologische Fraktur", "abgrenzung": "Hier bricht vorgeschädigter Knochen schon bei kleiner Kraft; um die Bruchlinie sieht man eine Aufhellung oder Zerstörung (z. B. Knochenzyste, Metastase). Bei der typischen Schaftfraktur ist der Knochen um den Bruch normal aufgebaut."},
+  {"name": "Unterarmschaftfraktur", "abgrenzung": "Sie betrifft Radius und Ulna unterhalb des Ellenbogens. Hier ist der Oberarmknochen gebrochen."}
+ ],
+ "klinik": "Schmerzen, Schwellung, abnorme Beweglichkeit und oft sichtbare Fehlstellung des Oberarms. Entscheidend ist der N. radialis: Bei einer Schädigung entsteht eine Fallhand (Hand und Finger können nicht gestreckt werden) mit Gefühlsstörung am Handrücken zwischen Daumen und Zeigefinger.",
+ "diagnostik": "Röntgen des ganzen Oberarms in zwei Ebenen mit Schulter- und Ellenbogengelenk. Vor und nach jeder Behandlung DMS (Durchblutung, Motorik, Sensibilität) dokumentieren, besonders die Funktion des N. radialis. Beim Kind gilt: Passt der Unfallhergang nicht zum Bruch, an Kindesmisshandlung denken.",
+ "therapie": "Meist konservativ: beim Erwachsenen nach kurzer Ruhigstellung eine funktionelle Oberarmmanschette (Sarmiento-Brace), beim Kind Gips, Gilchrist-Verband oder Oberarmschiene. Kleine Achsabweichungen gleicht beim Kind das Wachstum aus. Operiert wird bei offener Fraktur, Gefäßverletzung, instabilem Bruch oder Mehrfachverletzung (Marknagel oder Platte, beim Kind elastische Nägel im Markraum).",
+ "pruefung": [
+  "Typische Begleitverletzung: Schaden des N. radialis mit Fallhand",
+  "Eine schon beim Unfall bestehende (primäre) Radialisparese erholt sich meist spontan; tritt sie erst nach der Reposition auf (sekundär), wird der Nerv operativ dargestellt",
+  "Spiralfraktur im unteren Schaftdrittel (Holstein-Lewis-Fraktur) gefährdet den N. radialis besonders",
+  "Die meisten Schaftfrakturen heilen konservativ",
+  "Beim Kleinkind ohne passenden Unfall an Misshandlung denken"
+ ],
+ "merksatz": "Bricht der Oberarm in der Mitte, hängt die Hand: Radialis prüfen, sonst Fallhand!",
+ "fall": {
+  "leitsymptom": "Ein 34-jähriger Mann kommt nach einem Fahrradsturz mit starken Schmerzen und einer Fehlstellung am rechten Oberarm in die Notaufnahme.",
+  "anamnese": ["Seitlich auf den rechten Arm gestürzt", "Keine Vorerkrankungen", "Kein Kopfanprall"],
+  "befund": ["Schwellung und abnorme Beweglichkeit in der Mitte des Oberarms", "Haut geschlossen", "Radialispuls tastbar", "Hand und Finger können aktiv gestreckt werden, Gefühl am Handrücken intakt"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen des Oberarms in zwei Ebenen mit Schulter- und Ellenbogengelenk", "ok": true, "warum": "Zeigt Bruchhöhe, Verlauf und Stellung und schließt Verletzungen der Nachbargelenke aus."},
+   {"t": "CT des Oberarms als erste Untersuchung", "ok": false, "warum": "Für eine Schaftfraktur reicht meist das Röntgen; die CT ist für Gelenkbrüche oder unklare Befunde da."},
+   {"t": "Sofortige Nervenleitungsmessung des N. radialis", "ok": false, "warum": "Der Nerv funktioniert klinisch; Messungen sind nur bei einer Lähmung im Verlauf sinnvoll."},
+   {"t": "Ultraschall des Oberarms", "ok": false, "warum": "Ultraschall ersetzt nicht das Röntgen zur Beurteilung von Bruchverlauf und Stellung."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt einen geschlossenen Schrägbruch in Schaftmitte. Wie behandelst du?", "optionen": [
+   {"t": "Kurze Ruhigstellung, dann funktionelle Oberarmmanschette mit regelmäßiger Kontrolle von Stellung und N. radialis", "ok": true, "warum": "Geschlossene, einfache Schaftbrüche heilen konservativ meist gut; die Manschette erlaubt Bewegung der Nachbargelenke."},
+   {"t": "Sofortige operative Freilegung des N. radialis", "ok": false, "warum": "Der Nerv funktioniert; eine Freilegung ist erst bei einer nach der Reposition neu aufgetretenen Lähmung angezeigt."},
+   {"t": "Bettruhe mit Extension", "ok": false, "warum": "Am Oberarm nicht üblich; der hängende Arm richtet den Bruch durch die Schwerkraft sogar mit aus."},
+   {"t": "Schultergelenkprothese", "ok": false, "warum": "Eine Prothese ersetzt das Schultergelenk; der Bruch liegt aber im Schaft."}
+  ]}
+ }
+}
+]
+}

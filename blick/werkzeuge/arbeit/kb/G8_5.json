@@ -1,0 +1,449 @@
+{
+ "images": [
+  {
+   "kt": "KT-0134",
+   "entity": "lymphknotenmetastase-mammakarzinom",
+   "neben": [
+    "Großer optisch leerer Raum in der Mitte (Gewebslücke bzw. Präparationsartefakt)",
+    "Perinodales Fettgewebe"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Übersicht eines Lymphknotens, dessen größter Teil durch eine blass rosa-violette, gleichförmige Tumorfläche ersetzt ist; nur unten links und rechts sind noch dunkelblaue Säume aus Lymphgewebe erhalten.",
+   "merkmale": [
+    "Großes, blass rosa-violettes, gleichförmiges Areal im oberen Bogen des Lymphknotens",
+    "Erhaltenes Lymphgewebe nur noch als dunkelblaue, sichelförmige Säume unten links und rechts",
+    "Rosafarbene bindegewebige Kapsel gegen das umgebende Fettgewebe",
+    "Ausdehnung weit über 2 mm"
+   ],
+   "hinweise": [
+    "Vergleiche die Farben im Lymphknoten: Wo fehlt das typische Dunkelblau?",
+    "Das dunkelblaue Lymphgewebe ist auf schmale Säume zusammengedrängt, der Rest ist blass rosa-violett und gleichförmig.",
+    "Ein fremdes, eosinophiles Gewebe hat den Knoten fast vollständig ersetzt – weit größer als 2 mm."
+   ],
+   "beschreibung": {
+    "lokalisation": "Sentinel-Lymphknoten (meist axillär) mit perinodalem Fettgewebe",
+    "morphologie": "Blass rosa-violettes, gleichförmiges Areal; dunkelblaue sichelförmige Lymphgewebsreste; rosa Kapsel",
+    "verteilung": "Großflächig im oberen Bogen, Lymphgewebe nur noch randständig unten",
+    "groesse": "Großteil des Lymphknotens, deutlich über 2 mm",
+    "besonderheiten": "Zentrale optisch leere Gewebslücke als Präparationsartefakt; Übersichtsvergrößerung"
+   }
+  },
+  {
+   "kt": "KT-0136",
+   "entity": "lymphknotenmetastase-mammakarzinom",
+   "neben": [
+    "Perinodales Fettgewebe links",
+    "Optisch leerer Raum am rechten Bildrand"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Grenzzone im Lymphknoten: Nester und Stränge großer Tumorzellen in rosafarbenem Stroma ersetzen das Lymphgewebe; unten in der Mitte liegt noch dicht gepacktes, dunkelblaues lymphatisches Gewebe.",
+   "merkmale": [
+    "Kleine Nester und Stränge großer Zellen mit vergrößerten, chromatinreichen Kernen",
+    "Schmale helle Spalten um die Zellnester (Retraktionsartefakt)",
+    "Rosafarbenes desmoplastisches Stroma zwischen den Nestern",
+    "Deutlicher Farbkontrast zum erhaltenen dunkelblauen Lymphgewebe unten",
+    "Fibröse Kapsel und perinodales Fettgewebe links"
+   ],
+   "hinweise": [
+    "Achte auf die Grenze zwischen dem dunkelblauen und dem rosafarbenen Gewebe.",
+    "Im rosa Bereich liegen Zellen in festen Grüppchen – viel größer als die kleinen dunklen Zellen unten.",
+    "Kohäsive Nester großer atypischer Zellen in einer Bindegewebsreaktion gehören nicht in einen Lymphknoten."
+   ],
+   "beschreibung": {
+    "lokalisation": "Lymphknoten: Kapsel, ersetztes Lymphknotengewebe und perinodales Fettgewebe",
+    "morphologie": "Nester und Stränge großer Zellen mit chromatinreichen Kernen, helle Retraktionsspalten, rosa Stroma; daneben dicht gepackte kleine Lymphozyten",
+    "verteilung": "Tumorgewebe oben und in der Mitte, Lymphgewebe unten mittig, Fett links",
+    "groesse": "Mittlere Vergrößerung; Tumorzellen deutlich größer als Lymphozyten",
+    "besonderheiten": "Farbkontrast eosinophil (Tumor und Stroma) gegen basophil (Lymphgewebe)"
+   }
+  },
+  {
+   "kt": "KT-0137",
+   "entity": "lymphknotenmetastase-mammakarzinom",
+   "neben": [
+    "Kleine Lymphozyten unten links als Größenvergleich"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Starke Vergrößerung: kohäsive Nester großer Tumorzellen mit bläschenförmigen Kernen und Nukleolen, umgeben von hellen Spalten; unten links zum Vergleich kleine, dunkle Lymphozyten.",
+   "merkmale": [
+    "Kleine, kohäsive Gruppen und Nester großer Zellen",
+    "Große, rund-ovale, unterschiedlich geformte Kerne, teils bläschenförmig mit Nukleolen",
+    "Mäßig breites, blass eosinophiles Zytoplasma",
+    "Helle Retraktionsspalten um die Nester in rosafarbenem Stroma",
+    "Tumorkerne zwei- bis dreimal so groß wie die Lymphozytenkerne unten links"
+   ],
+   "hinweise": [
+    "Vergleiche die Zellen in der Bildmitte mit den kleinen dunklen Zellen unten links.",
+    "Die großen Zellen liegen in festen Verbänden und haben bläschenförmige Kerne mit Kernkörperchen.",
+    "Kohäsive Zellnester mit Retraktionsspalten sprechen für Epithel – und Epithel hat im Lymphknoten nichts zu suchen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Lymphknotengewebe am Rand der Tumorfläche",
+    "morphologie": "Kohäsive Nester großer Zellen mit bläschenförmigen Kernen, Nukleolen und blass eosinophilem Zytoplasma",
+    "verteilung": "Nester über das Bildfeld verteilt, Lymphozyten unten links",
+    "groesse": "Tumorzellkerne etwa zwei- bis dreimal so groß wie Lymphozytenkerne",
+    "besonderheiten": "Retraktionsspalten sind ein Fixierungsartefakt, keine Lymphgefäßinvasion (keine Endothelauskleidung)"
+   }
+  },
+  {
+   "kt": "KT-0138",
+   "entity": "lymphknotenmetastase-mammakarzinom",
+   "neben": [
+    "Schmaler gebogener Spaltraum links",
+    "Optisch leerer Raum rechts unten"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Zahlreiche kleine Nester atypischer Zellen mit vergrößerten, chromatinreichen, unregelmäßigen Kernen liegen in dichtem, kollagenreichem, rosafarbenem Stroma; die meisten Nester sind von einem hellen Spalt umgeben.",
+   "merkmale": [
+    "Viele kleine, rundliche bis ovale Nester aus jeweils wenigen atypischen Zellen",
+    "Vergrößerte, chromatinreiche, unregelmäßig geformte Kerne",
+    "Dichtes, kollagenreiches, rosafarbenes (desmoplastisches) Stroma mit spindeligen Fibroblasten",
+    "Heller, schmaler Retraktionsspalt um die meisten Nester",
+    "Eingestreute Lymphozyten"
+   ],
+   "hinweise": [
+    "Schau auf die kleinen, von hellen Spalten umgebenen Zellgruppen im rosa Bindegewebe.",
+    "Die Zellen in den Gruppen haben große, dunkle, unregelmäßige Kerne – ganz anders als die wenigen kleinen runden Zellen dazwischen.",
+    "Kohäsive Nester wie beim invasiven Brustkrebs, umgeben von reaktivem Kollagen – solche Zellverbände kommen im Lymphknoten normalerweise nicht vor."
+   ],
+   "beschreibung": {
+    "lokalisation": "Lymphknoten, innerhalb der Tumorfläche",
+    "morphologie": "Kleine kohäsive Nester atypischer Zellen mit chromatinreichen Kernen in kollagenreichem desmoplastischem Stroma",
+    "verteilung": "Zahlreiche Nester gleichmäßig über das Bildfeld verteilt",
+    "groesse": "Nester aus jeweils wenigen Zellen; starke Vergrößerung",
+    "besonderheiten": "Retraktionsspalten um die Nester; Zytokeratin-Immunhistochemie würde die Epithelzellen sichern"
+   }
+  },
+  {
+   "kt": "KT-0139",
+   "entity": "tumorfreier-lymphknoten",
+   "neben": [
+    "Kleine Fettvakuolen und Blutungsherde",
+    "Spaltförmiger Gewebeeinriss am Unterrand (Artefakt)"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Übersicht eines Lymphknotens mit dünner Kapsel, zahlreichen dunkelblauen Follikeln in der Rinde und hellerem Mark mit Marksträngen und Sinus; fremde Zellverbände fehlen.",
+   "merkmale": [
+    "Dünne Kapsel, außen perinodales Fettgewebe",
+    "Zahlreiche rundliche, dunkelblaue Lymphfollikel in der Rinde, vor allem oben und links",
+    "Parakortex und Mark mit hellerem, rosa-violettem Netz aus Marksträngen und Sinus",
+    "Regelrechte Gliederung ohne blasse, gleichförmige Fremdareale"
+   ],
+   "hinweise": [
+    "Prüfe, ob du Rinde, Follikel und Mark an ihrem gewohnten Platz findest.",
+    "Die dunkelblauen runden Follikel liegen regelrecht unter der Kapsel, das Mark ist netzartig hell.",
+    "Nirgends ersetzen blass rosa, gleichförmige Fremdareale das Lymphgewebe – die Architektur ist komplett erhalten."
+   ],
+   "beschreibung": {
+    "lokalisation": "Sentinel-Lymphknoten mit perinodalem Fettgewebe",
+    "morphologie": "Dunkelblaue rundliche Follikel in der Rinde; hellere, rosa-violette Markstränge und Sinus",
+    "verteilung": "Follikel randständig oben und links, Parakortex und Mark zum Zentrum und nach rechts unten",
+    "groesse": "Ganzer Lymphknoten in Übersichtsvergrößerung",
+    "besonderheiten": "Kleine Blutungsherde und Gewebeeinriss am Unterrand als Artefakte; kein Tumornachweis"
+   }
+  },
+  {
+   "kt": "KT-0140",
+   "entity": "tumorfreier-lymphknoten",
+   "neben": [
+    "Pigmentbeladene Sinusmakrophagen (Pigmentart im HE-Bild nicht sicher bestimmbar)",
+    "Gefäß mit homogen rosafarbenem Inhalt in der Bildmitte"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Sentinel-Lymphknoten: Was ist dein Befund?",
+   "befund": "Lymphknotenrinde mit Kapsel, dicht gelagerten kleinen Lymphozyten und einem Follikel; in den Sinus liegen Makrophagen mit grobkörnigem braun-schwarzem Pigment – ein Tumor ist nicht zu sehen.",
+   "merkmale": [
+    "Schmale rosafarbene Kapsel, oben rechts perinodales Fettgewebe",
+    "Rinde aus dicht gelagerten kleinen, gleichförmigen Lymphozyten",
+    "Rundliche dunklere Verdichtung links der Mitte (Lymphfollikel)",
+    "Sinusartige Areale mit Erythrozyten und pigmentbeladenen Makrophagen",
+    "Keine kohäsiven Verbände großer Zellen"
+   ],
+   "hinweise": [
+    "Schau dir die Zellen unter der Kapsel an: Gibt es Gruppen großer Zellen?",
+    "Die Rinde besteht nur aus kleinen, gleichförmigen runden Zellen; braun-schwarzes Pigment liegt in Fresszellen der Sinus.",
+    "Pigmentierte Sinusmakrophagen sind ein harmloser Nebenbefund – kohäsive Fremdzellnester fehlen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Lymphknotenrinde mit Kapsel, oben rechts perinodales Fett",
+    "morphologie": "Dicht gelagerte kleine Lymphozyten, Follikel links der Mitte; Sinus mit Erythrozyten und braun-schwarz pigmentierten Makrophagen",
+    "verteilung": "Lymphozyten flächig; Pigmentmakrophagen rechts der Mitte und unten links",
+    "groesse": "Mittlere Vergrößerung",
+    "besonderheiten": "Pigment kann z. B. Hämosiderin, Kohlenstaub oder Tätowierfarbe sein; im HE-Bild nicht sicher bestimmbar"
+   }
+  },
+  {
+   "kt": "KT-0141",
+   "entity": "fettgewebe",
+   "schwierigkeit": 1,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Große, polygonale, optisch leere Zellen mit feinen rosa Membranen und an den Rand gedrückten, flachen Kernen – typisches univakuoläres (weißes) Fettgewebe.",
+   "merkmale": [
+    "Große, polygonale, optisch leere Zellen",
+    "Feine, scharfe eosinophile Zellmembranen",
+    "Kerne randständig als kleine, abgeflachte dunkle Verdichtungen",
+    "Nur wenige zarte Bindegewebsfäden"
+   ],
+   "hinweise": [
+    "Schau, ob die großen hellen Räume eine eigene Begrenzung haben.",
+    "Jeder helle Raum ist von einer feinen rosa Membran umgeben, flache Kerne liegen am Rand.",
+    "Der Zellinhalt wurde bei der Paraffineinbettung herausgelöst – übrig bleiben leere Waben mit Randkernen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darmwand bzw. Mesenterium (Kolorektum)",
+    "morphologie": "Große, polygonale, optisch leere Zellen mit dünnen eosinophilen Membranen",
+    "verteilung": "Flächig, wabenartig",
+    "groesse": "Kachel ca. 112 × 112 µm; wenige große Zellen füllen das Bild",
+    "besonderheiten": "Lipide bei der Einbettung herausgelöst (Artefakt); randständige Kerne"
+   }
+  },
+  {
+   "kt": "KT-0142",
+   "entity": "fettgewebe",
+   "neben": [
+    "Kapillaren mit Erythrozyten in den Septen"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Unterschiedlich große, optisch leere Zellen mit dünnen Membranen; in den schmalen Septen dazwischen verlaufen Kapillaren mit leuchtend roten Erythrozyten.",
+   "merkmale": [
+    "Rundlich-polygonale, optisch leere Zellen unterschiedlicher Größe",
+    "Dünne eosinophile Membranen, teils gefältelt (tangential angeschnitten)",
+    "Kapillaren mit leuchtend roten Erythrozyten in den Septen",
+    "Einzelne abgeflachte Kerne an den Zellgrenzen"
+   ],
+   "hinweise": [
+    "Achte auf die großen leeren Räume und ihre Wände.",
+    "Zwischen den leeren Zellen ziehen schmale Septen mit roten Blutkörperchen in Kapillaren.",
+    "Eine einzige große, herausgelöste Vakuole pro Zelle mit Randkern – ein Speichergewebe für Energie."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darmwand bzw. Mesenterium (Kolorektum)",
+    "morphologie": "Optisch leere, rundlich-polygonale Zellen mit dünnen Membranen; Kapillaren in den Septen",
+    "verteilung": "Flächig, wabenartig",
+    "groesse": "Zellen unterschiedlich groß; Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Reiche Kapillarisierung; gefältelte Membranen durch tangentialen Anschnitt"
+   }
+  },
+  {
+   "kt": "KT-0143",
+   "entity": "objekttraeger-hintergrund",
+   "neben": [
+    "Kleines dunkelrotes Partikel (Verunreinigung bzw. Pigmentkorn)"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Was zeigt diese Bildkachel?",
+   "befund": "Fast homogene, sehr blass rosafarbene Fläche ohne Zellen oder Gewebe; nur rechts liegt ein winziges dunkelrotes Partikel.",
+   "merkmale": [
+    "Homogene, sehr blasse rosa Fläche",
+    "Keine Zellkerne, kein Zytoplasma, keine Gewebearchitektur",
+    "Einzelnes kleines dunkelrotes Partikel ohne Zellstruktur rechts",
+    "Feines Blockmuster durch Bildkompression"
+   ],
+   "hinweise": [
+    "Suche nach Zellkernen – findest du überhaupt welche?",
+    "Die Fläche ist gleichmäßig blass, ohne Membranen, Fasern oder Zellen.",
+    "Das einzelne Körnchen hat keine Kern-Zytoplasma-Gliederung – hier liegt nur Glas ohne Schnitt."
+   ],
+   "beschreibung": {
+    "lokalisation": "Objektträger außerhalb des Gewebeschnitts",
+    "morphologie": "Homogene, sehr blasse rosa Fläche ohne Strukturen",
+    "verteilung": "Gesamtes Bildfeld; ein Partikel rechts",
+    "groesse": "Kachel ca. 112 × 112 µm; Partikel sehr klein",
+    "besonderheiten": "Kompressionsartefakt (Blockmuster); Partikel ohne Befundwert"
+   }
+  },
+  {
+   "kt": "KT-0144",
+   "entity": "objekttraeger-hintergrund",
+   "neben": [
+    "Farbstoffniederschlag bzw. Verunreinigung (Artefakt)"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Was zeigt diese Bildkachel?",
+   "befund": "Blasse, grau-violett getönte Fläche ohne Zellen und ohne Gewebe, übersät mit kleinen, unscharfen violetten Körnchen – am ehesten Farbstoffniederschlag oder Verunreinigung.",
+   "merkmale": [
+    "Blasse, grau-violette Fläche ohne Gewebearchitektur",
+    "Zahlreiche kleine, unscharf begrenzte violette Körnchen und Klümpchen",
+    "Körnchen ohne Kern-Zytoplasma-Gliederung",
+    "Körnchen teils außerhalb der Fokusebene"
+   ],
+   "hinweise": [
+    "Sind die violetten Punkte wirklich Zellen? Prüfe ihre innere Struktur.",
+    "Die Körnchen haben weder Kern noch Zytoplasma, sind unscharf und unregelmäßig.",
+    "Keine Gewebearchitektur, nur Niederschläge außerhalb der Fokusebene – hier liegt Glas mit Artefakten."
+   ],
+   "beschreibung": {
+    "lokalisation": "Objektträger außerhalb des Gewebeschnitts",
+    "morphologie": "Blasse grau-violette Fläche mit unscharfen violetten Körnchen und Klümpchen",
+    "verteilung": "Körnchen über das ganze Bildfeld verstreut",
+    "groesse": "Kleine Körnchen und Klümpchen",
+    "besonderheiten": "Am ehesten Hämatoxylin-Niederschlag oder Staub; nicht mit Zellen oder Erregern verwechseln"
+   }
+  },
+  {
+   "kt": "KT-0145",
+   "entity": "nekrose",
+   "schwierigkeit": 2,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Amorphe, feinkörnig rosa Masse ohne Gewebearchitektur mit zahlreichen tiefblauen Kernbruchstücken (Karyorrhexis); intakte Zellen sind kaum noch abgrenzbar.",
+   "merkmale": [
+    "Amorphe, feinkörnig eosinophile Masse ohne Architektur",
+    "Zahlreiche unregelmäßige, tiefblaue Kernbruchstücke (Karyorrhexis, Kernzerfall)",
+    "Einzelne kleine optisch leere Vakuolen",
+    "Kaum intakte Zellen mit Kern und Zytoplasma"
+   ],
+   "hinweise": [
+    "Suche nach intakten Zellen mit Kern und Zytoplasma.",
+    "Statt ganzer Kerne liegen überall kleine, unregelmäßige blaue Bruchstücke in einer rosa Masse.",
+    "Kernstaub in einer kernlosen eosinophilen Masse – das Gewebe ist abgestorben."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektales Tumorgewebe",
+    "morphologie": "Feinkörnige eosinophile Masse mit tiefblauen Kernbruchstücken und kleinen Vakuolen",
+    "verteilung": "Diffus über das ganze Bildfeld",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Kernstaub (Karyorrhexis) als Leitbefund; dieses Muster ist in Drüsenlichtungen kolorektaler Karzinome typisch"
+   }
+  },
+  {
+   "kt": "KT-0146",
+   "entity": "nekrose",
+   "schwierigkeit": 3,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Dichte, homogen rosa Fläche, in der Zellumrisse nur noch schattenhaft erkennbar sind; die Kerne fehlen fast vollständig (Karyolyse, Kernauflösung) – Koagulationsnekrose.",
+   "merkmale": [
+    "Dichte, homogen eosinophile Fläche",
+    "Schattenhafte Umrisse ehemaliger Zellen (Zellschatten)",
+    "Kerne fehlen fast vollständig oder sind nur blasse Reste (Karyolyse)",
+    "Feine weiße Spalten (Schrumpfungs- bzw. Schneideartefakte)"
+   ],
+   "hinweise": [
+    "Schau genau hin: Erkennst du noch Zellgrenzen – und auch Kerne?",
+    "Die Zellumrisse sind als Schatten erhalten, die Kerne aber verschwunden.",
+    "Zellschatten ohne Kerne (ghost cells): Zelltod mit erhaltener Zellkontur, typisch bei Sauerstoffmangel."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektales Tumorgewebe",
+    "morphologie": "Homogen eosinophile Fläche mit Zellschatten, kaum Kerne",
+    "verteilung": "Flächig, von feinen Spalten durchzogen",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Zellschatten (ghost cells) mit erhaltener Kontur, Kerne aufgelöst; Spalten als Artefakt"
+   }
+  },
+  {
+   "kt": "KT-0147",
+   "entity": "lymphatisches-gewebe",
+   "neben": [
+    "Kleines Gefäß mit Endothel und Erythrozyten oben links"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Flächenhaft dicht gelagerte kleine, runde Zellen mit dunklen, runden, sehr gleichförmigen Kernen und schmalem Zytoplasmasaum; oben links ist ein kleines Gefäß angeschnitten.",
+   "merkmale": [
+    "Dicht gelagerte kleine, runde Zellen",
+    "Kräftig basophile, runde Kerne etwa von Erythrozytengröße",
+    "Grobschollig verdichtetes Chromatin, sehr gleichförmige Kerne",
+    "Nur schmaler Zytoplasmasaum"
+   ],
+   "hinweise": [
+    "Vergleiche die Kerngröße mit den roten Blutkörperchen im Gefäß oben links.",
+    "Die Kerne sind rund, dunkel, gleich groß und kaum von Zytoplasma umgeben.",
+    "Ein dichter Rasen reifer Abwehrzellen der erworbenen Immunität – die Referenzgröße der Histologie."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum (Gewebe aus Kolorektalkarzinom-Präparat)",
+    "morphologie": "Kleine runde Zellen mit basophilen runden Kernen, grobscholligem Chromatin und schmalem Zytoplasma",
+    "verteilung": "Flächenhaft dicht",
+    "groesse": "Kerne etwa erythrozytengroß (ca. 7 µm)",
+    "besonderheiten": "Kleines Gefäß oben links"
+   }
+  },
+  {
+   "kt": "KT-0148",
+   "entity": "lymphatisches-gewebe",
+   "neben": [
+    "Kleines Gefäß mit plumpen Endothelzellen (wie bei Venolen mit hohem Endothel)"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Zahlreiche kleine runde Zellen mit dunklen Kernen, etwas lockerer gelagert, um ein kleines Gefäß mit plumpen Endothelzellen; dazwischen einzelne größere Zellen mit hellen Kernen.",
+   "merkmale": [
+    "Viele kleine, runde Zellen mit dunklen Kernen und schmalem Zytoplasma",
+    "Lockerer gelagert als in einem Follikelzentrum",
+    "Angeschnittenes kleines Gefäß oben mit kräftiger Wand und auffallend plumpen Endothelzellen",
+    "Einzelne größere Zellen mit helleren Kernen"
+   ],
+   "hinweise": [
+    "Sieh dir das Gefäß oben und die Zellen um es herum an.",
+    "Die kleinen runden, dunklen Zellen umgeben ein Gefäß mit auffallend hohem Endothel.",
+    "Über Venolen mit hohem Endothel wandern diese kleinen Rundzellen aus dem Blut ins Gewebe ein."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum (Gewebe aus Kolorektalkarzinom-Präparat), Umgebung eines kleinen Gefäßes",
+    "morphologie": "Kleine runde Zellen mit dunklen Kernen; Gefäß mit kräftiger Wand und plumpem Endothel; einzelne größere helle Zellen",
+    "verteilung": "Locker flächig, um das Gefäß angeordnet",
+    "groesse": "Kachel ca. 112 × 112 µm; Kerne der kleinen Zellen etwa erythrozytengroß",
+    "besonderheiten": "Plumpes Endothel als Hinweis auf die Einwanderungspforte"
+   }
+  },
+  {
+   "kt": "KT-0149",
+   "entity": "extrazellulaerer-schleim",
+   "neben": [
+    "Einzelne im Material schwimmende dunkle Zellen bzw. Zellreste"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Blass blau-violettes, fein netzig-fädiges Material füllt das ganze Bildfeld ohne Gewebearchitektur; einzelne kompakte, dunkle Zellen schwimmen darin.",
+   "merkmale": [
+    "Blass blau-violettes, fein fädiges Material",
+    "Lockeres Maschenwerk mit rundlichen, optisch leeren Räumen",
+    "Keine Gewebearchitektur",
+    "Einzelne kompakte, dunkel gefärbte Zellen bzw. Zellreste"
+   ],
+   "hinweise": [
+    "Achte auf die Struktur des hellen Materials: Membranen oder Fäden?",
+    "Statt scharfer Zellmembranen sieht man ein bläuliches, fädiges Netz mit einzelnen schwimmenden Zellen.",
+    "Das Sekret von Becherzellen und Tumorzellen hat sich frei im Gewebe zu einem See gesammelt."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektales Tumorgewebe",
+    "morphologie": "Blass basophiles, netzig-fädiges Material mit leeren Maschen",
+    "verteilung": "Gesamtes Bildfeld; Zellen am linken und oberen Rand sowie in der Mitte",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Schwimmende Zellen müssen auf Tumorzellen (z. B. Siegelringzellen) geprüft werden"
+   }
+  },
+  {
+   "kt": "KT-0150",
+   "entity": "extrazellulaerer-schleim",
+   "schwierigkeit": 2,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Lockeres, blass violettes Material mit vielen blasigen, leeren Vakuolen unterschiedlicher Größe und kräftigeren rosa-violetten Fäden; Zellkerne sind kaum zu erkennen.",
+   "merkmale": [
+    "Blass violettes, lockeres Material",
+    "Zahlreiche blasige, optisch leere Vakuolen unterschiedlicher Größe",
+    "Kräftigere rosa-violette Stränge und Fäden (verdichtetes Material bzw. feine Septen)",
+    "Kaum erhaltene Zellkerne"
+   ],
+   "hinweise": [
+    "Prüfe, ob die blasigen Räume von Zellmembranen mit Randkernen begrenzt sind.",
+    "Die Blasen liegen in blass violettem, fädigem Material ohne Kerne – Zellgrenzen fehlen.",
+    "Frei im Gewebe liegendes Glykoprotein-Sekret, das sich mit PAS und Alcianblau anfärben würde."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektales Tumorgewebe",
+    "morphologie": "Blass violettes Material mit blasigen Vakuolen und rosa-violetten Fäden",
+    "verteilung": "Gesamtes Bildfeld",
+    "groesse": "Vakuolen unterschiedlich groß; Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Zellarme Seen dieses Materials beweisen allein kein Karzinom; Nachweis mit PAS oder Alcianblau"
+   }
+  }
+ ]
+}

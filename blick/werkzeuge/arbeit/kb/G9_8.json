@@ -1,0 +1,137 @@
+{
+ "images": [
+  {
+   "kt": "KT-0316", "entity": "transthalamische-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Reverberationen über der schallkopfnahen Hirnhälfte", "Angeschnittene fetale Körperanteile am linken Bildrand"],
+   "befund": "Ovaler, glatt begrenzter fetaler Schädel mit durchgehender Mittellinie, zentral den echoarmen Thalami und davor dem kleinen, kastenförmigen Cavum septi pellucidi – typische Messebene für BPD und Kopfumfang.",
+   "merkmale": ["Ovaler, glatt begrenzter Schädel", "Durchgehendes Mittellinienecho (Falx)", "Zentral echoarme Thalami", "Kleines, kastenförmiges, echofreies Cavum septi pellucidi vor den Thalami"],
+   "hinweise": ["Axialer Schnitt durch den fetalen Kopf – achte auf die Strukturen in der Mitte.", "Zwei echoarme ovale Kerne liegen beidseits der Mittellinie.", "Davor ein kleines echofreies Kästchen in der Mittellinie, das Kleinhirn ist nicht im Bild."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axialer Schnitt auf Höhe der zentralen Kerne", "morphologie": "Ovale, glatte Schädelkontur; echoarme Thalami; echofreies, kastenförmiges Cavum septi pellucidi", "verteilung": "Symmetrisch zur Mittellinie, schallkopfferne Hirnhälfte gut beurteilbar", "groesse": "Großer, bildfüllender Kopf", "besonderheiten": "Schallkopfnahe Hirnhälfte durch Reverberationen (Wiederholungsechos) überlagert"}
+  },
+  {
+   "kt": "KT-0317", "entity": "transthalamische-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Ovaler fetaler Schädel in der Bildmitte mit Mittellinie und zentral gelegenen Thalami, symmetrisch eingestellt und ohne Anschnitt des Kleinhirns.",
+   "merkmale": ["Ovaler Schädel mit Mittellinienecho", "Zentral gelegene Thalami", "Symmetrische Ebene ohne Kleinhirnanschnitt", "Darüber Uteruswand und Fruchtwasser"],
+   "hinweise": ["Rundliche Struktur mit hellem Rand in der Bildmitte – ein Querschnitt durch den Kopf.", "Achte auf die Mitte: helle Mittellinie mit zentralen Kernen.", "Die hintere Schädelgrube ist nicht angeschnitten – der Schnitt liegt auf Höhe der zentralen Kerne."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axialer Schnitt", "morphologie": "Ovaler Schädel, Mittellinienecho, zentrale Thalami", "verteilung": "Symmetrisch, Kopf in der Bildmitte", "groesse": "Kopf etwas kleiner im Bild", "besonderheiten": "Fruchtwasser und Uteruswand oberhalb des Kopfes"}
+  },
+  {
+   "kt": "KT-0318", "entity": "transthalamische-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Plazenta bzw. Uteruswand links im Bild"],
+   "befund": "Kleiner, rundlich-ovaler fetaler Kopf exzentrisch rechts im Bild mit deutlichem Mittellinienecho – symmetrischer axialer Kopfschnitt in der Messebene für die Kopfmaße.",
+   "merkmale": ["Rundlich-ovaler, glatt begrenzter Schädelquerschnitt", "Deutliches, durchgehendes Mittellinienecho", "Symmetrischer axialer Schnitt durch den Kopf"],
+   "hinweise": ["Rundliche Struktur am rechten Bildrand – ein Querschnitt mit knöchernem Rand.", "Eine kräftige Mittellinie teilt den ovalen Schädel symmetrisch.", "Genau diese symmetrische Höhe durch die zentralen Kerne, ohne Kleinhirn, wählt man für die Kopfmaße."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial; exzentrisch rechts im Bild", "morphologie": "Rundlich-ovaler Schädel mit deutlichem Mittellinienecho", "verteilung": "Symmetrisch zur Mittellinie", "groesse": "Kleiner Kopf (früheres Schwangerschaftsalter oder geringere Vergrößerung)", "besonderheiten": "Links Plazenta bzw. Uteruswand; eingeblendeter Bildzähler"}
+  },
+  {
+   "kt": "KT-0319", "entity": "transthalamische-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Fetaler Körper bzw. Plazenta links im Bild"],
+   "befund": "Kräftiges ovales Schädelecho mit Mittellinie und zentralen, echoarmen Thalami; der Kopf ist leicht schräg angeschnitten.",
+   "merkmale": ["Kräftiges, ovales Schädelecho", "Durchgehende Mittellinie", "Zentrale echoarme Thalami"],
+   "hinweise": ["Querschnitt durch den fetalen Kopf mit kräftigem Knochenrand.", "In der Mitte liegen zwei echoarme Kerne an der Mittellinie.", "Zentrale Kerne sichtbar, hintere Schädelgrube nicht – das ist die Messhöhe für die Kopfmaße."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial auf Höhe der zentralen Kerne", "morphologie": "Kräftiges Schädelecho, Mittellinie, echoarme Thalami", "verteilung": "Zentral im Kopf, symmetrisch", "groesse": "Kopf füllt große Teile des Sektors", "besonderheiten": "Kopf leicht schräg angeschnitten; kontrastreiche Darstellung"}
+  },
+  {
+   "kt": "KT-0320", "entity": "transzerebellaere-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Quer angeschnittener Schädel mit Mittellinie; schallkopffern in der hinteren Schädelgrube die echoreichen Strukturen von Kleinhirn und Vermis, seitlich echofreie Liquorräume, darunter der Schallschatten der Schädelbasis.",
+   "merkmale": ["Echoreiche Strukturen von Kleinhirn und Vermis in der hinteren Schädelgrube", "Seitlich echofreie Liquorräume", "Schallschatten der Schädelbasis darunter", "Mittellinienecho im quer angeschnittenen Schädel"],
+   "hinweise": ["Schau in den hinteren, schallkopffernen Teil des Schädels.", "Dort liegen echoreiche Strukturen neben echofreien Liquorräumen.", "Zwei Hälften mit einem Mittelstück in der hinteren Schädelgrube – das Organ für Gleichgewicht und Koordination."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, hintere Schädelgrube (schräg-axialer Schnitt)", "morphologie": "Echoreiche Kleinhirnanteile mit Vermis, echofreie Liquorräume", "verteilung": "Schallkopffern in der hinteren Schädelgrube", "groesse": "Kleines Sektorbild", "besonderheiten": "Deutlicher Schallschatten der Schädelbasis; mittlere Bildqualität"}
+  },
+  {
+   "kt": "KT-0321", "entity": "transzerebellaere-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Ovaler Schädel mit Mittellinie und deutlich abgrenzbaren, echoreichen Strukturen der hinteren Schädelgrube, umgeben von Fruchtwasser.",
+   "merkmale": ["Deutlich abgrenzbare echoreiche Strukturen der hinteren Schädelgrube", "Ovaler Schädel mit Mittellinienecho", "Kontrastreiche Darstellung der Hirnstrukturen"],
+   "hinweise": ["Fetaler Kopf – aber der Schnitt ist nach hinten gekippt.", "Der interessante Bereich liegt im hinteren Schädelabschnitt.", "Echoreiche paarige Strukturen in der hinteren Schädelgrube – dort misst man auch die Cisterna magna."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, hintere Schädelgrube", "morphologie": "Echoreiche Strukturen der hinteren Schädelgrube, Mittellinie", "verteilung": "Kopf zentral im Bild", "groesse": "Kopf mittelgroß im Bild", "besonderheiten": "Kontrastreiche Darstellung, umgebendes Fruchtwasser"}
+  },
+  {
+   "kt": "KT-0322", "entity": "transzerebellaere-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Großer, quer liegender ovaler Schädel mit Mittellinie; die Strukturen der hinteren Schädelgrube liegen am rechten Kopfpol – die Ebene ist zur Seite gedreht.",
+   "merkmale": ["Großer ovaler Schädel mit Mittellinie", "Strukturen der hinteren Schädelgrube am rechten Kopfpol", "Kopf quer liegend und bildfüllend"],
+   "hinweise": ["Der Kopf liegt quer – drehe das Bild in Gedanken.", "Achte auf den rechten Kopfpol.", "Dort liegt die hintere Schädelgrube mit dem Organ, das bei offenem Rücken bananenförmig wird."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, hintere Schädelgrube am rechten Kopfpol", "morphologie": "Ovaler Schädel, Mittellinie, Strukturen der hinteren Schädelgrube", "verteilung": "Kopf quer liegend", "groesse": "Großer, bildfüllender Kopf", "besonderheiten": "Ungewohnte Orientierung: hintere Schädelgrube zur Seite statt nach unten"}
+  },
+  {
+   "kt": "KT-0323", "entity": "transzerebellaere-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Kleiner, rundlicher Schädel im Sektorbild mit Mittellinie und echoreichen Strukturen der hinteren Schädelgrube; am Bildrand die Uteruswand.",
+   "merkmale": ["Echoreiche Strukturen der hinteren Schädelgrube", "Mittellinienecho", "Rundlicher Schädelquerschnitt"],
+   "hinweise": ["Kleiner Kopfquerschnitt – nicht jeder Kopfschnitt zeigt dasselbe.", "Achte auf den Bereich ganz hinten im Schädel.", "Echoreiche Strukturen in der hinteren Schädelgrube statt zentraler Kerne oder Ventrikel."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, hintere Schädelgrube", "morphologie": "Rundlicher Schädel, Mittellinie, echoreiche Strukturen hinten", "verteilung": "Kopf zentral im Sektor", "groesse": "Kleiner Kopf (früheres Schwangerschaftsalter oder geringere Vergrößerung)", "besonderheiten": "Uteruswand am Bildrand; eingeblendeter Bildzähler"}
+  },
+  {
+   "kt": "KT-0324", "entity": "transventrikulaere-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Gezoomter Kopfschnitt: Im Hinterhorn (Atrium) des Seitenventrikels liegt der echoreiche, ovale Plexus choroideus, umgeben von echofreiem Liquor; die Ventrikelwände sind helle Linien.",
+   "merkmale": ["Echoreicher, ovaler Plexus choroideus im Atrium", "Umgebender echofreier Liquor", "Ventrikelwände als helle Linien", "Ovaler Schädel mit Mittellinienecho"],
+   "hinweise": ["Schau in die Hirnhälfte rechts der Bildmitte.", "Ein echofreier Raum mit hellen Wänden – ein flüssigkeitsgefüllter Hohlraum des Gehirns.", "Darin liegt ein heller ovaler Körper, der Liquor bildet; hier misst man die Weite dieses Raums."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, Hinterhorn (Atrium) des Seitenventrikels", "morphologie": "Echoreicher ovaler Plexus choroideus in echofreiem Liquor, helle Ventrikelwände", "verteilung": "Eine Hirnhälfte, Bildmitte rechts", "groesse": "Vergrößerter (gezoomter) Ausschnitt", "besonderheiten": "Plexus besonders gut sichtbar"}
+  },
+  {
+   "kt": "KT-0325", "entity": "transventrikulaere-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Ovaler Schädel mit Mittellinie; im Fernfeld der echofreie Seitenventrikel (Hinterhorn) mit Plexus choroideus.",
+   "merkmale": ["Echofreies Hinterhorn des Seitenventrikels im Fernfeld", "Plexus choroideus im Ventrikel", "Ovaler Schädel mit Mittellinie"],
+   "hinweise": ["Konzentriere dich auf die schallkopfferne Hirnhälfte.", "Dort ist ein echofreier, länglicher Hohlraum zu sehen.", "Im Hohlraum liegt ein heller Körper – an seiner Höhe misst man die Weite des Hinterhorns."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, schallkopfferne Hirnhälfte", "morphologie": "Echofreier Seitenventrikel mit Plexus choroideus", "verteilung": "Im schallkopffernen Hemisphärenanteil", "groesse": "Nicht gezoomt, ganzer Kopf im Bild", "besonderheiten": "Typische Lage: Ventrikel im Fernfeld besser beurteilbar"}
+  },
+  {
+   "kt": "KT-0326", "entity": "transventrikulaere-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Großer ovaler Schädel mit Mittellinienecho; im hinteren Anteil der echofreie Seitenventrikel mit Plexus.",
+   "merkmale": ["Großer ovaler Schädel mit Mittellinienecho", "Echofreier Seitenventrikel im hinteren Anteil", "Plexus choroideus im Ventrikel"],
+   "hinweise": ["Fetaler Kopf, bildfüllend – schau in den hinteren Hirnabschnitt.", "Dort liegt ein länglicher echofreier Raum mit hellen Wänden.", "Der helle Inhalt des Raums ist das Adergeflecht – hier bestimmt man die Weite des Atriums."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, hinterer Anteil des Seitenventrikels", "morphologie": "Echofreier Ventrikel mit echoreichem Plexus", "verteilung": "Hinterer Hemisphärenanteil", "groesse": "Großer, bildfüllender Kopf", "besonderheiten": "Andere Kopfposition als in den Vergleichsbildern"}
+  },
+  {
+   "kt": "KT-0327", "entity": "transventrikulaere-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Ovaler Schädel im schmalen Sektor mit kontrastreich abgebildeten Hirnstrukturen und dem Seitenventrikel.",
+   "merkmale": ["Ovaler Schädel im Sektorbild", "Seitenventrikel abgebildet", "Kontrastreiche Hirnstrukturen"],
+   "hinweise": ["Ein Kopfschnitt – aber in welcher Höhe?", "Achte auf längliche, flüssigkeitsgefüllte Räume im Hirngewebe.", "Kein Kleinhirn und keine zentralen Kerne im Vordergrund, sondern der Hohlraum mit dem Adergeflecht."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, Höhe der Seitenventrikel", "morphologie": "Ovaler Schädel, kontrastreiche Hirnstrukturen, Seitenventrikel", "verteilung": "Kopf im schmalen Sektor", "groesse": "Kopf kleiner im Bild", "besonderheiten": "Schmaler Sektor, kontrastreiche Darstellung"}
+  },
+  {
+   "kt": "KT-0328", "entity": "abdomenumfang-ebene", "schwierigkeit": 1,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Mütterliche Bauchwand oberhalb"],
+   "befund": "Runder Querschnitt des fetalen Oberbauchs mit echofreiem Magen, bogenförmiger Nabelvene im Übergang zum Sinus portae („J-Form“) in homogener Leber und Rippenanschnitten am Rand – Lehrbuch-Messebene für den Abdomenumfang.",
+   "merkmale": ["Runder Querschnitt mit glatter Bauchwand", "Echofreier Magen links oben", "Nabelvene im Sinus portae („J-Form“)", "Homogenes Lebergewebe, Rippenanschnitte am Rand"],
+   "hinweise": ["Runder Querschnitt durch den fetalen Rumpf, unterhalb des Herzens.", "Eine echofreie Blase liegt auf einer Seite des Querschnitts.", "Eine bogenförmige Vene in J-Form in der Leber – Herz und Nieren fehlen."],
+   "beschreibung": {"lokalisation": "Fetaler Oberbauch, Querschnitt auf Höhe von Magen und Sinus portae", "morphologie": "Runder Querschnitt; echofreier Magen; bogenförmige Nabelvene; homogene Leber", "verteilung": "Magen links oben, Nabelvene mittig", "groesse": "Querschnitt füllt große Teile des Bildes", "besonderheiten": "Geräteeinstellung für das 2. Trimenon"}
+  },
+  {
+   "kt": "KT-0329", "entity": "abdomenumfang-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Fetale Extremitäten am rechten Bildrand"],
+   "befund": "Rundlicher Abdomenquerschnitt mit echofreiem, relativ großem Magen und der Nabelvene; am rechten Rand angrenzende fetale Gliedmaßen.",
+   "merkmale": ["Rundlicher Querschnitt des Rumpfes", "Echofreier, relativ großer Magen", "Nabelvene im Querschnitt"],
+   "hinweise": ["Rundlicher Querschnitt durch den Rumpf, daneben liegen Gliedmaßen.", "Achte auf die große echofreie Blase.", "Magen plus Vene in der Leber – an dieser Höhe misst man den Umfang dieses Körperabschnitts."],
+   "beschreibung": {"lokalisation": "Fetaler Oberbauch, Querschnitt", "morphologie": "Rundlicher Querschnitt, echofreier Magen, Nabelvene", "verteilung": "Magen und Nabelvene im Querschnitt, Gliedmaßen daneben", "groesse": "Magen größer als im Vergleichsbild", "besonderheiten": "Benachbarte Gliedmaßen im Bild"}
+  },
+  {
+   "kt": "KT-0330", "entity": "abdomenumfang-ebene", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Kleiner runder Abdomenquerschnitt mit Magenblase, umgeben von Fruchtwasser und Uteruswand.",
+   "merkmale": ["Kleiner runder Rumpfquerschnitt", "Echofreie Magenblase", "Umgebendes Fruchtwasser"],
+   "hinweise": ["Kleiner runder Querschnitt im Fruchtwasser.", "Im Inneren eine echofreie Blase – kein Schädelknochen.", "Die Blase ist der Magen; zusammen mit der Nabelvene legt er die Messhöhe fest."],
+   "beschreibung": {"lokalisation": "Fetaler Oberbauch, Querschnitt", "morphologie": "Runder Querschnitt mit echofreier Magenblase", "verteilung": "Zentral im Fruchtwasser", "groesse": "Klein im Bild (frühere Schwangerschaftswoche oder geringe Vergrößerung)", "besonderheiten": "Umgebend Fruchtwasser und Uteruswand"}
+  },
+  {
+   "kt": "KT-0331", "entity": "abdomenumfang-ebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Runder Querschnitt mit auffallend großem, gut gefülltem echofreiem Magen und Lebergewebe, umgeben von Fruchtwasser – normale Variante der Magenfüllung.",
+   "merkmale": ["Runder Rumpfquerschnitt", "Großer, gut gefüllter echofreier Magen", "Homogenes Lebergewebe"],
+   "hinweise": ["Runder Querschnitt durch den fetalen Rumpf.", "Eine große echofreie Blase beherrscht das Bild.", "Die große Blase ist ein gut gefüllter Magen neben der Leber – hier wird ein Umfang gemessen."],
+   "beschreibung": {"lokalisation": "Fetaler Oberbauch, Querschnitt", "morphologie": "Runder Querschnitt, großer echofreier Magen, Leber", "verteilung": "Magen nimmt einen großen Teil des Querschnitts ein", "groesse": "Magen auffallend groß", "besonderheiten": "Normale Variante der Magenfüllung"}
+  }
+ ]
+}

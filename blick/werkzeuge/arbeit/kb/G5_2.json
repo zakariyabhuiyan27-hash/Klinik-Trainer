@@ -1,0 +1,174 @@
+{"entities": [
+{
+"id": "vorhofflattern",
+"art": "krankheit",
+"name": "Vorhofflattern",
+"synonyme": ["atrial flutter", "AFL", "typisches Vorhofflattern", "Vorhofflattern mit 2:1-Überleitung", "Vorhofflattern mit 4:1-Überleitung"],
+"teilrichtig": ["Vorhofrhythmusstörung", "supraventrikuläre Rhythmusstörung"],
+"fach": "kardio",
+"faecher": ["kardio", "notfall"],
+"gruppe": "Supraventrikuläre Rhythmusstörungen",
+"stufe": "klinik",
+"relevanz": 3,
+"kurzbild": "Regelmäßige Sägezahnwellen ohne isoelektrische Linie (Vorhoffrequenz etwa 250–350/min), am besten in II, III und aVF, mit fester 2:1- bis 4:1-Überleitung auf schmale QRS-Komplexe.",
+"merkmale": ["Sägezahnartige Flatterwellen statt P-Wellen, ohne isoelektrische Strecke dazwischen", "Vorhoffrequenz etwa 250–350/min", "Am deutlichsten in II, III und aVF; in V1 meist kleine positive Flatterwellen", "Feste Überleitung (2:1, 3:1, 4:1) mit regelmäßigen RR-Abständen, seltener wechselnd", "Schmale QRS-Komplexe"],
+"pathophysiologie": "Eine einzelne große Erregungswelle kreist im rechten Vorhof um die Trikuspidalklappe (Makro-Reentry, kreisende Erregung). Beim typischen Flattern läuft sie gegen den Uhrzeigersinn und muss den cavotrikuspidalen Isthmus (Gewebebrücke zwischen unterer Hohlvene und Trikuspidalklappe) passieren. Der AV-Knoten (Schaltstelle zwischen Vorhof und Kammer) kann nicht alle 250–350 Impulse pro Minute weiterleiten und filtert in festen Verhältnissen (2:1, 4:1). Wie beim Flimmern können sich Vorhofthromben bilden.",
+"ddx": [
+{"name": "Vorhofflimmern", "abgrenzung": "Unregelmäßig unregelmäßige RR-Abstände und feine, chaotische Flimmerwellen statt regelmäßiger Sägezähne."},
+{"name": "Sinustachykardie", "abgrenzung": "Vor jedem QRS eine normale, in II positive P-Welle mit isoelektrischer Linie dazwischen; die Frequenz schwankt mit Belastung und Ursache."},
+{"name": "Paroxysmale supraventrikuläre Tachykardie", "abgrenzung": "Regelmäßige Schmalkomplextachykardie ohne Sägezahnwellen; Adenosin beendet sie, beim Flattern macht es die Flatterwellen nur kurz sichtbar."},
+{"name": "EKG-Artefakte", "abgrenzung": "Muskelzittern (z. B. Parkinson-Tremor) kann Flatterwellen vortäuschen; die Wellen sind dann unregelmäßig, nicht in allen Ableitungen gleich, und echte P-Wellen bleiben sichtbar."}
+],
+"klinik": "Bei 2:1-Überleitung Herzrasen um 130–150/min mit Luftnot, Schwindel und Leistungsknick; bei 4:1-Überleitung oft kaum Beschwerden. Gefährlich ist eine plötzliche 1:1-Überleitung (z. B. unter Klasse-I-Antiarrhythmika) mit Kammerfrequenzen um 250–300/min. Wie beim Vorhofflimmern besteht ein Schlaganfallrisiko.",
+"diagnostik": "Im 12-Kanal-EKG (Elektrokardiogramm) Sägezahnwellen in II, III und aVF. Bei regelmäßiger Schmalkomplextachykardie um 150/min immer an 2:1-Flattern denken; versteckte Flatterwellen lassen sich mit vagalen Manövern oder Adenosin (bremst kurz die AV-Überleitung) sichtbar machen. Ergänzend Echokardiografie (Herzultraschall), TSH (Thyreoidea-stimulierendes Hormon), Elektrolyte und Schlaganfallrisiko mit dem CHA2DS2-VA-Score.",
+"therapie": "Antikoagulation (Gerinnungshemmung) nach den gleichen Regeln wie beim Vorhofflimmern. Die Frequenzkontrolle mit Betablocker, Verapamil oder Diltiazem gelingt oft schlechter als beim Flimmern. Akut sehr wirksam ist die elektrische Kardioversion, bei instabilem Kreislauf sofort. Kurativ und Therapie der ersten Wahl beim typischen Flattern ist die Katheterablation des cavotrikuspidalen Isthmus.",
+"pruefung": ["Sägezahnmuster in II, III und aVF, Vorhoffrequenz etwa 250–350/min", "Regelmäßige Schmalkomplextachykardie um 150/min: an Vorhofflattern mit 2:1-Überleitung denken", "Typisches Flattern: Makro-Reentry im rechten Vorhof um die Trikuspidalklappe", "Kurativ: Ablation des cavotrikuspidalen Isthmus mit sehr hoher Erfolgsrate", "Antikoagulation wie bei Vorhofflimmern"],
+"merksatz": "Flimmern ist Chaos, Flattern ist Takt: Sägezahn in II, III, aVF und starre 150 – denk ans Flattern.",
+"fall": {
+"leitsymptom": "Ein 70-jähriger Mann kommt mit Herzrasen und leichter Luftnot seit dem Morgen.",
+"anamnese": ["Bekannte Hypertonie, vor Jahren Bypass-Operation", "Das Herzrasen begann plötzlich beim Aufstehen", "Keine Blutverdünnung, kein Brustschmerz"],
+"befund": ["Puls regelmäßig und starr 150/min, Blutdruck 125/80 mmHg", "Sauerstoffsättigung 95 %, keine Stauungszeichen", "EKG: regelmäßige Schmalkomplextachykardie mit 150/min, keine sicher abgrenzbaren P-Wellen"],
+"diagnostik": {"frage": "Wie machst du den Mechanismus der Tachykardie im EKG sichtbar?", "optionen": [
+{"t": "Vagales Manöver oder Adenosin-Bolus unter laufender EKG-Registrierung", "ok": true, "warum": "Die kurze AV-Blockierung verlangsamt die Kammern und legt die regelmäßigen Sägezahnwellen frei; eine Reentry-Tachykardie über den AV-Knoten würde dagegen enden."},
+{"t": "Sofortige Koronarangiografie", "ok": false, "warum": "Es gibt keinen Hinweis auf ein akutes Koronarsyndrom; die Rhythmusanalyse steht im Vordergrund."},
+{"t": "Röntgen-Thorax als erste Maßnahme", "ok": false, "warum": "Das Röntgenbild klärt die Art der Tachykardie nicht."},
+{"t": "Abwarten und das EKG in 24 Stunden wiederholen", "ok": false, "warum": "Eine anhaltende Tachykardie mit Luftnot muss sofort geklärt und behandelt werden."}
+]},
+"therapie": {"frage": "Unter Adenosin zeigen sich Sägezahnwellen. Welche Behandlung ist langfristig die beste?", "optionen": [
+{"t": "Antikoagulation nach CHA2DS2-VA-Score und Katheterablation des cavotrikuspidalen Isthmus", "ok": true, "warum": "Die Ablation heilt das typische Flattern in den meisten Fällen; die Gerinnungshemmung schützt vor Schlaganfällen."},
+{"t": "Dauertherapie mit Adenosin", "ok": false, "warum": "Adenosin wirkt nur Sekunden und eignet sich nur zur Diagnostik."},
+{"t": "Flecainid ohne gleichzeitigen AV-Knoten-Blocker", "ok": false, "warum": "Klasse-I-Antiarrhythmika verlangsamen die Flatterwellen und können eine gefährliche 1:1-Überleitung mit sehr hoher Kammerfrequenz auslösen."},
+{"t": "Herzschrittmacher-Implantation", "ok": false, "warum": "Ein Schrittmacher behandelt langsame Rhythmen und beseitigt die kreisende Erregung im Vorhof nicht."}
+]}
+}
+},
+{
+"id": "av-block-1-grades",
+"art": "krankheit",
+"name": "AV-Block I. Grades",
+"synonyme": ["AV-Block I°", "AV-Block 1. Grades", "AV-Block ersten Grades", "first-degree AV block", "1AVB"],
+"teilrichtig": ["AV-Block", "AV-Überleitungsstörung"],
+"fach": "kardio",
+"faecher": ["kardio"],
+"gruppe": "Erregungsleitungsstörungen",
+"stufe": "klinik",
+"relevanz": 3,
+"kurzbild": "Sinusrhythmus, bei dem jede P-Welle übergeleitet wird, aber mit konstant über 200 ms verlängerter PQ-Zeit.",
+"merkmale": ["PQ-Zeit konstant über 200 ms (mehr als ein großes Kästchen)", "Jeder P-Welle folgt ein QRS-Komplex (1:1-Überleitung)", "Keine ausgefallenen Kammeraktionen", "P-Welle deutlich vom QRS-Komplex abgesetzt"],
+"pathophysiologie": "Die Überleitung von den Vorhöfen auf die Kammern ist verzögert, aber nicht unterbrochen. Meist liegt die Verzögerung im AV-Knoten (Atrioventrikularknoten, Schaltstelle zwischen Vorhof und Kammer). Ursachen sind hoher Vagotonus (z. B. bei Sportlern), Medikamente (Betablocker, Digitalis, Verapamil/Diltiazem, Amiodaron), Elektrolytstörungen, Entzündungen (Lyme-Karditis, rheumatisches Fieber) und altersbedingte Fibrose (Vernarbung) des Leitungssystems.",
+"ddx": [
+{"name": "AV-Block II. Grades", "abgrenzung": "Mindestens eine P-Welle wird nicht übergeleitet (fehlender QRS-Komplex); beim AV-Block I° folgt jeder P-Welle ein QRS."},
+{"name": "Normales EKG mit Sinusrhythmus", "abgrenzung": "PQ-Zeit 120–200 ms, also höchstens ein großes Kästchen."},
+{"name": "AV-Block III. Grades", "abgrenzung": "P-Wellen und QRS-Komplexe ohne festen Bezug, der PQ-Abstand wechselt ständig; beim AV-Block I° bleibt er konstant."},
+{"name": "WPW-Muster", "abgrenzung": "Hier ist die PQ-Zeit verkürzt (unter 120 ms) mit Delta-Welle – das Gegenteil des AV-Blocks I°."}
+],
+"klinik": "Fast immer beschwerdefrei und ein Zufallsbefund. Bei sehr langer PQ-Zeit (über 300 ms) kann die Vorhofkontraktion zu spät kommen und Schwäche oder Luftnot verursachen. Bedeutsam wird der Befund zusammen mit einem Schenkel- oder Hemiblock, weil dann eine fortgeschrittene Leitungsstörung drohen kann.",
+"diagnostik": "Im 12-Kanal-EKG (Elektrokardiogramm) PQ-Zeit über 200 ms bei 1:1-Überleitung. Medikamentenliste und Elektrolyte prüfen. Bei Synkopen, Schenkelblock oder Verdacht auf höhergradige Blockierungen Langzeit-EKG (24-Stunden-Aufzeichnung); beim Sportler normalisiert sich die PQ-Zeit unter Belastung oft.",
+"therapie": "In der Regel keine Therapie. Auslösende Medikamente kritisch prüfen und Elektrolyte ausgleichen. Ein Schrittmacher kommt nur bei sehr langer PQ-Zeit mit eindeutigen Beschwerden oder bei zusätzlichen höhergradigen Blockierungen infrage.",
+"pruefung": ["AV-Block I°: PQ-Zeit über 200 ms, jede P-Welle wird übergeleitet", "Meist harmlos, häufig durch Vagotonus oder Medikamente", "Bremsende Medikamente: Betablocker, Digitalis, Verapamil/Diltiazem, Amiodaron", "Zusammen mit Schenkel- oder Hemiblock Hinweis auf eine ausgedehnte Leitungsstörung", "Streng genommen kein Block, sondern eine Verzögerung"],
+"merksatz": "Beim Ersten kommt jeder an – nur zu spät: PQ länger als ein großes Kästchen.",
+"fall": {
+"leitsymptom": "Bei einem 34-jährigen Ausdauersportler fällt in der Sporttauglichkeitsuntersuchung ein auffälliges EKG auf.",
+"anamnese": ["Läuft fünfmal pro Woche, keine Beschwerden", "Keine Synkopen, keine Medikamente", "Keine plötzlichen Herztode in der Familie"],
+"befund": ["Puls regelmäßig 52/min, Blutdruck 120/75 mmHg", "Unauffälliger Herz- und Lungenbefund", "EKG: Sinusrhythmus, PQ konstant 240 ms, jeder P-Welle folgt ein schmaler QRS-Komplex"],
+"diagnostik": {"frage": "Wie gehst du weiter vor?", "optionen": [
+{"t": "Belastungs-EKG: Die PQ-Zeit sollte sich unter Belastung normalisieren", "ok": true, "warum": "Eine vagal bedingte Verzögerung verkürzt sich bei Sympathikusaktivierung; das bestätigt die harmlose Ursache beim Sportler."},
+{"t": "Elektrophysiologische Untersuchung mit His-Bündel-EKG", "ok": false, "warum": "Eine invasive Untersuchung ist bei einem beschwerdefreien Sportler mit schmalem QRS nicht gerechtfertigt."},
+{"t": "Koronarangiografie", "ok": false, "warum": "Es gibt keinen Hinweis auf eine koronare Herzkrankheit."},
+{"t": "Kardio-MRT als erste Untersuchung", "ok": false, "warum": "Ohne Beschwerden oder Hinweise auf eine strukturelle Herzerkrankung ist ein MRT nicht der erste Schritt."}
+]},
+"therapie": {"frage": "Welche Konsequenz ziehst du?", "optionen": [
+{"t": "Keine Therapie, Sport erlaubt, Kontrolle bei neuen Beschwerden", "ok": true, "warum": "Eine isolierte Überleitungsverzögerung beim Sportler ist meist Ausdruck des hohen Vagotonus und harmlos."},
+{"t": "Herzschrittmacher-Implantation", "ok": false, "warum": "Ohne Beschwerden und ohne höhergradige Blockierung besteht keine Schrittmacherindikation."},
+{"t": "Dauertherapie mit Atropin", "ok": false, "warum": "Atropin ist ein Notfallmedikament und hier nicht nötig."},
+{"t": "Sportverbot für ein Jahr", "ok": false, "warum": "Ein isolierter, harmloser Befund rechtfertigt kein Sportverbot."}
+]}
+}
+},
+{
+"id": "av-block-2-grades",
+"art": "krankheit",
+"name": "AV-Block II. Grades",
+"synonyme": ["AV-Block II°", "AV-Block 2. Grades", "AV-Block zweiten Grades", "AV-Block II. Grades Typ Mobitz", "Mobitz II", "Mobitz-Typ-II-Block", "AV-Block II° Typ Mobitz II", "2:1-AV-Block", "AV-Block II° mit 2:1-Überleitung", "second-degree AV block"],
+"teilrichtig": ["AV-Block", "AV-Überleitungsstörung"],
+"fach": "kardio",
+"faecher": ["kardio", "notfall"],
+"gruppe": "Erregungsleitungsstörungen",
+"stufe": "klinik",
+"relevanz": 3,
+"kurzbild": "Sinusrhythmus mit plötzlich nicht übergeleiteten P-Wellen bei konstanter PQ-Zeit (Typ Mobitz II) oder mit regelmäßig nur jeder zweiten übergeleiteten P-Welle (2:1-Block).",
+"merkmale": ["Einzelne P-Wellen ohne nachfolgenden QRS-Komplex", "Typ Mobitz II: PQ-Zeit vor und nach dem Ausfall konstant", "Pause genau doppelt so lang wie ein PP-Intervall", "2:1-Block: jede zweite P-Welle blockiert, oft kurz nach oder in der T-Welle", "Häufig zusätzlich Schenkelblock (breiter QRS)"],
+"pathophysiologie": "Die Überleitung fällt zeitweise ganz aus. Beim Typ Mobitz II liegt die Blockierung meist unterhalb des AV-Knotens im His-Bündel oder in den Tawara-Schenkeln (infrahisär); deshalb kündigt sich der Ausfall nicht durch eine PQ-Verlängerung an, und oft besteht zugleich ein Schenkelblock. Ursachen sind Fibrose (Vernarbung) des Leitungssystems, KHK (koronare Herzkrankheit) bzw. Vorderwandinfarkt, Kardiomyopathien und Medikamente. Beim Typ Wenckebach (Mobitz I) sitzt die Störung dagegen meist im AV-Knoten und ist gutartiger.",
+"ddx": [
+{"name": "AV-Block II. Grades Typ Wenckebach", "abgrenzung": "Die PQ-Zeit wird von Schlag zu Schlag länger, bis eine Überleitung ausfällt; beim Typ Mobitz II bleibt sie vor dem Ausfall konstant."},
+{"name": "Blockierte supraventrikuläre Extrasystole", "abgrenzung": "Die nicht übergeleitete P-Welle kommt vorzeitig und hat eine andere Form; beim AV-Block II° fällt sie zeitgerecht im normalen PP-Takt ein."},
+{"name": "AV-Block III. Grades", "abgrenzung": "Keine einzige P-Welle wird übergeleitet; P und QRS laufen völlig unabhängig mit ständig wechselnden PQ-Abständen."},
+{"name": "Sinusbradykardie", "abgrenzung": "Langsame Kammerfrequenz, aber jeder P-Welle folgt ein QRS; beim 2:1-Block steht eine zusätzliche P-Welle zwischen zwei QRS-Komplexen."}
+],
+"klinik": "Schwindel, Leistungsminderung und Synkopen (kurze Bewusstlosigkeit) durch plötzliche Pausen oder eine niedrige Kammerfrequenz (beim 2:1-Block oft 30–45/min). Adams-Stokes-Anfälle (Bewusstlosigkeit durch Kammerstillstand) sind möglich. Gefährlich ist der jederzeit mögliche Übergang in einen totalen AV-Block mit Asystolie (Herzstillstand).",
+"diagnostik": "12-Kanal-EKG und Langzeit-EKG (Elektrokardiogramm über 24 Stunden): P-Wellen ohne folgenden QRS bei konstanter PQ-Zeit. Beim 2:1-Block lässt sich der Typ nicht sicher bestimmen; für Mobitz II sprechen ein breiter QRS-Komplex, Mobitz-II-Episoden an anderer Stelle und keine Besserung unter Atropin oder Belastung. Elektrolyte, Medikamente, Troponin und Echokardiografie (Herzultraschall) klären Ursachen.",
+"therapie": "Typ Mobitz II und 2:1-Block mit breitem QRS sind auch ohne Beschwerden in der Regel eine Indikation für einen Herzschrittmacher, wenn keine behebbare Ursache vorliegt. Bremsende Medikamente absetzen, Elektrolyte ausgleichen. Akut bei Bradykardie mit Beschwerden: Atropin (bei infrahisärem Block oft wirkungslos), Adrenalin-Infusion oder transkutanes Pacing (Stimulation über Klebeelektroden).",
+"pruefung": ["Mobitz II: plötzlicher Ausfall ohne vorherige PQ-Verlängerung", "Wenckebach (Mobitz I): PQ wird länger bis zum Ausfall, meist harmloser Block im AV-Knoten", "Mobitz II ist meist infrahisär, oft mit Schenkelblock, und geht leicht in einen totalen AV-Block über", "2:1-Block: Typ nicht sicher bestimmbar, breiter QRS spricht für infrahisär", "Schrittmacherindikation bei Mobitz II auch ohne Beschwerden"],
+"merksatz": "Wenckebach wird länger, länger, länger – dann fällt einer aus; Mobitz II fällt ohne Warnung aus und braucht den Schrittmacher.",
+"fall": {
+"leitsymptom": "Eine 72-jährige Frau ist zweimal ohne Vorwarnung kurz bewusstlos geworden.",
+"anamnese": ["Bekannte Erregungsleitungsstörung im EKG seit einem Jahr", "Keine bremsenden Medikamente", "Nach den Ereignissen rasch wieder wach, keine Krämpfe"],
+"befund": ["Puls regelmäßig 36/min, Blutdruck 110/60 mmHg", "Kein neurologisches Defizit", "EKG: P-Wellen regelmäßig 72/min, nur jede zweite wird übergeleitet; QRS breit mit Rechtsschenkelblock-Bild"],
+"diagnostik": {"frage": "Welche Untersuchung bestätigt am besten den Zusammenhang mit den Bewusstlosigkeiten?", "optionen": [
+{"t": "Monitorüberwachung bzw. Langzeit-EKG zur Erfassung der Überleitungsausfälle", "ok": true, "warum": "Die Rhythmusüberwachung zeigt, ob Pausen oder Blockierungen zeitlich zu den Beschwerden passen, und erfasst weitere Mobitz-II-Episoden."},
+{"t": "EEG (Elektroenzephalografie, Hirnstrommessung)", "ok": false, "warum": "Es gibt keine Hinweise auf epileptische Anfälle; die rasche Erholung spricht für eine kardiale Synkope."},
+{"t": "Kipptischuntersuchung", "ok": false, "warum": "Der Kipptisch klärt Reflexsynkopen; bei einer klaren Überleitungsstörung ist er nicht zielführend."},
+{"t": "Doppler-Sonografie der Halsgefäße", "ok": false, "warum": "Halsgefäßstenosen erklären kurze Bewusstlosigkeiten ohne Vorwarnung kaum."}
+]},
+"therapie": {"frage": "Welche Therapie ist angezeigt?", "optionen": [
+{"t": "Implantation eines Herzschrittmachers", "ok": true, "warum": "Infrahisäre Blockierungen mit Synkopen haben ein hohes Risiko für einen totalen AV-Block; der Schrittmacher ist die Therapie der Wahl."},
+{"t": "Atropin-Tabletten als Dauertherapie", "ok": false, "warum": "Atropin wirkt bei infrahisären Blockierungen kaum und ist keine Dauertherapie."},
+{"t": "Betablocker zur Rhythmusstabilisierung", "ok": false, "warum": "Betablocker verschlechtern die AV-Überleitung und können einen totalen Block auslösen."},
+{"t": "Abwarten und EKG-Kontrolle in 6 Monaten", "ok": false, "warum": "Nach Synkopen bei dieser Blockierung droht ein Herzstillstand; Abwarten ist gefährlich."}
+]}
+}
+},
+{
+"id": "av-block-3-grades",
+"art": "krankheit",
+"name": "AV-Block III. Grades",
+"synonyme": ["AV-Block III°", "AV-Block 3. Grades", "totaler AV-Block", "kompletter AV-Block", "complete heart block", "third-degree AV block", "3AVB"],
+"teilrichtig": ["AV-Block", "AV-Dissoziation", "Bradykardie"],
+"fach": "kardio",
+"faecher": ["kardio", "notfall", "anaest"],
+"gruppe": "Erregungsleitungsstörungen",
+"stufe": "klinik",
+"relevanz": 3,
+"kurzbild": "Regelmäßige P-Wellen und davon völlig unabhängige, langsame (oft breite) Ersatzkomplexe – die P-Wellen wandern ohne festen Bezug durch QRS und T.",
+"merkmale": ["P-Wellen regelmäßig, ohne festen Bezug zu den QRS-Komplexen (AV-Dissoziation)", "PQ-Abstände ständig wechselnd", "Vorhoffrequenz höher als Kammerfrequenz", "Langsamer, regelmäßiger Ersatzrhythmus: junktional 40–60/min schmal, ventrikulär 20–40/min breit", "P-Wellen teils in QRS oder T versteckt"],
+"pathophysiologie": "Keine einzige Vorhoferregung erreicht die Kammern. Die Kammern schlagen nur noch durch einen Ersatzrhythmus: Sitzt die Blockierung im AV-Knoten, springt ein junktionales Zentrum (am Übergang Vorhof–Kammer) mit 40–60/min und schmalen Komplexen ein; liegt sie tiefer (infrahisär), übernimmt ein ventrikuläres Zentrum mit 20–40/min und breiten Komplexen. Ursachen sind Fibrose des Leitungssystems im Alter, Hinterwandinfarkt, Medikamente, Hyperkaliämie, Lyme-Borreliose und Herzoperationen; selten angeboren (z. B. bei mütterlichem Lupus).",
+"ddx": [
+{"name": "AV-Block II. Grades", "abgrenzung": "Ein Teil der P-Wellen wird mit konstanter PQ-Zeit übergeleitet; beim totalen Block gibt es keinen festen PQ-Abstand."},
+{"name": "Sinusbradykardie", "abgrenzung": "Jeder QRS hat eine eigene P-Welle mit gleicher PQ-Zeit; beim totalen Block gibt es mehr P-Wellen als QRS-Komplexe."},
+{"name": "Isorhythmische AV-Dissoziation", "abgrenzung": "Vorhof- und Kammerfrequenz sind fast gleich, die Kammer ist eher etwas schneller; beim AV-Block III° schlägt der Vorhof deutlich schneller."},
+{"name": "Schrittmacherrhythmus", "abgrenzung": "Breite Komplexe mit vorangehendem Stimulationsimpuls (Spike); beim unbehandelten totalen Block fehlen die Spikes."}
+],
+"klinik": "Schwindel, Müdigkeit, Herzinsuffizienz-Zeichen und Synkopen. Typisch sind Adams-Stokes-Anfälle: plötzliche Bewusstlosigkeit, wenn der Ersatzrhythmus zu spät einspringt; dauert die Pause lange, folgen Krampfanfälle und Herzstillstand. Der Blutdruck zeigt oft eine große Amplitude, am Hals sieht man Kanonenwellen (Vorhof kontrahiert gegen die geschlossene Trikuspidalklappe).",
+"diagnostik": "Im 12-Kanal-EKG (Elektrokardiogramm) AV-Dissoziation: PP- und RR-Abstände jeweils regelmäßig, aber ohne festen Bezug zueinander. Kalium, Troponin, Medikamente (Digitalis, Betablocker) und bei Jüngeren die Borrelien-Serologie prüfen. Monitorüberwachung bis zur Versorgung.",
+"therapie": "Akut: Monitor und Defibrillator mit Pacing-Funktion; Atropin 0,5 mg i. v. (intravenös, bei breiten Ersatzkomplexen oft wirkungslos), Adrenalin-Infusion, transkutanes oder transvenöses Pacing. Reversible Ursachen behandeln (Hyperkaliämie, Medikamente, Infarkt mit Revaskularisation). Definitiv: Herzschrittmacher, meist als Zweikammersystem.",
+"pruefung": ["AV-Dissoziation: P und QRS völlig unabhängig, Vorhof schneller als Kammer", "Breiter Ersatzrhythmus 20–40/min = tiefer, instabiler Ersatz mit Gefahr der Asystolie", "Adams-Stokes-Anfall: Synkope durch Kammerstillstand", "Kanonenwellen im Jugularvenenpuls", "Definitive Therapie: Herzschrittmacher; akut Atropin, Adrenalin, Pacing"],
+"merksatz": "Beim Dritten herrscht Funkstille: Vorhof und Kammer reden nicht mehr – jeder schlägt im eigenen Takt.",
+"fall": {
+"leitsymptom": "Eine 88-jährige Frau wird nach einem plötzlichen Sturz mit kurzer Bewusstlosigkeit gebracht.",
+"anamnese": ["Mehrere ähnliche Episoden in den letzten Wochen, jeweils ohne Vorwarnung", "Arterielle Hypertonie, keine Digitalis-Einnahme", "Kein Brustschmerz"],
+"befund": ["Puls regelmäßig 40/min, Blutdruck 150/50 mmHg", "Am Hals gelegentlich kräftige Venenpulsationen", "EKG: regelmäßige P-Wellen 100/min, davon unabhängig breite Kammerkomplexe mit 40/min"],
+"diagnostik": {"frage": "Welche Laboruntersuchung ist jetzt am dringendsten?", "optionen": [
+{"t": "Kalium und weitere Elektrolyte sowie Nierenwerte", "ok": true, "warum": "Eine Hyperkaliämie ist eine rasch behandelbare Ursache schwerer Blockierungen und muss zuerst ausgeschlossen werden."},
+{"t": "Vitamin B12 und Folsäure", "ok": false, "warum": "Diese Werte erklären eine akute Überleitungsstörung nicht."},
+{"t": "Tumormarker", "ok": false, "warum": "Tumormarker haben in der Akutsituation keinen Stellenwert."},
+{"t": "Lipidprofil", "ok": false, "warum": "Blutfette sind für die akute Rhythmusentscheidung unwichtig."}
+]},
+"therapie": {"frage": "Kalium ist normal. Was ist die definitive Therapie?", "optionen": [
+{"t": "Herzschrittmacher-Implantation, bis dahin Monitor und bei Bedarf Pacing", "ok": true, "warum": "Ein totaler Block mit langsamem, breitem Ersatzrhythmus und Synkopen ist eine klare Schrittmacherindikation."},
+{"t": "Dauertherapie mit Theophyllin", "ok": false, "warum": "Theophyllin ist allenfalls eine Notlösung in Sonderfällen und keine definitive Therapie."},
+{"t": "Betablocker gegen die Blutdruckspitzen", "ok": false, "warum": "Betablocker würden den Ersatzrhythmus weiter verlangsamen und können eine Asystolie auslösen."},
+{"t": "Nur Sturzprophylaxe und Physiotherapie", "ok": false, "warum": "Die Stürze sind rhythmusbedingt; ohne Schrittmacher droht ein Herzstillstand."}
+]}
+}
+}
+]}

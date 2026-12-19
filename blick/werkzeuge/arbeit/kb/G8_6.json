@@ -1,0 +1,496 @@
+{
+ "images": [
+  {
+   "kt": "KT-0151",
+   "entity": "glatte-muskulatur",
+   "neben": [
+    "Lockeres Bindegewebe zwischen den Bündeln rechts unten"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Parallel angeordnete, lang gestreckte, kräftig rosa Zellen in Bündeln mit zentralen, zigarrenförmigen Kernen mit abgerundeten Enden; keine Querstreifung.",
+   "merkmale": [
+    "Parallel angeordnete, lang gestreckte Zellen in Bündeln",
+    "Kräftig eosinophiles, fein fibrilläres Zytoplasma",
+    "Zentrale, längliche, zigarrenförmige Kerne mit abgerundeten Enden und feinem Chromatin",
+    "Keine Querstreifung"
+   ],
+   "hinweise": [
+    "Achte auf die Form der Zellkerne in den rosa Bündeln.",
+    "Die Kerne liegen zentral, sind länglich und an den Enden abgerundet wie Zigarren.",
+    "Spindelzellen mit fibrillärem rosa Zytoplasma ohne Querstreifung – das kontraktile Gewebe der Darmwand."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darmwand (Kolorektum)",
+    "morphologie": "Spindelzellen mit eosinophilem, fibrillärem Zytoplasma und zentralen zigarrenförmigen Kernen",
+    "verteilung": "Parallele Bündel im Längsschnitt",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Längsschnitt; schmale Bindegewebsspalten rechts unten"
+   }
+  },
+  {
+   "kt": "KT-0152",
+   "entity": "glatte-muskulatur",
+   "neben": [
+    "Breiter optisch leerer Spalt (Retraktionsartefakt)"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Bündel mit homogen rosa Zytoplasma, durch einen breiten leeren Spalt getrennt; weil die Zellen quer bzw. schräg angeschnitten sind, erscheinen die zentralen Kerne rund bis oval, teils mit hellem Hof.",
+   "merkmale": [
+    "Bündel mit homogen eosinophilem Zytoplasma",
+    "Runde bis ovale, zentral liegende Kerne (Quer- bzw. Schrägschnitt)",
+    "Schmale helle Höfe um einige Kerne",
+    "Breiter, optisch leerer Spalt zwischen den Bündeln"
+   ],
+   "hinweise": [
+    "Die Kerne sind hier rund – überlege, in welcher Richtung die Zellen angeschnitten sind.",
+    "Quer angeschnittene Spindelzellen mit homogen rosa Zytoplasma und zentralem Kern, oft mit hellem Hof.",
+    "Im Längsschnitt hätten dieselben Zellen zigarrenförmige Kerne – es ist das kontraktile Gewebe der Darmwand."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darmwand (Kolorektum)",
+    "morphologie": "Homogen eosinophile Bündel mit runden bis ovalen zentralen Kernen, perinukleäre Höfe",
+    "verteilung": "Zwei Bündel, durch breiten Spalt getrennt",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Quer- bzw. Schrägschnitt; Spalt als Retraktionsartefakt"
+   }
+  },
+  {
+   "kt": "KT-0153",
+   "entity": "normale-kolonschleimhaut",
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Querschnitt einer Krypte: Becherzellen mit großen grau-blauen Schleimvakuolen liegen radiär um ein schleimgefülltes Lumen, ihre kleinen Kerne sind an die Basis gedrängt.",
+   "merkmale": [
+    "Radiär um ein zentrales Lumen angeordnete Epithelzellen (Kryptenquerschnitt)",
+    "Fast nur Becherzellen mit großen, fein gesprenkelten grau-blauen Schleimvakuolen",
+    "Kleine Kerne an den basalen Zellpol gedrängt, v. a. rechts am Außenrand sichtbar",
+    "Schmaler Saum Lamina propria außen"
+   ],
+   "hinweise": [
+    "Schau auf die rundliche Drüsenstruktur und ihre Zellen.",
+    "Die Zellen sind prall mit grau-blauem Sekret gefüllt; ihre kleinen Kerne liegen ganz außen an der Basis.",
+    "Regelmäßige Krypte voller Becherzellen mit kleinen basalen Kernen – keinerlei Kernatypie."
+   ],
+   "beschreibung": {
+    "lokalisation": "Dickdarm, Krypte im Querschnitt",
+    "morphologie": "Becherzellen mit grau-blauen Schleimvakuolen radiär um ein Lumen, basale kleine Kerne",
+    "verteilung": "Rosettenförmig, eine Krypte füllt das Bild",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Kerne in dieser Schnittebene nur am Außenrand sichtbar"
+   }
+  },
+  {
+   "kt": "KT-0154",
+   "entity": "normale-kolonschleimhaut",
+   "neben": [
+    "Plasmazellen und einzelne eosinophile Granulozyten in der Lamina propria (physiologisch)"
+   ],
+   "schwierigkeit": 1,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Zwei Krypten mit Becherzellen und kleinen, basal stehenden Kernen; dazwischen lockere Lamina propria mit Lymphozyten, Plasmazellen, einzelnen Eosinophilen und kleinen Kapillaren.",
+   "merkmale": [
+    "Zwei angeschnittene Krypten mit Becherzellen",
+    "Basal stehende, gleichförmige Kerne",
+    "Lamina propria mit Lymphozyten und Plasmazellen (radspeichenartiges Chromatin, exzentrischer Kern)",
+    "Einzelne eosinophile Granulozyten mit leuchtend roten Granula",
+    "Lockeres Stroma mit kleinen Kapillaren"
+   ],
+   "hinweise": [
+    "Betrachte die Drüsen und das Gewebe zwischen ihnen.",
+    "Die Drüsen enthalten viele Becherzellen und kleine basale Kerne; dazwischen liegen Plasmazellen und Lymphozyten.",
+    "Regelmäßige Krypten ohne Kernatypie mit normaler Ausstattung an Abwehrzellen im Stroma."
+   ],
+   "beschreibung": {
+    "lokalisation": "Dickdarm, Krypten mit Lamina propria",
+    "morphologie": "Krypten mit Becherzellen und basalen Kernen; Stroma mit Lymphozyten, Plasmazellen, Eosinophilen",
+    "verteilung": "Zwei Krypten, Lamina propria dazwischen",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Lymphozyten, Plasmazellen und einzelne Eosinophile sind physiologisch"
+   }
+  },
+  {
+   "kt": "KT-0155",
+   "entity": "tumorassoziiertes-stroma",
+   "schwierigkeit": 3,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Parallel verlaufende, kräftig rosa Kollagenbündel mit schmalen Spalten, spindeligen Fibroblastenkernen und einzelnen Lymphozyten; Tumorepithel ist in dieser Kachel nicht enthalten.",
+   "merkmale": [
+    "Parallel verlaufende, kräftig eosinophile Kollagenbündel",
+    "Spindelige Fibroblastenkerne",
+    "Einzelne kleine, runde, dunkle Kerne (Lymphozyten)",
+    "Links unten lockerer, kleinvakuolär aufgelockert",
+    "Kein Epithel"
+   ],
+   "hinweise": [
+    "Achte auf das Material zwischen den Zellkernen: Zytoplasma oder Fasern?",
+    "Kräftig rosa Faserbündel mit schmalen, spitzen Spindelkernen – keine zigarrenförmigen Kerne.",
+    "Kollagenreiches Bindegewebe mit aktivierten Fibroblasten aus einem Karzinompräparat – die Reaktion des Körpers auf Invasion."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum, Stroma eines Karzinoms",
+    "morphologie": "Kräftig eosinophile Kollagenbündel, spindelige Fibroblastenkerne, einzelne Lymphozyten",
+    "verteilung": "Parallel verlaufende Bündel, links unten aufgelockert",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Kein Tumorepithel in der Kachel; reifes, kollagenreiches Stroma"
+   }
+  },
+  {
+   "kt": "KT-0156",
+   "entity": "tumorassoziiertes-stroma",
+   "neben": [
+    "Kleine Gefäße mit Erythrozyten"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Gewellte, teils verdichtete rosa Kollagenfasern mit lockeren, blass bläulichen (ödematös-myxoiden) Zwischenräumen, Fibroblasten und kleinen Gefäßen.",
+   "merkmale": [
+    "Gewellte, teils verdichtete eosinophile Kollagenfasern",
+    "Lockere, blass basophile, ödematös-myxoide (schleimartig aufgelockerte) Zwischenräume",
+    "Fibroblasten mit ovalen bis spindeligen Kernen, einzelne runde Zellen",
+    "Kleine Gefäße mit Erythrozyten links oben und rechts unten"
+   ],
+   "hinweise": [
+    "Betrachte die Fasern und die hellen, bläulichen Zwischenräume.",
+    "Gewellte Kollagenfasern, dazwischen locker-myxoide Grundsubstanz mit Fibroblasten und Kapillaren.",
+    "Unreifes, myxoid aufgelockertes Bindegewebe, wie es um ein invasives Karzinom entsteht."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum, Stroma eines Karzinoms",
+    "morphologie": "Gewellte Kollagenfasern, myxoid-ödematöse Zwischenräume, Fibroblasten mit ovalen bis spindeligen Kernen",
+    "verteilung": "Locker, Gefäße links oben und rechts unten",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Unreifes, myxoides Stroma – an der Invasionsfront prognostisch ungünstig"
+   }
+  },
+  {
+   "kt": "KT-0157",
+   "entity": "kolorektales-adenokarzinom",
+   "neben": [
+    "Schmales Stromaseptum links oben"
+   ],
+   "schwierigkeit": 2,
+   "befund": "Tumordrüsen aus hohem Epithel mit verzweigtem, schlitzförmigem Lumen; die Kerne sind groß, zigarrenförmig, dicht gedrängt und mehrreihig, Becherzellen fehlen.",
+   "merkmale": [
+    "Angeschnittene Drüsen aus hochprismatischem Epithel mit verzweigtem, schlitzförmigem Lumen",
+    "Vergrößerte, längliche, zigarrenförmige, dicht gedrängte Kerne",
+    "Mehrreihige (pseudostratifizierte) Kerne bis in die obere Zellhälfte, teils mit Nukleolen",
+    "Keine Becherzellen",
+    "Wenige Erythrozyten und Zelltrümmer im Lumen"
+   ],
+   "hinweise": [
+    "Vergleiche die Kerne mit denen einer normalen Krypte: Wo liegen sie, und wie groß sind sie?",
+    "Die Kerne sind lang, groß und mehrreihig gestapelt; Becherzellen fehlen völlig.",
+    "Pseudostratifizierte Zigarrenkerne mit Nukleolen und Polaritätsverlust – Malignitätszeichen von Drüsenepithel."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum bzw. Lebermetastase (Tumorgewebe)",
+    "morphologie": "Atypische Drüsen aus hochprismatischem Epithel, zigarrenförmige pseudostratifizierte Kerne, Nukleolen",
+    "verteilung": "Drüsen füllen fast die ganze Kachel",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Becherzellen fehlen; Zelltrümmer und Erythrozyten im Lumen"
+   }
+  },
+  {
+   "kt": "KT-0158",
+   "entity": "kolorektales-adenokarzinom",
+   "neben": [
+    "Intraluminale „schmutzige Nekrose“ (dirty necrosis)"
+   ],
+   "schwierigkeit": 2,
+   "befund": "Atypische Tumordrüsen mit dicht gelagerten, vergrößerten, bläschenförmigen Kernen und prominenten Nukleolen; im weiten Lumen liegen nekrotische Zellen, Kerntrümmer und Erythrozyten.",
+   "merkmale": [
+    "Atypisches Drüsenepithel mit dicht gelagerten, vergrößerten, bläschenförmigen Kernen",
+    "Prominente Nukleolen",
+    "Aufgehobene Kernpolarität, keine Becherzellen",
+    "Abgeschilferte, teils nekrotische Zellen, Kerntrümmer und Erythrozyten im Drüsenlumen"
+   ],
+   "hinweise": [
+    "Schau in die Lichtung der Drüsen: Was liegt dort?",
+    "Im Lumen liegt Zellschutt mit Kernbruchstücken; die Drüsenzellen haben große Kerne mit auffälligen Kernkörperchen.",
+    "Kernstaub im Drüsenlumen („dirty necrosis“) plus atypisches Epithel ohne Becherzellen – ein Muster, das sogar bei Lebermetastasen auf den Ursprung hinweist."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum bzw. Lebermetastase (Tumorgewebe)",
+    "morphologie": "Atypische Drüsen mit bläschenförmigen Kernen und prominenten Nukleolen; nekrotischer Inhalt im Lumen",
+    "verteilung": "Mehrere Drüsenanteile um ein weites Lumen",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "„Schmutzige Nekrose“ in der Drüsenlichtung"
+   }
+  },
+  {
+   "kt": "KT-0159",
+   "entity": "kolorektales-adenokarzinom",
+   "neben": [
+    "Fettgewebe",
+    "Hintergrund ohne Gewebe",
+    "Nekrose",
+    "Lymphatisches Gewebe",
+    "Extrazellulärer Schleim",
+    "Glatte Muskulatur",
+    "Normale Kolonschleimhaut",
+    "Tumorassoziiertes Stroma"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe zeigt die Kachel rechts unten?",
+   "befund": "Übersichtstafel aus neun Gewebekacheln gleicher Vergrößerung; rechts unten liegt Tumorepithel mit großen, länglichen, mehrreihigen Kernen – im direkten Vergleich zu den kleinen basalen Kernen der normalen Krypten links unten.",
+   "merkmale": [
+    "Rechts unten: Drüsenepithel mit großen, länglichen, mehrreihigen Kernen und Lumen",
+    "Links unten zum Vergleich normale Krypten mit kleinen basalen Kernen und Becherzellen",
+    "Alle Kacheln in gleicher Vergrößerung (je ca. 112 × 112 µm)",
+    "Fett (scharfe Membranen) und Schleim (fädig, blau-violett) wirken beide hell, sind aber verschieden"
+   ],
+   "hinweise": [
+    "Vergleiche die beiden drüsigen Kacheln in der unteren Reihe miteinander.",
+    "Rechts unten sind die Kerne groß, länglich und mehrreihig, links unten klein und basal mit vielen Becherzellen.",
+    "Atypisches Drüsenepithel ohne Becherzellen mit Kernpleomorphie – die einzige maligne epitheliale Kachel der Tafel."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum (Tafel aus Gewebekacheln von Operationspräparaten)",
+    "morphologie": "Zeilenweise: Fett, Hintergrund, Nekrose / Lymphozyten, Schleim, glatte Muskulatur / normale Krypten, Tumorstroma, Tumorepithel",
+    "verteilung": "3 × 3 Raster, zeilenweise von links oben",
+    "groesse": "Jede Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Zuordnungsübung: erst Muster erkennen, dann Details; Gesuchtes rechts unten"
+   }
+  },
+  {
+   "kt": "KT-0697",
+   "entity": "kolorektales-adenokarzinom",
+   "neben": [
+    "Schmaler Bindegewebsstreifen mit Kapillare und Erythrozyten"
+   ],
+   "schwierigkeit": 3,
+   "befund": "Solide, dicht gelagerte Verbände großer Tumorzellen mit bläschenförmigen Kernen, teils deutlichen Nukleolen und eosinophilem Zytoplasma, ohne Drüsenlumina; diagonal zieht ein schmaler Bindegewebsstreifen.",
+   "merkmale": [
+    "Dicht gelagerte, solide Verbände großer Zellen",
+    "Ovale bis rundliche, bläschenförmige Kerne, teils mit deutlichen Nukleolen",
+    "Eosinophiles Zytoplasma",
+    "Keine Drüsenlumina (geringere Differenzierung)"
+   ],
+   "hinweise": [
+    "Achte auf Größe und Kernstruktur der dicht gepackten Zellen.",
+    "Große Zellen mit bläschenförmigen Kernen und Nukleolen bilden solide Verbände ohne Lumen.",
+    "Kernpleomorphie und Nukleolen in kohäsiven Verbänden aus einem Darmtumorpräparat – fehlende Drüsen bedeuten ein höheres Grading."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum (Gewebekachel, genaue Lage nicht dokumentiert)",
+    "morphologie": "Solide Verbände großer Zellen mit bläschenförmigen Kernen, Nukleolen und eosinophilem Zytoplasma",
+    "verteilung": "Flächig, diagonal von Bindegewebsstreifen durchzogen",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Keine Drüsenlumina – Hinweis auf geringere Differenzierung"
+   }
+  },
+  {
+   "kt": "KT-0698",
+   "entity": "kolorektales-adenokarzinom",
+   "neben": [
+    "Intraluminale „schmutzige Nekrose“ (dirty necrosis)"
+   ],
+   "schwierigkeit": 2,
+   "befund": "Atypische Drüsenschläuche aus hochzylindrischen Zellen mit länglichen, hyperchromatischen, mehrreihigen Kernen; in mehreren Lumina liegt körniges eosinophiles Material mit Kerntrümmern.",
+   "merkmale": [
+    "Atypische Drüsenschläuche aus hochzylindrischen Zellen",
+    "Längliche, hyperchromatische (dunkle), mehrreihig übereinanderliegende Kerne",
+    "Eosinophiles, körniges Material mit Kerntrümmern in mehreren Lumina",
+    "Kaum Stroma zwischen den Drüsen"
+   ],
+   "hinweise": [
+    "Betrachte die Kerne der Drüsenzellen und den Inhalt der Lumina.",
+    "Längliche, dunkle Kerne liegen mehrreihig übereinander; in den Lumina liegt körniges Material mit Kernbruchstücken.",
+    "Zigarrenkerne plus „dirty necrosis“ in Drüsenlichtungen – zwei klassische Leitmerkmale dieses Tumors."
+   ],
+   "beschreibung": {
+    "lokalisation": "Kolorektum (Gewebekachel, genaue Lage nicht dokumentiert)",
+    "morphologie": "Atypische Drüsen mit hyperchromatischen, pseudostratifizierten Kernen; intraluminale Nekrose",
+    "verteilung": "Dicht liegende Drüsen mit kaum Stroma",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Klassisches drüsiges Muster mit „schmutziger Nekrose“"
+   }
+  },
+  {
+   "kt": "KT-0699",
+   "entity": "normale-kolonschleimhaut",
+   "schwierigkeit": 3,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Oben links eine quer getroffene Krypte mit rosettenartig angeordneten Epithelzellen und kleinen basalen Kernen; rechts und unten lockere Lamina propria mit vielen Lymphozyten und Plasmazellen.",
+   "merkmale": [
+    "Quer getroffene Krypte oben links mit rosettenartiger Anordnung um ein kleines Lumen",
+    "Kleine, basal gelegene Kerne",
+    "Lockere Lamina propria mit Lymphozyten und Plasmazellen",
+    "Helle Spalträume im Stroma"
+   ],
+   "hinweise": [
+    "Suche oben links nach einer runden Drüsenstruktur.",
+    "Die Epithelzellen stehen rosettenartig um ein kleines Lumen; ihre Kerne sind klein und liegen basal.",
+    "Regelmäßige Krypte ohne Kernvergrößerung, umgeben von normaler Lamina propria mit Plasmazellen."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darm (Organ der Kachel nicht sicher dokumentiert)",
+    "morphologie": "Krypte quer mit rosettenartigem Epithel und basalen Kernen; lockere lymphoplasmazelluläre Lamina propria",
+    "verteilung": "Krypte oben links, Lamina propria rechts und unten",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Viel Lamina propria, nur eine Krypte angeschnitten"
+   }
+  },
+  {
+   "kt": "KT-0700",
+   "entity": "normale-kolonschleimhaut",
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Zwei Krypten mit zahlreichen Becherzellen, deren große, blass-bläuliche Schleimvakuolen das Epithel prägen; kleine dunkle Kerne an der Basis, dazwischen dichte lymphoplasmazelluläre Lamina propria.",
+   "merkmale": [
+    "Zahlreiche Becherzellen mit großen, blass-bläulichen Schleimvakuolen",
+    "Kleine, dunkle Kerne an der Basis",
+    "Zwei angeschnittene Krypten",
+    "Lamina propria mit dichten Lymphozyten und Plasmazellen"
+   ],
+   "hinweise": [
+    "Wo liegt das bläuliche Sekret: frei im Gewebe oder in Zellen?",
+    "Das Sekret liegt in Vakuolen einzelner Epithelzellen, deren kleine Kerne an der Basis sitzen.",
+    "Becherzellreiche Krypten mit basalen Kernen – das Sekret ist in Zellen gespeichert, nicht frei im Gewebe."
+   ],
+   "beschreibung": {
+    "lokalisation": "Darm (Organ der Kachel nicht sicher dokumentiert)",
+    "morphologie": "Krypten mit vielen Becherzellen und großen Schleimvakuolen, basale kleine Kerne",
+    "verteilung": "Zwei Krypten, Lamina propria dazwischen",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Abgrenzung zu extrazellulärem Schleim: Hier liegt der Schleim in den Zellen"
+   }
+  },
+  {
+   "kt": "KT-0701",
+   "entity": "tumorassoziiertes-stroma",
+   "schwierigkeit": 3,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Wellige rosa Kollagenfasern mit eingestreuten spindeligen bis ovalen, teils dunklen Kernen (Fibroblasten, Myofibroblasten) und vielen hellen, spaltförmigen Zwischenräumen; keine Epithelverbände.",
+   "merkmale": [
+    "Wellige eosinophile Kollagenfasern",
+    "Spindelige bis ovale, teils dunkle Kerne (Fibroblasten und Myofibroblasten)",
+    "Viele helle, spaltförmige Zwischenräume",
+    "Keine Epithelverbände"
+   ],
+   "hinweise": [
+    "Gibt es hier Epithel – oder nur Fasern und einzelne Kerne?",
+    "Die Kerne sind schmal und spindelig, die Fasern wellig und von Spalten durchsetzt.",
+    "Lockeres, faserreiches Bindegewebe mit Myofibroblasten aus einem Karzinompräparat – ein hoher Anteil davon ist prognostisch ungünstig."
+   ],
+   "beschreibung": {
+    "lokalisation": "Gewebe aus Kolorektalkarzinom-Präparat",
+    "morphologie": "Wellige Kollagenfasern, spindelige bis ovale Fibroblastenkerne, helle Spalten",
+    "verteilung": "Locker, gleichmäßig über die Kachel",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Abgrenzung zu glatter Muskulatur: keine geordneten Bündel mit zigarrenförmigen Kernen"
+   }
+  },
+  {
+   "kt": "KT-0702",
+   "entity": "lymphatisches-gewebe",
+   "neben": [
+    "Eingestreute Histiozyten bzw. Retikulumzellen"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Dicht liegende kleine Zellen mit runden, dunklen Kernen und kaum Zytoplasma; dazwischen mehrere größere, blass eosinophile Zellen mit hellen ovalen Kernen (am ehesten Histiozyten).",
+   "merkmale": [
+    "Dicht liegende kleine Zellen mit runden, dunklen Kernen",
+    "Kaum Zytoplasma",
+    "Eingestreute größere, blass eosinophile Zellen mit hellen ovalen Kernen, v. a. in der Bildmitte und links",
+    "Keine kohäsiven epithelialen Verbände"
+   ],
+   "hinweise": [
+    "Unterscheide die zwei Zelltypen: viele kleine dunkle und einige große helle.",
+    "Die kleinen Zellen haben runde, dunkle Kerne ohne sichtbares Zytoplasma; die hellen Zellen liegen einzeln dazwischen.",
+    "Helle Gewebsmakrophagen in einem Rasen kleiner runder Abwehrzellen sprechen für reaktives Gewebe, nicht für Tumor."
+   ],
+   "beschreibung": {
+    "lokalisation": "Gewebe aus Kolorektalkarzinom-Präparat",
+    "morphologie": "Kleine runde Zellen mit dunklen Kernen; größere blass eosinophile Zellen mit hellen ovalen Kernen",
+    "verteilung": "Dicht flächig, helle Zellen v. a. in der Bildmitte und links",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Weniger monoton als ein reines Infiltrat; helle Zellen = Histiozyten bzw. Retikulumzellen"
+   }
+  },
+  {
+   "kt": "KT-0703",
+   "entity": "extrazellulaerer-schleim",
+   "neben": [
+    "Dünne Bindegewebssepten mit flachen Kernen"
+   ],
+   "schwierigkeit": 2,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Große, blass bläulich-weiße Seen, durch dünne eosinophile, teils violett gesäumte Bindegewebssepten unterteilt; frei schwimmende Tumorzellen sind nicht zu erkennen.",
+   "merkmale": [
+    "Große, blass bläuliche bis weiße Seen",
+    "Dünne eosinophile, teils violett gesäumte Bindegewebssepten",
+    "Nur vereinzelte flache Kerne in den Septen",
+    "Keine frei schwimmenden Tumorzellen erkennbar"
+   ],
+   "hinweise": [
+    "Unterscheide die hellen Flächen von leeren Fettzellen: Wie sehen Inhalt und Wände aus?",
+    "Die Seen sind blass bläulich statt völlig leer; dünne Septen teilen sie, randständige Kerne fehlen.",
+    "Große Seen aus Drüsensekret – wenn sie mehr als die Hälfte eines Tumors ausmachen, spricht man von einem eigenen Tumortyp."
+   ],
+   "beschreibung": {
+    "lokalisation": "Gewebe aus Kolorektalkarzinom-Präparat",
+    "morphologie": "Blass bläulich-weiße Seen, dünne eosinophile Septen mit flachen Kernen",
+    "verteilung": "Großflächig, durch Septen gekammert",
+    "groesse": "Seen füllen fast die ganze Kachel (ca. 112 × 112 µm)",
+    "besonderheiten": "Keine schwimmenden Tumorzellen sichtbar; in solchen Seen gezielt nach Tumorzellen (z. B. Siegelringzellen) suchen"
+   }
+  },
+  {
+   "kt": "KT-0704",
+   "entity": "nekrose",
+   "neben": [
+    "Dystrophe Verkalkung bzw. basophile Kerntrümmer im unteren Drittel"
+   ],
+   "schwierigkeit": 3,
+   "frage": "Was zeigt diese Gewebekachel?",
+   "befund": "Oben kernloses, feinkörnig rosa Material mit einzelnen Kernfragmenten; unten ein scharf begrenzter, tiefblau-violetter, schollig-zerklüfteter Bezirk aus Kerntrümmern bzw. Verkalkung.",
+   "merkmale": [
+    "Obere zwei Drittel aus eosinophilem, feinkörnigem, kernlosem Material",
+    "Einzelne Kernfragmente und kleine optisch leere Lücken",
+    "Unten scharf begrenzter, tiefblau-violetter, schollig-zerklüfteter Bezirk mit Spalten",
+    "Keine erhaltene Gewebearchitektur"
+   ],
+   "hinweise": [
+    "Vergleiche den oberen rosa Bereich mit dem dunklen Bezirk unten.",
+    "Oben fehlen Kerne fast völlig, unten liegt splittrig zerklüftetes, tiefblaues Material.",
+    "Kernlose eosinophile Masse mit Kernstaub und beginnender Verkalkung – Zeichen von abgestorbenem Tumorgewebe."
+   ],
+   "beschreibung": {
+    "lokalisation": "Gewebe aus Kolorektalkarzinom-Präparat",
+    "morphologie": "Eosinophile kernlose Masse oben; tiefblau-violetter, scholliger, zerklüfteter Bezirk unten",
+    "verteilung": "Zweigeteilt: oben zwei Drittel rosa, unten scharf begrenzter dunkler Bezirk",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Dystrophe Verkalkung bricht beim Schneiden splittrig aus (Spalten)"
+   }
+  },
+  {
+   "kt": "KT-0705",
+   "entity": "glatte-muskulatur",
+   "schwierigkeit": 2,
+   "frage": "Welches Gewebe ist zu sehen?",
+   "befund": "Sich durchflechtende Bündel eosinophiler, spindelförmiger Zellen mit länglichen, an den Enden abgerundeten Kernen; dazwischen wenig lockeres Bindegewebe und einzelne helle Spalten.",
+   "merkmale": [
+    "Sich durchflechtende Bündel spindelförmiger Zellen",
+    "Eosinophiles, fibrilläres Zytoplasma",
+    "Längliche Kerne mit abgerundeten Enden (zigarrenförmig)",
+    "Wenig lockeres Bindegewebe und einzelne helle Spalten"
+   ],
+   "hinweise": [
+    "Folge den rosa Bündeln: Wie sind sie angeordnet, und wie sehen die Kerne aus?",
+    "Die Bündel durchflechten sich; die Kerne sind länglich mit runden Enden.",
+    "Zigarrenkerne in fibrillärem rosa Zytoplasma – wächst ein Darmtumor bis in diese Schicht, entspricht das pT2."
+   ],
+   "beschreibung": {
+    "lokalisation": "Gewebe aus Kolorektalkarzinom-Präparat (Darmwandmuskulatur)",
+    "morphologie": "Spindelzellen in Bündeln, eosinophiles fibrilläres Zytoplasma, zigarrenförmige Kerne",
+    "verteilung": "Sich durchflechtende Bündel im Schrägschnitt",
+    "groesse": "Kachel ca. 112 × 112 µm",
+    "besonderheiten": "Ergänzt Längs- und Querschnitt; wenig Bindegewebe dazwischen"
+   }
+  }
+ ]
+}

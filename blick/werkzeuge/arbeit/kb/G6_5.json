@@ -1,0 +1,114 @@
+{
+"entities": [
+{
+ "id": "tibiaschaftfraktur",
+ "art": "krankheit",
+ "name": "Tibiaschaftfraktur",
+ "synonyme": ["Unterschenkelschaftfraktur", "Unterschenkelfraktur", "Tibiafraktur", "Tibiaschaftbruch", "Schienbeinbruch", "Diaphysäre Tibiafraktur", "Tibial shaft fracture", "Tibia shaft fracture"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Frakturen der unteren Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch im Schaft des Schienbeins, quer, schräg, spiralförmig oder mehrfragmentär; beim Erwachsenen oft verschoben und mit Fibulafraktur, beim Kind oft nur eine haarfeine, unverschobene Spirallinie.",
+ "merkmale": [
+  "Frakturlinie in der Tibiadiaphyse (Schaft), quer, schräg oder spiralförmig",
+  "Beim Erwachsenen oft Verschiebung, Kortikalisstufe und zusätzlich eine Fibulafraktur",
+  "Beim Kind oft haarfeine, unverschobene Spirallinie bei intakter Fibula",
+  "Nach der Versorgung: Marknagel im Markraum oder Fixateur externe mit Schanz-Schrauben"
+ ],
+ "pathophysiologie": "Die Tibia liegt vorne direkt unter der Haut, deshalb ist sie der Röhrenknochen mit den meisten offenen Frakturen. Beim Erwachsenen meist Hochrasanztrauma (Verkehrs- oder Sportunfall) mit direkter Gewalt oder Drehsturz. Beim Kind entstehen durch Drehung, etwa beim Hängenbleiben mit dem Fuß, oft unverschobene Spiralbrüche, die das dicke Periost (Knochenhaut) zusammenhält. Die Schwellung in den engen Muskellogen kann ein Kompartmentsyndrom auslösen.",
+ "ddx": [
+  {"name": "Außenknöchelfraktur", "abgrenzung": "Der Bruch liegt im untersten Abschnitt des Wadenbeins am oberen Sprunggelenk. Bei der Tibiaschaftfraktur ist der Schaft des Schienbeins gebrochen."},
+  {"name": "Stressfraktur der Tibia", "abgrenzung": "Entsteht ohne Unfall durch Überlastung, etwa beim Laufsport, und ist im Röntgen oft erst nach Wochen als Periostreaktion oder Sklerosesaum sichtbar. Die Unfallfraktur zeigt eine frische, scharfe Bruchlinie."},
+  {"name": "Tibiakopffraktur", "abgrenzung": "Sie betrifft das Gelenkende am Knie mit Beteiligung der Gelenkfläche. Die Schaftfraktur liegt im mittleren Knochenabschnitt."},
+  {"name": "Normalbefund", "abgrenzung": "Ohne Fraktur ist die Kortikalis der Tibia durchgehend glatt, ohne Aufhellungslinie. Schon eine feine schräge Linie im Schaft ist beim hinkenden Kind ein Bruch."}
+ ],
+ "klinik": "Schmerz, Schwellung, Fehlstellung und Belastungsunfähigkeit des Beins; bei offener Fraktur Wunde, manchmal mit sichtbarem Knochen. Warnzeichen eines Kompartmentsyndroms: zunehmender, unverhältnismäßiger Schmerz, besonders beim passiven Dehnen der Zehen, pralle Loge, Gefühlsstörung. Kleinkinder mit unverschobenem Spiralbruch hinken oft nur oder wollen nicht mehr laufen.",
+ "diagnostik": "Röntgen des ganzen Unterschenkels in zwei Ebenen mit Knie- und Sprunggelenk. Beim Kind feine Linien in beiden Ebenen suchen; bei unauffälligem Bild und anhaltender Belastungsverweigerung Kontrollaufnahme nach 7–10 Tagen, wenn die Periostreaktion sichtbar wird. Die Muskellogen klinisch engmaschig, im Zweifel durch Druckmessung überwachen.",
+ "therapie": "Erwachsene: Standard ist die Marknagelung mit Verriegelung. Bei offener Fraktur oder schwerem Weichteilschaden zunächst Fixateur externe (äußerer Spanner) und Wundversorgung, später Wechsel auf ein inneres Implantat. Kompartmentsyndrom: sofortige Fasziotomie (Spaltung der Muskelhüllen). Kinder: unverschobene Brüche im Gips, instabile mit elastischen Nägeln im Markraum.",
+ "pruefung": [
+  "Häufigster Ort offener Frakturen langer Röhrenknochen",
+  "Gefürchtete Komplikation: Kompartmentsyndrom, Leitsymptom unverhältnismäßiger Schmerz bei passiver Dehnung",
+  "Erwachsene: Marknagel; offene Fraktur oder Weichteilschaden: Fixateur externe als schnelle vorläufige Stabilisierung (Damage Control)",
+  "Kleinkind: unverschobene Spiralfraktur nach Drehsturz (Toddler's fracture), das Kind hinkt oder verweigert das Laufen",
+  "Passt der Unfallhergang nicht zur Spiralfraktur, an Kindesmisshandlung denken"
+ ],
+ "merksatz": "Das Schienbein liegt nackt unter der Haut: oft offen, oft Loge – Schmerz beim Zehen-Dehnen heißt spalten!",
+ "fall": {
+  "leitsymptom": "Ein 27-jähriger Motorradfahrer wird nach einem Unfall mit einem fehlgestellten rechten Unterschenkel in den Schockraum gebracht.",
+  "anamnese": ["Seitlicher Aufprall mit dem Bein gegen ein Auto", "Keine Vorerkrankungen", "Tetanusimpfung vor 3 Jahren"],
+  "befund": ["Unterschenkel in der Mitte abgeknickt, Haut intakt, deutliche Schwellung", "Fußpulse tastbar, Fuß warm", "Zehen aktiv beweglich, Gefühl am Fuß intakt", "Kreislauf stabil"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen des ganzen Unterschenkels in zwei Ebenen mit Knie- und Sprunggelenk, Muskellogen engmaschig kontrollieren", "ok": true, "warum": "Zeigt Bruchform und Begleitverletzungen; die Logenkontrolle erkennt ein beginnendes Kompartmentsyndrom früh."},
+   {"t": "Nur Röntgen des Sprunggelenks", "ok": false, "warum": "Schaft und Knie wären nicht beurteilt; Schaftbrüche brauchen Aufnahmen mit beiden Nachbargelenken."},
+   {"t": "Sofortige Angiographie (Gefäßdarstellung)", "ok": false, "warum": "Pulse und Durchblutung sind erhalten; ohne Zeichen einer Minderdurchblutung ist sie nicht nötig."},
+   {"t": "MRT des Unterschenkels", "ok": false, "warum": "Für Bruchdiagnose und OP-Planung reichen Röntgen und gegebenenfalls CT; die MRT verzögert nur."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt einen verschobenen Schaftbruch von Schien- und Wadenbein. Zwei Stunden später sind die Schmerzen trotz Schmerzmitteln unerträglich, besonders beim passiven Strecken der Zehen, die Loge ist bretthart. Wie behandelst du?", "optionen": [
+   {"t": "Sofortige Fasziotomie (Spaltung der Muskellogen) und Stabilisierung des Bruchs", "ok": true, "warum": "Ein klinisches Kompartmentsyndrom ist ein Notfall: Ohne Druckentlastung sterben Muskeln und Nerven innerhalb weniger Stunden ab."},
+   {"t": "Bein hochlagern und kühlen", "ok": false, "warum": "Starkes Hochlagern senkt die Durchblutung der Loge zusätzlich; Kühlen senkt den Druck nicht."},
+   {"t": "Zirkulären Oberschenkelgips anlegen", "ok": false, "warum": "Ein geschlossener Gips erhöht den Druck in der Loge weiter und verhindert die Kontrolle."},
+   {"t": "Abwarten, bis die Fußpulse verschwinden", "ok": false, "warum": "Die Pulse bleiben beim Kompartmentsyndrom oft lange tastbar; wer darauf wartet, kommt zu spät."}
+  ]}
+ }
+},
+{
+ "id": "aussenknoechelfraktur",
+ "art": "krankheit",
+ "name": "Außenknöchelfraktur",
+ "synonyme": ["Distale Fibulafraktur", "Außenknöchelbruch", "Fraktur des Malleolus lateralis", "Malleolus-lateralis-Fraktur", "Weber-Fraktur", "Weber-B-Fraktur", "Fibulafraktur", "Lateral malleolus fracture", "Distal fibula fracture"],
+ "teilrichtig": ["Sprunggelenksfraktur", "OSG-Fraktur", "Malleolarfraktur", "Knöchelbruch", "Sprunggelenksbruch"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "chir", "notfall"],
+ "gruppe": "Frakturen der unteren Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Schräge oder quere Bruchlinie im untersten Abschnitt des Wadenbeins am oberen Sprunggelenk; im seitlichen Bild oft als lange schräge Linie mit kleiner Stufe an der Hinterkante.",
+ "merkmale": [
+  "Frakturlinie in der distalen Fibula (Außenknöchel), quer oder schräg",
+  "Höhe der Bruchlinie im Verhältnis zur Syndesmose (Bandverbindung zwischen Schien- und Wadenbein) bestimmt die Weber-Einteilung",
+  "Schräger Verlauf auf Höhe der Syndesmose ist typisch für Weber B",
+  "Stufe oder Verschiebung der Fragmente, seitlich oft an der Hinterkante sichtbar",
+  "Stellung des Talus (Sprungbein) und Breite des inneren Gelenkspalts prüfen"
+ ],
+ "pathophysiologie": "Typisch ist das Umknicken mit nach außen gedrehtem Fuß (Supinations-Außenrotations-Trauma): Der Talus dreht sich in der Knöchelgabel und bricht den Außenknöchel schräg ab. Je höher der Bruch liegt, desto wahrscheinlicher ist die Syndesmose mitgerissen und die Knöchelgabel instabil. Begleitend können Innenknöchel, Innenband oder die Tibiahinterkante (Volkmann-Dreieck) verletzt sein.",
+ "ddx": [
+  {"name": "Außenbandverletzung", "abgrenzung": "Bei der Bandverletzung nach Umknicken ist der Knochen intakt, Schwellung und Druckschmerz liegen vor und unter dem Außenknöchel. Bei der Fraktur ist die Kortikalis der Fibula unterbrochen."},
+  {"name": "Tibiaschaftfraktur", "abgrenzung": "Sie liegt im Schaft des Schienbeins, deutlich oberhalb des Sprunggelenks. Der Außenknöchelbruch betrifft das untere Ende des Wadenbeins."},
+  {"name": "Maisonneuve-Fraktur", "abgrenzung": "Hohe Fibulafraktur direkt unter dem Knie mit Riss von Syndesmose und Zwischenknochenmembran; am Sprunggelenk selbst oft kein Bruch. Beim Außenknöchelbruch liegt die Bruchlinie am Sprunggelenk."},
+  {"name": "Basisfraktur des Metatarsale V", "abgrenzung": "Bruch an der Basis des fünften Mittelfußknochens nach Umknicken, Druckschmerz außen am Mittelfuß. Die Fibula ist dabei intakt."},
+  {"name": "Normalbefund Sprunggelenk und Fuß", "abgrenzung": "Ohne Fraktur ist die Kortikalis der distalen Fibula glatt und durchgehend. Eine Bruchlinie mit Stufe spricht gegen einen Normalbefund."}
+ ],
+ "klinik": "Nach Umknicken Schmerz, Schwellung und Bluterguss am Außenknöchel, Auftreten ist oft nicht möglich. Druckschmerz an der Hinterkante oder Spitze des Außenknöchels spricht für eine Fraktur. Bei Verschiebung Fehlstellung des Fußes; Haut und Durchblutung prüfen.",
+ "diagnostik": "Ob geröntgt werden muss, helfen die Ottawa-Regeln zu entscheiden: Druckschmerz an Hinterkante oder Spitze eines Knöchels, an der Basis des fünften Mittelfußknochens oder am Kahnbein, oder nicht 4 Schritte gehen können. Röntgen des oberen Sprunggelenks in zwei Ebenen. Einteilung nach Weber: A unterhalb, B auf Höhe, C oberhalb der Syndesmose. Bei unklarer Stabilität oder Hinterkantenbeteiligung CT (Computertomographie).",
+ "therapie": "Stabile, nicht verschobene Brüche (meist Weber A, teils Weber B mit intakter Innenseite): konservativ mit Unterschenkelgips oder Gehorthese für etwa 6 Wochen. Verschobene oder instabile Brüche (viele Weber B, alle Weber C, Brüche beider Knöchel): offene Reposition und Plattenosteosynthese, bei Syndesmosenriss zusätzlich Stellschraube. Luxationsfrakturen sofort einrichten, um Haut und Gefäße zu entlasten.",
+ "pruefung": [
+  "Weber A: unterhalb der Syndesmose, Syndesmose intakt, meist stabil",
+  "Weber B: auf Höhe der Syndesmose, Syndesmose eventuell verletzt; häufigste Form",
+  "Weber C: oberhalb der Syndesmose, Syndesmose zerrissen, instabil – operieren",
+  "Maisonneuve-Fraktur: hohe Fibulafraktur unter dem Knie plus Syndesmosenriss",
+  "Ottawa-Regeln entscheiden, ob nach Umknicken geröntgt werden muss"
+ ],
+ "merksatz": "Weber A – unter der Syndesmose: alles da. Weber B – auf Höhe: B wie bedenklich. Weber C – darüber: C wie chirurgisch.",
+ "fall": {
+  "leitsymptom": "Eine 45-jährige Frau ist beim Joggen umgeknickt und kann mit dem rechten Fuß kaum noch auftreten.",
+  "anamnese": ["Beim Tritt in ein Loch umgeknickt, der Fuß hat sich dabei verdreht", "Keine Vorerkrankungen", "Nach dem Unfall nur 2 Schritte mit Hilfe möglich"],
+  "befund": ["Schwellung und Bluterguss am Außenknöchel", "Druckschmerz an der Hinterkante des Außenknöchels, Innenknöchel schmerzfrei", "Fußpulse tastbar, Gefühl intakt", "Wadenbeinköpfchen unter dem Knie nicht druckschmerzhaft"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen des oberen Sprunggelenks in zwei Ebenen", "ok": true, "warum": "Nach den Ottawa-Regeln angezeigt: Druckschmerz an der Knöchelhinterkante und kaum Gehfähigkeit."},
+   {"t": "Keine Bildgebung, Diagnose Bänderzerrung", "ok": false, "warum": "Druckschmerz an der Knöchelhinterkante und fehlende Gehfähigkeit erfordern ein Röntgen."},
+   {"t": "MRT des Sprunggelenks als erste Untersuchung", "ok": false, "warum": "Zuerst wird geröntgt; die MRT ist für unklare Band- oder Knorpelfragen da."},
+   {"t": "Nur Röntgen des Kniegelenks", "ok": false, "warum": "Das Knie ist unauffällig; die Beschwerden liegen am Sprunggelenk."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine verschobene Schrägfraktur auf Höhe der Syndesmose mit verbreitertem innerem Gelenkspalt. Wie behandelst du?", "optionen": [
+   {"t": "Offene Reposition und Plattenosteosynthese, Syndesmose prüfen", "ok": true, "warum": "Verschobene, instabile Brüche mit erweitertem innerem Gelenkspalt werden operiert, damit die Knöchelgabel exakt steht und keine Arthrose entsteht."},
+   {"t": "Elastischer Verband und volle Belastung", "ok": false, "warum": "Ein instabiler Bruch würde in Fehlstellung heilen."},
+   {"t": "Tapeverband wie bei einer Bänderzerrung", "ok": false, "warum": "Ein Tape stabilisiert keinen verschobenen Bruch."},
+   {"t": "Gips trotz Verschiebung", "ok": false, "warum": "Im Gips lässt sich eine verschobene, instabile Knöchelgabel nicht sicher halten."}
+  ]}
+ }
+}
+]
+}

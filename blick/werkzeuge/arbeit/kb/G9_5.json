@@ -1,0 +1,176 @@
+{
+ "entities": [
+  {
+   "id": "obstruktive-schlafapnoe",
+   "art": "krankheit",
+   "name": "Obstruktive Schlafapnoe",
+   "synonyme": ["OSA", "OSAS", "obstruktives Schlafapnoesyndrom", "obstruktive Apnoe", "obstruktive Apnoen", "obstructive sleep apnea"],
+   "teilrichtig": ["Schlafapnoe", "Apnoe", "Schlafapnoesyndrom", "schlafbezogene Atmungsstörung"],
+   "fach": "neuro",
+   "faecher": ["neuro", "pneumo", "hno", "kardio"],
+   "gruppe": "Schlafbezogene Atmungsstörungen",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Der nasale Atemfluss fällt für mindestens 10 s fast ganz aus, während Thorax- und Abdomengurt weiter atmen (Anstrengung gegen den Verschluss); danach Erholungsatemzüge und ein zeitverzögerter Sättigungsabfall.",
+   "merkmale": [
+    "Atemfluss um mindestens 90 % vermindert, für mindestens 10 s",
+    "Thorax- und Abdomengurt zeigen weiter Atembewegungen (erhaltene Atemanstrengung)",
+    "Ende des Ereignisses mit großen Erholungsatemzügen, oft mit Weckreaktion",
+    "Sauerstoffsättigung fällt zeitverzögert nach der Apnoe ab",
+    "Wiederholte Zyklen aus Apnoe, Entsättigung und Erholung"
+   ],
+   "pathophysiologie": "Im Schlaf erschlafft die Rachenmuskulatur. Ist der obere Atemweg eng (z. B. bei Übergewicht, großen Mandeln oder zurückliegendem Unterkiefer), fällt der Rachen zusammen. Der Atemantrieb bleibt erhalten, doch die Luft kommt nicht durch. Sauerstoffabfall und Kohlendioxidanstieg lösen eine kurze Weckreaktion (Arousal) aus, der Atemweg öffnet sich wieder – der Schlaf wird zerstückelt, Sympathikus und Blutdruck steigen.",
+   "ddx": [
+    {"name": "Zentrale Schlafapnoe", "abgrenzung": "Dort fehlen Atemfluss UND Atemanstrengung gleichzeitig – die Gurte zeigen keine Atembewegungen. Hier bewegen sich Thorax und Abdomen während der Flusspause weiter."},
+    {"name": "Gemischte Apnoe", "abgrenzung": "Beginnt ohne Atemanstrengung (zentral) und wird erst später obstruktiv. Hier ist die Anstrengung von Anfang bis Ende der Flusspause vorhanden."},
+    {"name": "Hypopnoe", "abgrenzung": "Der Atemfluss ist nur um mindestens 30 % vermindert (mit Entsättigung oder Weckreaktion), nicht nahezu aufgehoben."}
+   ],
+   "klinik": "Typisch sind lautes, unregelmäßiges Schnarchen mit vom Partner beobachteten Atempausen, starke Tagesmüdigkeit mit Einschlafneigung (z. B. am Steuer), morgendliche Kopfschmerzen und nächtlicher Harndrang. Risikofaktoren sind Übergewicht, männliches Geschlecht, höheres Alter und Alkohol am Abend. Folgen: Bluthochdruck (oft schwer einstellbar), Vorhofflimmern, Herzinfarkt, Schlaganfall und Unfälle.",
+   "diagnostik": "Fragebögen (z. B. Epworth-Schläfrigkeitsskala) und ambulante Polygraphie (Atemfluss, Atemgurte, Sättigung) als Suchtest; Goldstandard ist die Polysomnographie im Schlaflabor. Der AHI (Apnoe-Hypopnoe-Index, Atemereignisse pro Stunde Schlaf) bestimmt den Schweregrad: 5–14 leicht, 15–29 mittel, ab 30 schwer. Dazu kommt eine HNO-ärztliche Untersuchung der oberen Atemwege.",
+   "therapie": "Allgemein: Gewicht reduzieren, abends kein Alkohol und keine Schlafmittel, ggf. Rückenlage vermeiden. Standard bei mittel- bis schwergradiger OSA ist die CPAP-Therapie (continuous positive airway pressure, Überdruckatmung über eine Maske), die den Rachen offen hält. Alternativen sind eine Unterkieferprotrusionsschiene bei leicht- bis mittelgradiger OSA sowie Operationen oder eine Stimulation des Zungennervs (Hypoglossus-Stimulation), wenn CPAP nicht vertragen wird.",
+   "pruefung": [
+    "Obstruktive Apnoe: kein Fluss, aber erhaltene Atemanstrengung",
+    "AHI: ≥ 5 leicht, ≥ 15 mittel, ≥ 30 schwer",
+    "Therapie der Wahl bei mittel- bis schwergradiger OSA: CPAP",
+    "Folgen: therapieresistenter Bluthochdruck, Vorhofflimmern, Schlaganfall, Unfälle"
+   ],
+   "merksatz": "Bauch und Brust rackern, die Nase bleibt stumm – der Rachen ist zu, darum.",
+   "fall": {
+    "leitsymptom": "Ein 56-jähriger Mann klagt über starke Tagesmüdigkeit; er sei zuletzt am Steuer fast eingeschlafen.",
+    "anamnese": [
+     "Ehefrau berichtet über lautes Schnarchen und nächtliche Atempausen",
+     "Morgens oft Kopfschmerzen und trockener Mund",
+     "Abends regelmäßig zwei Gläser Wein",
+     "Bekannter Bluthochdruck, trotz drei Medikamenten schlecht eingestellt"
+    ],
+    "befund": [
+     "BMI (Body-Mass-Index) 34 kg/m², Halsumfang 45 cm",
+     "Blutdruck 158/96 mmHg",
+     "Enger Rachen mit großer Zunge, Mandeln unauffällig",
+     "Epworth-Schläfrigkeitsskala 15 Punkte (deutlich erhöht)"
+    ],
+    "diagnostik": {
+     "frage": "Was veranlasst du als Nächstes?",
+     "optionen": [
+      {"t": "Polygraphie bzw. Polysomnographie im Schlaflabor", "ok": true, "warum": "Sie zeichnet Atemfluss, Atemanstrengung und Sauerstoffsättigung im Schlaf auf. So lassen sich Atemaussetzer nachweisen, nach Typ einordnen und der Schweregrad (AHI) bestimmen."},
+      {"t": "MRT des Kopfes", "ok": false, "warum": "Bei typischer Schnarch- und Müdigkeitsanamnese ohne neurologische Ausfälle trägt sie nicht zur Diagnose bei."},
+      {"t": "Lungenfunktionsprüfung allein", "ok": false, "warum": "Eine Lungenfunktion im Wachzustand erfasst nächtliche Atemaussetzer nicht."},
+      {"t": "Verordnung eines Schlafmittels zur besseren Nachtruhe", "ok": false, "warum": "Schlafmittel entspannen die Rachenmuskulatur zusätzlich und können Atemaussetzer verstärken – zuerst muss die Ursache geklärt werden."}
+     ]
+    },
+    "therapie": {
+     "frage": "Die Polysomnographie zeigt einen AHI von 42 pro Stunde mit überwiegend obstruktiven Ereignissen. Wie behandelst du?",
+     "optionen": [
+      {"t": "CPAP-Therapie über eine Maske plus Gewichtsreduktion", "ok": true, "warum": "CPAP schient den Rachen pneumatisch offen und ist bei schwergradiger OSA die Therapie der Wahl; Gewichtsabnahme senkt den AHI zusätzlich."},
+      {"t": "Nächtliche Sauerstoffgabe über eine Nasenbrille", "ok": false, "warum": "Sie beseitigt den Verschluss der oberen Atemwege nicht; Atemaussetzer und Weckreaktionen bleiben bestehen."},
+      {"t": "Gaumenoperation (Uvulopalatopharyngoplastik) als erste Maßnahme", "ok": false, "warum": "Operationen am Gaumen sind bei schwerer OSA nur ausgewählten Patienten vorbehalten, wenn CPAP nicht möglich ist."},
+      {"t": "Benzodiazepin am Abend gegen den gestörten Schlaf", "ok": false, "warum": "Benzodiazepine erschlaffen die Rachenmuskulatur und dämpfen die Weckreaktion – die Apnoen werden länger und gefährlicher."}
+     ]
+    }
+   }
+  },
+  {
+   "id": "zentrale-schlafapnoe",
+   "art": "krankheit",
+   "name": "Zentrale Schlafapnoe",
+   "synonyme": ["zentrale Apnoe", "zentrale Apnoen", "ZSA", "CSA", "zentrales Schlafapnoesyndrom", "central sleep apnea"],
+   "teilrichtig": ["Schlafapnoe", "Apnoe", "periodische Atmung", "Cheyne-Stokes-Atmung", "schlafbezogene Atmungsstörung"],
+   "fach": "neuro",
+   "faecher": ["neuro", "pneumo", "kardio"],
+   "gruppe": "Schlafbezogene Atmungsstörungen",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Atemfluss und Atembewegungen von Thorax und Abdomen fehlen gleichzeitig für mindestens 10 s; in den Gurten nur kleine herzschlagsynchrone Wellen, dazwischen große Atemzüge – periodisches Muster.",
+   "merkmale": [
+    "Aufgehobener Atemfluss für mindestens 10 s",
+    "Gleichzeitig keine Atembewegungen in Thorax- und Abdomengurt",
+    "Nur kleine, schnelle kardiogene (herzschlagsynchrone) Oszillationen in den Gurten",
+    "Wechsel von Atempausen und großen Atemzügen → periodisches Atemmuster",
+    "Zeitverzögerte Entsättigung"
+   ],
+   "pathophysiologie": "Bei der zentralen Apnoe fehlt der Atemantrieb aus dem Hirnstamm. Häufige Ursache ist eine instabile Atemregulation: Reagiert das System zu stark auf Kohlendioxid oder verzögert (z. B. durch die lange Kreislaufzeit bei Herzinsuffizienz), pendelt die Atmung zwischen Mehratmung und Atemstillstand. Weitere Ursachen sind Opioide, Hirnstammschäden, Schlaganfall und große Höhe.",
+   "ddx": [
+    {"name": "Obstruktive Schlafapnoe", "abgrenzung": "Dort bewegen sich Thorax und Abdomen während der Flusspause weiter (Anstrengung gegen den Verschluss). Hier bleiben die Gurte still."},
+    {"name": "Gemischte Apnoe", "abgrenzung": "Beginnt ohne Atemanstrengung, dann setzen Atembewegungen gegen den verschlossenen Rachen ein. Hier fehlt die Anstrengung während der ganzen Pause."},
+    {"name": "Hypopnoe", "abgrenzung": "Der Fluss ist nur vermindert (um mindestens 30 %), nicht aufgehoben."}
+   ],
+   "klinik": "Betroffene schnarchen oft weniger als bei der OSA; sie klagen über unruhigen Schlaf, nächtliches Aufwachen mit Luftnot und Tagesmüdigkeit. Typische Patienten haben eine Herzinsuffizienz (Cheyne-Stokes-Atmung: an- und abschwellende Atmung mit zentralen Pausen), hatten einen Schlaganfall oder nehmen Opioide ein.",
+   "diagnostik": "Polysomnographie mit Atemgurten – ohne Gurte ist keine sichere Unterscheidung von obstruktiven Apnoen möglich. Ursachensuche: Echokardiographie und NT-proBNP (Laborwert für Herzschwäche), Medikamentenanamnese (Opioide) sowie neurologische Abklärung mit Bildgebung bei Verdacht auf eine Hirnstammschädigung.",
+   "therapie": "Zuerst die Ursache behandeln: Herzinsuffizienz optimal therapieren, Opioide reduzieren. Bei anhaltender zentraler Apnoe CPAP-Versuch, alternativ adaptive Servoventilation (ASV, Beatmungsform, die Atempausen ausgleicht). ASV ist aber bei Herzinsuffizienz mit stark eingeschränkter Pumpfunktion (LVEF, linksventrikuläre Ejektionsfraktion, 45 % oder weniger) und überwiegend zentraler Apnoe kontraindiziert. Nächtliche Sauerstoffgabe kann helfen.",
+   "pruefung": [
+    "Zentrale Apnoe: kein Fluss UND keine Atemanstrengung",
+    "Cheyne-Stokes-Atmung → typisch bei Herzinsuffizienz",
+    "Weitere Ursachen: Opioide, Schlaganfall, große Höhe",
+    "ASV kontraindiziert bei Herzinsuffizienz mit LVEF ≤ 45 %"
+   ],
+   "merksatz": "Zentral heißt: Das Hirn vergisst das Atmen – Brust und Bauch bleiben still.",
+   "fall": {
+    "leitsymptom": "Ein 71-jähriger Mann wacht nachts mehrfach mit Luftnot auf und ist tagsüber erschöpft.",
+    "anamnese": [
+     "Bekannte Herzschwäche nach einem Herzinfarkt vor 5 Jahren",
+     "Ehefrau bemerkt nachts ein An- und Abschwellen der Atmung mit Pausen, kaum Schnarchen",
+     "Luftnot schon nach einem Stockwerk Treppensteigen",
+     "Keine Opioide, kein Alkohol"
+    ],
+    "befund": [
+     "Beinödeme beidseits, feuchte Rasselgeräusche über beiden Lungenbasen",
+     "Echokardiographie: linksventrikuläre Ejektionsfraktion (LVEF) 30 %",
+     "NT-proBNP (Laborwert für Herzschwäche) deutlich erhöht",
+     "BMI (Body-Mass-Index) 24 kg/m²"
+    ],
+    "diagnostik": {
+     "frage": "Was veranlasst du als Nächstes?",
+     "optionen": [
+      {"t": "Polysomnographie mit Atemfluss und Atemgurten", "ok": true, "warum": "Nur mit Fluss und Gurten lassen sich Apnoen ohne Anstrengung (zentral) von Apnoen mit Anstrengung (obstruktiv) unterscheiden – davon hängt die Therapie ab."},
+      {"t": "Nur Pulsoxymetrie über Nacht", "ok": false, "warum": "Sie zeigt Entsättigungen, aber nicht, ob die Atemanstrengung fehlt; der Apnoetyp bleibt unklar."},
+      {"t": "Bronchoskopie", "ok": false, "warum": "Sie untersucht die Atemwege von innen und erklärt keine nächtlichen Atempausen bei Herzschwäche."},
+      {"t": "Schlafmittel verordnen und in 3 Monaten wiedervorstellen", "ok": false, "warum": "Schlafmittel können die Atmung zusätzlich dämpfen; die Ursache der Atempausen bliebe ungeklärt."}
+     ]
+    },
+    "therapie": {
+     "frage": "Die Polysomnographie zeigt zentrale Apnoen in periodischem Muster (AHI 35 pro Stunde). Was ist der erste Schritt?",
+     "optionen": [
+      {"t": "Herzinsuffizienz-Therapie nach Leitlinie optimieren", "ok": true, "warum": "Die zentrale Apnoe ist hier Folge der Herzschwäche; eine bessere Pumpfunktion stabilisiert auch die Atemregulation."},
+      {"t": "Sofort adaptive Servoventilation beginnen", "ok": false, "warum": "Bei LVEF ≤ 45 % und überwiegend zentraler Apnoe ist sie kontraindiziert, weil sie in einer großen Studie die Sterblichkeit erhöhte."},
+      {"t": "Unterkieferprotrusionsschiene", "ok": false, "warum": "Sie hält nur den Rachen offen und hilft bei obstruktiven Apnoen; hier fehlt der Atemantrieb."},
+      {"t": "Gaumenoperation (Uvulopalatopharyngoplastik)", "ok": false, "warum": "Eine Operation an den oberen Atemwegen behebt keinen fehlenden Atemantrieb."}
+     ]
+    }
+   }
+  },
+  {
+   "id": "gemischte-apnoe",
+   "art": "befundmuster",
+   "name": "Gemischte Apnoe",
+   "synonyme": ["gemischte Apnoen", "mixed apnea", "gemischtförmige Apnoe", "zentral-obstruktive Apnoe"],
+   "teilrichtig": ["Schlafapnoe", "Apnoe", "obstruktive Apnoe", "zentrale Apnoe"],
+   "fach": "neuro",
+   "faecher": ["neuro", "pneumo"],
+   "gruppe": "Schlafbezogene Atmungsstörungen",
+   "stufe": "vertiefung",
+   "relevanz": 2,
+   "kurzbild": "Eine Flusspause, die ohne Atemanstrengung beginnt (zentraler Anteil) und mit zunehmenden Atembewegungen gegen den verschlossenen Atemweg endet (obstruktiver Anteil).",
+   "merkmale": [
+    "Durchgehend aufgehobener nasaler Atemfluss für mindestens 10 s",
+    "Erste Phase: Gurte ohne Atembewegung, nur kardiogene Oszillationen",
+    "Zweite Phase: zunehmende Atembewegungen ohne Fluss",
+    "Ende mit großen Erholungsatemzügen, zeitverzögerte Entsättigung"
+   ],
+   "pathophysiologie": "Bedeutung: Zu Beginn fehlt der Atemantrieb. Während der Pause erschlafft der Rachen und fällt zusammen; setzt der Antrieb wieder ein, atmet der Patient gegen den Verschluss. Gemischte Apnoen werden meist der obstruktiven Schlafapnoe zugerechnet und sprechen in der Regel auf CPAP (Überdruckatmung über eine Maske) an.",
+   "ddx": [
+    {"name": "Obstruktive Schlafapnoe", "abgrenzung": "Atemanstrengung ist vom Beginn der Flusspause an vorhanden. Hier fehlt sie in der ersten Hälfte."},
+    {"name": "Zentrale Schlafapnoe", "abgrenzung": "Die Gurte bleiben während der ganzen Pause still. Hier setzen in der zweiten Hälfte Atembewegungen ohne Fluss ein."},
+    {"name": "Hypopnoe", "abgrenzung": "Der Fluss ist nur vermindert, nicht aufgehoben."}
+   ],
+   "klinik": "Klinische Bedeutung: Gemischte Apnoen kommen vor allem bei Patienten mit obstruktiver Schlafapnoe vor, oft zusammen mit rein obstruktiven und zentralen Ereignissen. Beschwerden und Folgen entsprechen der obstruktiven Schlafapnoe: Schnarchen, Tagesmüdigkeit, Bluthochdruck.",
+   "diagnostik": "Polysomnographie mit Atemfluss und Atemgurten: ein Ereignis mit aufgehobenem Fluss, das ohne Atemanstrengung beginnt und mit Anstrengung endet. In der Auswertung wird es meist den obstruktiven Ereignissen zugeordnet.",
+   "therapie": "",
+   "pruefung": [
+    "Gemischte Apnoe: erst zentral (keine Anstrengung), dann obstruktiv (Anstrengung ohne Fluss)",
+    "Wird meist der obstruktiven Schlafapnoe zugerechnet und spricht auf CPAP an",
+    "Die Apnoetypen lassen sich nur mit Atemgurten unterscheiden"
+   ],
+   "merksatz": "Erst Stille, dann Kampf – die gemischte Apnoe hat zwei Gesichter."
+  }
+ ]
+}

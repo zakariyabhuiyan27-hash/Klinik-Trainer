@@ -1,0 +1,174 @@
+{
+ "entities": [
+  {
+   "id": "transthalamische-ebene",
+   "art": "befundmuster",
+   "name": "Transthalamische Ebene",
+   "synonyme": ["transthalamische Schnittebene", "transthalamisch", "trans-thalamic plane", "BPD-Ebene", "Kopfumfang-Messebene", "Thalamusebene"],
+   "teilrichtig": ["Kopfebene", "fetaler Kopf", "axialer Kopfschnitt"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio"],
+   "gruppe": "Fetale Hirnebenen",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Ovaler, glatt begrenzter fetaler Schädel im Querschnitt mit durchgehender Mittellinie, zentral den echoarmen Thalami (Sehhügeln) und davor dem kastenförmigen, echofreien Cavum septi pellucidi – ohne Kleinhirn.",
+   "merkmale": [
+    "Ovaler, symmetrischer Schädelquerschnitt mit durchgehendem Mittellinienecho (Falx, Hirnsichel)",
+    "Zentral beidseits der Mittellinie die echoarmen Thalami (Sehhügel)",
+    "Vor den Thalami das kastenförmige, echofreie Cavum septi pellucidi (flüssigkeitsgefüllter Spalt zwischen den beiden Blättern des Septums)",
+    "Kleinhirn und hintere Schädelgrube sind NICHT angeschnitten"
+   ],
+   "pathophysiologie": "Bedeutung: Diese axiale Ebene ist die international festgelegte Messebene für den biparietalen Durchmesser (BPD, Querdurchmesser des Kopfes) und den Kopfumfang (KU). Nur in einer genau definierten Ebene sind Messwerte mit Normkurven vergleichbar. Das Cavum septi pellucidi zeigt außerdem, dass sich die Mittellinie des Vorderhirns normal entwickelt hat.",
+   "ddx": [
+    {"name": "Transventrikuläre Ebene", "abgrenzung": "Liegt etwas höher: Im Vordergrund steht das Hinterhorn des Seitenventrikels mit dem echoreichen Plexus choroideus (Adergeflecht); die Thalami sind kaum oder gar nicht angeschnitten."},
+    {"name": "Transzerebelläre Ebene", "abgrenzung": "Der Schallkopf ist nach hinten-unten gekippt: In der hinteren Schädelgrube erscheinen die hantelförmigen Kleinhirnhemisphären und die Cisterna magna – beides fehlt in der transthalamischen Ebene."},
+    {"name": "Abdomenumfang-Ebene", "abgrenzung": "Ebenfalls ein rundlicher Querschnitt, aber ohne kräftigen Schädelknochen und ohne Mittellinie; stattdessen echofreier Magen und Nabelvene in der Leber."}
+   ],
+   "klinik": "Klinische Bedeutung: BPD und KU gehören zur Basis-Biometrie der Ultraschall-Screenings in der Schwangerschaftsvorsorge. Ein KU unter der 3. Perzentile weckt den Verdacht auf eine Mikrozephalie (zu kleiner Kopf), ein zu großer Kopf auf einen Hydrozephalus (Wasserkopf). Ein fehlendes Cavum septi pellucidi muss abgeklärt werden, z. B. auf eine Balkenagenesie (fehlender Balken zwischen den Hirnhälften).",
+   "diagnostik": "Transabdominaler axialer Schnitt durch den Kopf: Mittellinie möglichst waagrecht, Cavum septi pellucidi und Thalami sichtbar, Kleinhirn nicht. BPD und KU werden an der Schädelkontur gemessen und mit Perzentilenkurven verglichen. Bei auffälligen Werten folgen Verlaufskontrollen und eine weiterführende Ultraschalldiagnostik durch Spezialisten.",
+   "therapie": "",
+   "pruefung": [
+    "Messebene für BPD und Kopfumfang = transthalamische Ebene",
+    "Leitstrukturen: Mittellinie, Cavum septi pellucidi, Thalami – das Kleinhirn darf nicht sichtbar sein",
+    "Fehlendes Cavum septi pellucidi → Abklärung (z. B. Balkenagenesie)"
+   ],
+   "merksatz": "Thalami und Cavum da, Kleinhirn weg – hier misst du den Kopf perfekt."
+  },
+  {
+   "id": "transventrikulaere-ebene",
+   "art": "befundmuster",
+   "name": "Transventrikuläre Ebene",
+   "synonyme": ["transventrikuläre Schnittebene", "transventrikulär", "trans-ventricular plane", "Seitenventrikel-Ebene", "Ventrikelebene"],
+   "teilrichtig": ["Kopfebene", "fetaler Kopf", "axialer Kopfschnitt"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio", "neuro"],
+   "gruppe": "Fetale Hirnebenen",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Axialer Kopfschnitt etwas oberhalb der Thalami: Im Hinterhorn (Atrium) des Seitenventrikels liegt der echoreiche, ovale Plexus choroideus, umgeben von echofreiem Liquor (Hirnwasser).",
+   "merkmale": [
+    "Ovaler Schädelquerschnitt mit Mittellinienecho",
+    "Seitenventrikel mit Hinterhorn (Atrium) als echofreier Raum, Ventrikelwände als helle Linien",
+    "Echoreicher Plexus choroideus (Adergeflecht, bildet Liquor) füllt das Atrium weitgehend aus",
+    "Meist ist nur die schallkopfferne Hirnhälfte gut beurteilbar"
+   ],
+   "pathophysiologie": "Bedeutung: In dieser Ebene misst man die Weite des Seitenventrikels am Atrium (Übergang zum Hinterhorn); normal sind weniger als 10 mm. Der Plexus choroideus füllt das Atrium normalerweise weitgehend aus. Ist der Ventrikel erweitert, hängt der Plexus frei im Liquor nach unten („dangling choroid plexus“).",
+   "ddx": [
+    {"name": "Transthalamische Ebene", "abgrenzung": "Liegt etwas tiefer: In der Mitte liegen die Thalami mit dem kastenförmigen Cavum septi pellucidi davor; der Seitenventrikel steht nicht im Vordergrund."},
+    {"name": "Transzerebelläre Ebene", "abgrenzung": "Nach hinten-unten gekippter Schnitt mit hantelförmigem Kleinhirn und Cisterna magna in der hinteren Schädelgrube – kein Plexus im Hinterhorn."},
+    {"name": "Ventrikulomegalie", "abgrenzung": "Das Atrium misst 10 mm oder mehr, und der Plexus hängt frei an der unteren Ventrikelwand. Normal füllt der Plexus das Atrium weitgehend aus."}
+   ],
+   "klinik": "Klinische Bedeutung: Eine Ventrikulomegalie (Atrium 10 mm oder mehr) ist der häufigste auffällige Befund am fetalen Gehirn. Sie ist ein Marker für Fehlbildungen des ZNS (Zentralnervensystem, z. B. Spina bifida oder Balkenagenesie), für Infektionen und Chromosomenstörungen. Über 15 mm spricht man von einer schweren Ventrikulomegalie.",
+   "diagnostik": "Axialer Schnitt etwas oberhalb der transthalamischen Ebene. Die Atriumweite wird senkrecht zur Ventrikelachse auf Höhe des Plexus gemessen, die Messpunkte liegen innen an den Ventrikelwänden. Bei Auffälligkeiten: spezialisierte Neurosonographie, ggf. fetale MRT, Infektions- und genetische Diagnostik.",
+   "therapie": "",
+   "pruefung": [
+    "Seitenventrikel-Atrium normal < 10 mm",
+    "Ventrikulomegalie = häufigster auffälliger ZNS-Befund beim Fetus, Marker für Fehlbildungen",
+    "Der Plexus choroideus füllt das Atrium normalerweise aus; ein frei hängender Plexus spricht für eine Erweiterung"
+   ],
+   "merksatz": "Plexus im Hinterhorn wie ein Ei im Nest – unter 10 mm ist das Nest in Ordnung."
+  },
+  {
+   "id": "transzerebellaere-ebene",
+   "art": "befundmuster",
+   "name": "Transzerebelläre Ebene",
+   "synonyme": ["transzerebelläre Schnittebene", "transzerebellär", "transcerebelläre Ebene", "trans-cerebellar plane", "Kleinhirnebene", "Kleinhirn-Ebene"],
+   "teilrichtig": ["hintere Schädelgrube", "Kopfebene", "fetaler Kopf"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio", "neuro"],
+   "gruppe": "Fetale Hirnebenen",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Schräg-axialer Kopfschnitt mit nach hinten gekipptem Schallkopf: In der hinteren Schädelgrube liegen die hantelförmigen, echoreichen Kleinhirnhemisphären mit dem Vermis (Kleinhirnwurm) und dahinter die echofreie Cisterna magna.",
+   "merkmale": [
+    "Schädelquerschnitt mit Mittellinie, Schnitt nach hinten-unten gekippt",
+    "Kleinhirnhemisphären in der hinteren Schädelgrube („Hantelform“), dazwischen der Vermis",
+    "Cisterna magna (Liquorraum hinter dem Kleinhirn) als echofreier Saum, normal ca. 2–10 mm",
+    "Schallschatten der Schädelbasis unterhalb der hinteren Schädelgrube"
+   ],
+   "pathophysiologie": "Bedeutung: Hier misst man den Kleinhirnquerdurchmesser (transzerebellärer Durchmesser) und die Tiefe der Cisterna magna. Die hintere Schädelgrube ist ein empfindlicher Anzeiger für Neuralrohrdefekte: Bei offener Spina bifida (offener Rücken) zieht der Liquorverlust das Kleinhirn nach unten (Arnold-Chiari-II-Fehlbildung), die Cisterna magna verstreicht und das Kleinhirn wird bananenförmig.",
+   "ddx": [
+    {"name": "Transthalamische Ebene", "abgrenzung": "Nicht gekippt: zentral Thalami und Cavum septi pellucidi, in der hinteren Schädelgrube ist kein Kleinhirn angeschnitten."},
+    {"name": "Transventrikuläre Ebene", "abgrenzung": "Höher gelegener Schnitt mit Plexus choroideus im Hinterhorn des Seitenventrikels; keine Strukturen der hinteren Schädelgrube."},
+    {"name": "Dandy-Walker-Fehlbildung", "abgrenzung": "Der Vermis fehlt ganz oder teilweise, die hintere Schädelgrube ist zystisch erweitert und mit dem IV. Ventrikel verbunden. Bei der normalen Ebene liegen zwei Hemisphären mit Vermis und eine schmale Cisterna magna vor."}
+   ],
+   "klinik": "Klinische Bedeutung: Das „Banana-Sign“ (bananenförmiges Kleinhirn) und das „Lemon-Sign“ (zitronenförmig eingedellte Stirnbeine) sind klassische Ultraschallzeichen der offenen Spina bifida. Eine weite Cisterna magna oder ein fehlender Vermis spricht für Fehlbildungen der hinteren Schädelgrube, z. B. eine Dandy-Walker-Fehlbildung. Der Kleinhirndurchmesser wächst sehr gleichmäßig und hilft auch bei der Schätzung des Schwangerschaftsalters.",
+   "diagnostik": "Aus der transthalamischen Ebene den Schallkopf nach hinten-unten kippen, bis Kleinhirn und Cisterna magna erscheinen. Gemessen werden Kleinhirnquerdurchmesser und Cisterna-magna-Tiefe (normal ca. 2–10 mm). Bei Auffälligkeiten: gezielte Suche nach einer Spina bifida, spezialisierte Neurosonographie und ggf. fetale MRT.",
+   "therapie": "",
+   "pruefung": [
+    "Banana-Sign + Lemon-Sign → offene Spina bifida (Arnold-Chiari-II-Fehlbildung)",
+    "Cisterna magna normal ca. 2–10 mm",
+    "Fehlender Vermis + zystische hintere Schädelgrube → Dandy-Walker-Fehlbildung"
+   ],
+   "merksatz": "Hantel hinten im Kopf: Kleinhirn prüfen – wird es zur Banane, prüf den Rücken!"
+  },
+  {
+   "id": "abdomenumfang-ebene",
+   "art": "befundmuster",
+   "name": "Abdomenumfang-Ebene",
+   "synonyme": ["Abdomenumfang", "AU", "AC", "abdominal circumference", "Bauchumfang", "Bauchumfang-Ebene", "fetales Abdomen", "Abdomenquerschnitt", "Abdomen-Standardebene"],
+   "teilrichtig": ["Abdomen", "Bauch", "Oberbauchquerschnitt"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio"],
+   "gruppe": "Fetale Biometrie",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Runder Querschnitt des fetalen Oberbauchs mit echofreiem Magen links, der Nabelvene im Übergang zum Sinus portae („J-Form“) in der Leber und der Wirbelsäule – ohne Herz und ohne Nieren.",
+   "merkmale": [
+    "Möglichst runder Querschnitt mit glatter Bauchwand",
+    "Echofreie Magenblase auf der linken Seite des Fetus",
+    "Nabelvene im Sinus portae (Pfortaderbucht) als bogenförmige „J-Form“ in der homogenen Leber",
+    "Wirbelsäule und Rippenanschnitte am Rand; Herz und Nieren sind nicht angeschnitten"
+   ],
+   "pathophysiologie": "Bedeutung: In dieser Ebene wird der Abdomenumfang (AU, englisch AC) gemessen. Er spiegelt vor allem die Größe der Leber und damit die Glykogen- und Fettreserven des Fetus wider. Deshalb reagiert der AU am empfindlichsten auf Unterversorgung (Wachstumsrestriktion) und Überversorgung (Makrosomie, z. B. bei Diabetes der Mutter).",
+   "ddx": [
+    {"name": "Vierkammerblick (fetales Herz)", "abgrenzung": "Liegt höher im Thorax: Das Herz mit vier Höhlen füllt etwa ein Drittel des Querschnitts und ist von Lunge umgeben – kein Magen, keine Nabelvene."},
+    {"name": "Transthalamische Ebene", "abgrenzung": "Querschnitt durch den Kopf: kräftiger Schädelknochen und Mittellinie mit Thalami statt Magen und Leber."},
+    {"name": "Nierenebene (zu tiefer Schnitt)", "abgrenzung": "Liegt tiefer: Beidseits der Wirbelsäule die Nieren mit echoarmem Nierenbecken, Magen und Nabelvene fehlen – für die AU-Messung ungeeignet."}
+   ],
+   "klinik": "Klinische Bedeutung: Ein AU unter der 10. Perzentile spricht für ein zu kleines Kind (SGA, small for gestational age) bzw. eine Wachstumsrestriktion (FGR, fetal growth restriction), z. B. bei Plazentainsuffizienz (Mangelversorgung über die Plazenta). Ein AU über der 90. Perzentile spricht für eine Makrosomie, typisch beim Gestationsdiabetes (Schwangerschaftsdiabetes). Zusammen mit Kopfmaßen und Femurlänge wird das Schätzgewicht berechnet.",
+   "diagnostik": "Querschnitt auf Höhe von Magen und Nabelvene im Sinus portae, möglichst rund, ohne Nieren und Herz. Der AU wird als Ellipse an der äußeren Hautkontur gemessen. Bei auffälligen Werten: Verlaufsbiometrie im Abstand von etwa 2–3 Wochen, Doppler-Ultraschall der Nabelschnurarterie und Ursachensuche, z. B. oraler Glukosetoleranztest bei Verdacht auf Gestationsdiabetes.",
+   "therapie": "",
+   "pruefung": [
+    "AU = empfindlichster Biometrie-Parameter für Wachstumsrestriktion und Makrosomie",
+    "Leitstrukturen: Magen links + Nabelvene im Sinus portae (J-Form); keine Nieren, kein Herz",
+    "AU < 10. Perzentile → SGA/Wachstumsrestriktion abklären (Doppler der Nabelschnurarterie)"
+   ],
+   "merksatz": "Magen, Nabelvene, rund wie ein Ball – so misst du den Bauch in jedem Fall."
+  },
+  {
+   "id": "femur-messebene",
+   "art": "befundmuster",
+   "name": "Femur-Messebene (Femurlänge)",
+   "synonyme": ["Femurlänge", "FL", "femur length", "Femur", "fetaler Femur", "Femurebene", "Femur-Ebene", "Femurlängsschnitt", "Femurlängenmessung", "Oberschenkelknochen"],
+   "teilrichtig": ["Röhrenknochen", "Extremität", "langer Knochen"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio", "ortho"],
+   "gruppe": "Fetale Biometrie",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Längsschnitt des fetalen Oberschenkelknochens: lange, gerade, echoreiche Diaphyse (Knochenschaft) mit Schallschatten dahinter, möglichst waagrecht im Bild.",
+   "merkmale": [
+    "Langer, gerader, stark echoreicher Knochenschaft (Diaphyse)",
+    "Schallschatten hinter dem verknöcherten Knochen",
+    "Knochen möglichst waagrecht, der Schallstrahl trifft ihn annähernd senkrecht",
+    "Umgebende Weichteile des Oberschenkels, oft Fruchtwasser in der Nähe"
+   ],
+   "pathophysiologie": "Bedeutung: Die Femurlänge (FL) misst die verknöcherte Diaphyse von Ende zu Ende. Sie spiegelt das Längenwachstum des Skeletts wider und geht zusammen mit Kopf- und Bauchmaßen in die Gewichtsschätzung ein. Die noch knorpeligen Knochenenden (Epiphysen) werden nicht mitgemessen.",
+   "ddx": [
+    {"name": "Humerus", "abgrenzung": "Der Oberarmknochen sieht sehr ähnlich aus. Die Zuordnung gelingt nur, wenn man den Knochen bis zum Rumpf verfolgt (Schulter statt Becken); deshalb stellt man den Femur vom Becken aus ein."},
+    {"name": "Extremitätenanschnitt (keine Standard-Messebene)", "abgrenzung": "Mehrere Knochenanteile, Gelenke oder schräg getroffene Knochen im Bild – kein einzelner, vollständig längs getroffener Schaft, daher keine Messebene."},
+    {"name": "Fetale Wirbelsäule im Längsschnitt", "abgrenzung": "Statt eines einzelnen geraden Knochens eine perlschnurartige Reihe kleiner echoreicher Wirbelkörper im Bogen."}
+   ],
+   "klinik": "Klinische Bedeutung: Eine verkürzte FL (unter der 5. Perzentile) kann auf eine Skelettdysplasie (angeborene Störung des Knochenwachstums, z. B. Achondroplasie), eine Wachstumsrestriktion oder eine Chromosomenstörung (z. B. Trisomie 21) hinweisen. Ein gebogener oder gebrochener Femur spricht für Störungen des Knochenaufbaus wie die Osteogenesis imperfecta (Glasknochenkrankheit).",
+   "diagnostik": "Femur vollständig längs und möglichst waagrecht einstellen, Schallstrahl etwa senkrecht zum Knochen. Gemessen wird von Ende zu Ende der verknöcherten Diaphyse, ohne Epiphysen und ohne die Ausläufer des Schallschattens. Bei Auffälligkeiten: Vermessung aller langen Röhrenknochen und spezialisierte Ultraschalldiagnostik.",
+   "therapie": "",
+   "pruefung": [
+    "FL = verknöcherte Diaphyse, Epiphysen nicht mitmessen",
+    "Kurzer Femur → an Skelettdysplasie, Wachstumsrestriktion oder Trisomie 21 denken",
+    "Biometrie-Trio für das Schätzgewicht: Kopf (BPD/KU), Bauch (AU), Femur (FL)"
+   ],
+   "merksatz": "Femur waagrecht wie ein Lineal – dann misst du genau und ohne Qual."
+  }
+ ]
+}

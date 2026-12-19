@@ -1,0 +1,214 @@
+{
+ "entities": [
+  {
+   "id": "normales-wach-eeg",
+   "art": "normalbefund",
+   "name": "Normales Wach-EEG (Alpha-Grundrhythmus)",
+   "synonyme": ["normales EEG", "Normalbefund EEG", "Wach-EEG", "normales Ruhe-EEG", "Alpha-Grundrhythmus", "Alpha-Rhythmus", "Alpha-Wellen", "Alpha-EEG", "posteriorer Grundrhythmus"],
+   "teilrichtig": ["Normalbefund", "unauffällig", "Wachzustand"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "paed"],
+   "gruppe": "EEG-Grundlagen",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Ruhiges EEG mit an- und abschwellendem Alpha-Rhythmus von 8–13 Hz, hinten (okzipital) am stärksten und seitengleich; keine epilepsietypischen Potenziale.",
+   "merkmale": [
+    "Alpha-Rhythmus 8–13 Hz in den hinteren Ableitungen (…–O1/O2), seitengleich",
+    "Spindelförmiges An- und Abschwellen der Amplitude",
+    "Blockade durch Augenöffnen (Berger-Effekt)",
+    "Keine Spikes (Spitzen), Sharp-Waves (steilen Wellen) oder Herdbefunde"
+   ],
+   "pathophysiologie": "Bedeutung: Der Alpha-Rhythmus entsteht durch rhythmisches Zusammenspiel von Thalamus und Hirnrinde im entspannten Wachzustand mit geschlossenen Augen. Er ist über dem Hinterkopf (Sehrinde) am stärksten und verschwindet beim Augenöffnen oder bei geistiger Anstrengung (Alpha-Blockade). Ein Grundrhythmus unter 8 Hz gilt beim wachen Erwachsenen als verlangsamt.",
+   "ddx": [
+    {"name": "EEG-Artefakte", "abgrenzung": "Artefakte stammen nicht aus dem Gehirn: z. B. große frontopolare Auslenkungen beim Lidschlag oder sehr schnelle, temporale Muskelpotenziale. Ein ruhiger, hinten betonter 8–13-Hz-Rhythmus ist dagegen Hirnaktivität."},
+    {"name": "Generalisierte Spike-Wave-Komplexe", "abgrenzung": "Sehr hohe Komplexe aus Spitze und langsamer Welle in allen Kanälen gleichzeitig. Hier dagegen nur ein gleichmäßiger, hinten betonter Grundrhythmus ohne Spitzen."},
+    {"name": "Schlafstadium N1 (Einschlafstadium)", "abgrenzung": "Beim Einschlafen verschwindet der Alpha-Rhythmus und flache Theta-Aktivität (4–7 Hz) tritt auf. Hier ist Alpha kontinuierlich vorhanden."},
+    {"name": "Allgemeinveränderung (Verlangsamung)", "abgrenzung": "Grundrhythmus unter 8 Hz mit verstreuten Theta- und Delta-Wellen, z. B. bei Enzephalopathie (diffuser Hirnfunktionsstörung). Hier liegt der Grundrhythmus im Alpha-Bereich."}
+   ],
+   "klinik": "Klinische Bedeutung: Ein normaler Grundrhythmus spricht gegen eine diffuse Hirnfunktionsstörung, z. B. durch Stoffwechselentgleisung oder Vergiftung. Ein normales EEG zwischen den Anfällen (interiktal) schließt eine Epilepsie aber nicht aus, weil epilepsietypische Potenziale nur zeitweise auftreten. Leichte Augenbewegungs- und Muskelartefakte gehören zum Alltag und dürfen nicht als krankhafter Befund gedeutet werden.",
+   "diagnostik": "Routine-EEG über etwa 20 Minuten mit Elektroden nach dem 10-20-System, mit Augenöffnen und -schließen, Hyperventilation (vertieftes Atmen) und Fotostimulation (Flackerlicht) zur Provokation. Beurteilt werden Grundrhythmus (Frequenz, Ausprägung, Seitengleichheit), Herdbefunde und epilepsietypische Potenziale. Bleibt der Verdacht auf Epilepsie trotz normalem Befund: Schlafentzugs- oder Langzeit-EEG.",
+   "therapie": "",
+   "pruefung": [
+    "Alpha 8–13 Hz: wach, entspannt, Augen zu, okzipital betont",
+    "Augenöffnen blockiert Alpha (Berger-Effekt) → Beta-Aktivität",
+    "EEG-Frequenzbänder: Delta < 4 Hz, Theta 4–7 Hz, Alpha 8–13 Hz, Beta > 13 Hz",
+    "Ein normales interiktales EEG schließt eine Epilepsie nicht aus"
+   ],
+   "merksatz": "Augen zu – hinten Alpha im Nu; Augen auf – Alpha hört auf."
+  },
+  {
+   "id": "eeg-artefakte",
+   "art": "befundmuster",
+   "name": "EEG-Artefakte (Lidschlag- und Muskelartefakte)",
+   "synonyme": ["EEG-Artefakte", "Artefakte", "Lidschlagartefakte", "Lidschlagartefakt", "Augenartefakte", "Muskelartefakte", "Elektrodenartefakt", "artifacts"],
+   "teilrichtig": ["Störsignal", "nicht zerebral"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio"],
+   "gruppe": "EEG-Grundlagen",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Große, kurze, seitengleiche Auslenkungen nur in den frontopolaren Ableitungen (Lidschlag) und feine, sehr schnelle Zacken temporal (Muskelaktivität) – Signale, die nicht aus dem Gehirn stammen.",
+   "merkmale": [
+    "Lidschlag: kurze, hohe, seitengleiche Auslenkungen nur frontopolar (Fp1/Fp2), nach hinten rasch abnehmend",
+    "Fp-Elektroden positiv (Ausschlag nach unten), ohne vorausgehende Spitze",
+    "Muskelartefakte: sehr schnelle, unregelmäßige Potenziale, temporal betont",
+    "Elektrodenartefakt: Auslenkung nur in Ableitungen mit einer gemeinsamen Elektrode",
+    "Der Hintergrund (z. B. hinterer Alpha-Rhythmus) bleibt unverändert"
+   ],
+   "pathophysiologie": "Bedeutung: Artefakte sind Signale, die nicht vom Gehirn stammen. Das Auge ist ein elektrischer Dipol mit positiver Hornhaut. Beim Lidschluss dreht der Augapfel nach oben (Bell-Phänomen), die positive Hornhaut nähert sich Fp1/Fp2 – daher die frontopolare Positivierung. Muskelaktivität (z. B. Kaumuskeln, Stirn) erzeugt sehr schnelle Potenziale, die temporal am stärksten sind.",
+   "ddx": [
+    {"name": "Frontale Sharp-Waves", "abgrenzung": "Epilepsietypische steile Wellen sind an der Oberfläche negativ, haben eine spitze Form, oft eine Nachschwankung und ein Feld über Fp hinaus (F3/F4/Fz). Lidschläge sind dagegen positiv an Fp1/Fp2, seitengleich und fallen nach hinten rasch ab."},
+    {"name": "Anfallsmuster mit rhythmischer Theta-Aktivität", "abgrenzung": "Ein Anfallsmuster entwickelt sich (Evolution von Frequenz, Amplitude und Ausbreitung). Artefakte sind stereotyp, kurz und bleiben auf die betroffenen Elektroden beschränkt."},
+    {"name": "Normales Wach-EEG (Alpha-Grundrhythmus)", "abgrenzung": "Der Grundrhythmus ist auch hier im Hintergrund vorhanden. Entscheidend sind die zusätzlichen nicht-zerebralen Auslenkungen, die das Bild beherrschen."},
+    {"name": "Beta-Aktivität", "abgrenzung": "Zerebrale Beta-Wellen (über 13 Hz) sind regelmäßiger, niedriger und meist frontozentral. Muskelartefakte sind noch schneller, unregelmäßig und temporal betont."}
+   ],
+   "klinik": "Klinische Bedeutung: Artefakte sind die häufigste Ursache für Fehlbefunde im EEG. Fehlgedeutete Lidschläge oder Muskelpotenziale können zu einer falschen Epilepsiediagnose und unnötiger Therapie führen. Umgekehrt dürfen echte Anfallsmuster nicht als Artefakt abgetan werden.",
+   "diagnostik": "Artefakte erkennt man an der Lage (nur Fp, nur eine gemeinsame Elektrode, temporal), an der Form (ohne Spitze, stereotyp), an der Frequenz (Muskel sehr schnell) und am fehlenden physiologischen Feld. Hilfreich sind Videomitschnitt, zusätzliche Augenelektroden (EOG, Elektrookulogramm) und der Wechsel der Montage (Verschaltung der Elektroden).",
+   "therapie": "",
+   "pruefung": [
+    "Lidschlag = frontopolare Positivierung durch Bell-Phänomen (Hornhaut positiv)",
+    "Potenzial nur in Ableitungen mit gemeinsamer Elektrode → Elektrodenartefakt",
+    "Muskelartefakte: sehr schnell, temporal betont",
+    "Artefakte zeigen keine Evolution – Anfallsmuster schon"
+   ],
+   "merksatz": "Was nur vorne beim Blinzeln springt, ist kein Herd, der Anfälle bringt."
+  },
+  {
+   "id": "anfallsmuster-theta",
+   "art": "krankheit",
+   "name": "Anfallsmuster mit rhythmischer Theta-Aktivität",
+   "synonyme": ["iktales Theta-Muster", "rhythmisches Theta-Anfallsmuster", "iktale rhythmische Theta-Aktivität", "Anfallsbeginn mit rhythmischer Theta-Aktivität", "rhythmische Theta-Aktivität mit Evolution", "evolvierendes Anfallsmuster"],
+   "teilrichtig": ["Anfallsmuster", "iktales EEG", "epileptischer Anfall", "Anfall", "rhythmische Aktivität"],
+   "fach": "neuro",
+   "faecher": ["neuro", "paed"],
+   "gruppe": "Epileptische Anfallsmuster",
+   "stufe": "vertiefung",
+   "relevanz": 2,
+   "kurzbild": "Plötzlich aus niedriger Hintergrundaktivität einsetzende, hochamplitudige rhythmische Wellen im Theta-Bereich (4–7 Hz), die sich in Frequenz, Amplitude und Ausbreitung verändern (Evolution).",
+   "merkmale": [
+    "Abrupter Beginn rhythmischer Wellen aus ruhigem Hintergrund",
+    "Frequenz im Theta-Bereich (4–7 Hz), deutlich höhere Amplitude als zuvor",
+    "Feld über mehrere benachbarte Ableitungen, nicht nur an einer Elektrode",
+    "Evolution: Übergang in schnellere, niedrigere rhythmische Aktivität"
+   ],
+   "pathophysiologie": "Bei einem epileptischen Anfall entladen sich Verbände von Nervenzellen übermäßig und gleichzeitig (synchron). Im EEG zeigt sich das als rhythmische Aktivität, die sich typischerweise in Frequenz, Amplitude und räumlicher Ausbreitung verändert (Evolution) – im Gegensatz zu stereotypen Artefakten. Je nach Ursprung beginnt das Muster herdförmig (fokal) oder in beiden Hirnhälften.",
+   "ddx": [
+    {"name": "EEG-Artefakte", "abgrenzung": "Stereotyp und ohne Evolution; Lidschläge sind auf Fp1/Fp2 begrenzt und positiv. Hier entwickelt sich ein rhythmisches Muster mit zerebralem Feld."},
+    {"name": "Generalisierte Spike-Wave-Komplexe", "abgrenzung": "Wiederholte Komplexe aus Spitze und langsamer Welle gleichzeitig in allen Ableitungen beider Seiten. Hier rhythmische Theta-Wellen ohne Spike-Wave-Komplexe."},
+    {"name": "Normales Wach-EEG (Alpha-Grundrhythmus)", "abgrenzung": "Gleichmäßiger, hinten betonter Alpha-Rhythmus ohne plötzlichen Beginn und ohne Evolution."},
+    {"name": "Rhythmische temporale Theta-Aktivität (Normvariante)", "abgrenzung": "Harmlose Normvariante bei Müdigkeit: monotone Theta-Gruppen temporal ohne Entwicklung von Frequenz und Amplitude. Ein Anfallsmuster dagegen beginnt abrupt und verändert sich."}
+   ],
+   "klinik": "Je nach Ursprungsort reicht das Bild von einer Bewusstseinsstörung mit Nesteln (fokaler Anfall mit eingeschränktem Bewusstsein) bis zum bilateral tonisch-klonischen Anfall (Anfall mit Versteifung und Zuckungen beider Körperseiten). Frontal entstehende Anfälle sind oft kurz, beginnen häufig aus dem Schlaf und können mit heftigen Bewegungen einhergehen. Danach sind Betroffene oft müde oder verwirrt (postiktale Phase).",
+   "diagnostik": "Anamnese mit Augenzeugenbericht (am besten ein Handyvideo), neurologische Untersuchung, EEG inklusive Schlafentzugs-EEG und MRT des Kopfes nach Epilepsieprotokoll. Um Anfälle zu erfassen und ihren Ursprung zuzuordnen, dient das Langzeit-Video-EEG-Monitoring. Labor (Blutzucker, Elektrolyte) schließt akute Ursachen aus.",
+   "therapie": "Akut: vor Verletzungen schützen, danach Seitenlage; dauert ein Anfall länger als 5 Minuten (Status epilepticus), ein Benzodiazepin geben, z. B. Lorazepam i. v. (intravenös) oder Midazolam bukkal (in die Wangentasche) bzw. intranasal. Langfristig anfallssuppressive Medikamente, bei fokalen Epilepsien z. B. Lamotrigin oder Levetiracetam. Nach Versagen von zwei geeigneten Medikamenten (Pharmakoresistenz) Vorstellung in einem Epilepsiezentrum, ggf. Epilepsiechirurgie.",
+   "pruefung": [
+    "Anfallsmuster = rhythmische Aktivität mit Evolution (Frequenz, Amplitude, Ausbreitung)",
+    "Status epilepticus: Anfall > 5 Minuten → Benzodiazepin",
+    "Pharmakoresistenz: Versagen von 2 geeigneten Medikamenten → Epilepsiezentrum",
+    "Fokale Epilepsie: Lamotrigin oder Levetiracetam als erste Wahl"
+   ],
+   "merksatz": "Plötzlich, rhythmisch, wandelbar – so wird der Anfall im EEG klar.",
+   "fall": {
+    "leitsymptom": "Eine 19-jährige Frau wird wegen wiederkehrender kurzer Episoden mit Bewusstseinsstörung erneut vorgestellt.",
+    "anamnese": [
+     "Seit dem Jugendalter Episoden mit starrem Blick und rhythmischen Bewegungen, laut Angehörigen 1–2 Minuten lang",
+     "Zwei Medikamente in ausreichender Dosis haben die Episoden nicht verhindert",
+     "Danach müde und für einige Minuten verwirrt",
+     "Keine Ohnmachten beim Aufstehen, kein Drogenkonsum"
+    ],
+    "befund": [
+     "Zwischen den Episoden neurologisch unauffällig",
+     "Blutzucker, Elektrolyte und Blutbild normal",
+     "Routine-EEG zwischen den Episoden ohne eindeutigen Befund"
+    ],
+    "diagnostik": {
+     "frage": "Was veranlasst du als Nächstes?",
+     "optionen": [
+      {"t": "Stationäres Langzeit-Video-EEG-Monitoring", "ok": true, "warum": "Es zeichnet Episoden mit EEG und Video gleichzeitig auf, sichert die epileptische Natur und hilft, den Ursprungsort zu bestimmen – die Voraussetzung für die weitere Therapieplanung."},
+      {"t": "Kipptischuntersuchung", "ok": false, "warum": "Sie dient der Abklärung von Synkopen (Kreislaufohnmachten). Rhythmische Bewegungen und Verwirrtheit danach sprechen eher für Anfälle."},
+      {"t": "Lumbalpunktion", "ok": false, "warum": "Sinnvoll bei Verdacht auf eine Entzündung oder Infektion des Zentralnervensystems, nicht bei seit Jahren wiederkehrenden Episoden ohne Fieber."},
+      {"t": "Dosis weiter erhöhen und ohne weitere Diagnostik abwarten", "ok": false, "warum": "Nach zwei erfolglosen Medikamenten ist eine weitere Steigerung wenig erfolgversprechend; zuerst müssen Diagnose und Ursprung geklärt werden."}
+     ]
+    },
+    "therapie": {
+     "frage": "Das Video-EEG zeichnet bei typischen Episoden ein Anfallsmuster auf. Wie geht es weiter?",
+     "optionen": [
+      {"t": "Vorstellung in einem Epilepsiezentrum zur prächirurgischen Abklärung", "ok": true, "warum": "Nach Versagen von zwei geeigneten Medikamenten liegt eine Pharmakoresistenz vor. Dann wird geprüft, ob eine Epilepsiechirurgie oder andere Verfahren infrage kommen."},
+      {"t": "Alle Medikamente sofort absetzen", "ok": false, "warum": "Das erhöht das Risiko für schwere Anfälle und einen Status epilepticus."},
+      {"t": "Valproat als nächstes Mittel der ersten Wahl", "ok": false, "warum": "Valproat soll bei Frauen im gebärfähigen Alter wegen hoher Fehlbildungs- und Entwicklungsrisiken für ein ungeborenes Kind möglichst vermieden werden."},
+      {"t": "Nur Psychotherapie, da es sich um nicht-epileptische Anfälle handelt", "ok": false, "warum": "Das Video-EEG hat ein echtes Anfallsmuster gezeigt – es liegen epileptische Anfälle vor."}
+     ]
+    }
+   }
+  },
+  {
+   "id": "generalisierte-spike-wave-komplexe",
+   "art": "krankheit",
+   "name": "Generalisierte Spike-Wave-Komplexe",
+   "synonyme": ["generalisierte Spike-Wave-Aktivität", "Spike-Wave-Komplexe", "Spike-and-Wave-Komplexe", "Spike-Wave", "Polyspike-Wave-Komplexe", "generalisiertes Spike-Wave-Muster", "generalized spike and wave", "SW-Komplexe"],
+   "teilrichtig": ["Anfallsmuster", "iktales EEG", "epileptischer Anfall", "generalisierter Anfall", "Absence", "epilepsietypische Potenziale"],
+   "fach": "neuro",
+   "faecher": ["neuro", "paed"],
+   "gruppe": "Epileptische Anfallsmuster",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Hochamplitudige, rhythmische Komplexe aus Spitze (Spike) und nachfolgender langsamer Welle, die gleichzeitig in allen Ableitungen beider Hirnhälften auftreten, meist frontal betont.",
+   "merkmale": [
+    "Komplex aus Spitze (kürzer als 70 ms) oder mehreren Spitzen (Polyspike) plus hoher langsamer Welle",
+    "Gleichzeitig in allen Ableitungen beider Hemisphären (generalisiert), frontozentral betont",
+    "Rhythmische Wiederholung, klassisch 3 pro Sekunde bei typischer Absence",
+    "Sehr hohe Amplituden, oft mehrere hundert µV; der normale Hintergrund wird verdrängt",
+    "Im Anfallsverlauf Verlangsamung der Komplexe (Evolution)"
+   ],
+   "pathophysiologie": "Generalisierte Spike-Wave-Komplexe entstehen durch eine krankhaft synchrone Schwingung im Netzwerk zwischen Thalamus und Hirnrinde (thalamokortikale Schleife). T-Typ-Calciumkanäle in Thalamus-Nervenzellen spielen dabei eine Schlüsselrolle – deshalb wirkt Ethosuximid, das diese Kanäle blockiert, gezielt gegen Absencen. Weil das Netzwerk beide Hirnhälften erfasst, erscheinen die Komplexe überall gleichzeitig.",
+   "ddx": [
+    {"name": "Anfallsmuster mit rhythmischer Theta-Aktivität", "abgrenzung": "Dort rhythmische Theta-Wellen ohne Spitzen, oft mit Betonung einer Region. Hier wiederholte Spitze-Welle-Komplexe gleichzeitig in allen Kanälen beider Seiten."},
+    {"name": "EEG-Artefakte", "abgrenzung": "Artefakte sind auf einzelne Elektroden oder Regionen begrenzt und nicht rhythmisch-generalisiert. Hier dasselbe Muster in allen Ableitungen mit physiologischem Feld."},
+    {"name": "Schlafstadium N3 (Tiefschlaf)", "abgrenzung": "Auch hohe langsame Wellen, aber ohne vorausgehende Spitzen und ohne strenge Rhythmik – Tiefschlaf-Delta ist unregelmäßig."},
+    {"name": "Hypsarrhythmie", "abgrenzung": "Chaotisches, hochamplitudiges EEG mit Spitzen an vielen Stellen ohne geordnete Rhythmik, typisch bei BNS-Anfällen (Blitz-Nick-Salaam-Anfällen) im Säuglingsalter. Hier geordnete, rhythmische Komplexe."}
+   ],
+   "klinik": "Generalisierte Spike-Wave-Komplexe gehören zu generalisierten Epilepsien. Bei typischen Absencen (häufig Schulkinder) kommt es zu sekundenlangen Bewusstseinspausen mit starrem Blick, oft viele Male am Tag; im EEG klassisch 3/s-Komplexe. Langsamere Komplexe (unter 2,5/s) finden sich eher bei atypischen Absencen und schweren Epilepsien wie dem Lennox-Gastaut-Syndrom, Polyspike-Wave-Komplexe z. B. bei der juvenilen myoklonischen Epilepsie.",
+   "diagnostik": "EEG mit Hyperventilation über 3–5 Minuten (provoziert Absencen) und Fotostimulation; ein Anfallsmuster während der Bewusstseinspause sichert die Diagnose. Eine MRT des Kopfes ist bei atypischen Befunden nötig. Die Anfallsart bestimmt die Wahl des Medikaments.",
+   "therapie": "Bei kindlicher Absence-Epilepsie ist Ethosuximid Mittel der ersten Wahl, Alternativen sind Valproat oder Lamotrigin. Bei generalisierten Epilepsien mit großen Anfällen wirkt Valproat am besten, soll aber bei Mädchen und Frauen im gebärfähigen Alter wegen der Risiken für ein ungeborenes Kind möglichst vermieden werden (Alternativen: Lamotrigin, Levetiracetam). Carbamazepin kann Absencen und Myoklonien (Muskelzuckungen) verschlechtern.",
+   "pruefung": [
+    "3/s-Spike-Wave, durch Hyperventilation provozierbar → typische Absence",
+    "Therapie der kindlichen Absence-Epilepsie: Ethosuximid",
+    "Carbamazepin verschlechtert Absencen und Myoklonien",
+    "Langsame Spike-Wave-Komplexe < 2,5/s → an Lennox-Gastaut-Syndrom denken"
+   ],
+   "merksatz": "Drei pro Sekunde, Blick ins Leere – Spitze und Welle auf beiden Seiten in voller Schwere.",
+   "fall": {
+    "leitsymptom": "Ein 8-jähriges Mädchen fällt in der Schule durch viele kurze „Aussetzer“ am Tag auf.",
+    "anamnese": [
+     "Mehrmals täglich für wenige Sekunden starrer Blick, danach macht sie weiter, als wäre nichts gewesen",
+     "Keine Erinnerung an die Episoden, keine Müdigkeit danach",
+     "Schulleistungen zuletzt schlechter",
+     "Schwangerschaft, Geburt und Entwicklung unauffällig"
+    ],
+    "befund": [
+     "Neurologische Untersuchung unauffällig",
+     "Beim vertieften Atmen über 2 Minuten in der Sprechstunde hält sie plötzlich für etwa 10 Sekunden inne und reagiert nicht",
+     "Blutzucker normal"
+    ],
+    "diagnostik": {
+     "frage": "Was veranlasst du als Nächstes?",
+     "optionen": [
+      {"t": "EEG mit Hyperventilation", "ok": true, "warum": "Die Hyperventilation provoziert die Episoden; ein Anfallsmuster im EEG während der Pause sichert die Diagnose und ordnet die Anfallsart ein."},
+      {"t": "Notfallmäßige Computertomographie des Schädels", "ok": false, "warum": "Es besteht keine Notfallsituation und kein Hinweis auf Blutung oder Raumforderung; das CT bringt Strahlenbelastung ohne Nutzen für diese Frage."},
+      {"t": "Langzeit-EKG", "ok": false, "warum": "Kurze Pausen ohne Hinstürzen und ohne Blässe sprechen nicht für Herzrhythmusstörungen; entscheidend ist das EEG."},
+      {"t": "Augenärztliche Untersuchung auf eine Sehstörung", "ok": false, "warum": "Die Pausen betreffen das Bewusstsein, nicht das Sehen – das Kind reagiert in dieser Zeit gar nicht."}
+     ]
+    },
+    "therapie": {
+     "frage": "Das EEG zeigt während einer Pause generalisierte Spike-Wave-Komplexe um 3/s. Wie behandelst du?",
+     "optionen": [
+      {"t": "Ethosuximid", "ok": true, "warum": "Mittel der ersten Wahl bei kindlicher Absence-Epilepsie: wirksam, gut verträglich, blockiert T-Typ-Calciumkanäle im Thalamus."},
+      {"t": "Carbamazepin", "ok": false, "warum": "Kann Absencen verschlechtern und ist bei generalisierten Epilepsien ungeeignet."},
+      {"t": "Keine Therapie, Absencen sind harmlos", "ok": false, "warum": "Häufige Absencen stören Lernen und Aufmerksamkeit und bergen Unfallgefahr, z. B. beim Schwimmen oder im Straßenverkehr."},
+      {"t": "Lorazepam i. v. als Dauertherapie", "ok": false, "warum": "Intravenöse Benzodiazepine sind für die Akutbehandlung eines Status epilepticus gedacht, nicht als Dauertherapie kurzer Absencen."}
+     ]
+    }
+   }
+  }
+ ]
+}

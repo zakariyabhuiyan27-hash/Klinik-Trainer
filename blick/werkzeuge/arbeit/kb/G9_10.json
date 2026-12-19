@@ -1,0 +1,88 @@
+{
+ "images": [
+  {
+   "kt": "KT-0346", "entity": "fetaler-kopfumfang", "schwierigkeit": 3,
+   "frage": "Welche Messung gehört zu diesem Kopfschnitt?",
+   "befund": "Kleiner, rundlicher fetaler Kopfquerschnitt mit dünnem Schädelknochen und Mittellinie; die Plexus choroidei füllen die Seitenventrikel fast ganz aus. Kopfumfang 56,8 mm – rechnerisch spätes erstes Trimenon (etwa 11.–12. SSW, Schwangerschaftswoche).",
+   "merkmale": ["Kleiner, rundlicher Schädelquerschnitt mit dünnem Knochen", "Mittellinienecho", "Im Verhältnis große, echoreiche Plexus choroidei in den Seitenventrikeln", "Echofreie Fruchthöhle neben dem Kopf"],
+   "hinweise": ["Axialer Schnitt durch einen noch sehr jungen fetalen Kopf.", "Gemessen wird an der äußeren Schädelkontur – nicht quer hindurch, sondern einmal rundherum.", "Die Ellipse um den Schädel ergibt hier gut 5 cm."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axialer Schnitt", "morphologie": "Rundlicher Kopf, dünner Schädelknochen, große Plexus choroidei", "verteilung": "Symmetrisch zur Mittellinie", "groesse": "Kopfumfang 56,8 mm (etwa 11.–12. Schwangerschaftswoche)", "besonderheiten": "Im ersten Trimenon wird das Schwangerschaftsalter besser über die Scheitel-Steiß-Länge bestimmt"}
+  },
+  {
+   "kt": "KT-0348", "entity": "fetaler-kopfumfang", "schwierigkeit": 2,
+   "frage": "Welche Messung gehört zu diesem Kopfschnitt?",
+   "befund": "Ovaler Kopfquerschnitt mit kräftigem, seitlich durch Schallauslöschung unterbrochenem Schädelecho, zarter Mittellinie und noch wenig differenziertem Hirngewebe. Kopfumfang 105,0 mm – rechnerisch etwa 15. Schwangerschaftswoche.",
+   "merkmale": ["Ovaler Schädel mit kräftigem Knochenecho", "Zarte Mittellinie", "Echoarmes, wenig differenziertes Hirngewebe", "Der Kopf füllt einen Großteil des Bildes"],
+   "hinweise": ["Axialer Schnitt durch den fetalen Kopf im frühen zweiten Trimenon.", "Diese Messung legt man als Ellipse an die äußere Kontur des Schädels.", "Gesucht ist das Maß einmal rund um den Kopf – hier gut 10 cm."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial", "morphologie": "Ovaler Kopf, kräftiges Schädelecho, zarte Mittellinie", "verteilung": "Kopf füllt großen Teil des Bildes", "groesse": "Kopfumfang 105,0 mm (etwa 15. Schwangerschaftswoche)", "besonderheiten": "Schädelecho seitlich durch Schallauslöschung unterbrochen"}
+  },
+  {
+   "kt": "KT-0350", "entity": "fetaler-kopfumfang", "schwierigkeit": 2,
+   "frage": "Welche Messung gehört zu diesem Kopfschnitt?",
+   "neben": ["Mütterliche Bauchwand oberhalb"],
+   "befund": "Ovaler Kopf mit durchgehendem Schädelecho, Mittellinie, angrenzenden zentralen Strukturen und echoreichen Plexus-Anteilen. Kopfumfang 175,0 mm – rechnerisch etwa 20. Schwangerschaftswoche, die Zeit des Organscreenings.",
+   "merkmale": ["Vollständige, glatte Schädelellipse", "Mittellinienecho mit angrenzenden zentralen Strukturen", "Echoreiche Plexus-Anteile im Hirngewebe"],
+   "hinweise": ["Ein Kopfquerschnitt aus der Mitte der Schwangerschaft.", "Die Schädelkontur ist vollständig und glatt – ideal, um eine Ellipse anzulegen.", "Diese Ellipse misst den Kopf einmal rundherum, hier etwa 17–18 cm."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial", "morphologie": "Glatte, durchgehende Schädelellipse, Mittellinie, Plexus-Anteile", "verteilung": "Symmetrisch", "groesse": "Kopfumfang 175,0 mm (etwa 20. Schwangerschaftswoche)", "besonderheiten": "Typisches Bild des Zweittrimester-Screenings"}
+  },
+  {
+   "kt": "KT-0352", "entity": "fetaler-kopfumfang", "schwierigkeit": 2,
+   "frage": "Welche Messung gehört zu diesem Kopfschnitt?",
+   "befund": "Großer, bildfüllender ovaler Kopf mit durchgehendem Schädelecho; zentral die Mittellinie mit kastenförmigem Cavum septi pellucidi und den Thalami – klassische Messebene. Kopfumfang 255,8 mm – rechnerisch etwa 28. Schwangerschaftswoche.",
+   "merkmale": ["Großer ovaler Kopf mit durchgehendem Schädelecho", "Kastenförmiges, echofreies Cavum septi pellucidi", "Thalami an der Mittellinie", "Kopf füllt das Bild fast vollständig aus"],
+   "hinweise": ["Ein großer Kopfquerschnitt im späten zweiten Trimenon.", "Die Ebene zeigt Thalami und Cavum septi pellucidi.", "Genau in dieser Ebene legt man eine Ellipse um den äußeren Schädelrand."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial auf Höhe von Thalami und Cavum septi pellucidi", "morphologie": "Glatte Schädelellipse, Cavum septi pellucidi, Thalami", "verteilung": "Symmetrisch, bildfüllend", "groesse": "Kopfumfang 255,8 mm (etwa 28. Schwangerschaftswoche)", "besonderheiten": "Schallkopfnahe Hirnhälfte durch Reverberationen aufgehellt"}
+  },
+  {
+   "kt": "KT-0354", "entity": "fetaler-kopfumfang", "schwierigkeit": 3,
+   "frage": "Welche Messung gehört zu diesem Kopfschnitt?",
+   "befund": "Kopfquerschnitt mit seitlich oben lückenhafter Schädelkontur durch Schallauslöschung der verknöcherten Kalotte; in der schallkopffernen Hirnhälfte sind Gyri und Sulci als echoreiche Linien erkennbar. Kopfumfang 289,2 mm – rechnerisch etwa 32. Schwangerschaftswoche.",
+   "merkmale": ["Verknöcherte Kalotte mit Schallauslöschung (lückenhafte Kontur)", "Gyri und Sulci (Hirnwindungen und -furchen) in der schallkopffernen Hirnhälfte", "Schallschatten unterhalb des Schädels"],
+   "hinweise": ["Ein fetaler Kopf im dritten Trimenon – das Gehirn hat schon Windungen.", "Die Schädelkontur ist teils lückenhaft; für die Messung muss man sie gedanklich ergänzen.", "Gesucht ist das Maß einmal rund um die äußere Schädelkontur, hier knapp 29 cm."],
+   "beschreibung": {"lokalisation": "Fetaler Kopf, axial", "morphologie": "Lückenhafte Schädelkontur, echoreiche Gyri und Sulci", "verteilung": "Schallkopfnahe Hirnhälfte überlagert, schallkopfferne beurteilbar", "groesse": "Kopfumfang 289,2 mm (etwa 32. Schwangerschaftswoche)", "besonderheiten": "Zunehmende Schallschatten der Kalotte erschweren die Messung"}
+  },
+  {
+   "kt": "KT-0414", "entity": "normales-wach-eeg", "schwierigkeit": 2,
+   "frage": "Was zeigt dieses EEG?",
+   "neben": ["Augenbewegungsartefakte frontopolar", "Feine Muskelartefakte temporal"],
+   "befund": "Kontinuierlicher, an- und abschwellender Alpha-Rhythmus um 9 Hz in den hinteren Ableitungen, seitengleich; frontopolar langsame Augenbewegungsartefakte, temporal feine Muskelpotenziale. Keine epilepsietypischen Potenziale, kein Anfallsmuster.",
+   "merkmale": ["Rhythmus um 9 Hz in P7–O1, P3–O1, P4–O2, P8–O2 und Cz–Pz", "Seitengleich, an- und abschwellend, bis etwa 60–75 µV", "Keine Spikes, Sharp-Waves oder Anfallsmuster", "Frontopolare langsame Wellen um 1 Hz durch Augenbewegungen (nicht zerebral)"],
+   "hinweise": ["Schau in die hinteren Glieder jeder Kette (…–O1/O2).", "Dort läuft ein gleichmäßiger Rhythmus von etwa 9 Schwingungen pro Sekunde, beidseits gleich.", "Das ist der Rhythmus des entspannten Wachseins mit geschlossenen Augen – ohne Spitzen und ohne Herd."],
+   "beschreibung": {"lokalisation": "Hinten (parietookzipital) beidseits und Cz–Pz", "morphologie": "Sinusförmiger, an- und abschwellender 9-Hz-Rhythmus", "verteilung": "Seitengleich, okzipital betont", "groesse": "Amplitude bis etwa 60–75 µV", "besonderheiten": "Frontopolare Augenbewegungsartefakte bis etwa 130 µV, temporale Muskelartefakte"}
+  },
+  {
+   "kt": "KT-0415", "entity": "eeg-artefakte", "schwierigkeit": 2,
+   "frage": "Was zeigt dieses EEG?",
+   "befund": "Wiederholt kurze, seitengleiche Positivierungen frontopolar bis etwa 350 µV, die nach hinten rasch abnehmen (Lidschläge); dazu anhaltende hochfrequente Muskelaktivität temporal und eine kurze Auslenkung nur in den Ableitungen mit O2 (Elektrodenartefakt). Im Hintergrund hinten Alpha-Rhythmus.",
+   "merkmale": ["Kurze (0,2–0,4 s), seitengleiche Auslenkungen in Fp1–F7, Fp1–F3, Fp2–F4, Fp2–F8 (Fp positiv)", "Rascher Abfall nach hinten, posterior nicht mehr nachweisbar", "Temporal anhaltende hochfrequente Muskelaktivität", "Kurze Auslenkung nur in P4–O2 und P8–O2 (gemeinsame Elektrode O2)", "Alpha-Rhythmus im Hintergrund unverändert"],
+   "hinweise": ["Vergleiche die vordersten Kettenglieder mit den hinteren.", "Große, kurze Ausschläge nur ganz vorne, beidseits gleich und ohne vorausgehende Spitze.", "Die Ursachen sitzen außerhalb des Gehirns: Augen, Muskeln und eine einzelne Elektrode."],
+   "beschreibung": {"lokalisation": "Frontopolar (Fp1/Fp2), temporal und an O2", "morphologie": "Kurze positive Auslenkungen, hochfrequente Muskelpotenziale, umschriebene Auslenkung", "verteilung": "Seitengleich frontopolar; temporal; nur Ableitungen mit O2", "groesse": "Lidschläge bis etwa 350 µV, 0,2–0,4 s", "besonderheiten": "Gleiche Patientin wie die Seite mit normalem Grundrhythmus; Alpha im Hintergrund"}
+  },
+  {
+   "kt": "KT-0416", "entity": "anfallsmuster-theta", "schwierigkeit": 4,
+   "frage": "Was zeigt dieses EEG?",
+   "neben": ["Muskelartefakte links temporal am Seitenende"],
+   "befund": "Nach knapp 4 s niedriger Hintergrundaktivität setzen abrupt hochamplitudige rhythmische Theta-Wellen um 5 Hz ein (bifrontal bis etwa 400 µV, zugleich frontotemporal und in der Mittellinie). Ab etwa 6,5 s gehen sie in schnellere, niedrigere Aktivität um 10 Hz über – Evolution eines Anfallsmusters.",
+   "merkmale": ["Abrupter Beginn rhythmischer 5-Hz-Wellen nach etwa 4 s", "Maximum bifrontal (Fp1–F3, Fp2–F4) bis etwa 400 µV, Feld bis F8–T8 und Fz–Cz", "Übergang in schnellere rhythmische Aktivität um 10 Hz rechts frontotemporal", "Änderung von Frequenz und Amplitude (Evolution)"],
+   "hinweise": ["Vergleiche den Anfang der Seite mit der zweiten Hälfte.", "Plötzlich setzen rhythmische, hohe Wellen um 5 pro Sekunde ein, frontal betont.", "Das Muster verändert sich: Frequenz und Amplitude entwickeln sich – Artefakte tun das nicht."],
+   "beschreibung": {"lokalisation": "Bifrontal betont, auch frontotemporal und Mittellinie; später rechts frontotemporal", "morphologie": "Rhythmische Theta-Wellen um 5 Hz, dann schnellere Aktivität um 10 Hz", "verteilung": "Beidseits frontal, nicht streng herdförmig", "groesse": "Bis etwa 400 µV von Spitze zu Spitze", "besonderheiten": "Evolution in Frequenz und Amplitude; abrupter Beginn bei etwa 4 s"}
+  },
+  {
+   "kt": "KT-0417", "entity": "generalisierte-spike-wave-komplexe", "schwierigkeit": 3,
+   "frage": "Was zeigt dieses EEG?",
+   "neben": ["Muskelartefakte temporal", "Lidschlag frontopolar bei etwa 2,9 s"],
+   "befund": "Aus dem Hintergrund entstehen ab etwa 5 s rhythmische steile Wellen von 3–4 Hz frontozentral, ab etwa 6,2 s hochamplitudige Spike-Wave-Komplexe um 2,4 Hz in allen Ableitungen beider Hirnhälften (bis etwa 1,7 mV) – Beginn eines Anfalls.",
+   "merkmale": ["Abrupter Übergang aus dem Hintergrund bei etwa 5 s", "Komplexe aus Spitze und langsamer Welle um 2,4 Hz", "Gleichzeitig in allen Ableitungen beider Hemisphären, frontozentral betont", "Sehr hohe Amplituden bis etwa 1,5–1,7 mV (Empfindlichkeit auf 50 µV/mm reduziert)"],
+   "hinweise": ["Schau, was nach etwa 5 Sekunden in allen Kanälen gleichzeitig passiert.", "Sehr hohe, rhythmische Komplexe beidseits, frontozentral am größten – die Empfindlichkeit wurde stark reduziert.", "Jeder Komplex besteht aus einer steilen Spitze und einer hohen langsamen Welle, etwa 2–3 pro Sekunde."],
+   "beschreibung": {"lokalisation": "Generalisiert, frontozentral betont (F4–C4, Fz–Cz)", "morphologie": "Spike-Wave-Komplexe um 2,4 Hz nach steilen 3–4-Hz-Wellen", "verteilung": "Beide Hemisphären gleichzeitig", "groesse": "Bis etwa 1,5–1,7 mV von Spitze zu Spitze", "besonderheiten": "Anfallsbeginn auf der Seite; langsamer als die klassischen 3/s, Anfallstyp nicht angegeben"}
+  },
+  {
+   "kt": "KT-0418", "entity": "generalisierte-spike-wave-komplexe", "schwierigkeit": 2,
+   "frage": "Was zeigt dieses EEG?",
+   "befund": "Über die ganze Seite generalisierte, rhythmische Spike- bzw. Polyspike-Wave-Komplexe, die sich von etwa 2,2 auf 1,8 Hz verlangsamen; Maximum frontozentral bis etwa 1,7 mV, parietookzipital am niedrigsten; keine normale Hintergrundaktivität.",
+   "merkmale": ["Spike- bzw. Polyspike-Wave-Komplexe in allen Ableitungen beider Seiten", "Verlangsamung von etwa 2,2 auf 1,8 Hz im Seitenverlauf (Evolution)", "Amplitudenmaximum frontozentral (Fz–Cz bis etwa 1,7 mV)", "Keine normale Hintergrundaktivität"],
+   "hinweise": ["Die ganze Seite ist gleichförmig verändert – in allen Kanälen.", "Rhythmische Komplexe aus einer oder mehreren Spitzen mit nachfolgender hoher langsamer Welle.", "Beidseits gleichzeitig, frontozentral betont und im Verlauf langsamer werdend."],
+   "beschreibung": {"lokalisation": "Generalisiert, Maximum frontozentral", "morphologie": "Spike- bzw. Polyspike-Wave-Komplexe", "verteilung": "Alle Ableitungen beider Hemisphären; parietookzipital niedriger", "groesse": "Bis etwa 1,7 mV (Empfindlichkeit 70 µV/mm)", "besonderheiten": "Verlangsamung von 2,2 auf 1,8 Hz – Evolution im Anfall"}
+  }
+ ]
+}

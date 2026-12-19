@@ -1,0 +1,224 @@
+{
+"images": [
+{
+ "kt": "KT-0035",
+ "entity": "pertrochantaere-femurfraktur",
+ "neben": ["Schmaler schräger Kortikalisspan auf Höhe des Trochanter minor"],
+ "schwierigkeit": 2,
+ "befund": "Verschobene Fraktur des rechten oberen Oberschenkels in Höhe der Rollhügel: Der Schaft ist nach oben und außen verschoben und überlappt die Trochanterregion, das Bein ist dadurch verkürzt. Der Hüftkopf steht regelrecht in der Pfanne.",
+ "merkmale": [
+  "Femurschaft nach proximal und lateral verschoben, überlappt die Trochanterregion (Verkürzung)",
+  "Oberes Schaftende läuft seitlich des Trochanter major in einen langen, spitzen Kortikalisausläufer aus",
+  "Schräger Kortikalisspan auf Höhe des Trochanter minor",
+  "Femurkopf steht regelrecht in der Hüftpfanne",
+  "Beckenring ohne Frakturnachweis"
+ ],
+ "hinweise": [
+  "Schau auf den rechten oberen Oberschenkel unterhalb des Hüftkopfes.",
+  "Der Schaft steht zu hoch und überlappt die Rollhügel – das Bein ist verkürzt.",
+  "Die Bruchzone liegt außerhalb des Gelenks zwischen großem und kleinem Rollhügel, der Kopf bleibt in der Pfanne."
+ ],
+ "beschreibung": {"lokalisation": "Rechter proximaler Femur, Trochanterregion bis unterhalb des Trochanter minor", "morphologie": "Kortikalisunterbrechung mit spitzem Kortikalisausläufer und Fragmentüberlappung", "verteilung": "Einseitig; zusätzlicher schmaler Kortikalisspan am Trochanter minor", "groesse": "Deutliche Verkürzung durch überlappende Fragmente", "besonderheiten": "Auf die Hüfte zentrierte a.p.-Aufnahme; Kopf in der Pfanne, Becken intakt"}
+},
+{
+ "kt": "KT-0037",
+ "entity": "pertrochantaere-femurfraktur",
+ "neben": ["Abgesprengtes Fragment des Trochanter major", "Leichte Unschärfe im Frakturbereich"],
+ "schwierigkeit": 2,
+ "befund": "Mehrfragmentäre, verschobene Fraktur der rechten Trochanterregion in der Beckenübersicht: Ein Stück des großen Rollhügels steht seitlich ab, der Schaft ist bis auf Höhe des Hüftkopfes hochgerutscht. Die Gegenseite zeigt zum Vergleich regelrechte Konturen.",
+ "merkmale": [
+  "Aufgesplitterte Trochanterregion am rechten proximalen Femur",
+  "Unregelmäßiges Fragment des Trochanter major steht nach lateral ab",
+  "Femurschaft nach proximal verschoben bis auf Höhe des Femurkopfes (Verkürzung)",
+  "Femurkopf in der Pfanne, Schenkelhals durch die Fehlstellung verkürzt projiziert",
+  "Seitenvergleich: links regelrechte Konturen von Schenkelhals und Trochanteren"
+ ],
+ "hinweise": [
+  "Vergleiche die beiden Hüften und oberen Oberschenkel miteinander.",
+  "Rechts ist die Kontur der Rollhügel aufgesplittert, ein Knochenstück steht seitlich ab.",
+  "Der Schaft ist bis auf Höhe des Hüftkopfes hochgerutscht, der Kopf selbst steht in der Pfanne."
+ ],
+ "beschreibung": {"lokalisation": "Rechter proximaler Femur, Trochanterregion", "morphologie": "Mehrfragmentäre Fraktur mit abstehendem Trochanter-major-Fragment", "verteilung": "Einseitig rechts, Gegenseite regelrecht", "groesse": "Deutliche Verkürzung, Schaftende bis auf Höhe des Femurkopfes", "besonderheiten": "Beckenübersicht mit unterer Lendenwirbelsäule; Frakturbereich leicht unscharf"}
+},
+{
+ "kt": "KT-0039",
+ "entity": "proximale-humerusfraktur",
+ "neben": ["Heller Einblendungsstreifen am oberen Bildrand"],
+ "schwierigkeit": 2,
+ "befund": "Fraktur des linken Oberarms im chirurgischen Hals: Der Schaft ist leicht nach innen versetzt und mit seiner inneren Kortikalis in den Kopf eingestaucht, seitlich grenzt sich ein längliches Fragment ab. Der Kopf steht zentriert in der Pfanne, keine Luxation.",
+ "merkmale": [
+  "Frakturlinie durch das Collum chirurgicum",
+  "Schaft leicht nach medial versetzt und medial in die Kopfregion eingestaucht",
+  "Längliches laterales Fragment (Tuberculum-major-Region), spitz nach distal auslaufend",
+  "Humeruskopf zentriert in der Glenoidpfanne",
+  "Klavikula, Akromion und AC-Gelenk ohne Frakturnachweis"
+ ],
+ "hinweise": [
+  "Schau auf den Übergang vom Oberarmkopf zum Schaft.",
+  "Die innere Kortikalis des Schafts ist in den Kopf hineingeschoben.",
+  "Seitlich löst sich ein längliches Knochenstück, der Kopf steht aber in der Pfanne."
+ ],
+ "beschreibung": {"lokalisation": "Linker proximaler Humerus, Collum chirurgicum", "morphologie": "Quere Fraktur mit medialer Einstauchung und länglichem lateralem Fragment", "verteilung": "Einseitig, keine Begleitfraktur an Klavikula oder Skapula", "groesse": "Gering versetzt (leichte Medialisierung des Schafts)", "besonderheiten": "Arm am Körper; Kopf zentriert, keine Luxation; Einblendungsstreifen oben"}
+},
+{
+ "kt": "KT-0041",
+ "entity": "proximale-humerusfraktur",
+ "neben": ["Aufnahme mit etwa 50–60° abgespreiztem Arm", "Fleckige Aufhellungszone in der Metaphyse"],
+ "schwierigkeit": 3,
+ "befund": "Wahrscheinlich dieselbe Fraktur des linken Oberarms, jetzt mit abgespreiztem Arm: Unter dem Kopf ziehen mehrere unregelmäßige Bruchlinien durch den chirurgischen Hals, seitlich ist ein Fragment abgrenzbar. Durch die andere Armstellung überlagern sich die Fragmente anders.",
+ "merkmale": [
+  "Mehrere unregelmäßige Frakturlinien im Collum chirurgicum",
+  "Lateral abgrenzbares Fragment",
+  "Fleckige Aufhellungszone in der Metaphyse",
+  "Humeruskopf steht in der Glenoidpfanne"
+ ],
+ "hinweise": [
+  "Achte auf die Armstellung und den Bereich direkt unter dem Oberarmkopf.",
+  "Mehrere unregelmäßige Linien und eine fleckige Aufhellung unterbrechen den Hals des Oberarms.",
+  "Seitlich ist ein Fragment abgrenzbar – der Kopf steht trotzdem in der Pfanne."
+ ],
+ "beschreibung": {"lokalisation": "Linker proximaler Humerus, Collum chirurgicum", "morphologie": "Mehrere unregelmäßige Frakturlinien, laterales Fragment, fleckige metaphysäre Aufhellung", "verteilung": "Einseitig, metaphysär unterhalb des Kopfes", "groesse": "Verschiebung in dieser Projektion schwer beurteilbar", "besonderheiten": "Arm deutlich abgespreizt; die Projektion verändert die Überlagerung, eine standardisierte zweite Ebene bleibt nötig"}
+},
+{
+ "kt": "KT-0042",
+ "entity": "suprakondylaere-humerusfraktur",
+ "neben": ["Haltende Hand einer erwachsenen Person im Bild"],
+ "schwierigkeit": 2,
+ "befund": "Seitliche Aufnahme eines kindlichen Ellenbogens mit querer bis schräger Fraktur oberhalb der Kondylen: Das untere Fragment mit dem Knochenkern des Capitulum ist nach hinten verschoben und abgekippt, vorne ragt ein gezackter Knochenspieß des oberen Fragments.",
+ "merkmale": [
+  "Quere bis schräge Fraktur oberhalb der Humeruskondylen",
+  "Distales Fragment mit Ossifikationskern des Capitulum humeri nach dorsal verschoben und verkippt",
+  "Capitulum liegt hinter der verlängerten vorderen Humeruslinie",
+  "Proximales Fragment endet beugeseitig in einem gezackten Knochenspieß",
+  "Radiusköpfchen und Olekranon stehen regelrecht zum distalen Fragment"
+ ],
+ "hinweise": [
+  "Schau auf den unteren Oberarm knapp über dem Ellenbogengelenk.",
+  "Verlängere die Vorderkante des Oberarmknochens nach unten: Trifft sie das Köpfchen noch?",
+  "Das untere Fragment mit dem Capitulum ist nach hinten gekippt, vorne ragt ein Knochenspieß."
+ ],
+ "beschreibung": {"lokalisation": "Distaler Humerus oberhalb der Kondylen (Kind)", "morphologie": "Quere bis schräge Fraktur mit gezacktem ventralem Knochenspieß", "verteilung": "Einzelne Fraktur, Unterarmknochen regelrecht", "groesse": "Deutlich verschoben und verkippt (Extensionstyp)", "besonderheiten": "Ganzer Arm seitlich mit Rippen und Oberbauch; haltende Erwachsenenhand"}
+},
+{
+ "kt": "KT-0044",
+ "entity": "unterarmschaftfraktur",
+ "neben": ["Haltende Hand einer erwachsenen Person überlagert das Handgelenk"],
+ "schwierigkeit": 2,
+ "befund": "Brüche von Radius und Ulna auf gleicher Höhe am Übergang vom mittleren zum unteren Schaftdrittel eines Kindes, gering verschoben mit leichtem Achsknick. Der Ellenbogen steht regelrecht, die Wachstumsfugen sind offen.",
+ "merkmale": [
+  "Frakturlinien in Radius und Ulna auf gleicher Höhe",
+  "Lage am Übergang vom mittleren zum distalen Schaftdrittel",
+  "Unregelmäßige, teils gezackte Bruchränder",
+  "Fragmente gering verschoben, Unterarmachse leicht abgeknickt",
+  "Ellenbogen regelrecht, distale Wachstumsfugen offen"
+ ],
+ "hinweise": [
+  "Verfolge beide Unterarmknochen vom Ellenbogen bis zum Handgelenk.",
+  "Auf derselben Höhe sind Speiche und Elle unterbrochen.",
+  "Gezackte Bruchränder im unteren Schaftdrittel beider Knochen, die Achse ist leicht abgeknickt."
+ ],
+ "beschreibung": {"lokalisation": "Radius- und Ulnaschaft, Übergang mittleres zu distalem Drittel (Kind)", "morphologie": "Frakturlinien mit unregelmäßigen, teils gezackten Rändern", "verteilung": "Beide Unterarmknochen auf gleicher Höhe", "groesse": "Gering verschoben, leichter Achsknick", "besonderheiten": "Ganzer Arm mit Rumpf abgebildet; Handgelenk von einer haltenden Hand überlagert"}
+},
+{
+ "kt": "KT-0046",
+ "entity": "tibiaschaftfraktur",
+ "neben": ["Kleines metalldichtes Teil in Stofffalten außerhalb des Beins (am ehesten Reißverschluss)"],
+ "schwierigkeit": 4,
+ "befund": "Seitliche Aufnahme eines kindlichen Unterschenkels: Im unteren Drittel des Schienbeinschafts liegen zwei haarfeine, schräge Aufhellungslinien, die zusammen einen langgezogenen Spiral- oder Schrägbruch bilden. Nichts ist verschoben und die Fibula ist intakt – beim Kleinkind heißt dieses Muster Toddler's fracture.",
+ "merkmale": [
+  "Zwei kurze, haarfeine, schräge Aufhellungslinien im distalen Tibiaschaft",
+  "Zusammen langgezogener Spiral- bzw. Schrägverlauf",
+  "Keine Verschiebung, keine Achsabweichung, keine Kortikalisstufe",
+  "Fibula durchgehend intakt",
+  "Offene Wachstumsfugen an Femur und Tibia (Kind)"
+ ],
+ "hinweise": [
+  "Fahre die Kortikalis des Schienbeins im unteren Drittel Millimeter für Millimeter ab.",
+  "Dort liegen zwei haarfeine, schräg verlaufende dunkle Linien.",
+  "Die Linien bilden zusammen eine lange Spirale; nichts ist verschoben, das Wadenbein ist heil."
+ ],
+ "beschreibung": {"lokalisation": "Distales Drittel der Tibiadiaphyse (Kind)", "morphologie": "Haarfeine schräge Aufhellungslinien (Spiral- oder Schrägfraktur)", "verteilung": "Zwei hintereinanderliegende Linienabschnitte, Fibula intakt", "groesse": "Langgezogen, ohne Verschiebung", "besonderheiten": "Leicht zu übersehen; Metallteil der Kleidung außerhalb des Beins"}
+},
+{
+ "kt": "KT-0048",
+ "entity": "implantatversagen",
+ "frage": "Welche Komplikation ist zu sehen?",
+ "neben": ["Femurschaftfraktur am Übergang vom proximalen zum mittleren Drittel", "Ausgeprägter wolkiger Kallus ohne sichere knöcherne Überbrückung (verzögerte Heilung)", "Keine distalen Verriegelungsschrauben erkennbar"],
+ "schwierigkeit": 2,
+ "befund": "Oberschenkel nach Marknagelung: Auf Höhe der Fraktur ist der Nagel quer durchgebrochen und leicht versetzt. Um die Bruchzone liegt viel wolkiger Kallus, eine durchgehende knöcherne Überbrückung ist nicht sicher erkennbar – Nagelbruch bei verzögerter Heilung.",
+ "merkmale": [
+  "Langer Marknagel im Femur bis in die distale Metaphyse",
+  "Quere Kontinuitätsunterbrechung des Nagels mit leichtem Versatz",
+  "Nagelunterbrechung genau auf Höhe der Frakturzone",
+  "Ausgeprägte, unregelmäßig-wolkige Kallusmasse um die Fraktur",
+  "Keine sichere durchgehende knöcherne Überbrückung"
+ ],
+ "hinweise": [
+  "Verfolge das Metallimplantat im Oberschenkel auf ganzer Länge.",
+  "Auf Höhe der wolkigen Knochenneubildung ist das Metall nicht mehr durchgehend.",
+  "Der Nagel ist quer unterbrochen und versetzt, der Frakturspalt daneben ist nicht knöchern überbrückt."
+ ],
+ "beschreibung": {"lokalisation": "Femurschaft, Übergang proximales zu mittlerem Drittel", "morphologie": "Querer Implantatbruch mit Versatz, überschießende wolkige Kallusmasse", "verteilung": "Implantatbruch und Kallus auf derselben Höhe", "groesse": "Kallus deutlich überschießend, Nagelversatz gering", "besonderheiten": "Keine distalen Verriegelungsschrauben erkennbar; Weichteilschatten der Leiste am oberen Rand"}
+},
+{
+ "kt": "KT-0050",
+ "entity": "tibiaschaftfraktur",
+ "frage": "Welche Fraktur wurde hier versorgt?",
+ "neben": ["Unilateraler Fixateur externe mit zwei Längsstangen und je drei Schanz-Schrauben", "Kleiner metalldichter Splitter am Frakturspalt", "Fingerknochen einer fremden Hand am Bildrand"],
+ "schwierigkeit": 1,
+ "befund": "Distaler Unterschenkel seitlich mit einem äußeren Spanner (Fixateur externe): Im unteren Drittel des Schienbeinschafts verläuft ein noch deutlich sichtbarer querer Frakturspalt bei weitgehend achsengerechter Stellung.",
+ "merkmale": [
+  "Querer, deutlich sichtbarer Frakturspalt im distalen Tibiaschaftdrittel",
+  "Weitgehend achsengerechte Stellung",
+  "Fixateur externe mit je drei Schanz-Schrauben oberhalb und unterhalb der Fraktur",
+  "Kleiner sehr dichter, metallähnlicher Splitter direkt an der Frakturlinie"
+ ],
+ "hinweise": [
+  "Schau, wo die Schrauben des äußeren Gestells im Knochen verankert sind – dazwischen liegt das Problem.",
+  "Zwischen den oberen und unteren Schrauben ist der Schaft des Schienbeins unterbrochen.",
+  "Ein querer Spalt im unteren Drittel des Schienbeinschafts wird vom äußeren Spanner überbrückt."
+ ],
+ "beschreibung": {"lokalisation": "Distales Drittel des Tibiaschafts", "morphologie": "Querer Frakturspalt, weitgehend achsengerecht", "verteilung": "Einzelne Frakturlinie zwischen den Schraubengruppen", "groesse": "Spalt noch deutlich sichtbar", "besonderheiten": "Unilateraler Fixateur externe; metallähnlicher Splitter; fremde Fingerknochen im Bild"}
+},
+{
+ "kt": "KT-0052",
+ "entity": "normalbefund-roentgen-becken",
+ "frage": "Wie lautet dein Befund?",
+ "neben": ["Darmgasüberlagerungen", "Gegenseite am Bildrand angeschnitten"],
+ "schwierigkeit": 2,
+ "befund": "Unauffällige Beckenübersicht: Beckenring geschlossen, Symphyse und Iliosakralgelenke regelrecht, Hüftgelenkspalt erhalten, Schenkelhals und Trochanteren glatt konturiert. Die Darmgasschatten sind kein Befund.",
+ "merkmale": [
+  "Beckenring ohne Unterbrechung",
+  "Symphyse und Iliosakralgelenke regelrecht",
+  "Hüftgelenkspalt erhalten",
+  "Schenkelhals- und Trochanterkonturen glatt, ohne Kortikalisunterbrechung"
+ ],
+ "hinweise": [
+  "Gehe systematisch vor: Beckenring, Gelenke, Schenkelhals, Rollhügel.",
+  "Verfolge die Kortikalis von Schenkelhals und Trochanteren – sie ist überall glatt.",
+  "Ring geschlossen, Gelenkspalten erhalten, die Darmgasschatten sind kein Befund."
+ ],
+ "beschreibung": {"lokalisation": "Becken mit Hüftgelenken und unterer Lendenwirbelsäule", "morphologie": "Glatte Kortikalis, kongruente Gelenke", "verteilung": "—", "groesse": "—", "besonderheiten": "Rechte Hüfte vollständig, Gegenseite angeschnitten; Darmgasüberlagerungen"}
+},
+{
+ "kt": "KT-0053",
+ "entity": "normalbefund-roentgen-schulter",
+ "frage": "Wie lautet dein Befund?",
+ "neben": ["Streifenartefakt (am ehesten Streustrahlenraster)", "Kleiner metalldichter Gegenstand in Halshöhe außerhalb der Knochen (am ehesten Schmuck oder Haarnadel)"],
+ "schwierigkeit": 2,
+ "befund": "Unauffällige rechte Schulter a.p.: Der Humeruskopf steht zentriert in der Pfanne, chirurgischer Hals und Tubercula sind glatt, Klavikula, Akromion und Schultereckgelenk regelrecht. Die feinen Streifen sind ein technisches Artefakt, das kleine Metallteil liegt außerhalb der Knochen.",
+ "merkmale": [
+  "Humeruskopf zentriert in der Glenoidpfanne",
+  "Collum chirurgicum und Tubercula glatt konturiert",
+  "Klavikula, Akromion und AC-Gelenk (Schultereckgelenk) regelrecht",
+  "Feine horizontale Streifen als technisches Artefakt"
+ ],
+ "hinweise": [
+  "Prüfe zuerst, ob der Oberarmkopf in der Pfanne steht.",
+  "Verfolge die Konturen von Hals, Höckern und Schlüsselbein – sie sind überall glatt.",
+  "Die Streifen über dem Bild und das Metallteil am Hals sind Artefakte bzw. liegen außerhalb der Knochen."
+ ],
+ "beschreibung": {"lokalisation": "Rechte Schulter mit oberem Thorax", "morphologie": "Glatte Konturen, Kopf zentriert in der Pfanne", "verteilung": "—", "groesse": "—", "besonderheiten": "Rasterstreifen-Artefakt; kleiner metalldichter Gegenstand in Halshöhe außerhalb der Knochen"}
+}
+]
+}

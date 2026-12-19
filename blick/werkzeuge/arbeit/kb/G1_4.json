@@ -1,0 +1,212 @@
+{
+  "entities": [
+    {
+      "id": "pulmonaler-rundherd",
+      "art": "krankheit",
+      "name": "Pulmonaler Rundherd",
+      "synonyme": ["Rundherd", "Lungenrundherd", "solitärer Lungenrundherd", "Lungenknoten", "Nodulus", "pulmonary nodule", "Lungenherd"],
+      "teilrichtig": ["Raumforderung", "Herd", "Verdichtung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "onko"],
+      "gruppe": "Rundherde und Tumoren",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Einzelner, rundlicher, gut abgrenzbarer Herd bis 3 cm Durchmesser, ringsum von belüfteter Lunge umgeben – oft hinter Rippen oder Schlüsselbein versteckt.",
+      "merkmale": [
+        "Rundliche bis ovale Verdichtung bis 3 cm Durchmesser",
+        "Ringsum von belüfteter Lunge umgeben",
+        "Häufig von Rippe oder Klavikula (Schlüsselbein) überlagert – leicht zu übersehen",
+        "Wichtige Kriterien: Größe, Rand (glatt oder strahlig), Verkalkung, Wachstum",
+        "Keine Atelektase, kein Erguss, keine Hilusvergrößerung"
+      ],
+      "pathophysiologie": "Rundherd ist ein Sammelbegriff für einen umschriebenen Herd im Lungengewebe. Die meisten kleinen Herde sind gutartig: verheilte Entzündungen (Granulome, z. B. nach Tuberkulose), Hamartome (gutartige Fehlbildungstumoren aus Knorpel, Fett und Bindegewebe), Narben oder Lymphknoten in der Lunge. Bösartig sind vor allem frühe Bronchialkarzinome und einzelne Metastasen. Das Risiko steigt mit Größe, strahligem Rand, Wachstum, Alter und Rauchen.",
+      "ddx": [
+        {"name": "Mamille", "abgrenzung": "Der Brustwarzenschatten liegt meist symmetrisch beidseits in den Unterfeldern, ist nach außen unscharf und lässt sich mit einer Markierung oder im Seitbild klären."},
+        {"name": "Pulmonale Raumforderung", "abgrenzung": "Eine Raumforderung ist definitionsgemäß größer als 3 cm, oft gelappt oder hilusnah und viel häufiger bösartig."},
+        {"name": "Lungenmetastasen", "abgrenzung": "Metastasen treten meist zahlreich in beiden Lungen auf, unterschiedlich groß und betont in den Unterfeldern – nicht als einzelner Herd."},
+        {"name": "Pneumonie", "abgrenzung": "Ein Infiltrat ist unscharf, fleckig und meist größer, tritt mit Fieber auf und bildet sich unter Antibiotika zurück."},
+        {"name": "Rippenfraktur", "abgrenzung": "Ein heilender Rippenbruch (Kallus) liegt direkt auf der Rippe und folgt ihr; die Rippenkontur ist unterbrochen oder aufgetrieben."}
+      ],
+      "klinik": "Meist keine Beschwerden – der Herd wird zufällig entdeckt, z. B. bei einer Röntgenaufnahme vor einer Operation. Warnzeichen für Bösartigkeit sind langjähriges Rauchen, Alter über 50 Jahre, Gewichtsverlust, Bluthusten oder eine bekannte Krebserkrankung.",
+      "diagnostik": "Zuerst Voraufnahmen vergleichen: Ein seit zwei Jahren unveränderter solider Herd ist fast immer gutartig. Dann CT (Computertomographie) des Thorax: Größe, Dichte, Rand, Verkalkung, Fett (spricht für ein Hamartom). Das weitere Vorgehen richtet sich nach Größe und Risiko (Fleischner-Empfehlungen): Kleine Herde werden per CT kontrolliert, größere oder verdächtige Herde mit PET-CT (Positronen-Emissions-Tomographie mit CT, zeigt Stoffwechselaktivität), Biopsie oder direkter Entfernung abgeklärt.",
+      "therapie": "Gutartig wirkende oder sehr kleine Herde werden mit CT-Kontrollen beobachtet. Bei hohem Krebsverdacht oder Wachstum: operative Entfernung, meist in Schlüssellochtechnik (VATS, videoassistierte Thorakoskopie) als Keilresektion oder Lobektomie (Entfernung eines Lungenlappens), mit Gewebeuntersuchung. Für nicht operable Patienten mit frühem Lungenkrebs gibt es die gezielte Hochpräzisionsbestrahlung.",
+      "pruefung": [
+        "Rundherd = umschriebener Herd ≤ 3 cm, ringsum von Lunge umgeben; > 3 cm = Raumforderung.",
+        "Zuerst Voraufnahmen vergleichen: solider Herd seit 2 Jahren unverändert → meist gutartig.",
+        "Gutartige Zeichen: zentrale, schalige oder „popcornartige“ Verkalkung, Fett im Herd (Hamartom).",
+        "Bösartigkeitszeichen: Spikulae (strahlige Ausläufer), Wachstum, Größe, Rauchen, höheres Alter.",
+        "Häufigster gutartiger Lungentumor: Hamartom mit „Popcorn-Verkalkung“."
+      ],
+      "merksatz": "Rund, glatt, verkalkt und seit Jahren gleich – meist harmlos. Strahlig, wachsend, Raucher – abklären, und zwar gleich!",
+      "fall": {
+        "leitsymptom": "Bei einem 64-jährigen Mann fällt auf einer Röntgenaufnahme vor einer Knieoperation zufällig ein Befund in der linken Lunge auf.",
+        "anamnese": [
+          "raucht seit 40 Jahren etwa eine Schachtel am Tag",
+          "keine Beschwerden, kein Husten, kein Gewichtsverlust",
+          "keine früheren Röntgenbilder vorhanden"
+        ],
+        "befund": [
+          "körperliche Untersuchung unauffällig",
+          "Blutbild und Entzündungswerte unauffällig",
+          "Röntgen: etwa 2 cm großer, rundlicher Herd im linken Oberfeld, teils von einer Rippe überlagert"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "CT (Computertomographie) des Thorax", "ok": true, "warum": "Die CT beschreibt Größe, Rand, Dichte und Verkalkung genau und sucht weitere Herde – die Grundlage für das weitere Vorgehen."},
+            {"t": "Röntgenkontrolle in fünf Jahren", "ok": false, "warum": "Bei einem starken Raucher mit 2-cm-Herd ist das viel zu spät; ein Karzinom könnte fortschreiten."},
+            {"t": "Sofortige Entfernung des ganzen linken Lungenflügels", "ok": false, "warum": "Eine Pneumonektomie ohne Abklärung ist überzogen und gefährlich."},
+            {"t": "Tuberkulin-Hauttest als einzige Maßnahme", "ok": false, "warum": "Ein positiver Test erklärt den Herd nicht und schließt einen Tumor nicht aus."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die CT zeigt einen 2 cm großen Herd mit strahligem Rand; im PET-CT ist er stoffwechselaktiv, ohne weitere Herde oder befallene Lymphknoten. Wie gehst du vor?",
+          "optionen": [
+            {"t": "Operative Entfernung (z. B. Lobektomie in Schlüssellochtechnik) mit Gewebeuntersuchung", "ok": true, "warum": "Ein hochverdächtiger, lokal begrenzter Herd wird entfernt – das sichert die Diagnose und ist zugleich die Therapie mit Heilungschance."},
+            {"t": "CT-Kontrolle in zwölf Monaten", "ok": false, "warum": "Bei hohem Krebsverdacht verliert man wertvolle Zeit."},
+            {"t": "Antibiotikatherapie und Kontrolle", "ok": false, "warum": "Es gibt keine Infektzeichen; ein strahliger, aktiver Herd ist tumorverdächtig."},
+            {"t": "Palliative Chemotherapie ohne Gewebesicherung", "ok": false, "warum": "Ohne Histologie keine Chemotherapie, und ein lokal begrenzter Befund wird mit Heilungsabsicht operiert."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "pulmonale-raumforderung",
+      "art": "krankheit",
+      "name": "Pulmonale Raumforderung",
+      "synonyme": ["Raumforderung der Lunge", "Lungenraumforderung", "Lungentumor", "Raumforderung", "pulmonary mass"],
+      "teilrichtig": ["Rundherd", "Bronchialkarzinom", "Lungenkarzinom", "Lungenkrebs", "Hilusvergrößerung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "onko"],
+      "gruppe": "Rundherde und Tumoren",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Umschriebene Weichteilverdichtung von mehr als 3 cm, peripher rundlich oder zentral am Hilus gelappt – bis zum Beweis des Gegenteils tumorverdächtig.",
+      "merkmale": [
+        "Rundliche oder gelappte Verdichtung größer als 3 cm",
+        "Peripher: glatt oder unregelmäßig begrenzt, ringsum Lunge",
+        "Zentral: einseitig verbreiterter, gelappter Hilus",
+        "Mögliche Begleitzeichen: Atelektase hinter verlegtem Bronchus, Erguss, Rippenzerstörung",
+        "Hinweise auf Tumortherapie: Port oder getunnelter Katheter"
+      ],
+      "pathophysiologie": "Eine Raumforderung ist ein Gewebeplus, das Platz beansprucht. In der Lunge von Erwachsenen ist die häufigste Ursache ein Bronchialkarzinom; weitere sind Metastasen, Lymphome, vergrößerte Lymphknoten, Abszesse, Rundpneumonien und gutartige Tumoren. Zentrale Tumoren wachsen am Haupt- oder Lappenbronchus und können ihn verschließen – dahinter entstehen Atelektasen und Entzündungen (Retentionspneumonie). Periphere Tumoren bleiben lange stumm.",
+      "ddx": [
+        {"name": "Pulmonaler Rundherd", "abgrenzung": "Ein Rundherd misst höchstens 3 cm; größere Herde heißen Raumforderung und sind deutlich häufiger bösartig."},
+        {"name": "Pneumonie", "abgrenzung": "Ein Infiltrat ist unscharf, fleckig, oft mit Aerobronchogramm, tritt mit Fieber auf und bildet sich unter Antibiotika zurück."},
+        {"name": "Sarkoidose", "abgrenzung": "Die Sarkoidose vergrößert typischerweise beide Hili symmetrisch (bihiläre Lymphknotenvergrößerung), nicht einseitig und gelappt."},
+        {"name": "Pulmonale Hypertonie", "abgrenzung": "Erweiterte Lungenarterien bei Lungenhochdruck verbreitern beide Hili glatt und gefäßförmig, ohne gelappte Weichteilmasse."},
+        {"name": "Lungenabszess", "abgrenzung": "Ein Abszess schmilzt meist ein und zeigt einen Luft-Flüssigkeits-Spiegel; dazu kommen Fieber und eitriger Auswurf."}
+      ],
+      "klinik": "Oft lange keine Beschwerden. Mögliche Symptome: neuer oder veränderter Husten bei Rauchern, Bluthusten, Atemnot, wiederkehrende Pneumonien an derselben Stelle, Gewichtsverlust und Nachtschweiß, Heiserkeit durch Lähmung des Stimmbandnervs oder Stau der oberen Hohlvene (geschwollenes Gesicht, gestaute Halsvenen).",
+      "diagnostik": "CT (Computertomographie) von Thorax und Oberbauch mit Kontrastmittel: Größe, Lage, Lymphknoten, Fernmetastasen. Gewebesicherung durch Bronchoskopie (Spiegelung der Bronchien), ggf. mit EBUS (endobronchialer Ultraschall zur Lymphknotenpunktion), oder CT-gesteuerte Punktion. Ausbreitungsdiagnostik mit PET-CT (Positronen-Emissions-Tomographie mit CT) und MRT (Magnetresonanztomographie) des Kopfes. Molekulare Testung des Tumorgewebes bestimmt mögliche zielgerichtete Therapien.",
+      "therapie": "Die Therapie richtet sich nach der gesicherten Diagnose. Beim Lungenkarzinom im Frühstadium: Operation (meist Lobektomie), ggf. ergänzt durch Chemo- oder Immuntherapie; lokal fortgeschritten: Strahlen-Chemotherapie, danach Immuntherapie; mit Fernmetastasen: Systemtherapie (zielgerichtete Medikamente, Immuntherapie, Chemotherapie). Gutartige Ursachen wie Abszess oder Rundpneumonie werden gezielt behandelt.",
+      "pruefung": [
+        "Raumforderung (englisch mass) = Herd > 3 cm, Rundherd (nodule) ≤ 3 cm.",
+        "Einseitig vergrößerter, gelappter Hilus beim Raucher → zentrales Bronchialkarzinom bis zum Beweis des Gegenteils.",
+        "Beidseits symmetrisch vergrößerte Hili → eher Sarkoidose.",
+        "Paraneoplastisch beim kleinzelligen Karzinom: SIADH (zu viel antidiuretisches Hormon, Natriummangel), Cushing-Syndrom, Lambert-Eaton-Syndrom (Muskelschwäche).",
+        "Pancoast-Tumor an der Lungenspitze: Horner-Syndrom (hängendes Lid, enge Pupille, eingesunkenes Auge) und Armschmerzen."
+      ],
+      "merksatz": "Über drei Zentimeter ist's kein Knötchen mehr: Die Raumforderung will Gewebe her!",
+      "fall": {
+        "leitsymptom": "Eine 59-jährige Frau stellt sich wegen seit zwei Monaten anhaltendem Husten und einmal blutig gefärbtem Auswurf vor.",
+        "anamnese": [
+          "raucht seit 35 Jahren",
+          "5 kg Gewichtsverlust in drei Monaten",
+          "zwei Antibiotikakuren ohne Besserung"
+        ],
+        "befund": [
+          "Allgemeinzustand leicht reduziert, kein Fieber",
+          "rechts neben dem Brustbein leicht abgeschwächtes Atemgeräusch",
+          "Röntgen-Thorax: einseitig verbreiterter, gelappter rechter Hilus"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "CT (Computertomographie) von Thorax und Oberbauch mit Kontrastmittel, danach Bronchoskopie mit Gewebeentnahme", "ok": true, "warum": "Die CT zeigt Ausdehnung und Lymphknoten, die Bronchoskopie sichert die Diagnose durch eine Gewebeprobe."},
+            {"t": "Dritte Antibiotikakur und Röntgen in sechs Monaten", "ok": false, "warum": "Zwei erfolglose Antibiotikakuren, Bluthusten und Gewichtsverlust beim Raucher verlangen eine sofortige Abklärung."},
+            {"t": "Allergietest und Asthmaspray", "ok": false, "warum": "Die Warnzeichen sprechen für einen Tumor, nicht für eine Allergie."},
+            {"t": "Nur Sputum auf Tuberkulose untersuchen", "ok": false, "warum": "Eine Tuberkulose kann man mitprüfen, aber das ersetzt nicht die Bildgebung und Gewebesicherung bei Tumorverdacht."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die Gewebeprobe ergibt ein nicht-kleinzelliges Lungenkarzinom; im PET-CT keine Herde außerhalb der Lunge, Lymphknoten im Mediastinum frei, Lungenfunktion ausreichend. Was ist die empfohlene Behandlung?",
+          "optionen": [
+            {"t": "Operation mit Entfernung des betroffenen Lappens und der Lymphknoten, ggf. ergänzt durch Systemtherapie", "ok": true, "warum": "Im frühen, operablen Stadium bietet die Operation die beste Heilungschance."},
+            {"t": "Ausschließlich palliative Schmerztherapie", "ok": false, "warum": "Es besteht eine Heilungschance – eine rein palliative Behandlung wäre falsch."},
+            {"t": "Abwarten und CT in sechs Monaten", "ok": false, "warum": "Ein gesichertes Karzinom wird zeitnah behandelt."},
+            {"t": "Antibiotika und Kortison", "ok": false, "warum": "Diese Medikamente behandeln keinen Tumor."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "lungenmetastasen",
+      "art": "krankheit",
+      "name": "Lungenmetastasen",
+      "synonyme": ["pulmonale Metastasen", "Lungenfiliae", "Filiae", "Metastasen", "multiple Lungenrundherde", "multiple Rundherde", "pulmonary metastases"],
+      "teilrichtig": ["Rundherde", "Raumforderungen", "Tumor"],
+      "fach": "radio",
+      "faecher": ["radio", "onko", "pneumo"],
+      "gruppe": "Rundherde und Tumoren",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Viele runde, unterschiedlich große Herde in beiden Lungen, betont in den Unterfeldern und in der Lungenperipherie.",
+      "merkmale": [
+        "Zahlreiche rundliche Herde in beiden Lungen",
+        "Unterschiedliche Größe (Streuung zu verschiedenen Zeitpunkten)",
+        "Betonung von Unterfeldern und Lungenperipherie (stärkere Durchblutung)",
+        "Meist glatt begrenzt, teils zusammenfließend",
+        "Hinweis auf Tumorleiden: Port, Operationsclips, fehlender Mammaschatten nach Brustentfernung"
+      ],
+      "pathophysiologie": "Die Lunge filtert das gesamte venöse Blut des Körpers. Tumorzellen, die über die Venen streuen, bleiben in den feinen Lungenkapillaren hängen und wachsen dort zu Tochtergeschwülsten heran (hämatogene Metastasierung). Weil die Unterfelder stärker durchblutet sind, liegen dort meist mehr Herde. Häufige Primärtumoren sind Darm-, Brust-, Nieren-, Schilddrüsen- und Hodenkrebs, Sarkome und Melanome.",
+      "ddx": [
+        {"name": "Septische Embolien", "abgrenzung": "Septische Embolien (verschleppte Bakterienherde, z. B. bei Endokarditis) sind kleiner, oft eingeschmolzen mit Luft im Zentrum und treten mit hohem Fieber auf."},
+        {"name": "Granulomatose mit Polyangiitis", "abgrenzung": "Bei dieser Gefäßentzündung sind die Herde oft eingeschmolzen; dazu kommen blutiger Schnupfen, Nierenbeteiligung und c-ANCA (zytoplasmatische Antikörper gegen Neutrophile, gerichtet gegen Proteinase 3)."},
+        {"name": "Miliartuberkulose", "abgrenzung": "Die Miliartuberkulose zeigt unzählige gleich kleine, hirsekorngroße Knötchen von 1–3 mm, keine unterschiedlich großen Kugeln."},
+        {"name": "Pulmonaler Rundherd", "abgrenzung": "Ein solitärer Rundherd ist ein einzelner Herd; hier finden sich viele Herde in beiden Lungen."}
+      ],
+      "klinik": "Oft keine Beschwerden; die Herde fallen bei Nachsorge- oder Staging-Untersuchungen auf. Bei vielen oder großen Herden Husten, Atemnot, selten Bluthusten. Allgemeinsymptome der Tumorerkrankung: Gewichtsverlust, Leistungsknick, Nachtschweiß.",
+      "diagnostik": "Die CT (Computertomographie) des Thorax zeigt Zahl, Größe und Verteilung viel genauer als das Röntgenbild. Abgleich mit der bekannten Tumorerkrankung bzw. Suche nach dem Primärtumor; bei Unklarheit Gewebesicherung durch CT-gesteuerte Punktion oder Bronchoskopie. PET-CT (Positronen-Emissions-Tomographie mit CT) für die Ausbreitungsdiagnostik.",
+      "therapie": "Meist Systemtherapie nach Art des Primärtumors (Chemo-, Hormon-, Immun- oder zielgerichtete Therapie). Bei wenigen, gut erreichbaren Herden und kontrolliertem Primärtumor kann eine operative Entfernung (Metastasektomie) oder gezielte Bestrahlung sinnvoll sein, z. B. beim Darmkrebs oder Sarkom. Dazu lindernde Maßnahmen wie Sauerstoff und Behandlung von Ergüssen.",
+      "pruefung": [
+        "Viele, unterschiedlich große Rundherde → zuerst an hämatogene Metastasen denken.",
+        "„Kanonenkugelmetastasen“ (große, runde Herde): z. B. Nierenzellkarzinom, Hodentumoren, Sarkome.",
+        "Lymphangiosis carcinomatosa (Tumorausbreitung in den Lymphbahnen, z. B. bei Brust- oder Magenkrebs): Netzzeichnung und Kerley-Linien ohne Herzschwäche.",
+        "Differenzialdiagnosen vieler Herde: septische Embolien, Granulomatose mit Polyangiitis, Tuberkulose, Pilzinfektionen."
+      ],
+      "merksatz": "Viele Kugeln, groß und klein, wollen meist Metastasen sein.",
+      "fall": {
+        "leitsymptom": "Ein 55-jähriger Mann kommt zur Nachsorge, zwei Jahre nach der Operation eines Dickdarmtumors.",
+        "anamnese": [
+          "seit einigen Wochen trockener Husten und leichte Atemnot bei Belastung",
+          "4 kg Gewichtsverlust",
+          "Port-Katheter nach früherer Chemotherapie noch liegend"
+        ],
+        "befund": [
+          "Atemgeräusch beidseits normal, keine Rasselgeräusche",
+          "CEA (karzinoembryonales Antigen, Tumormarker) deutlich angestiegen",
+          "Röntgen-Thorax: zahlreiche runde Herde unterschiedlicher Größe in beiden Lungen"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "CT (Computertomographie) von Thorax und Abdomen mit Kontrastmittel", "ok": true, "warum": "Die CT erfasst alle Herde in Lunge, Leber und Bauchraum und ist Grundlage für die Therapieentscheidung."},
+            {"t": "Antibiotika und Kontrolle in drei Wochen", "ok": false, "warum": "Es gibt keine Infektzeichen; Tumormarker-Anstieg und viele runde Herde sprechen für eine Tumorstreuung."},
+            {"t": "Sofortige Operation aller Herde ohne weitere Diagnostik", "ok": false, "warum": "Vor jeder Therapie müssen Ausdehnung und Herkunft geklärt sein."},
+            {"t": "Echokardiographie als einzige Untersuchung", "ok": false, "warum": "Das Herz erklärt die Lungenherde nicht."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die CT zeigt zahlreiche Herde in beiden Lungen; die Biopsie eines Herdes zeigt Zellen des bekannten Darmtumors. Was ist der nächste Schritt?",
+          "optionen": [
+            {"t": "Vorstellung im Tumorboard und Systemtherapie nach Tumorprofil", "ok": true, "warum": "Bei zahlreichen Herden in beiden Lungen ist eine medikamentöse Behandlung des ganzen Körpers der Standard."},
+            {"t": "Entfernung beider Lungen", "ok": false, "warum": "Das ist nicht machbar; nur bei wenigen Herden kommt eine gezielte Entfernung infrage."},
+            {"t": "Tuberkulose-Therapie mit vier Medikamenten", "ok": false, "warum": "Die Histologie hat Tumorzellen gezeigt, keine Tuberkulose."},
+            {"t": "Kein Therapieangebot, nur Abwarten", "ok": false, "warum": "Auch bei Metastasen gibt es wirksame Therapien, die Leben verlängern und Beschwerden lindern."}
+          ]
+        }
+      }
+    }
+  ]
+}

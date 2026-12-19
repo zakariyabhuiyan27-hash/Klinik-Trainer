@@ -1,0 +1,117 @@
+{
+ "images": [
+  {
+   "kt": "KT-0332", "entity": "femur-messebene", "schwierigkeit": 1,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Lange, gerade, echoreiche Femurdiaphyse mit Schallschatten, leicht schräg im Bild und umgeben von den Weichteilen des Oberschenkels – Messebene für die Femurlänge im dritten Trimenon.",
+   "merkmale": ["Lange, gerade, echoreiche Diaphyse", "Schallschatten hinter dem Knochen", "Umgebende Weichteile", "Knochenenden unscharf"],
+   "hinweise": ["Ein langer heller Strich im Bild – ein Knochen.", "Ein gerader, stark echoreicher Schaft mit Schallschatten dahinter.", "Der längste Röhrenknochen des Körpers, gemessen von Ende zu Ende der verknöcherten Diaphyse."],
+   "beschreibung": {"lokalisation": "Fetaler Oberschenkel, Längsschnitt", "morphologie": "Gerade, echoreiche Diaphyse mit Schallschatten", "verteilung": "Leicht schräg durch das Bild", "groesse": "Langer, bildfüllender Knochen", "besonderheiten": "Geräteeinstellung für das 3. Trimenon; Knochenenden unscharf"}
+  },
+  {
+   "kt": "KT-0333", "entity": "femur-messebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Echoreicher, gerader Femurschaft schräg im Bild mit Schallschatten, darunter Fruchtwasser.",
+   "merkmale": ["Gerader, echoreicher Knochenschaft", "Schallschatten hinter dem Knochen", "Schräg ansteigender Verlauf"],
+   "hinweise": ["Ein heller, gerader Strich mit Schatten dahinter.", "Ein einzelner langer Knochen, schräg ansteigend.", "Ein vollständig längs getroffener Röhrenknochen der Beinwurzel – typische Biometrie-Messebene."],
+   "beschreibung": {"lokalisation": "Fetaler Oberschenkel, Längsschnitt", "morphologie": "Gerader echoreicher Schaft mit Schallschatten", "verteilung": "Schräg ansteigend im Bild", "groesse": "Langer Schaft", "besonderheiten": "Fruchtwasser unterhalb des Knochens"}
+  },
+  {
+   "kt": "KT-0334", "entity": "femur-messebene", "schwierigkeit": 1,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Nahezu waagrecht liegender Femurschaft mit Schallschatten und umgebenden Weichteilen – ideale Position für die Längenmessung.",
+   "merkmale": ["Nahezu waagrechter, gerader Knochenschaft", "Schallschatten", "Umgebende Weichteile"],
+   "hinweise": ["Ein waagrechter heller Balken im Bild.", "Ein verknöcherter Schaft mit Schatten – der Schallstrahl trifft ihn fast senkrecht.", "Ideale Lage, um die Länge des größten Röhrenknochens zu messen."],
+   "beschreibung": {"lokalisation": "Fetaler Oberschenkel, Längsschnitt", "morphologie": "Gerader, echoreicher Schaft mit Schallschatten", "verteilung": "Nahezu horizontal", "groesse": "Langer Schaft", "besonderheiten": "Ideale Messposition (Schallstrahl senkrecht zum Knochen)"}
+  },
+  {
+   "kt": "KT-0335", "entity": "femur-messebene", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Femurschaft schräg im Bild unterhalb von Fruchtwasser, umgeben von den Weichteilen des Oberschenkels.",
+   "merkmale": ["Schräg verlaufender, echoreicher Knochenschaft", "Weichteile des Oberschenkels", "Darüber Fruchtwasser"],
+   "hinweise": ["Unter dem Fruchtwasser liegt ein heller, langer Knochen.", "Ein einzelner gerader Schaft, keine weiteren Knochen daneben.", "Ein vollständig längs getroffener Röhrenknochen der Beinwurzel – Biometrie-Messebene."],
+   "beschreibung": {"lokalisation": "Fetaler Oberschenkel", "morphologie": "Echoreicher Knochenschaft mit Weichteilmantel", "verteilung": "Schräg im Bild", "groesse": "Langer Schaft", "besonderheiten": "Knochen von Fruchtwasser umgeben"}
+  },
+  {
+   "kt": "KT-0336", "entity": "vierkammerblick-fetal", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Querschnitt des fetalen Thorax mit dem Herzen im Vierkammerblick: zwei Vorhöfe, zwei Kammern, Kammerseptum und AV-Klappenebene; ringsum Lunge, im Fernfeld Rippen und Wirbelsäule.",
+   "merkmale": ["Zwei Vorhöfe und zwei Kammern", "Kammerseptum und AV-Klappenebene erkennbar", "Umgebendes, mäßig echoreiches Lungengewebe", "Rippen und Wirbelsäule im Fernfeld"],
+   "hinweise": ["Querschnitt durch den fetalen Brustkorb.", "Im Zentrum liegt ein Organ mit mehreren echofreien Höhlen.", "Vier Höhlen, getrennt durch ein Kreuz aus Septum und Klappenebene."],
+   "beschreibung": {"lokalisation": "Fetaler Thorax, Querschnitt auf Herzhöhe", "morphologie": "Herz mit vier echofreien Höhlen, Septum und AV-Klappenebene", "verteilung": "Herz zentral, umgeben von Lunge", "groesse": "Ganzer Thoraxquerschnitt im Bild", "besonderheiten": "Geräteeinstellung für das 2. Trimenon"}
+  },
+  {
+   "kt": "KT-0337", "entity": "vierkammerblick-fetal", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Vierkammerblick mit echofreien Herzhöhlen und Septum, umgeben von Lungengewebe; stärker vergrößert als üblich.",
+   "merkmale": ["Echofreie Herzhöhlen", "Septum zwischen den Höhlen", "Umgebendes Lungengewebe"],
+   "hinweise": ["Ein stark vergrößerter Ausschnitt aus dem fetalen Thorax.", "Mehrere echofreie Höhlen, getrennt durch helle Wände.", "Zwei Vorhöfe und zwei Kammern – die wichtigste Ebene der fetalen Herzuntersuchung."],
+   "beschreibung": {"lokalisation": "Fetaler Thorax, Herz", "morphologie": "Echofreie Herzhöhlen, Septum", "verteilung": "Herz zentral, Lunge ringsum", "groesse": "Herz groß im Bild (starke Vergrößerung)", "besonderheiten": "Stärkere Vergrößerung als im typischen Fall"}
+  },
+  {
+   "kt": "KT-0338", "entity": "vierkammerblick-fetal", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Thoraxquerschnitt in einem schmalen Sektor mit dem Herzen im Vierkammerblick; das Gerät ist auf eine Herzuntersuchung voreingestellt.",
+   "merkmale": ["Thoraxquerschnitt", "Herz mit vier Kammern", "Schmaler Sektor mit kardialer Voreinstellung"],
+   "hinweise": ["Schmaler Sektor – das Gerät ist auf ein bestimmtes Organ eingestellt.", "Querschnitt durch den Brustkorb mit einem Organ aus mehreren Höhlen.", "Vorhöfe und Kammern beider Seiten gleichzeitig im Bild."],
+   "beschreibung": {"lokalisation": "Fetaler Thorax", "morphologie": "Herz mit vier Kammern im Querschnitt", "verteilung": "Zentral im Sektor", "groesse": "Schmaler Sektor", "besonderheiten": "Geräteeinstellung für Herzuntersuchungen"}
+  },
+  {
+   "kt": "KT-0339", "entity": "vierkammerblick-fetal", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Thoraxquerschnitt mit dem Herzen im Vierkammerblick, umgebender Lunge und gut sichtbarem Anschnitt der Wirbelsäule.",
+   "merkmale": ["Herz mit vier Kammern", "Umgebende Lunge", "Wirbelsäule gut sichtbar"],
+   "hinweise": ["Querschnitt durch den fetalen Rumpf oberhalb des Zwerchfells.", "Hinten die Wirbelsäule, davor ein Organ mit Höhlen.", "Vier Höhlen in Kreuzform – die Basisebene der fetalen Herzuntersuchung."],
+   "beschreibung": {"lokalisation": "Fetaler Thorax", "morphologie": "Herz im Querschnitt mit vier Kammern, Lunge, Wirbelsäule", "verteilung": "Herz vor der Wirbelsäule", "groesse": "Thorax kleiner im Bild", "besonderheiten": "Wirbelsäule als Orientierung gut sichtbar"}
+  },
+  {
+   "kt": "KT-0340", "entity": "zervixlaengenmessung", "schwierigkeit": 2,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Transvaginaler Längsschnitt der Zervix: oben die halbkreisförmige Schallkopfspitze, darunter das Zervixgewebe mit einer echoreichen Linie entlang des Zervikalkanals; die Messung selbst ist nicht eingezeichnet.",
+   "merkmale": ["Halbkreisförmige Schallkopfspitze oben", "Zervixgewebe im Längsschnitt", "Echoreiche Linie entlang des Zervikalkanals", "Benachbarter echofreier Raum (Fruchtwasser oder Harnblase)"],
+   "hinweise": ["Die Sonde liegt nicht auf dem Bauch – achte auf den Halbkreis oben.", "Es ist kein fetales Organ, sondern Gewebe der Mutter.", "Eine helle Linie durch das Gewebe entspricht dem Kanal zwischen innerem und äußerem Muttermund."],
+   "beschreibung": {"lokalisation": "Mütterliche Zervix uteri, sagittaler Längsschnitt", "morphologie": "Homogenes Zervixgewebe, echoreiche Kanallinie", "verteilung": "Direkt unter der Schallkopfspitze", "groesse": "Länge nicht eingezeichnet", "besonderheiten": "Links echofreier Raum (Fruchtwasser bzw. Blase, im Einzelbild nicht sicher zuzuordnen); rechts kräftiges bogenförmiges Grenzecho"}
+  },
+  {
+   "kt": "KT-0341", "entity": "zervixlaengenmessung", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Transvaginales Sektorbild mit der Schallkopfspitze oben und homogen echogenem Zervixgewebe davor.",
+   "merkmale": ["Schallkopfspitze oben (transvaginaler Zugang)", "Homogen echogenes Zervixgewebe", "Breiter Sektor"],
+   "hinweise": ["Breiter Sektor, die Sonde wurde von unten eingeführt.", "Homogenes Gewebe direkt vor der Sondenspitze.", "Untersucht wird der Verschluss der Gebärmutter – gemessen vom inneren zum äußeren Muttermund."],
+   "beschreibung": {"lokalisation": "Mütterliche Zervix, transvaginal", "morphologie": "Homogen echogenes Gewebe", "verteilung": "Vor der Schallkopfspitze", "groesse": "—", "besonderheiten": "Eingeblendete Geräteparameter links oben"}
+  },
+  {
+   "kt": "KT-0342", "entity": "zervixlaengenmessung", "schwierigkeit": 3,
+   "frage": "Welche Standardebene ist das?",
+   "neben": ["Ovula Nabothi (Retentionszysten)"],
+   "befund": "Transvaginaler Längsschnitt der Zervix mit kleinen rundlichen echofreien Strukturen entlang des Kanals, am ehesten Ovula Nabothi (harmlose Schleimretentionszysten).",
+   "merkmale": ["Transvaginaler Längsschnitt mit Zervixgewebe", "Kleine rundliche echofreie Strukturen entlang des Kanals", "Gewebe direkt vor der Sondenspitze"],
+   "hinweise": ["Mütterliches Gewebe vor einer vaginal eingeführten Sonde.", "Kleine runde, schwarze Bläschen entlang einer Kanallinie.", "Die Bläschen sind harmlose Schleimzysten im Organ, dessen Länge das Frühgeburtsrisiko anzeigt."],
+   "beschreibung": {"lokalisation": "Mütterliche Zervix, sagittaler Längsschnitt", "morphologie": "Zervixgewebe mit kleinen rundlichen echofreien Zysten", "verteilung": "Zysten entlang des Zervikalkanals", "groesse": "Kleine Zysten", "besonderheiten": "Ovula Nabothi als häufige Normvariante"}
+  },
+  {
+   "kt": "KT-0343", "entity": "fetale-wirbelsaeule-laengsschnitt", "schwierigkeit": 3,
+   "frage": "Welche Ebene bzw. Struktur ist das?",
+   "befund": "Sagittaler Längsschnitt durch den fetalen Rumpf: Die Verknöcherungskerne der Wirbelkörper bilden eine perlschnurartige, gebogene Reihe, davor liegen die Rumpforgane – keine Biometrie-Ebene, aber eine Standardansicht im Organscreening.",
+   "merkmale": ["Perlschnurartige Reihe echoreicher Ossifikationszentren", "Bogenförmiger Verlauf", "Rumpforgane davor (ventral)"],
+   "hinweise": ["Längsschnitt durch den fetalen Rumpf.", "Eine Kette kleiner heller Punkte im Bogen.", "Jeder Punkt ist ein Verknöcherungskern eines Wirbels – hier sucht man nach einem offenen Rücken."],
+   "beschreibung": {"lokalisation": "Fetaler Rumpf, sagittaler Längsschnitt", "morphologie": "Perlschnurartige Reihe echoreicher Ossifikationszentren der Wirbelkörper", "verteilung": "Bogenförmig entlang des Rückens", "groesse": "Großer Teil der Rumpflänge", "besonderheiten": "Keine Biometrie-Ebene; Standard im Organscreening um 20 Schwangerschaftswochen"}
+  },
+  {
+   "kt": "KT-0344", "entity": "extremitaet-sonstige-ebene", "schwierigkeit": 4,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Anschnitt einer fetalen Gliedmaße mit langem, echoreichem Röhrenknochen und weiteren Knochenanteilen im Fruchtwasser – laut Einordnung keine der Biometrie-Standardebenen.",
+   "merkmale": ["Langer, echoreicher Röhrenknochen", "Weitere Knochenanteile daneben", "Gliedmaße frei im Fruchtwasser"],
+   "hinweise": ["Ein Knochen ist im Bild – aber ist das eine Messebene?", "Neben dem langen Knochen liegen weitere Knochenanteile.", "Mehrere Knochen einer Gliedmaße statt eines einzelnen, sauber längs eingestellten Oberschenkels."],
+   "beschreibung": {"lokalisation": "Fetale Gliedmaße, genaue Ebene nicht angegeben", "morphologie": "Langer echoreicher Röhrenknochen, weitere Knochenanteile", "verteilung": "Im Fruchtwasser", "groesse": "—", "besonderheiten": "Keine Biometrie-Standardebene"}
+  },
+  {
+   "kt": "KT-0345", "entity": "extremitaet-sonstige-ebene", "schwierigkeit": 4,
+   "frage": "Welche Standardebene ist das?",
+   "befund": "Fetale Gliedmaße mit langem Röhrenknochen und angrenzenden Weichteilen bzw. Gelenkanteilen – keine der Biometrie-Standardebenen.",
+   "merkmale": ["Langer Röhrenknochen", "Angrenzende Gelenkanteile", "Weichteile der Gliedmaße"],
+   "hinweise": ["Ein langer heller Knochen – Vorsicht vor dem schnellen Schluss.", "Achte auf die Gelenkanteile am Knochenende.", "Die Gliedmaße liegt anders und ist nicht als Messebene für die Länge des Oberschenkels eingestellt."],
+   "beschreibung": {"lokalisation": "Fetale Gliedmaße, genaue Ebene nicht angegeben", "morphologie": "Langer Röhrenknochen mit Weichteilen und Gelenkanteilen", "verteilung": "Gliedmaße in anderer Lage als im Vergleichsbild", "groesse": "—", "besonderheiten": "Keine Biometrie-Standardebene"}
+  }
+ ]
+}

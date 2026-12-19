@@ -1,0 +1,244 @@
+{
+  "entities": [
+    {
+      "id": "promyelozyt",
+      "art": "zelle",
+      "name": "Promyelozyt",
+      "synonyme": ["Promyelozyten", "Promyelocyte"],
+      "teilrichtig": ["Unreifer Granulozyt", "Granulozytenvorstufe", "Myeloische Vorstufe", "Immature granulocyte"],
+      "fach": "haema",
+      "faecher": ["haema", "onko"],
+      "gruppe": "Unreife Vorstufen im Blut",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Große Zelle mit ovalem, leicht exzentrischem Kern mit noch feinem Chromatin und breitem Zytoplasma voller grober, violett-roter azurophiler Granula.",
+      "merkmale": [
+        "Groß: etwa 2- bis 2,5-facher Erythrozytendurchmesser",
+        "Runder bis ovaler, leicht exzentrischer Kern ohne Einbuchtung",
+        "Noch relativ feines, aufgelockertes Chromatin",
+        "Reichlich grobe, dunkelviolett-rote azurophile (primäre) Granula, die sich auch über den Kern legen",
+        "Normalerweise nur im Knochenmark zu finden"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Der Promyelozyt ist die zweite Stufe der Granulopoese (Bildung der Granulozyten) nach dem Myeloblasten und liegt normalerweise nur im Knochenmark. In dieser Stufe entstehen die primären (azurophilen) Granula mit Myeloperoxidase und anderen Enzymen. Die Zelle kann sich noch teilen. Ins Blut gelangt sie, wenn das Knochenmark unter starkem Reiz unreife Zellen ausschwemmt oder wenn das Mark durch fremdes Gewebe verdrängt wird.",
+      "ddx": [
+        {"name": "Myeloblast", "abgrenzung": "Der Myeloblast hat sehr feines Chromatin mit Nukleolen und kaum oder keine Granula in einem schmalen, blauen Zytoplasma."},
+        {"name": "Myelozyt", "abgrenzung": "Der Myelozyt ist kleiner, hat bereits verdichtetes Chromatin und vor allem feine, blassrosa spezifische Granula statt vieler grober azurophiler Granula."},
+        {"name": "Atypischer Promyelozyt (akute Promyelozytenleukämie)", "abgrenzung": "Leukämische Promyelozyten haben oft einen zweilappigen Kern und Bündel von Auer-Stäbchen (nadelförmige Granula-Kristalle) und treten massenhaft auf."},
+        {"name": "Basophiler Granulozyt", "abgrenzung": "Der Basophile ist kleiner, und seine schwarzvioletten Granula verdecken den Kern fast vollständig."}
+      ],
+      "klinik": "Promyelozyten im Blut zeigen eine ausgeprägte Linksverschiebung an, z. B. bei schwerer Infektion, unter G-CSF (Granulozyten-Kolonie-stimulierender Faktor, ein Wachstumsfaktor), bei Knochenmarkinfiltration oder bei der chronischen myeloischen Leukämie (CML). Massenhaft atypische Promyelozyten mit Auer-Stäbchen sprechen für eine akute Promyelozytenleukämie (APL), einen Notfall wegen lebensbedrohlicher Gerinnungsstörung.",
+      "diagnostik": "Promyelozyten werden im mikroskopischen Differenzialblutbild erkannt; Automaten melden sie nur als IG (unreife Granulozyten, immature granulocytes). Entscheidend ist der Zusammenhang: Medikamente wie G-CSF, Infektzeichen, Verlauf des Blutbilds. Bei Verdacht auf eine Knochenmarkerkrankung folgen Knochenmarkpunktion und genetische Untersuchungen, z. B. auf PML-RARA (Fusionsgen der APL) oder BCR-ABL1 (Fusionsgen der CML).",
+      "therapie": "",
+      "pruefung": [
+        "Granulopoese: Myeloblast → Promyelozyt → Myelozyt → Metamyelozyt → Stabkerniger → Segmentkerniger",
+        "Promyelozyt = Stufe der primären (azurophilen) Granula mit Myeloperoxidase",
+        "Im Blut Zeichen einer ausgeprägten Linksverschiebung; unter G-CSF erwartbar",
+        "APL (akute Promyelozytenleukämie): t(15;17) mit PML-RARA, Auer-Stäbchen, Gerinnungsstörung – Therapie mit ATRA (all-trans-Retinsäure) und Arsentrioxid"
+      ],
+      "merksatz": "Pro = prall gefüllt: Der Promyelozyt ist groß und voller violetter Körnchen.",
+      "fall": {
+        "leitsymptom": "Ein 54-jähriger Mann kommt zur geplanten Blutbildkontrolle zwischen zwei Chemotherapiezyklen und fühlt sich wohl.",
+        "anamnese": ["Chemotherapie wegen eines Lymphoms, letzter Zyklus vor zehn Tagen", "Seit einigen Tagen tägliche Spritzen unter die Haut zur Vorbeugung von Infektionen", "Kein Fieber, kein Husten, keine Beschwerden beim Wasserlassen"],
+        "befund": ["Temperatur 36,8 °C, Kreislauf stabil", "Leukozyten deutlich erhöht, Hämoglobin und Thrombozyten leicht vermindert", "Blutausstrich: Vorstufen der Granulopoese, darunter Zellen wie im Bild; keine Blasten, keine Auer-Stäbchen"],
+        "diagnostik": {"frage": "Was ist der wichtigste nächste Schritt?", "optionen": [
+          {"t": "Medikamentenplan prüfen: G-CSF (Granulozyten-Wachstumsfaktor) als Ursache erkennen und das Blutbild im Verlauf kontrollieren", "ok": true, "warum": "Unter G-CSF schwemmt das Knochenmark Vorstufen aus; ohne Blasten und ohne Infektzeichen ist das eine erwartbare Reaktion."},
+          {"t": "Sofortige Knochenmarkpunktion wegen Verdacht auf akute Leukämie", "ok": false, "warum": "Ohne Blasten und bei klarer Ursache ist eine Knochenmarkpunktion zunächst nicht nötig."},
+          {"t": "Notfall-Gerinnungsdiagnostik und Leukämie-Notfalltherapie", "ok": false, "warum": "Es gibt keine Auer-Stäbchen, keine Blasten und keine Blutungszeichen; die Vorstufen sehen normal aus."},
+          {"t": "Sofort breite Antibiotikatherapie beginnen", "ok": false, "warum": "Ohne Fieber oder Infektzeichen besteht keine Indikation; die Vorstufen sind Folge des Wachstumsfaktors."}]},
+        "therapie": {"frage": "Wie gehst du weiter vor?", "optionen": [
+          {"t": "Keine eigene Behandlung nötig; G-CSF nach Schema fortführen bzw. beenden und Blutbild kontrollieren", "ok": true, "warum": "Die Ausschwemmung von Vorstufen bildet sich zurück, wenn der Wachstumsfaktor nicht mehr gegeben wird."},
+          {"t": "Therapie mit ATRA (all-trans-Retinsäure) beginnen", "ok": false, "warum": "ATRA behandelt die akute Promyelozytenleukämie mit atypischen Zellen und nachgewiesenem PML-RARA; hier liegt eine reaktive Ausschwemmung vor."},
+          {"t": "Chemotherapie des Lymphoms abbrechen", "ok": false, "warum": "Die Vorstufen sind eine erwartete Wirkung des Wachstumsfaktors und kein Grund, die Lymphomtherapie zu beenden."},
+          {"t": "Leukapherese (maschinelle Entfernung von Leukozyten)", "ok": false, "warum": "Eine Leukapherese ist nur bei extremer Leukozytose mit Durchblutungsstörungen nötig, nicht bei einer erwartbaren Reaktion auf G-CSF."}]}
+      }
+    },
+    {
+      "id": "myelozyt",
+      "art": "zelle",
+      "name": "Myelozyt",
+      "synonyme": ["Myelozyten", "Myelocyte"],
+      "teilrichtig": ["Unreifer Granulozyt", "Granulozytenvorstufe", "Myeloische Vorstufe", "Immature granulocyte"],
+      "fach": "haema",
+      "faecher": ["haema", "onko"],
+      "gruppe": "Unreife Vorstufen im Blut",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Mittelgroße Zelle mit rundem bis ovalem, exzentrischem Kern ohne Einbuchtung, schon verdichtetem Chromatin und blassrosa-violettem Zytoplasma mit feiner spezifischer Granulation.",
+      "merkmale": [
+        "Runder bis ovaler Kern ohne Einkerbung, oft exzentrisch",
+        "Chromatin bereits verdichtet, grobsträhnig; keine Nukleolen",
+        "Blassrosa bis rosa-violettes Zytoplasma mit feinen spezifischen (sekundären) Granula",
+        "Kleiner als der Promyelozyt, etwas größer als der Metamyelozyt"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Im Myelozyten entstehen die spezifischen (sekundären) Granula, die festlegen, ob die Zelle neutrophil, eosinophil oder basophil wird. Er ist die letzte teilungsfähige Stufe der Granulopoese (Bildung der Granulozyten); danach reifen die Zellen nur noch. Myelozyten gehören ins Knochenmark und erscheinen im Blut bei starker Ausschwemmung oder bei Knochenmarkerkrankungen.",
+      "ddx": [
+        {"name": "Promyelozyt", "abgrenzung": "Der Promyelozyt ist größer, hat feineres Chromatin und ist dicht mit groben, violett-roten azurophilen Granula gefüllt."},
+        {"name": "Metamyelozyt", "abgrenzung": "Der Metamyelozyt hat einen nieren- oder bohnenförmig eingebuchteten Kern."},
+        {"name": "Monozyt", "abgrenzung": "Der Monozyt hat einen gefalteten Kern mit lockerem, netzigem Chromatin und graublaues Zytoplasma ohne rosa Granulation."},
+        {"name": "Plasmazelle", "abgrenzung": "Die Plasmazelle hat einen exzentrischen Kern mit radspeichenartigem Chromatin, tiefblaues Zytoplasma mit hellem Hof neben dem Kern und keine Granula."}
+      ],
+      "klinik": "Myelozyten im Blut sind eine pathologische Linksverschiebung, z. B. bei schwerer Infektion, unter G-CSF (Granulozyten-Wachstumsfaktor), bei Knochenmarkinfiltration und typischerweise bei der chronischen myeloischen Leukämie (CML). Bei der CML sieht man alle Reifungsstufen mit Gipfeln bei Myelozyten und Segmentkernigen, dazu oft vermehrte Basophile und eine Splenomegalie (vergrößerte Milz).",
+      "diagnostik": "Myelozyten werden im mikroskopischen Differenzialblutbild erkannt; Automaten melden sie als IG (unreife Granulozyten). Bei Leukozytose mit allen Reifungsstufen ohne Infektzeichen wird das BCR-ABL1-Fusionsgen (Philadelphia-Chromosom) mit PCR (Polymerase-Kettenreaktion) oder FISH (Fluoreszenz-in-situ-Hybridisierung) gesucht.",
+      "therapie": "",
+      "pruefung": [
+        "Myelozyt = letzte teilungsfähige Stufe der Granulopoese",
+        "Runder Kern ohne Einbuchtung und spezifische Granula",
+        "CML: Leukozytose mit allen Reifungsstufen, Gipfel bei Myelozyten und Segmentkernigen, Basophilie, Splenomegalie; Philadelphia-Chromosom t(9;22) mit BCR-ABL1",
+        "Im Blut Gesunder kommen Myelozyten nicht vor"
+      ],
+      "merksatz": "Myelozyt: rund, reif genug für eigene Granula, jung genug zum Teilen.",
+      "fall": {
+        "leitsymptom": "Ein 45-jähriger Mann klagt seit Monaten über Müdigkeit, Nachtschweiß und ein Druckgefühl im linken Oberbauch.",
+        "anamnese": ["Ungewollter Gewichtsverlust von 4 kg", "Rasches Sättigungsgefühl beim Essen", "Keine Infekte, kein Fieber, keine regelmäßigen Medikamente"],
+        "befund": ["Milz deutlich vergrößert tastbar, etwa drei Querfinger unter dem Rippenbogen", "Leukozyten stark erhöht, Thrombozyten leicht erhöht, Hämoglobin leicht vermindert", "Ausstrich: alle Reifungsstufen der Granulopoese, auffällig viele Zellen wie im Bild, vermehrt Basophile, keine toxische Granulation"],
+        "diagnostik": {"frage": "Welche Untersuchung sichert die Verdachtsdiagnose?", "optionen": [
+          {"t": "Nachweis von BCR-ABL1 (Philadelphia-Chromosom) mit PCR oder FISH", "ok": true, "warum": "Das BCR-ABL1-Fusionsgen aus der Translokation t(9;22) ist das bestimmende Merkmal der chronischen myeloischen Leukämie."},
+          {"t": "Blutkulturen und Prokalzitonin", "ok": false, "warum": "Ohne Fieber und ohne toxische Granulation spricht wenig für eine Infektion; Splenomegalie und Basophilie weisen auf eine Knochenmarkerkrankung."},
+          {"t": "Milzbiopsie", "ok": false, "warum": "Eine Milzbiopsie ist wegen Blutungsgefahr riskant und für die Diagnose nicht nötig."},
+          {"t": "Nur Untersuchung auf eine JAK2-Mutation (Januskinase 2)", "ok": false, "warum": "JAK2 ist typisch für andere myeloproliferative Neoplasien wie die Polycythaemia vera; bei allen Reifungsstufen und Basophilie wird zuerst BCR-ABL1 gesucht."}]},
+        "therapie": {"frage": "BCR-ABL1 ist nachgewiesen, die Erkrankung ist in der chronischen Phase. Wie behandelst du?", "optionen": [
+          {"t": "Tyrosinkinase-Hemmer (z. B. Imatinib) als Tablette mit regelmäßiger molekularer Verlaufskontrolle", "ok": true, "warum": "Tyrosinkinase-Hemmer blockieren das überaktive BCR-ABL1-Enzym gezielt und kontrollieren die Krankheit bei den meisten Patienten über viele Jahre."},
+          {"t": "Sofortige allogene Stammzelltransplantation", "ok": false, "warum": "Die Transplantation ist heute Patienten vorbehalten, bei denen Tyrosinkinase-Hemmer versagen oder die Krankheit fortgeschritten ist."},
+          {"t": "Splenektomie (Entfernung der Milz)", "ok": false, "warum": "Die Milz verkleinert sich unter wirksamer Therapie; ihre Entfernung behandelt die Ursache nicht."},
+          {"t": "Abwarten und Blutbild regelmäßig kontrollieren", "ok": false, "warum": "Unbehandelt geht die Erkrankung in eine beschleunigte Phase und eine Blastenkrise (akute Leukämie) über."}]}
+      }
+    },
+    {
+      "id": "metamyelozyt",
+      "art": "zelle",
+      "name": "Metamyelozyt",
+      "synonyme": ["Metamyelozyten", "Metamyelocyte", "Jugendlicher", "Jugendliche"],
+      "teilrichtig": ["Unreifer Granulozyt", "Granulozytenvorstufe", "Myeloische Vorstufe", "Immature granulocyte"],
+      "fach": "haema",
+      "faecher": ["haema", "infekt", "onko"],
+      "gruppe": "Unreife Vorstufen im Blut",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Zelle von etwa 1,5- bis 2-fachem Erythrozytendurchmesser mit exzentrischem, nieren- bis bohnenförmig eingebuchtetem Kern, grobscholligem Chromatin und blassem, fein granuliertem Zytoplasma.",
+      "merkmale": [
+        "Kern nieren- bzw. bohnenförmig eingebuchtet, die Einbuchtung ist weniger tief als die halbe Kernbreite",
+        "Grobscholliges, dichtes Chromatin ohne Nukleolen",
+        "Breites, blass grau-rosa Zytoplasma mit feiner Granulation",
+        "Etwa 1,5- bis 2-facher Erythrozytendurchmesser"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Der Metamyelozyt folgt auf den Myelozyten und kann sich nicht mehr teilen; er reift nur noch zum Stabkernigen weiter. Sein Kern beginnt sich einzubuchten. Im Knochenmark bildet er zusammen mit Stab- und Segmentkernigen eine Reserve, die bei Infektionen schnell ins Blut ausgeschüttet wird.",
+      "ddx": [
+        {"name": "Stabkerniger neutrophiler Granulozyt", "abgrenzung": "Beim Stabkernigen ist der Kern zu einem langen, überall gleich breiten Band gebogen; die Einbuchtung ist tiefer als die halbe Kernbreite."},
+        {"name": "Myelozyt", "abgrenzung": "Der Myelozyt hat einen runden bis ovalen Kern ohne Einbuchtung."},
+        {"name": "Monozyt", "abgrenzung": "Der Monozyt ist größer, hat lockeres, netziges Chromatin und graublaues Milchglas-Zytoplasma ohne rosa Granulation."}
+      ],
+      "klinik": "Metamyelozyten im Blut zeigen eine Linksverschiebung an, typisch bei bakteriellen Infektionen und Sepsis, bei der leukämoiden Reaktion (sehr starke, reaktive Leukozytose) und bei der chronischen myeloischen Leukämie (CML). Bei der reaktiven Linksverschiebung reichen die Vorstufen meist bis zum Metamyelozyten, bei der CML findet man alle Stufen.",
+      "diagnostik": "Im mikroskopischen Differenzialblutbild werden Metamyelozyten getrennt von den Stabkernigen gezählt; Automaten fassen sie als IG (unreife Granulozyten) zusammen. Die Ursache klärt man über Infektzeichen wie CRP (C-reaktives Protein) und Prokalzitonin, Blutkulturen und bei unklarer Leukozytose über den BCR-ABL1-Nachweis (Fusionsgen der CML).",
+      "therapie": "",
+      "pruefung": [
+        "Nierenförmiger Kern = Metamyelozyt; Einbuchtung tiefer als die halbe Kernbreite = Stabkerniger",
+        "Ab dem Metamyelozyten keine Zellteilung mehr",
+        "Reaktive Linksverschiebung bei Infektionen reicht meist bis zum Metamyelozyten",
+        "Leukämoide Reaktion: sehr hohe Leukozytenzahl mit Linksverschiebung, aber ohne BCR-ABL1 und meist mit toxischer Granulation"
+      ],
+      "merksatz": "Meta heißt Delle: Der Kern bekommt eine Nierenform, bevor er zum Stab wird."
+    },
+    {
+      "id": "unreifer-granulozyt",
+      "art": "zelle",
+      "name": "Unreifer Granulozyt",
+      "synonyme": ["Unreife Granulozyten", "Unreife Granulozytenvorstufe", "Granulozytenvorstufe", "Myeloische Vorstufe", "Immature granulocyte", "IG"],
+      "teilrichtig": ["Promyelozyt", "Myelozyt", "Granulozyt", "Leukozyt"],
+      "fach": "haema",
+      "faecher": ["haema", "infekt", "onko"],
+      "gruppe": "Unreife Vorstufen im Blut",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Große Vorstufe der Granulozyten mit rundlich-ovalem, exzentrischem Kern, noch wenig verdichtetem Chromatin und bläulichem Zytoplasma mit violetten Granula – im Blut Gesunder praktisch nicht vorhanden.",
+      "merkmale": [
+        "Größer als reife Granulozyten, Kern rund bis oval und nicht segmentiert",
+        "Chromatin feiner bzw. weniger verdichtet als bei reifen Zellen",
+        "Granuliertes Zytoplasma; je unreifer, desto blauer und desto mehr grobe azurophile (violett-rote) Granula",
+        "Sammelbegriff für Promyelozyt, Myelozyt und Metamyelozyt"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: „Unreife Granulozyten“ (IG, immature granulocytes) ist der Sammelbegriff für Promyelozyten, Myelozyten und Metamyelozyten, die moderne Blutbildautomaten gemeinsam zählen. Normalerweise bleiben diese Vorstufen im Knochenmark. Bei starkem Bedarf (z. B. schwere bakterielle Infektion), durch Wachstumsfaktoren oder wenn das Mark durch Tumor oder Fibrose (Vernarbung) verdrängt wird, gelangen sie ins Blut.",
+      "ddx": [
+        {"name": "Myeloblast", "abgrenzung": "Der Myeloblast hat sehr feines Chromatin mit Nukleolen, eine hohe Kern-Plasma-Relation und kaum Granula."},
+        {"name": "Monozyt", "abgrenzung": "Der Monozyt hat einen gefalteten, nierenförmigen Kern mit lockerem Chromatin und graublaues Zytoplasma mit nur staubfeiner Granulation."},
+        {"name": "Basophiler Granulozyt", "abgrenzung": "Der Basophile ist kleiner, und seine groben schwarzvioletten Granula verdecken den Kern."},
+        {"name": "Reaktiver Lymphozyt", "abgrenzung": "Reaktive Lymphozyten haben keine Granula; ihr tiefblaues Zytoplasma umfließt benachbarte Erythrozyten."}
+      ],
+      "klinik": "Ein erhöhter IG-Anteil spricht für eine gesteigerte Granulopoese, z. B. bei Sepsis und schweren bakteriellen Infektionen, nach Operationen oder Verletzungen, in der Schwangerschaft und unter G-CSF (Granulozyten-Wachstumsfaktor). Zusammen mit kernhaltigen roten Vorstufen spricht er für eine Verdrängung des Knochenmarks (leukoerythroblastisches Blutbild). Anhaltend viele Vorstufen ohne Infekt lassen an eine chronische myeloische Leukämie denken.",
+      "diagnostik": "Automaten geben IG als Zahl und Prozentwert aus; bei einem Warnhinweis wird ein Ausstrich mikroskopiert und die Unterform bestimmt. Parallel sucht man die Ursache: Infektzeichen wie CRP (C-reaktives Protein) und Prokalzitonin, Blutkulturen, Medikamentenanamnese und bei Bedarf BCR-ABL1-Nachweis oder Knochenmarkuntersuchung.",
+      "therapie": "",
+      "pruefung": [
+        "IG = Promyelozyten + Myelozyten + Metamyelozyten (Blasten zählen nicht dazu)",
+        "Im Blut Gesunder fast keine IG; erhöht bei Sepsis, Schwangerschaft, G-CSF-Gabe, Knochenmarkinfiltration, CML",
+        "Leukoerythroblastisches Blutbild: unreife Granulozyten plus Erythroblasten im Blut → Knochenmark verdrängt (Tumor, Fibrose)",
+        "Blasten im Blut sind immer abklärungsbedürftig"
+      ],
+      "merksatz": "Wer zu früh aus dem Mark kommt, hat einen Grund: Infekt, Medikament oder ein verdrängtes Mark.",
+      "fall": {
+        "leitsymptom": "Eine 74-jährige Frau wird mit Fieber, Schüttelfrost und zunehmender Verwirrtheit in die Notaufnahme gebracht.",
+        "anamnese": ["Seit zwei Tagen Brennen beim Wasserlassen und Flankenschmerzen rechts", "Diabetes mellitus Typ 2", "Seit heute kaum noch getrunken"],
+        "befund": ["Temperatur 39,4 °C, Blutdruck 88/50 mmHg, Puls 118/min, Atemfrequenz 26/min", "Labor: Leukozytose, CRP (C-reaktives Protein), Laktat und Kreatinin erhöht", "Automatisches Blutbild mit Warnhinweis; im Ausstrich Zellen wie im Bild und viele Stabkernige mit toxischer Granulation"],
+        "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+          {"t": "Mindestens zwei Paar Blutkulturen abnehmen und direkt danach Antibiotika geben", "ok": true, "warum": "Bei Verdacht auf Sepsis werden Blutkulturen vor der ersten Antibiotikagabe abgenommen, ohne die Therapie zu verzögern."},
+          {"t": "Knochenmarkpunktion wegen der Vorstufen im Blut", "ok": false, "warum": "Die Vorstufen sind hier Ausdruck der Infektion (reaktive Linksverschiebung); eine Knochenmarkpunktion ist nicht nötig."},
+          {"t": "Erst das Ergebnis der Urinkultur abwarten, dann behandeln", "ok": false, "warum": "Bei Sepsis zählt jede Stunde; die Behandlung beginnt sofort nach Abnahme der Kulturen."},
+          {"t": "Als ersten Schritt ein CT des Kopfes wegen der Verwirrtheit", "ok": false, "warum": "Die Verwirrtheit ist hier am ehesten durch die Sepsis bedingt; Kreislauf und Infektbehandlung haben Vorrang."}]},
+        "therapie": {"frage": "Wie behandelst du?", "optionen": [
+          {"t": "Breit wirksame Antibiotika innerhalb der ersten Stunde, Infusionen und Sanierung des Infektionsherds (z. B. gestauten Harnabfluss entlasten)", "ok": true, "warum": "Das entspricht der Sepsis-Erstbehandlung: frühe Antibiotika, Volumen bei niedrigem Blutdruck und Beseitigung der Infektionsquelle."},
+          {"t": "Nur fiebersenkende Mittel und Beobachtung", "ok": false, "warum": "Bei Sepsis mit niedrigem Blutdruck droht ein Organversagen; ohne Antibiotika verschlechtert sich die Prognose rasch."},
+          {"t": "Hochdosiert Kortison als alleinige Therapie", "ok": false, "warum": "Kortison ersetzt keine Antibiotika; es kommt nur zusätzlich beim schweren, therapieresistenten septischen Schock infrage."},
+          {"t": "Antibiotika erst nach Erregernachweis gezielt beginnen", "ok": false, "warum": "Warten auf den Erreger verschlechtert die Prognose; zunächst wird kalkuliert breit behandelt und später angepasst."}]}
+      }
+    },
+    {
+      "id": "erythroblast",
+      "art": "zelle",
+      "name": "Erythroblast",
+      "synonyme": ["Erythroblasten", "Normoblast", "Normoblasten", "Kernhaltige Erythrozytenvorstufe", "Kernhaltige rote Vorstufe", "Orthochromatischer Erythroblast", "Polychromatischer Erythroblast", "Basophiler Erythroblast", "Nucleated red blood cell", "NRBC"],
+      "teilrichtig": ["Erythrozytenvorstufe", "Rote Vorstufe"],
+      "fach": "haema",
+      "faecher": ["haema", "paed", "onko"],
+      "gruppe": "Unreife Vorstufen im Blut",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Kernhaltige rote Vorstufe: runder, meist zentraler, dichter Kern mit agranulärem Zytoplasma, das je nach Reife tiefblau, graublau oder schon grau-rosa wie ein Erythrozyt ist.",
+      "merkmale": [
+        "Runder, meist zentraler Kern mit grob verklumptem, schachbrett- oder radspeichenartigem Chromatin",
+        "In der späten Stufe kleiner, homogen tiefdunkler (pyknotischer, verdichteter) Kern",
+        "Zytoplasma ohne Granula: basophil (blau) → polychromatisch (graublau) → orthochromatisch (grau-rosa)",
+        "Je nach Reife größer als oder etwa so groß wie ein Erythrozyt"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Erythroblasten sind die kernhaltigen Vorstufen der roten Blutkörperchen im Knochenmark. Während der Reifung bildet das Zytoplasma Hämoglobin (Farbwechsel von blau nach rosa), der Kern schrumpft und wird schließlich ausgestoßen; so entsteht der Retikulozyt. Im Blut Erwachsener erscheinen Erythroblasten, wenn die Blutbildung stark gesteigert ist (z. B. Hämolyse, Blutung), wenn das Knochenmark verdrängt wird oder wenn die Milz als Filter fehlt.",
+      "ddx": [
+        {"name": "Lymphozyt", "abgrenzung": "Der Lymphozyt hat einen schollig strukturierten, nicht homogen schwarzen Kern und einen hellblauen Zytoplasmasaum."},
+        {"name": "Plasmazelle", "abgrenzung": "Die Plasmazelle hat einen exzentrischen Kern, tiefblaues, breites Zytoplasma und einen hellen Hof neben dem Kern."},
+        {"name": "Megaloblast", "abgrenzung": "Megaloblasten (bei Vitamin-B12- oder Folsäuremangel) sind größer und haben ein für ihre Zytoplasmareife zu feines, unreif wirkendes Kernchromatin."},
+        {"name": "Howell-Jolly-Körperchen", "abgrenzung": "Ein Howell-Jolly-Körperchen ist nur ein kleiner Kernrest in einem sonst reifen Erythrozyten, kein ganzer Kern."}
+      ],
+      "klinik": "Erythroblasten im Blut Erwachsener sind immer abklärungsbedürftig, z. B. bei Hämolyse (Zerfall roter Blutkörperchen), akuter Blutung, Thalassämie, Knochenmarkinfiltration durch Tumor oder Fibrose (leukoerythroblastisches Blutbild) und nach Milzentfernung. Bei Neugeborenen sind sie in den ersten Lebenstagen normal. Zählautomaten werten sie teils als Lymphozyten, sodass die Leukozytenzahl falsch hoch sein kann.",
+      "diagnostik": "Erythroblasten werden im Blutausstrich erkannt und pro 100 Leukozyten gezählt; die Leukozytenzahl wird entsprechend korrigiert. Zur Ursachensuche dienen Retikulozyten, Hämolysewerte (LDH, Laktatdehydrogenase; Haptoglobin; indirektes Bilirubin), die Hämoglobinelektrophorese bei Verdacht auf Thalassämie und bei leukoerythroblastischem Bild eine Knochenmarkbiopsie.",
+      "therapie": "",
+      "pruefung": [
+        "Erythropoese: Proerythroblast → basophiler → polychromatischer → orthochromatischer Erythroblast → Retikulozyt → Erythrozyt",
+        "Kernhaltige rote Vorstufen im Blut Erwachsener sind pathologisch, bei Neugeborenen normal",
+        "Leukoerythroblastisches Blutbild: unreife Granulozyten plus Erythroblasten, oft Tränenformen (Dakryozyten) → Knochenmarkverdrängung",
+        "Automaten zählen Erythroblasten teils als Leukozyten – Leukozytenzahl korrigieren"
+      ],
+      "merksatz": "Blau wird rosa, der Kern wird klein und fliegt raus – so wird aus dem Erythroblasten ein Erythrozyt.",
+      "fall": {
+        "leitsymptom": "Eine 63-jährige Frau stellt sich mit zunehmender Müdigkeit, Atemnot bei Belastung und Rückenschmerzen vor.",
+        "anamnese": ["Vor fünf Jahren Operation und Bestrahlung wegen Brustkrebs", "Rückenschmerzen seit zwei Monaten, nachts stärker", "Mehrere blaue Flecken ohne erinnerliche Verletzung"],
+        "befund": ["Blässe, Klopfschmerz über der Lendenwirbelsäule", "Labor: Hämoglobin und Thrombozyten vermindert, alkalische Phosphatase erhöht", "Ausstrich: Zellen wie im Bild, dazu Vorstufen der Granulopoese und tränenförmige Erythrozyten (Dakryozyten)"],
+        "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+          {"t": "Knochenmarkbiopsie aus dem Beckenkamm mit Histologie", "ok": true, "warum": "Das leukoerythroblastische Blutbild mit verminderten Blutzellen spricht für eine Verdrängung des Knochenmarks; die Biopsie zeigt die Ursache, z. B. Metastasen."},
+          {"t": "Nur Eisen und Vitamin B12 bestimmen und ersetzen", "ok": false, "warum": "Ein Mangel erklärt weder die kernhaltigen Vorstufen im Blut noch die Rückenschmerzen."},
+          {"t": "Hämoglobinelektrophorese auf Thalassämie", "ok": false, "warum": "Eine Thalassämie ist angeboren und würde nicht neu im Erwachsenenalter mit Rückenschmerzen und Zytopenien auftreten."},
+          {"t": "Abwarten und das Blutbild in drei Monaten kontrollieren", "ok": false, "warum": "Fallende Blutwerte mit Vorstufen und Knochenschmerzen nach Krebserkrankung müssen sofort abgeklärt werden."}]},
+        "therapie": {"frage": "Die Biopsie zeigt Knochenmarkmetastasen des früheren Mammakarzinoms. Was ist richtig?", "optionen": [
+          {"t": "Systemische Tumortherapie nach Rezeptorstatus, dazu Transfusionen und knochenschützende Medikamente", "ok": true, "warum": "Ursache ist die Knochenmarkkarzinose (Tumorbefall des Marks); behandelt wird die Grunderkrankung, unterstützt durch Transfusionen und Mittel gegen Knochenkomplikationen wie Bisphosphonate."},
+          {"t": "Splenektomie (Entfernung der Milz)", "ok": false, "warum": "Die Milz ist nicht die Ursache; die Vorstufen stammen aus dem verdrängten Knochenmark."},
+          {"t": "Erythropoetin als alleinige Therapie", "ok": false, "warum": "Erythropoetin regt die Blutbildung an, behebt aber nicht die Verdrängung des Marks durch Tumor."},
+          {"t": "Allogene Stammzelltransplantation", "ok": false, "warum": "Eine Transplantation ist keine Therapie für Knochenmarkmetastasen eines soliden Tumors."}]}
+      }
+    }
+  ]
+}

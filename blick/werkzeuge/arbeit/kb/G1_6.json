@@ -1,0 +1,213 @@
+{
+  "entities": [
+    {
+      "id": "lungenoedem",
+      "art": "krankheit",
+      "name": "Lungenödem",
+      "synonyme": ["Lungenoedem", "interstitielles Lungenödem", "alveoläres Lungenödem", "pulmonary edema", "pulmonary oedema"],
+      "teilrichtig": ["Lungenstauung", "Stauung", "Herzinsuffizienz", "Überwässerung", "bilaterale Infiltrate"],
+      "fach": "radio",
+      "faecher": ["radio", "kardio", "anaest", "notfall", "nephro"],
+      "gruppe": "Herz und Gefäße",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Beidseits symmetrische, perihilär betonte Verdichtungen mit unscharfen Gefäßen und verwaschenen Hili – zuerst netzartig (interstitiell), später fleckig-zusammenfließend wie ein Schmetterling (alveolär).",
+      "merkmale": [
+        "Frühes Stauungszeichen: Gefäße der Oberfelder erweitert (Kranialisation)",
+        "Unscharfe Gefäße und verwaschene, verbreiterte Hili",
+        "Kerley-B-Linien (kurze waagerechte Linien am seitlichen Lungenrand basal) und verdickte Bronchialwände",
+        "Alveoläres Stadium: perihiläre, schmetterlingsförmige, zusammenfließende Verdichtung",
+        "Begleitzeichen: Pleuraergüsse beidseits, vergrößertes Herz bei kardialer Ursache"
+      ],
+      "pathophysiologie": "Beim kardialen Lungenödem pumpt die linke Herzkammer das Blut nicht ausreichend weiter, der Druck staut sich in Lungenvenen und Kapillaren zurück. Steigt er weiter, tritt Flüssigkeit zuerst ins Lungengerüst (interstitielles Ödem: unscharfe Gefäße, Kerley-Linien) und dann in die Lungenbläschen über (alveoläres Ödem: Schmetterlingsmuster) – der Gasaustausch bricht ein. Nicht-kardiale Ursachen sind Überwässerung bei Nierenversagen, Eiweißmangel im Blut und undichte Kapillaren, z. B. beim ARDS (akutes Atemnotsyndrom) nach Sepsis oder Inhalationsschaden.",
+      "ddx": [
+        {"name": "Pneumonie", "abgrenzung": "Eine Pneumonie ist meist einseitig und lappen- oder segmentbezogen, oft mit Aerobronchogramm, Fieber und hohen Entzündungswerten; Kerley-Linien und Gefäßumverteilung fehlen."},
+        {"name": "ARDS", "abgrenzung": "Beim ARDS (akutes Atemnotsyndrom) sind die Verdichtungen eher fleckig und peripher, das Herz ist normal groß, Ergüsse und Kerley-Linien sind selten, und es gibt einen Auslöser wie Sepsis oder Trauma."},
+        {"name": "Lungenfibrose", "abgrenzung": "Die Fibrose ist chronisch, basal und randständig netzförmig mit Volumenverlust und ändert sich unter Diuretika nicht."},
+        {"name": "Lungenblutung", "abgrenzung": "Eine diffuse Blutung (z. B. bei Gefäßentzündung) zeigt sich mit Bluthusten und Hämoglobinabfall; das Herz ist meist normal groß, Ergüsse fehlen."}
+      ],
+      "klinik": "Akute Atemnot, besonders im Liegen (Orthopnoe), Unruhe, Todesangst und kalter Schweiß. Husten mit schaumigem, manchmal rötlichem Auswurf. Bei der Auskultation feuchte Rasselgeräusche über beiden Lungen, im schweren Fall „Brodeln“ schon ohne Stethoskop; oft hoher Blutdruck oder Zeichen des Schocks. Bei chronischer Stauung Beinödeme und gestaute Halsvenen.",
+      "diagnostik": "Klinik plus Bildgebung: Lungensonographie (viele B-Linien beidseits) und Röntgen-Thorax. Die Echokardiographie (Herzultraschall) klärt Pumpfunktion und Klappen, NT-proBNP (Laborwert für Herzbelastung) stützt die kardiale Ursache. EKG (Elektrokardiogramm) und Troponin suchen einen Herzinfarkt oder eine Rhythmusstörung als Auslöser; die Blutgasanalyse zeigt den Sauerstoffmangel, das Kreatinin die Nierenfunktion.",
+      "therapie": "Sofort Oberkörper hochlagern, Sauerstoff und frühzeitig Maskenbeatmung mit CPAP (kontinuierlicher positiver Atemwegsdruck). Schleifendiuretikum (z. B. Furosemid) intravenös; bei hohem Blutdruck Nitrate zur Entlastung des Herzens. Den Auslöser behandeln: Herzinfarkt, Rhythmusstörung, entgleister Bluthochdruck, Klappenfehler. Bei Nierenversagen mit Überwässerung ggf. Dialyse; bei Schock intensivmedizinische Kreislaufunterstützung.",
+      "pruefung": [
+        "Stadien im Röntgen: Gefäßumverteilung (Kranialisation) → interstitielles Ödem (Kerley-B-Linien, unscharfe Hili, verdickte Bronchialwände) → alveoläres Ödem (Schmetterlingsmuster).",
+        "Kerley-B-Linien: 1–2 cm lange waagerechte Linien am seitlichen Lungenrand basal = verdickte Bindegewebssepten.",
+        "Akuttherapie: Oberkörper hoch, Sauerstoff bzw. CPAP, Furosemid intravenös, Nitrate bei ausreichendem Blutdruck.",
+        "Ödem bei normal großem Herzen → an nicht-kardiale Ursachen denken: ARDS, Überwässerung, Niereninsuffizienz."
+      ],
+      "merksatz": "Erst die Gefäße nach oben, dann die Linien am Rand (Kerley), zuletzt der Schmetterling am Hilus – so flutet das Wasser die Lunge.",
+      "fall": {
+        "leitsymptom": "Eine 72-jährige Frau wird nachts mit schwerster Atemnot in die Notaufnahme gebracht; sie kann nur aufrecht sitzend atmen.",
+        "anamnese": [
+          "vor drei Jahren Herzinfarkt",
+          "hat ihre Wassertabletten seit einer Woche nicht mehr genommen",
+          "am Abend sehr salzreich gegessen"
+        ],
+        "befund": [
+          "Blutdruck 190/100 mmHg, Puls 118/min, Atemfrequenz 32/min, SpO₂ (Sauerstoffsättigung) 84 %",
+          "feuchte Rasselgeräusche über beiden Lungen bis zu den Schulterblättern",
+          "schaumiger, leicht rötlicher Auswurf, kalter Schweiß",
+          "gestaute Halsvenen, Unterschenkelödeme"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Sofort Oberkörper hoch und Sauerstoff, parallel Lungensonographie bzw. Röntgen-Thorax, EKG (Elektrokardiogramm), Troponin und NT-proBNP", "ok": true, "warum": "Die Notfalltherapie beginnt sofort; die Diagnostik bestätigt die Stauung und sucht den Auslöser, z. B. einen Herzinfarkt."},
+            {"t": "CT-Angiographie der Lungenarterien vor jeder Behandlung", "ok": false, "warum": "Die Patientin ist akut gefährdet; Klinik und Bettdiagnostik reichen für den Therapiebeginn, und die Befunde sprechen für Stauung statt Embolie."},
+            {"t": "Lungenfunktionsprüfung", "ok": false, "warum": "In akuter Atemnot nicht durchführbar und für die Frage ungeeignet."},
+            {"t": "Erst Blutkulturen abwarten, dann behandeln", "ok": false, "warum": "Es gibt keine Infektzeichen, und Abwarten ist lebensgefährlich."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild zeigt beidseits perihiläre, schmetterlingsförmige Verdichtungen, ein großes Herz und kleine Ergüsse; das EKG zeigt keinen akuten Infarkt. Wie behandelst du?",
+          "optionen": [
+            {"t": "CPAP (Maskenbeatmung mit positivem Druck), Furosemid intravenös und Nitrate", "ok": true, "warum": "Der Überdruck drängt Flüssigkeit aus den Alveolen, Furosemid entwässert, Nitrate entlasten das Herz bei hohem Blutdruck."},
+            {"t": "Große Infusion mit Kochsalzlösung", "ok": false, "warum": "Mehr Volumen verschlimmert die Stauung."},
+            {"t": "Flachlagerung mit hochgelagerten Beinen", "ok": false, "warum": "Das steigert den Rückstrom zum Herzen und verstärkt die Lungenstauung."},
+            {"t": "Hochdosierter Betablocker intravenös", "ok": false, "warum": "In der akuten Dekompensation kann ein hochdosierter Betablocker die Pumpkraft weiter schwächen."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "aortendissektion",
+      "art": "krankheit",
+      "name": "Aortendissektion",
+      "synonyme": ["akute Aortendissektion", "Dissektion der Aorta", "Aneurysma dissecans", "Dissectio aortae", "Stanford-A-Dissektion", "Typ-A-Dissektion", "aortic dissection"],
+      "teilrichtig": ["akutes Aortensyndrom", "Dissektion"],
+      "fach": "radio",
+      "faecher": ["radio", "gefaess", "kardio", "notfall", "chir"],
+      "gruppe": "Herz und Gefäße",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "In der kontrastverstärkten CT teilt eine feine dunkle Membran (Intima-Flap) die Aorta in ein wahres und ein falsches Lumen.",
+      "merkmale": [
+        "Feine, lineare dunkle (hypodense) Membran im kontrastierten Aortenlumen (Intima-Flap)",
+        "Zwei Lumina: wahres Lumen meist kleiner und kräftiger kontrastiert, falsches Lumen größer und langsamer gefüllt",
+        "Falsches Lumen umgreift das wahre oft halbmondförmig",
+        "Membran in der Aorta ascendens = Stanford A, nur in der Aorta descendens = Stanford B",
+        "Oft erweiterte Aorta; Komplikationen: Perikarderguss, Verschluss abgehender Gefäße"
+      ],
+      "pathophysiologie": "Durch einen Einriss der Gefäßinnenhaut (Intima) wühlt sich das Blut unter hohem Druck in die mittlere Wandschicht (Media) und spaltet sie längs auf. So entsteht neben dem wahren ein falsches Lumen, das sich nach vorn und hinten ausbreiten kann. Abgehende Gefäße können verschlossen werden (Schlaganfall, Herzinfarkt, Nieren- oder Darmdurchblutungsstörung), und die Aorta kann in den Herzbeutel (Tamponade) oder nach außen reißen. Wichtigster Risikofaktor ist der Bluthochdruck, außerdem Bindegewebserkrankungen (Marfan-Syndrom), eine zweisegelige (bikuspide) Aortenklappe, Kokain und Eingriffe an der Aorta.",
+      "ddx": [
+        {"name": "Bewegungsartefakt", "abgrenzung": "Pulsationsartefakte an der Aorta ascendens erzeugen eine unscharfe, gebogene Linie, die über die Gefäßwand hinausreicht und sich in Nachbarschichten nicht fortsetzt; eine echte Membran ist scharf und durchgehend."},
+        {"name": "Intramurales Hämatom", "abgrenzung": "Beim intramuralen Hämatom ist die Wand halbmondförmig verdickt, aber ohne durchflossenes zweites Lumen und ohne frei flottierende Membran."},
+        {"name": "Aortenaneurysma", "abgrenzung": "Ein Aneurysma ist eine Aussackung der gesamten Wand mit nur einem Lumen, oft mit wandständigem Thrombus, aber ohne Membran im Lumen."},
+        {"name": "Lungenembolie", "abgrenzung": "Bei der Lungenembolie liegen die Füllungsdefekte in den Lungenarterien, die Aorta ist unauffällig."},
+        {"name": "Akutes Koronarsyndrom", "abgrenzung": "Beim Herzinfarkt ist die Aorta in der CT unauffällig; typisch sind EKG-Veränderungen und Troponinanstieg."}
+      ],
+      "klinik": "Plötzlicher, stärkster, reißender oder stechender Schmerz in Brust oder Rücken, oft zwischen den Schulterblättern, der mit der Ausbreitung wandern kann. Blutdruck- oder Pulsunterschied zwischen beiden Armen, neues Diastolikum (Geräusch bei Undichtigkeit der Aortenklappe), Ohnmacht. Je nach verschlossenem Gefäß Schlaganfall-Symptome, Infarktzeichen, Bauchschmerz oder Lähmungen der Beine. Schock bei Ruptur oder Herzbeuteltamponade.",
+      "diagnostik": "Methode der Wahl ist die CT-Angiographie (Computertomographie mit Kontrastmittel) der gesamten Aorta: Sie zeigt Membran, Ausdehnung, Typ und Komplikationen. Bei instabilen Patienten oder Kontrastmittelproblemen TEE (transösophageale Echokardiographie, Herzultraschall über die Speiseröhre). Ein normales D-Dimer macht die Dissektion bei niedriger Vortestwahrscheinlichkeit unwahrscheinlich. Vor einer Lyse beim Schlaganfall an eine Dissektion denken.",
+      "therapie": "Sofort Schmerztherapie sowie Senkung von Blutdruck und Puls (Ziel systolisch etwa 100–120 mmHg, Puls um 60/min; zuerst Betablocker intravenös, dann gefäßerweiternde Mittel). Stanford A: notfallmäßige herzchirurgische Operation mit Ersatz der Aorta ascendens – unbehandelt sterben viele Betroffene innerhalb weniger Tage. Stanford B: unkompliziert medikamentös mit strenger Blutdruckeinstellung; bei Komplikationen (Durchblutungsstörung, drohende Ruptur, Größenzunahme) TEVAR (thorakale endovaskuläre Aortenreparatur, Stentprothese per Katheter).",
+      "pruefung": [
+        "Stanford A = Aorta ascendens beteiligt → Notfalloperation; Stanford B = Aorta ascendens frei (Beginn meist hinter dem Abgang der linken Arteria subclavia) → meist konservativ bzw. TEVAR.",
+        "Leitsymptom: reißender Brust- oder Rückenschmerz, Puls- bzw. Blutdruckdifferenz zwischen den Armen.",
+        "Diagnostik der Wahl: CT-Angiographie; bei Kreislaufinstabilität TEE.",
+        "Risikofaktoren: Bluthochdruck (wichtigster), Marfan-Syndrom, bikuspide Aortenklappe, Kokain.",
+        "Keine Lyse und keine Gerinnungshemmung bei Verdacht auf Dissektion – Blutungsgefahr!"
+      ],
+      "merksatz": "Stanford A wie Ascendens: Ab in den OP! Stanford B: Blutdruck runter und Beobachten.",
+      "fall": {
+        "leitsymptom": "Ein 63-jähriger Mann bekommt beim Heben einer Kiste schlagartig stärkste, reißende Brustschmerzen, die zwischen die Schulterblätter ausstrahlen.",
+        "anamnese": [
+          "langjähriger, schlecht eingestellter Bluthochdruck",
+          "Raucher",
+          "nimmt keine Gerinnungshemmer"
+        ],
+        "befund": [
+          "Blutdruck rechter Arm 175/95 mmHg, linker Arm 140/80 mmHg",
+          "leises Diastolikum (Geräusch in der Entspannungsphase) über der Aortenklappe",
+          "kaltschweißig, Puls 105/min",
+          "EKG (Elektrokardiogramm) ohne ST-Hebungen, Troponin noch normal"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "CT-Angiographie (Computertomographie mit Kontrastmittel) der gesamten Aorta", "ok": true, "warum": "Sie zeigt sicher Membran, Ausdehnung und Typ und ist die Grundlage der Therapieentscheidung."},
+            {"t": "Herzkatheter mit Stentimplantation", "ok": false, "warum": "Das EKG zeigt keinen Infarkt; Katheter und Gerinnungshemmer wären bei einer Dissektion gefährlich."},
+            {"t": "Thrombolyse (Gerinnsel auflösende Therapie) als Erstmaßnahme", "ok": false, "warum": "Bei einer Dissektion kann eine Lyse eine tödliche Blutung auslösen."},
+            {"t": "Belastungs-EKG", "ok": false, "warum": "Ein Belastungstest bei akutem, reißendem Schmerz ist kontraindiziert."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die CT zeigt eine Membran in Aorta ascendens und descendens. Was tust du?",
+          "optionen": [
+            {"t": "Blutdruck und Puls mit Betablocker intravenös senken, Schmerztherapie und sofortige herzchirurgische Notfalloperation", "ok": true, "warum": "Bei Beteiligung der Aorta ascendens (Stanford A) drohen Ruptur und Tamponade; nur die Operation rettet das Leben."},
+            {"t": "Nur Blutdrucksenkung und Beobachtung", "ok": false, "warum": "Das reicht nur bei unkomplizierter Stanford-B-Dissektion."},
+            {"t": "Heparin und ASS (Acetylsalicylsäure) wie beim Herzinfarkt", "ok": false, "warum": "Gerinnungshemmung verstärkt die Blutung in die Gefäßwand."},
+            {"t": "Geplante Operation in sechs Wochen", "ok": false, "warum": "Die Sterblichkeit der Typ-A-Dissektion steigt mit jeder Stunde – es ist ein Notfall."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "dextrokardie",
+      "art": "krankheit",
+      "name": "Dextrokardie",
+      "synonyme": ["Dextrocardia", "Dextroversio cordis", "Rechtslage des Herzens", "rechtsseitiges Herz"],
+      "teilrichtig": ["Lageanomalie des Herzens", "Situsanomalie"],
+      "fach": "radio",
+      "faecher": ["radio", "kardio", "paed"],
+      "gruppe": "Herz und Gefäße",
+      "stufe": "vertiefung",
+      "relevanz": 2,
+      "kurzbild": "Der Herzschatten liegt überwiegend rechts der Wirbelsäule, die Herzspitze zeigt nach rechts – bei korrekt gesetztem Seitenmarker.",
+      "merkmale": [
+        "Herzschatten überwiegend rechts der Wirbelsäule",
+        "Herzspitze zeigt nach rechts",
+        "Seitenmarker bestätigt die richtige Seitenzuordnung",
+        "Lage der Magenblase verrät den Situs: links = Situs solitus (normale Organlage), rechts = Situs inversus",
+        "Aortenbogen und Leberschatten ebenfalls auf ihre Seite prüfen"
+      ],
+      "pathophysiologie": "Bei der Dextrokardie liegt das Herz durch eine Fehlentwicklung in der Embryonalzeit überwiegend in der rechten Brusthälfte, die Herzspitze zeigt nach rechts. Beim Situs inversus totalis sind alle Organe spiegelbildlich angelegt – das Herz funktioniert dann meist normal. Bei isolierter Dextrokardie mit sonst normaler Organlage (Situs solitus) oder bei Heterotaxie (Fehllage einzelner Organe) sind angeborene Herzfehler häufig. Eine Ursache sind fehlerhafte Flimmerhärchen (Zilien), die in der Embryonalentwicklung die Links-rechts-Achse festlegen – daher die Verbindung zum Kartagener-Syndrom.",
+      "ddx": [
+        {"name": "Seitenverkehrte Aufnahme", "abgrenzung": "Wurde das Bild falsch herum aufgelegt oder beschriftet, stehen Herz, Aortenbogen und Magenblase gemeinsam gespiegelt – Seitenmarker und Untersuchungsbefund klären das."},
+        {"name": "Dextroposition", "abgrenzung": "Bei der Dextroposition ist das Herz nur nach rechts verschoben – gezogen durch eine rechtsseitige Atelektase oder Narbe, gedrückt durch einen großen linksseitigen Erguss oder Spannungspneumothorax; die Herzspitze zeigt weiter nach links."},
+        {"name": "Situs inversus totalis", "abgrenzung": "Beim kompletten Situs inversus liegt auch die Magenblase rechts und die Leber links; hier liegt die Magenblase links."},
+        {"name": "Kardiomegalie", "abgrenzung": "Ein vergrößertes Herz lädt nach beiden Seiten aus, die Herzspitze bleibt aber links."}
+      ],
+      "klinik": "Beim Situs inversus totalis meist keine Beschwerden; die Lageanomalie fällt zufällig auf. Herztöne und Herzspitzenstoß finden sich rechts. Bei begleitenden Herzfehlern Blaufärbung, Herzgeräusche oder Herzschwäche schon im Kindesalter. Beim Kartagener-Syndrom (primäre ziliäre Dyskinesie, angeborene Störung der Flimmerhärchen) chronische Nasennebenhöhlenentzündung, Bronchiektasen mit wiederkehrenden Infekten und verminderte Fruchtbarkeit.",
+      "diagnostik": "Zuerst Seitenmarker und Beschriftung prüfen. EKG (Elektrokardiogramm): bei echter Dextrokardie negative P-Welle und negativer QRS-Komplex in Ableitung I sowie abnehmende R-Zacken von V1 nach V6; zusätzlich rechtsseitige Brustwandableitungen anlegen. Echokardiographie (Herzultraschall) klärt Anatomie und Herzfehler, CT oder MRT (Computertomographie bzw. Magnetresonanztomographie) die Lage aller Organe. Bei Verdacht auf Kartagener-Syndrom Untersuchung der Flimmerhärchen.",
+      "therapie": "Die Herzlage selbst wird nicht behandelt. Begleitende Herzfehler werden je nach Art operiert oder per Katheter versorgt. Praktisch wichtig: EKG-Elektroden und Defibrillator-Pads spiegelbildlich anlegen, bei Operationen und Herzkathetereingriffen (z. B. Ablation von Rhythmusstörungen) die gespiegelte Anatomie einplanen. Beim Kartagener-Syndrom Atemphysiotherapie und frühzeitige Behandlung von Infekten.",
+      "pruefung": [
+        "Kartagener-Syndrom = Situs inversus + Bronchiektasen + chronische Sinusitis (Form der primären ziliären Dyskinesie), oft verminderte Fruchtbarkeit.",
+        "Situs inversus totalis: meist herzgesund; isolierte Dextrokardie bei Situs solitus: häufig angeborene Herzfehler.",
+        "EKG bei Dextrokardie: negative P-Welle und negativer QRS-Komplex in Ableitung I, R-Zacken nehmen von V1 nach V6 ab.",
+        "Immer zuerst den Seitenmarker prüfen – ein „Herz rechts“ kann ein vertauschtes Bild sein.",
+        "Dextroposition (Verschiebung durch Lungenprozesse) ist keine Dextrokardie: Die Herzspitze bleibt links."
+      ],
+      "merksatz": "Herz rechts? Erst den Marker checken, dann die Magenblase: links = nur das Herz verdreht (Herzfehler suchen!), rechts = alles gespiegelt (an Kartagener denken).",
+      "fall": {
+        "leitsymptom": "Ein 34-jähriger Mann wird wegen anfallsartigem Herzrasen zur Abklärung überwiesen; bei der Untersuchung sind die Herztöne links kaum zu hören.",
+        "anamnese": [
+          "Herzrasen seit Jahren, beginnt und endet schlagartig",
+          "keine Infektneigung, keine chronische Nasennebenhöhlenentzündung",
+          "keine bekannten Herzfehler"
+        ],
+        "befund": [
+          "Herzspitzenstoß rechts im 5. Zwischenrippenraum tastbar",
+          "EKG (Elektrokardiogramm): negative P-Welle und negativer QRS-Komplex in Ableitung I, R-Zacken von V1 nach V6 abnehmend",
+          "Röntgen-Thorax mit korrektem Seitenmarker: Herzschatten rechts, Magenblase links"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Echokardiographie (Herzultraschall) und EKG mit rechtsseitigen Brustwandableitungen", "ok": true, "warum": "Der Ultraschall zeigt die Herzanatomie und mögliche Herzfehler; die gespiegelten Ableitungen machen das EKG korrekt beurteilbar."},
+            {"t": "Sofortige Perikardpunktion", "ok": false, "warum": "Es gibt keinen Erguss; das Herz liegt nur auf der anderen Seite."},
+            {"t": "Röntgenbild als Verwechslung abhaken", "ok": false, "warum": "Der Seitenmarker ist korrekt, und Tastbefund und EKG bestätigen die Rechtslage."},
+            {"t": "Thrombolyse wegen vermeintlichem Infarkt-EKG", "ok": false, "warum": "Die EKG-Veränderungen erklären sich durch die Herzlage, nicht durch einen Infarkt."}
+          ]
+        },
+        "therapie": {
+          "frage": "Der Herzultraschall zeigt eine Rechtslage des Herzens ohne Herzfehler; das Langzeit-EKG zeigt eine anfallsartige supraventrikuläre Tachykardie (Herzrasen, das oberhalb der Kammern entsteht). Was empfiehlst du?",
+          "optionen": [
+            {"t": "Elektrophysiologische Untersuchung mit Katheterablation in einem erfahrenen Zentrum, das die gespiegelte Anatomie einplant", "ok": true, "warum": "Die Ablation ist bei wiederkehrender supraventrikulärer Tachykardie die heilende Therapie; die ungewöhnliche Anatomie erfordert sorgfältige Planung."},
+            {"t": "Operative Verlagerung des Herzens nach links", "ok": false, "warum": "Die Herzlage selbst wird nie operiert."},
+            {"t": "Herztransplantation", "ok": false, "warum": "Das Herz ist strukturell gesund."},
+            {"t": "Keine Maßnahmen, Herzrasen gehört zur Rechtslage dazu", "ok": false, "warum": "Herzrasen ist kein Teil der Lageanomalie und sollte behandelt werden."}
+          ]
+        }
+      }
+    }
+  ]
+}
