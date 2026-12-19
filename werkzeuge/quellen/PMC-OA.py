@@ -794,6 +794,141 @@ AUSWAHL: list[dict] = [
              "Differenzialdiagnosen: Granuloma anulare, Sarkoidose, Morphea."),
          patient="weiblich, 55 Jahre (laut Fallbericht)",
          vielfalt="Typischer Fall mit beidseits prätibialen Plaques bei hell-bräunlicher Haut; Patientin ohne Diabetes."),
+    # ------------------------------------------------------------------ Ergänzung 19.12.2026 (Zielliste Krankheitsabdeckung)
+    # Kandidaten über Open-i (Sammlung pmc) gesucht; Lizenz und Abbildung je Artikel live im PMC-OA-Bestand (S3) geprüft;
+    # jedes Bild einzeln gesichtet (Originaldatei, bei feinen Befunden vergrößerter Ausschnitt).
+    dict(pmcid="PMC5299177", fig="fig2", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Pneumologie; Kardiologie; Notfallmedizin",
+         modalitaet="CT-Pulmonalisangiographie (CTPA), axial, Mediastinalfenster, mit eingeblendetem Topogramm",
+         modalitaet_kurz="CT-Thorax", koerperregion="Thorax (Truncus pulmonalis und Pulmonalarterien)",
+         befund_kurz="Lungenembolie-reitender-Embolus",
+         titel="Reitende Lungenembolie: Thrombus in der rechten Pulmonalarterie (CT-Angiographie)",
+         diagnose=("Akute zentrale („reitende“) Lungenembolie mit massiver Thrombuslast und Thrombus in transit durch "
+                   "ein offenes Foramen ovale (Fallbericht)"),
+         beschreibung=(
+             "Axiale CT-Pulmonalisangiographie in Höhe der Pulmonalisbifurkation im Mediastinalfenster (radiologische "
+             "Konvention: Patient rechts = Bild links). Truncus pulmonalis und linke Pulmonalarterie sind kräftig "
+             "kontrastiert; die rechte Pulmonalarterie, die hinter Aorta ascendens und V. cava superior nach rechts zieht, "
+             "ist dagegen fast vollständig von hypodensem, grauem Material (Thrombus) ausgefüllt. Laut Legende reicht der "
+             "Embolus von der Bifurkation („reitend“) bis in Lappen- und Segmentarterien beider Seiten. Die Lungen "
+             "erscheinen im Weichteilfenster schwarz; rechts unten ist das Topogramm eingeblendet, links unten steht "
+             "unleserliche technische Kleinschrift."),
+         lernhinweise=(
+             "Leitbefund der akuten Lungenembolie in der CT-Angiographie ist der Füllungsdefekt im kontrastierten "
+             "Pulmonalarterienlumen; ein reitender Embolus auf der Bifurkation zeigt eine hohe Thrombuslast an. "
+             "Vorab klinische Wahrscheinlichkeit (Wells-Score) und D-Dimer; Risikostratifizierung über Hämodynamik, "
+             "Rechtsherzbelastung (RV/LV-Quotient > 1) und Troponin."),
+         patient="männlich, 25 Jahre, adipös (laut Fallbericht)",
+         extra=("Zum selben Fall gehört das EKG (Figure 1, eigener Eintrag). Topogramm-Einblendung und unleserliche "
+                "technische Kleinschrift aus der Originalabbildung; keine Patientendaten erkennbar."),
+         vielfalt=("Typischer Fall einer zentralen Lungenembolie bei einem jungen, adipösen Mann nach Immobilisation; "
+                   "CT und EKG (S1Q3T3) desselben Falls liegen als zwei Bilder vor – Lernziel ist der Zusammenhang.")),
+    dict(pmcid="PMC5299177", fig="fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Kardiologie; Pneumologie; Notfallmedizin",
+         modalitaet=("12-Kanal-EKG (3 × 4 Ableitungen plus Rhythmusstreifen V1, II, V5) auf rosa Millimeterpapier"),
+         modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz", befund_kurz="S1Q3T3-Lungenembolie",
+         titel="EKG bei Lungenembolie: Sinustachykardie mit S1Q3T3-Muster",
+         diagnose="Akute zentrale Lungenembolie – EKG mit Sinustachykardie und Rechtsherzbelastungszeichen S1Q3T3 (Fallbericht)",
+         beschreibung=(
+             "12-Kanal-EKG auf rosa Millimeterpapier mit drei Zeilen à vier Ableitungen (I–III, aVR–aVF, V1–V6) und drei "
+             "durchlaufenden Rhythmusstreifen (V1, II, V5); am Zeilenanfang die Eichzacken. Regelmäßiger, schneller "
+             "Rhythmus mit P-Welle vor jedem schmalen QRS-Komplex (Sinustachykardie, nach Auszählung ca. 130/min). In "
+             "Ableitung I ist eine tiefe S-Zacke zu erkennen; laut Legende liegen in Ableitung III eine Q-Zacke und eine "
+             "negative T-Welle vor (S1Q3T3-Muster). Keine eindeutigen ST-Hebungen, keine Patientendaten im Bild."),
+         lernhinweise=(
+             "S1Q3T3 (McGinn-White-Zeichen), neuer Rechtsschenkelblock, Rechtsdrehung und T-Negativierungen in V1–V3 "
+             "sprechen für eine akute Rechtsherzbelastung, sind aber wenig sensitiv – häufigster EKG-Befund der "
+             "Lungenembolie ist die Sinustachykardie. Ein normales EKG schließt eine Lungenembolie nicht aus; das EKG "
+             "dient vor allem der Abgrenzung zum Myokardinfarkt."),
+         patient="männlich, 25 Jahre, adipös (laut Fallbericht)",
+         extra=("Gehört zum selben Fall wie die CT-Angiographie (Figure 2). Q-Zacke und T-Negativierung in III sind bei "
+                "748 × 419 px nur eingeschränkt beurteilbar – Befund laut Legende."),
+         vielfalt=("EKG desselben Patienten wie die CT-Angiographie PMC5299177 (Figure 2): typisches Rechtsherz-"
+                   "belastungsmuster bei Sinustachykardie, ergänzt die EKG-Sammlung um die Lungenembolie.")),
+    dict(pmcid="PMC8555127", fig="Fig3", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Kardiologie; Onkologie; Notfallmedizin",
+         modalitaet="Transthorakale Echokardiographie (TTE), apikaler Vierkammerblick, B-Bild",
+         modalitaet_kurz="Echokardiographie", koerperregion="Herz und Perikard", befund_kurz="Perikarderguss",
+         titel="Großer Perikarderguss im apikalen Vierkammerblick (Echokardiographie)",
+         diagnose="Maligner Perikarderguss als Erstmanifestation eines metastasierten Kolonkarzinoms (Fallbericht)",
+         beschreibung=(
+             "Transthorakales Echokardiogramm im apikalen Vierkammerblick (Schallkopf an der Sektorspitze oben). Das Herz "
+             "mit den vier Herzhöhlen ist von einem breiten, echofreien (schwarzen) Saum umgeben, am breitesten zwischen "
+             "Schallkopf und Herzspitze sowie lateral; apikal ist der Erguss mit zwei Messkreuzen auf 2,31 cm vermessen "
+             "(Einblendung „Dist 2.31 cm“). Das Perikard bildet die helle Linie außen am Erguss, die Herzhöhlen sind nicht "
+             "erweitert. Rechts am Sektorrand Maßstab („X2“) und Tiefenpunkte; keine Patientendaten im Bild."),
+         lernhinweise=(
+             "Perikarderguss = echofreier Raum zwischen Epi- und Perikard; diastolisch messen (klein < 10 mm, mittel "
+             "10–20 mm, groß > 20 mm). Entscheidend ist die Hämodynamik: diastolischer Kollaps von rechtem Vorhof/Ventrikel, "
+             "gestaute V. cava inferior und Pulsus paradoxus sprechen für eine Tamponade (Perikardpunktion). Ursachen u. a. "
+             "Malignome, Perikarditis, Urämie, Hypothyreose, nach Herzoperation."),
+         patient="männlich, 44 Jahre (laut Fallbericht)",
+         extra="Messkreuze und Messwert aus der Originalabbildung.",
+         vielfalt=("Typischer großer Perikarderguss (> 2 cm) im apikalen Vierkammerblick bei maligner Ursache; das EKG einer "
+                   "akuten Perikarditis eines anderen Patienten liegt als PMC9798999 vor.")),
+    dict(pmcid="PMC9798999", fig="fig04", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Kardiologie; Notfallmedizin; Innere Medizin",
+         modalitaet="12-Kanal-EKG (25 mm/s, 10 mm/mV), Extremitäten- und Brustwandableitungen, rosa Millimeterpapier",
+         modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz", befund_kurz="Perikarditis-diffuse-ST-Hebungen",
+         titel="Akute Perikarditis: diffuse konkave ST-Hebungen bei Sinustachykardie (12-Kanal-EKG)",
+         diagnose="Akute Perikarditis mit Perikarderguss, klinisch zunächst als Cholezystitis verkannt (Fallbericht)",
+         beschreibung=(
+             "12-Kanal-EKG auf rosa Millimeterpapier mit technischer Kopfzeile („10 mm/mV 25 mm/s Filter: H50 d 100 Hz“) "
+             "und Frequenzangabe 127 bpm; oben die Extremitäten-, unten die Brustwandableitungen, jeweils mit Eichzacken. "
+             "Regelmäßige Sinustachykardie mit schmalen QRS-Komplexen. Vor allem in V2–V6 sind die ST-Strecken leicht "
+             "konkav (sattelförmig) angehoben; laut Legende diffuse ST-Hebungen. Die Ableitungen II und III zeigen deutliche "
+             "Grundlinienschwankungen (Artefakte); keine pathologischen Q-Zacken, keine Patientendaten im Bild."),
+         lernhinweise=(
+             "Typisch für die akute Perikarditis sind konkave ST-Hebungen in vielen Ableitungen ohne Bezug zu einem "
+             "Koronarstromgebiet, oft mit PR-Senkung (in aVR PR-Hebung) und ohne spiegelbildliche ST-Senkungen. Diagnose bei "
+             "2 von 4 Kriterien (perikarditischer Schmerz, Perikardreiben, typisches EKG, Erguss); Therapie NSAR plus "
+             "Colchicin. Differenzialdiagnosen: STEMI, frühe Repolarisation."),
+         patient="männlich, 41 Jahre (laut Fallbericht)",
+         extra="Kopfzeile, Frequenzangabe und Ableitungsbeschriftungen aus dem Originalausdruck (englisch/technisch).",
+         vielfalt=("Typischer Fall eines jungen Mannes mit Thorax- und Oberbauchschmerz; realistisches EKG mit "
+                   "Sinustachykardie und Artefakten in II/III.")),
+    dict(pmcid="PMC11477956", fig="jcm-13-05839-f001", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Gefäßchirurgie; Innere Medizin – Angiologie",
+         modalitaet="CT des Abdomens mit Kontrastmittel, axial, Weichteilfenster",
+         modalitaet_kurz="CT-Abdomen", koerperregion="Abdomen (infrarenale Aorta)", befund_kurz="Bauchaortenaneurysma",
+         titel="Infrarenales Bauchaortenaneurysma mit wandständigem Thrombus (CT axial)",
+         diagnose="Großes Bauchaortenaneurysma (Fallbericht: Aneurysmaoperation bei Glanzmann-Thrombasthenie)",
+         beschreibung=(
+             "Axiale kontrastverstärkte CT des Abdomens auf Höhe der unteren Lendenwirbelsäule (radiologische Konvention, "
+             "Seitenmarker R/L, 10-cm-Maßstab rechts). Vor der Wirbelsäule liegt die stark erweiterte Aorta (am Maßstab "
+             "geschätzt etwa 5–6 cm) mit verkalktem, hellem Wandsaum; nur zentral ist ein unregelmäßig geformtes, hell "
+             "kontrastiertes Restlumen erhalten, ringsum füllt ein breiter, grauer, wandständiger Thrombus das Aneurysma. "
+             "Ein weißer Pfeil zeigt auf das Aneurysma. Daneben Dünn- und Dickdarmschlingen mit Luft und Stuhl, beidseits "
+             "Psoas- und Rückenmuskulatur; kein retroperitoneales Hämatom erkennbar."),
+         lernhinweise=(
+             "Ein Bauchaortenaneurysma liegt ab 3 cm Durchmesser vor; Therapieindikation (offene OP oder EVAR) bei Männern "
+             "ab etwa 5,5 cm, bei Frauen ab 5,0 cm oder bei Wachstum > 1 cm/Jahr. Meist asymptomatischer Zufallsbefund – "
+             "Ultraschall-Screening für Männer ab 65 Jahren; Rupturtrias: Bauch-/Rückenschmerz, pulsierender Tumor, Schock."),
+         patient="männlich, 75 Jahre (laut Fallbericht)",
+         extra="Pfeil, Seitenmarker und Maßstab aus der Originalabbildung.",
+         vielfalt="Typischer Fall: großes infrarenales Aneurysma mit ausgedehntem Wandthrombus und Wandverkalkung bei einem älteren Mann."),
+    dict(pmcid="PMC12197081", fig="reports-08-00095-f002", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Gastroenterologie; Viszeralchirurgie; Notfallmedizin",
+         modalitaet="CT des Oberbauchs, axial, Weichteilfenster (Kontrastphase nicht angegeben)",
+         modalitaet_kurz="CT-Abdomen", koerperregion="Oberbauch (Pankreas)", befund_kurz="Akute-Pankreatitis",
+         titel="Akute Pankreatitis mit peripankreatischen Flüssigkeitsansammlungen (CT axial)",
+         diagnose=("Akute Pankreatitis (moderat nach modifiziertem CT-Severity-Index) bei diabetischer Ketoazidose "
+                   "(Fallbericht)"),
+         beschreibung=(
+             "Axiale CT des Oberbauchs im Weichteilfenster (radiologische Konvention). Das Pankreas liegt vor Aorta und "
+             "Nierengefäßen als verbreitertes, unscharf begrenztes und inhomogenes Organ; das umgebende Fettgewebe ist "
+             "streifig verdichtet und von flüssigkeitsdichten Säumen durchsetzt (peripankreatische Flüssigkeit), zwei "
+             "orangefarbene Pfeile der Originalpublikation zeigen darauf. Ventral der luftgefüllte Magen, rechts die Leber, "
+             "beidseits die Nieren mit Fettkapsel; keine Gasbläschen im Pankreasbett erkennbar."),
+         lernhinweise=(
+             "Diagnose der akuten Pankreatitis bei 2 von 3 Kriterien: typischer Oberbauchschmerz, Lipase > 3-fach erhöht, "
+             "typische Bildgebung. Die CT ist meist erst nach 72–96 h zur Suche nach Nekrosen und Komplikationen nötig "
+             "(Balthazar-Score/CTSI). Häufigste Ursachen Gallensteine und Alkohol; hier zusätzlich Gallenblasenstein und "
+             "diabetische Ketoazidose."),
+         patient="weiblich, 60 Jahre (laut Fallbericht)",
+         extra="Pfeile aus der Originalpublikation.",
+         vielfalt=("Typischer Fall einer ödematös-interstitiellen Pankreatitis mit peripankreatischer Flüssigkeit; im "
+                   "Fallbericht zusätzlich Pneumomediastinum und diabetische Ketoazidose.")),
 ]
 
 

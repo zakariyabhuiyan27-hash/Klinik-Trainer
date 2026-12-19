@@ -961,6 +961,129 @@ AUSWAHL: list[dict] = [
          patient="unbekannt (Gewebepräparat)", extra="",
          vielfalt=("Typischer Fall: Zystennester im schaumigen alveolären Exsudat in der Silberfärbung; historische "
                    "Aufnahme (1961).")),
+    # ------------------------------------------------------------------ Ergänzung 19.12.2026 (Zielliste: fehlende Infektionskrankheiten)
+    # Suche über die PHIL-Schnellsuche (1 Ergebnisseite), Lizenz je Bild live geprüft (Feld „Copyright Restrictions“),
+    # jedes Bild einzeln gesichtet. Bewusst NICHT übernommen: Kinderfotos (z. B. Meningokokkämie bei Säuglingen,
+    # Scharlach-Exanthem am Unterarm unbekannten Alters PHIL 5163) und Gesichtsbilder (Erysipel im Gesicht).
+    dict(pid=14805, jahr="1972", historisch=True,
+         fachgebiet="Infektiologie; Pneumologie; Radiologie",
+         modalitaet="Röntgen-Thorax a.p. (historische Aufnahme, Reproduktion des Röntgenfilms)", modalitaet_kurz="Roentgen-Thorax",
+         koerperregion="Thorax", befund_kurz="Lungentuberkulose-Kaverne",
+         titel="Fortgeschrittene beidseitige Lungentuberkulose mit Kaverne rechts apikal (Röntgen a.p.)",
+         diagnose="Weit fortgeschrittene beidseitige Lungentuberkulose (Mycobacterium tuberculosis) mit Kavernenbildung rechts apikal",
+         beschreibung=(
+             "Historische anterior-posteriore Thoraxaufnahme (1972) als Reproduktion des Röntgenfilms; der rechte "
+             "Thoraxrand ist am linken Bildrand angeschnitten. In beiden Oberfeldern fleckig-streifige, teils konfluierende "
+             "Verschattungen; rechts apikal und im rechten Oberfeld mehrere rundliche Aufhellungen mit verdichtetem Randsaum "
+             "(Kavernen) inmitten der Infiltrate. Links streifig-fleckige Verdichtungen im Ober- und Mittelfeld, rechts "
+             "parakardial flaue Infiltrate im Unterfeld; der Mittelschatten ist in der a.p.-Projektion verbreitert. Über der "
+             "oberen Trachea projiziert sich eine ovale, ringförmige Verdichtung (am ehesten Trachealkanüle bzw. "
+             "Fremdmaterial). Keine Beschriftungen im Bild."),
+         lernhinweise=(
+             "Die postprimäre Tuberkulose bevorzugt die apikalen und posterioren Oberlappensegmente: fleckig-noduläre "
+             "Infiltrate, Kavernen, später Fibrose, Hilusraffung und Verkalkungen. Kavernen bedeuten hohe Infektiosität "
+             "(offene Tuberkulose): Isolation, Sputum auf säurefeste Stäbchen, PCR und Kultur. DD: abszedierende Pneumonie, "
+             "kavernisierendes Bronchialkarzinom, Granulomatose mit Polyangiitis."),
+         patient="unbekannt",
+         extra=("Die ringförmige Verdichtung über der oberen Trachea wird in der PHIL-Beschreibung nicht erklärt (am ehesten "
+                "Trachealkanüle). Historische Filmreproduktion mit eingeschränkter Bildqualität."),
+         vielfalt=("Erstes Röntgenbild zur Lungentuberkulose im Archiv: typischer fortgeschrittener Oberfeldbefund mit "
+                   "Kaverne; ergänzt das Ziehl-Neelsen-Präparat (PHIL 5789).")),
+    dict(pid=17528, jahr="1963", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Allgemeinmedizin",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv, Nahaufnahme der Haut)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rechter Oberschenkel, Außenseite", befund_kurz="Erysipel",
+         titel="Erysipel am rechten Oberschenkel: scharf begrenzte, flammenförmige Rötung",
+         diagnose="Erysipel (Streptokokkeninfektion der Dermis und Lymphgefäße)",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1963) der Außenseite eines rechten Oberschenkels im Querformat. Links im Bild "
+             "eine großflächige, kräftig hochrote, glänzende und leicht erhabene Rötung mit gespannter, ödematöser Haut; sie "
+             "ist scharf gegen die gesunde Haut abgegrenzt und läuft nach rechts in unregelmäßigen, zungen- bzw. "
+             "flammenförmigen Ausläufern aus. Am Rand einzelne kleine, gerötete Papeln bzw. Bläschen. Rechts normal "
+             "gefärbte Haut, am unteren Bildrand helles Laken; kein Gesicht im Bild."),
+         lernhinweise=(
+             "Erysipel: scharf begrenzte, überwärmte, flammenförmige Rötung mit Fieber und Schüttelfrost; Erreger meist "
+             "β-hämolysierende Streptokokken der Gruppe A, Eintrittspforte oft Interdigitalmykose oder kleine Wunden. "
+             "Therapie Penicillin; DD Phlegmone (unscharf, tiefer), Beinvenenthrombose, Kontaktekzem, Stauungsdermatitis."),
+         patient="unbekannt", extra="",
+         vielfalt="Erstes Bild zum Erysipel im Archiv: typischer Befund mit scharf begrenzter, glänzender Rötung und zungenförmigen Ausläufern."),
+    dict(pid=14430, jahr="1986", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie; Onkologie",
+         modalitaet="Klinisches Farbfoto (Diapositiv, Nahaufnahme der Haut)", modalitaet_kurz="Hautfoto",
+         koerperregion="Rechte Ferse, Innenseite", befund_kurz="Kaposi-Sarkom",
+         titel="Kaposi-Sarkom: livide Flecken, Plaques und Knoten an der Ferse",
+         diagnose="Kaposi-Sarkom (HHV-8-assoziierter Gefäßtumor, typischerweise bei HIV/AIDS)",
+         beschreibung=(
+             "Klinisches Farbfoto (1986) der Innenseite einer rechten Ferse im Hochformat vor hellem Laken. Auf der Haut "
+             "mehrere unscharf begrenzte, livide bis violett-braune Flecken und flache Plaques unterschiedlicher Größe, teils "
+             "konfluierend, vor allem an der Fersenrundung. Links unten ein schärfer begrenzter, leicht erhabener, "
+             "dunkelbrauner Knoten, in der Bildmitte ein kleinerer ovaler Herd mit hellem Zentrum. Die Hautfelderung der "
+             "Fußsohle ist gut erkennbar; keine Ulzeration, keine identifizierenden Merkmale."),
+         lernhinweise=(
+             "Kaposi-Sarkom: livide Flecken, Plaques und Knoten an Haut (bevorzugt Beine/Füße), Schleimhaut (Gaumen) und "
+             "inneren Organen; AIDS-definierende Erkrankung, ausgelöst durch HHV-8. Therapie vor allem antiretroviral "
+             "(Immunrekonstitution). DD: Hämatom, Angiom, bazilläre Angiomatose, Akroangiodermatitis."),
+         patient="unbekannt", extra="",
+         vielfalt="Erstes Bild zum Kaposi-Sarkom: akrale Manifestation mit Flecken, Plaques und Knoten nebeneinander (verschiedene Stadien)."),
+    dict(pid=6065, jahr="1987", historisch=True,
+         fachgebiet="Infektiologie; Zahnmedizin/Mund-Kiefer-Gesichtschirurgie; HNO",
+         modalitaet="Klinisches Farbfoto der Mundhöhle (intraoral, Diapositiv)", modalitaet_kurz="Mundhoehle-Foto",
+         koerperregion="Mundhöhle (Wangenschleimhaut, Zunge)", befund_kurz="Orale-Candidose-HIV",
+         titel="Mundsoor bei HIV-Infektion: weißliche Beläge auf der Wangenschleimhaut",
+         diagnose="Pseudomembranöse orale Candidose (Mundsoor) als opportunistische Infektion bei HIV/AIDS",
+         beschreibung=(
+             "Klinisches Farbfoto (1987) mit Blick in die weit geöffnete Mundhöhle; links unten der Zungenrücken, links oben "
+             "Schneidezähne, oben und unten rechts je ein Zahn mit Metallkrone. Auf der geröteten Wangenschleimhaut und am "
+             "Übergang zum Mundboden zahlreiche kleine, weißlich-cremige Beläge, teils punktförmig, teils streifig "
+             "konfluierend; dazwischen Speichelbläschen. Die Zungenoberfläche ist rosig mit feiner Papillenzeichnung. Keine "
+             "Lippen- oder Gesichtsanteile im Bild."),
+         lernhinweise=(
+             "Mundsoor: weißliche, abwischbare Beläge auf gerötetem Grund (DD Leukoplakie und orale Haarleukoplakie: nicht "
+             "abwischbar). Bei Erwachsenen ohne Risikofaktoren (inhalative Steroide, Antibiotika, Prothese, Diabetes) an eine "
+             "Immunschwäche denken und einen HIV-Test anbieten; Soorösophagitis ist AIDS-definierend. Therapie lokal "
+             "(Amphotericin B, Nystatin) oder Fluconazol."),
+         patient="36 Jahre, HIV-positiv (laut PHIL-Beschreibung), Geschlecht nicht angegeben", extra="",
+         vielfalt="Erstes Bild zur Candidose im Archiv: typischer pseudomembranöser Mundsoor bei HIV-Infektion."),
+    dict(pid=4151, jahr="1972", historisch=True,
+         fachgebiet="Infektiologie; Dermatologie/Venerologie; Proktologie",
+         modalitaet="Klinisches Farbfoto (historisches Diapositiv mit Farbstich), Perianalregion", modalitaet_kurz="Hautfoto",
+         koerperregion="Perianalregion", befund_kurz="Condylomata-acuminata-perianal",
+         titel="Perianale Condylomata acuminata (Feigwarzen)",
+         diagnose="Condylomata acuminata (Feigwarzen) perianal, HPV-Infektion",
+         beschreibung=(
+             "Historisches klinisches Farbfoto (1972) der Perianalregion eines Mannes; die Gesäßhälften werden von der Hand "
+             "des Untersuchers gespreizt (rechts im Bild Finger sichtbar). Am oberen Bildrand in der Analfalte ein Beet aus "
+             "zahlreichen weißlich-gelben, papillomatösen, blumenkohlartigen Papeln, die länglich zusammenfließen. Darunter "
+             "dunkle Behaarung, am unteren Bildrand unscharf eine rosafarbene Rundung (am ehesten Skrotum). Deutlicher "
+             "violett-gelber Farbstich des alten Diapositivs; keine Gesichter oder Beschriftungen."),
+         lernhinweise=(
+             "Condylomata acuminata: weiche, hautfarbene bis weißliche, blumenkohlartige Papeln anogenital, meist durch "
+             "Niedrigrisiko-HPV (Typ 6/11); Sexualpartner mituntersuchen, bei Analbefall Proktoskopie. DD Condylomata lata "
+             "der sekundären Syphilis (breitbasig, nässend – vgl. PHIL 32375), Mollusken, Marisken. Prävention: HPV-Impfung."),
+         patient="männlich, Alter unbekannt",
+         extra="Intimbereich – nur im medizinischen Lehrkontext verwenden; keine identifizierenden Merkmale.",
+         vielfalt=("Erstes Bild zu Condylomata acuminata: klassischer blumenkohlartiger Befund perianal – Gegenstück zu den "
+                   "Condylomata lata der Syphilis im Archiv.")),
+    dict(pid=6423, jahr="1966", historisch=True,
+         fachgebiet="Infektiologie; Mikrobiologie; Neurologie",
+         modalitaet="Lichtmikroskopie, Gram-Färbung, Ölimmersion (ca. 1150×), Präparat aus Bakterienkultur",
+         modalitaet_kurz="Mikroskopie-Gram", koerperregion="Bakterienkultur (Erreger)", befund_kurz="Neisseria-meningitidis-Gram",
+         titel="Neisseria meningitidis: gramnegative Diplokokken (Gram-Färbung)",
+         diagnose="Neisseria meningitidis (Meningokokken) – gramnegative Diplokokken, Erreger von Meningitis und Sepsis",
+         beschreibung=(
+             "Historische lichtmikroskopische Aufnahme (1966) eines Gram-gefärbten Kulturpräparats bei etwa 1150-facher "
+             "Vergrößerung. Auf blass-rosafarbenem Hintergrund liegen verstreut zahlreiche kleine, rot-rosa angefärbte "
+             "(gramnegative) Kokken, überwiegend paarig als Diplokokken mit einander zugewandten, abgeflachten Seiten "
+             "(Kaffeebohnen- bzw. Semmelform), vereinzelt in kleinen Gruppen. Körperzellen fehlen, da es sich um ein "
+             "Kultur- und kein Liquorpräparat handelt."),
+         lernhinweise=(
+             "Gramnegative Diplokokken im Liquor (oft in Granulozyten) sprechen bei Meningitis für Meningokokken; Leitsymptome "
+             "Fieber, Kopfschmerz, Meningismus, Petechien bis Waterhouse-Friderichsen-Syndrom. Sofort Blutkulturen, "
+             "Dexamethason und Ceftriaxon (Therapie nicht wegen der Lumbalpunktion verzögern), Umgebungsprophylaxe, "
+             "Meldepflicht. DD gramnegativer Diplokokken: Neisseria gonorrhoeae, Moraxella catarrhalis."),
+         patient="unbekannt (Kulturpräparat)", extra="",
+         vielfalt=("Erstes Bild zu Meningokokken im Archiv: Kultur-Gram-Präparat mit typischen Diplokokken; Gegenstück zu den "
+                   "grampositiven Haufenkokken (Staphylococcus aureus, PHIL 26014).")),
 ]
 
 # Feld `vielfalt` (Nachtrag Vielfalt §1): Was unterscheidet das Bild von anderen Bildern derselben Diagnose?

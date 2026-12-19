@@ -975,6 +975,10 @@ ISIC_DX_DE = {
     "Malignant adnexal epithelial proliferations - Follicular": "maligner Adnextumor (follikulär)",
     "Malignant epidermal proliferations": "maligne epidermale Proliferation",
     "Malignant melanocytic proliferations (Melanoma)": "maligne melanozytäre Proliferation (Melanom)",
+    "Malignant adnexal epithelial proliferations - Apocrine or Eccrine": "maligner Adnextumor (apokrin/ekkrin)",
+    "Malignant soft tissue proliferations - Vascular": "maligne Gefäßproliferation",
+    "Malignant soft tissue proliferations - Fibro-histiocytic": "maligne Weichgewebsproliferation (fibrohistiozytär)",
+    "Benign - Other": "sonstige benigne Läsion", "Cysts": "Zyste",
     # diagnosis_3 – Diagnose
     "Nevus": "melanozytärer Nävus",
     "Melanoma Invasive": "invasives Melanom", "Melanoma in situ": "Melanoma in situ",
@@ -999,6 +1003,12 @@ ISIC_DX_DE = {
     "Pyogenic granuloma": "Granuloma pyogenicum", "Hemorrhage": "Einblutung (Hämorrhagie)",
     "Sebaceous hyperplasia": "Talgdrüsenhyperplasie", "Sebaceous adenoma": "Talgdrüsenadenom",
     "Tattoo": "Tätowierung", "Foreign body granuloma": "Fremdkörpergranulom",
+    "Lymphangioma": "Lymphangiom", "Vascular spider": "Spider-Nävus (Naevus araneus)",
+    "Kaposi sarcoma": "Kaposi-Sarkom", "Dermatofibrosarcoma protuberans": "Dermatofibrosarcoma protuberans",
+    "Paget disease": "Morbus Paget der Haut (mammär/extramammär)",
+    "Pigmented benign keratosis": "pigmentierte benigne Keratose", "Warty dyskeratoma": "warziges Dyskeratom",
+    "Tricholemmoma": "Trichilemmom", "Porokeratosis": "Porokeratose",
+    "Cafe au lait macule or patch": "Café-au-lait-Fleck",
     # diagnosis_4/5 – Subtyp
     "Nevus, Atypical, Dysplastic, or Clark": "atypischer/dysplastischer Nävus (Clark-Nävus)",
     "Nevus, Dysplastic": "dysplastischer Nävus", "Nevus, Clark": "Clark-Nävus", "Nevus, Atypical": "atypischer Nävus",
@@ -1036,6 +1046,13 @@ ISIC_DX_DE = {
     "Actinic keratosis, Acantholytic": "akantholytische aktinische Keratose",
     "Dermatofibroma, Cellular": "zelluläres Dermatofibrom", "Hemangioma, Cherry": "seniles Angiom (Cherry-Angiom)",
     "Subcorneal and intracorneal hemorrhage": "subkorneale/intrakorneale Einblutung",
+    "Seborrheic keratosis, Clonal": "klonale seborrhoische Keratose", "Paget disease, Mammary": "Morbus Paget der Mamille",
+    "Melanoma in situ, Acral or acral-lentiginous": "Melanoma in situ, akral/akrolentiginös",
+    "Angiofibroma, Facial": "faziales Angiofibrom",
+    "Squamous cell carcinoma, Invasive, NOS, well differentiated":
+        "invasives Plattenepithelkarzinom o. n. A., gut differenziert",
+    "Nevus, Of special anatomic site": "Nävus an besonderer Lokalisation",
+    "Nevus, Deep penetrating": "tief penetrierender Nävus",
 }
 ISIC_ORT_DE = {
     # anatom_site_1
@@ -1055,7 +1072,9 @@ ISIC_ORT_DE = {
     "Mid back": "mittlerer Rücken", "Lower back": "unterer Rücken", "Anterior shoulder": "Schulter vorn",
     "Posterior shoulder": "Schulter hinten", "Lateral shoulder": "Schulter seitlich",
     "Posterior upper arm": "Oberarm hinten (Streckseite)", "Antecubital fossa": "Ellenbeuge",
-    "Dorsal wrist": "Handgelenk dorsal", "Volar wrist": "Handgelenk volar", "Dorsum of hand": "Handrücken",
+    "Anterior upper arm": "Oberarm vorn", "Lateral elbow": "Ellenbogen außen",
+    "Dorsal forearm": "Unterarm dorsal (Streckseite)", "Dorsal wrist": "Handgelenk dorsal",
+    "Volar wrist": "Handgelenk volar", "Dorsum of hand": "Handrücken",
     "Palm of hand": "Handfläche", "Fingers and thumb": "Finger/Daumen", "Anterior thigh": "Oberschenkel vorn",
     "Posterior thigh": "Oberschenkel hinten", "Lateral thigh": "Oberschenkel außen", "Medial thigh": "Oberschenkel innen",
     "Lateral knee": "Knie außen", "Medial knee": "Knie innen", "Popliteal fossa": "Kniekehle",
@@ -1086,7 +1105,8 @@ ISIC_ORT_DE = {
     "Eyelid": "Augenlid", "Periorbital region": "Periorbitalregion", "Helix of pinna": "Helix (Ohrmuschelrand)",
     "Clavicle": "Schlüsselbeinregion", "Infraclavicular region": "Infraklavikularregion",
     "Presternal region": "Prästernalregion", "Areola": "Areola (Warzenhof)",
-    "Inframammary flexure": "Submammärfalte", "Mons pubis": "Mons pubis", "Inguinal region": "Leistenregion",
+    "Inframammary flexure": "Submammärfalte", "Axillary tail of breast": "axillärer Ausläufer der Brustdrüse",
+    "Mons pubis": "Mons pubis", "Inguinal region": "Leistenregion",
     # anatom_site_special
     "acral NOS": "akral o. n. A.", "acral palms or soles": "akral (Handfläche/Fußsohle)",
     "oral or genital": "oral/genital",
@@ -1096,17 +1116,31 @@ ISIC_ORT_DE = {
     "palms/soles": "Handfläche/Fußsohle", "oral/genital": "oral/genital",
 }
 ISIC_KOPF = {"Head and neck", "head/neck"}
-ISIC_UEBERSICHT = {"clinical: overview", "TBP tile: overview"}
+ISIC_UEBERSICHT = {"clinical: overview"}  # immer ACHTUNG; andere Übersichten nur bei unbekannter Lokalisation
 ISIC_BILDTYP = {"dermoscopic": "dermatoskopisch", "clinical: close-up": "klinisch (Nahaufnahme)",
-                "clinical: overview": "klinisch (Übersicht)", "TBP tile: close-up": "3D-TBP-Kachel",
-                "TBP tile: overview": "3D-TBP-Übersichtskachel"}  # TBP = 3D-Ganzkörperfotografie, Ausschnitt
+                "clinical: overview": "klinisch (Übersicht)", "TBP tile: close-up": "TBP-Kachel",
+                "TBP tile: overview": "TBP-Übersichtskachel", "RCM: tile": "RCM-Einzelbild (konfokale Mikroskopie)",
+                "RCM: mosaic": "RCM-Mosaik (konfokale Mikroskopie)", "RCM: macroscopic": "RCM-Makrofoto"}
 ISIC_DERMTYP = {"contact non-polarized": "Kontakt, unpolarisiert", "contact polarized": "Kontakt, polarisiert",
                 "non-contact polarized": "kontaktfrei, polarisiert"}
-ISIC_TBP = {"3D: white": "Weißlicht", "3D: XP": "kreuzpolarisiert"}
+ISIC_TBP = {"3D: white": "Weißlicht", "3D: XP": "kreuzpolarisiert", "2D": "2D"}
 ISIC_SICHERUNG = {"histopathology": "histologisch gesichert", "single image expert consensus": "Expertenkonsens",
-                  "serial imaging showing no change": "Verlauf unverändert"}
+                  "serial imaging showing no change": "Verlauf unverändert",
+                  "single contributor clinical assessment": "klinische Einschätzung"}
 ISIC_BEARB = {"altered": "nachbearbeitet"}  # "instrument only" (nur geräteseitig) = Normalfall, nicht vermerkt
-ISIC_BEITRAG = {}  # lange attribution -> Kurzform (Volltext in README); sonst wörtlich
+ISIC_BEITRAG = {  # lange attribution -> Kurzform (Volltext in der README); alle übrigen wörtlich
+    "Memorial Sloan Kettering Cancer Center": "MSKCC",
+    "Frazer Institute, The University of Queensland, Dermatology Research Centre": "UQ Frazer",
+    "The University of Queensland Diamantina Institute, The University of Queensland, Dermatology Research Centre":
+        "UQ Diamantina",
+    "Department of Dermatology, Hospital Clínic de Barcelona and Frazer Institute, The University of Queensland, "
+    "Dermatology Research Centre": "Clínic Barcelona + UQ Frazer",
+    "Department of Dermatology, University of Athens, Andreas Syggros Hospital of Skin and Venereal Diseases, "
+    "Alexander Stratigos, Konstantinos Liopyris": "Univ. Athen/Syggros",
+    "MEL-SELF Trial, https://www.sydney.edu.au/medicine-health/our-research/research-centres/melself-project.html":
+        "MEL-SELF",
+    "Federal University of Espírito Santo (UFES)": "UFES",
+}
 
 
 def _isic_dx(c):
@@ -1171,10 +1205,11 @@ def _isic_zeile(r):
            f"Aufnahmetag {c['acquisition_day']}" if c.get("acquisition_day") not in (None, "") else "",
            ISIC_BEARB.get(str(a.get("image_manipulation") or ""), ""),
            f"Läsion {c['lesion_id']}" if c.get("lesion_id") else "",
+           f"RCM-Fall {c['rcm_case_id']}" if c.get("rcm_case_id") else "",
            f"Beitrag: {ISIC_BEITRAG.get(attr, attr)}" if attr else "",
            "vermutlich Dublette zu PAD-UFES-20" if "Espírito Santo" in attr or "UFES" in attr else "",
            ("ACHTUNG Kopf/Hals – vor Nutzung prüfen/verpixeln" + ("" if kopf else " (Übersichtsaufnahme)"))
-           if kopf or bt in ISIC_UEBERSICHT else "")
+           if kopf or bt in ISIC_UEBERSICHT or (not teile and "overview" in bt) else "")
     return (iid, str(c.get("patient_id") or ""), do, dd, mm, str(r.get("copyright_license") or ""),
             ISIC_SEITE.format(iid), iid)
 
@@ -1228,10 +1263,11 @@ DL = {  # Downloadweg je Quelle: (Archiv/Ort, Größe, Hinweis)
     "TotalSegmentator": ("https://zenodo.org/records/22688904 – Totalsegmentator_dataset_v300.zip", "s. Zenodo", "je Fall ct.nii.gz + Segmentierungen"),
     "MSD": ("https://msd-for-monai.s3-us-west-2.amazonaws.com/<Task>.tar (http://medicaldecathlon.com/)", "zusammen ca. 50 GB",
             "CC BY-SA 4.0 = Weitergabe unter gleicher Lizenz"),
-    "ISIC": ("Bildseite https://api.isic-archive.com/images/<bild_id>/ (Spalte download); Bilddatei über "
-             "https://api.isic-archive.com/api/v2/images/<bild_id>/ → files.full.url (Link jeweils frisch abrufen)",
-             "je Bild ca. 0,01–10 MB",
-             f"Massendownload mit dem offiziellen isic-cli, Suche `{ISIC_Q}`; Metadaten-Rohseiten in scratchpad/raw/ISIC/katalog/"),
+    "ISIC": ("Bildseite https://api.isic-archive.com/images/<bild_id>/ (Spalte download); Bilddatei laut "
+             "https://api.isic-archive.com/api/v2/images/<bild_id>/ → files.full.url (Stand 12/2026 meist "
+             "https://isic-archive.s3.us-east-1.amazonaws.com/images/<bild_id>.jpg, vereinzelt .png/.tif)",
+             "zusammen ca. 106 GB (dermatoskopisch 85 GB, 85 RCM-Mosaike 17 GB, TBP-Kacheln 1,7 GB)",
+             f"Massendownload mit dem offiziellen isic-cli, Suche `{ISIC_Q}`"),
 }
 UEBERSICHT = """| Quelle | Umfang (ca.) | Zugang | Lizenz |
 |---|---|---|---|
@@ -1339,10 +1375,21 @@ Gesichtsbildern ausschließen).
   Re-Identifikation verboten → Gesichtsanteile verpixeln.
 - ISIC: Lizenz **je Bild** (Spalte `lizenz` wörtlich aus dem API-Feld `copyright_license`: `CC-0` = CC0 1.0,
   `CC-BY` = CC BY 4.0). Katalogisiert sind nur diese beiden; Bilder mit `CC-BY-NC` sind ausgeschlossen. Namensnennung:
-  `attribution` (in `merkmale` als „Beitrag: …“) + „ISIC Archive“ + Bild-ID; vor Übernahme Lizenz auf der Bildseite
-  erneut prüfen.
+  `attribution` (in `merkmale` als „Beitrag: …“, lange Angaben gekürzt – Volltext unten) + „ISIC Archive“ + Bild-ID;
+  vor Übernahme Lizenz und attribution über die API erneut abrufen.
 - Labels stammen aus den Datensätzen (teils automatisch/NLP, z. B. NIH) – vor Lehreinsatz ärztlich prüfen.
 
+## ISIC – Lesehilfe
+- Bildtyp: dermatoskopisch (mit Kontakt/Polarisation, falls angegeben), klinisch (Nahaufnahme/Übersicht),
+  **TBP-Kachel** = Ausschnitt aus einer 3D-Ganzkörperfotografie (Total Body Photography, ca. 100–150 px, Weißlicht oder
+  kreuzpolarisiert; Übersichtskachel = größerer Ausschnitt), RCM = konfokale Reflexionsmikroskopie.
+- Alter = `age_approx` (auf 5 Jahre gerundet). „Aufnahmetag“ = `acquisition_day` (Bezugspunkt im Archiv nicht
+  angegeben, teils fünfstellig) – nur als Abstand zwischen Bildern derselben Person/Läsion verwenden (Verlaufsserien).
+  „Ø“ = größter klinischer Durchmesser, „Breslow“ = Tumordicke, „Sicherung“ = `diagnosis_confirm_type`.
+- „vermutlich Dublette zu PAD-UFES-20“: Bilder der Universidade Federal do Espírito Santo (2 298 – genau so viele wie
+  Katalog 10, PAD-UFES-20; nicht bildweise abgeglichen) – nur aus einer der beiden Quellen verwenden.
+- Kurzformen in „Beitrag: …“ (für die Namensnennung den Volltext verwenden):
+""" + "".join(f"  - {kurz} = „{voll}“\n" for voll, kurz in ISIC_BEITRAG.items()) + """
 ## Weitere Quellen ohne Einzelbild-Katalog (Übersicht)
 """ + UEBERSICHT)
     (KAT / "README.md").write_text("".join(t), encoding="utf-8")

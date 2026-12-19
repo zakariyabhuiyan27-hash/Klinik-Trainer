@@ -1189,3 +1189,92 @@ KONTAKTBOGEN = set(['HCC_013_ct_arteriell_axial', 'HCC_038_ct_arteriell_axial', 
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
     cmd_render(sys.argv[2:])   # optional: nur bestimmte Bild-IDs (neu) rendern
+
+
+# =========================================================================== VIELFALT 19.12.2026
+# Auftrag 19.12.2026: mehr Tumor-/Organbefunde für Fälle aus Sammlungen, die im Archiv noch fehlten
+# (Lungenkarzinom-CT, Glioblastom-MRT, Mammographie-Herdbefund, Prostatakarzinom-MRT, Nierenzellkarzinom-CT).
+# Feste Auswahl; Lizenz JE SERIE über das IDC-Feld license_short_name geprüft (nur CC BY 3.0/4.0, nie NC).
+# Es werden ausschließlich die neuen Bild-IDs aus BILDER_1912 gerendert, bestehende Dateien bleiben unberührt:
+#     python3 -I TCIA.py plan1912 [fall …]     # Serien der neuen Fälle auflösen (UID, Größe, Lizenz je Serie)
+#     python3 -I TCIA.py fetch1912 [fall …]    # nur diese Serien laden (raw/TCIA/<fall>/), Lizenzprüfung je Serie
+#     python3 -I TCIA.py vorschau1912 [id …]   # Probe-Render nach staging/TCIA/_intern/ (Sichtprüfung)
+#     python3 -I TCIA.py render1912 [id …]     # finale PNGs + Manifest-Einträge NUR für die neuen IDs
+FAELLE_1912 = {
+    # Nicht-kleinzelliges Lungenkarzinom (NSCLC Radiogenomics, Stanford-Kohorte R01): präoperative Dünnschicht-CT
+    # + Original-Tumorsegmentierung des Datensatzes (3D Slicer, DICOM SEG). Klinik: nsclc_radiogenomics_clinical.
+    "nsclcrg_r01010": dict(col="nsclc_radiogenomics", pat="R01-010",
+                           regeln=[("ct", "CT", r"^THINS$"), ("seg", "SEG", r"^3D Slicer segmentation result$")]),   # SEG referenziert die Serie „THINS“
+    # Glioblastom (UPENN-GBM, präoperative mpMRT, CaPTk-vorverarbeitet) + radiologisch korrigierte KI-Segmentierung
+    # (BAMF/AIMI-Annotationen, eigenes Analyseergebnis in IDC, CC BY 4.0).
+    "upenn00350": dict(col="upenn_gbm", pat="UPENN-GBM-00350",
+                       regeln=[("t1km", "MR", r"stealth-post|[Pp]ost"), ("flair", "MR", r"[Ff][Ll][Aa][Ii][Rr]"),
+                               ("seg", "SEG", r"radiologist \d+ corrected")]),
+    # Nierenzellkarzinom (CPTAC-CCRCC): kontrastverstärkte CT Abdomen/Becken + manuelle Tumorkontur (RTSTRUCT).
+    "ccrcc00194": dict(col="cptac_ccrcc", pat="C3N-00194",
+                       regeln=[("ct", "CT", r"^ABD/PEL\s+3\.0\s+B40f$"), ("seg", "RTSTRUCT", r"KIDNEY")],
+                       uid_endung={"seg": ".202342295855932.4"}),   # Tumorkontur auf genau dieser CT-Serie
+    # Mammographie mit Herdbefund (CMMD, digitale Mammographie, biopsiegesichert): Kandidatenpool für die Sichtung
+    # (je ~9–18 MB); die zwei ausgewählten Patientinnen stehen unten als eigene Fälle.
+    "cmmd_kand1912": dict(col="cmmd", pat=["D2-0721", "D2-0622", "D2-0419", "D2-0370", "D1-1166",
+                                           "D1-0813", "D1-1030", "D1-0949", "D1-0854", "D1-0694"],
+                          regeln=[("mg", "MG", None)]),
+}
+FAELLE.update(FAELLE_1912)
+
+_serien_aufloesen_basis = serien_aufloesen
+
+
+def serien_aufloesen(fall: str):  # noqa: F811 – erweitert: optionaler UID-Filter je Rolle (nur neue Fälle)
+    """Wie oben; zusätzlich FAELLE[fall]['uid_endung'] = {rolle: Endung der SeriesInstanceUID}, um bei mehreren
+    passenden Serien (z. B. mehrere RTSTRUCT gleichen Namens) genau die gewünschte zu wählen."""
+    out = _serien_aufloesen_basis(fall)
+    for rolle, endung in FAELLE[fall].get("uid_endung", {}).items():
+        t = out[rolle]
+        out[rolle] = t[t.SeriesInstanceUID.str.endswith(endung)]
+        if out[rolle].empty:
+            raise RuntimeError(f"{fall}: keine Serie {rolle} mit UID-Endung {endung}")
+    return out
+
+
+_seg_masken_basis = _seg_masken
+
+
+def lade_seg_1912(seg_datei: Path, meta) -> dict:
+    """Wie lade_seg, aber tolerant gegenüber älteren SEG-Objekten (z. B. „3D Slicer segmentation result“ in
+    NSCLC Radiogenomics), deren Frames keine SegmentIdentificationSequence tragen: Segmentnummer dann aus der
+    SharedFunctionalGroupsSequence bzw. 1 (bei nur einem Segment)."""
+    import pydicom
+    ds = pydicom.dcmread(seg_datei)
+    sfg = ds.SharedFunctionalGroupsSequence[0]
+    sid_shared = getattr(sfg, "SegmentIdentificationSequence", None)
+    geaendert = False
+    for fg in ds.PerFrameFunctionalGroupsSequence:
+        if not hasattr(fg, "SegmentIdentificationSequence") and not str(getattr(ds, "SegmentationType", "")).upper() == "LABELMAP":
+            fg.SegmentIdentificationSequence = sid_shared if sid_shared else pydicom.Sequence([pydicom.Dataset()])
+            if not sid_shared:
+                fg.SegmentIdentificationSequence[0].ReferencedSegmentNumber = 1
+            geaendert = True
+    if not geaendert:
+        return lade_seg(seg_datei, meta)
+    import io
+    puffer = io.BytesIO()
+    ds.save_as(puffer)             # nur im Speicher ergänzt, die Rohdatei bleibt unverändert
+    puffer.seek(0)
+    return lade_seg(puffer, meta)
+
+
+def _seg_masken(fall, meta, rx_segment):  # noqa: F811 – erweitert um RTSTRUCT/ältere SEG (nur neue Fälle)
+    if fall not in FAELLE_1912:
+        return _seg_masken_basis(fall, meta, rx_segment)
+    out = []
+    for _, r in serien_aufloesen(fall)["seg"].iterrows():
+        f = next(serien_ordner(fall, r.SeriesInstanceUID).glob("*.dcm"))
+        masken = lade_rtstruct(f, meta) if r.Modality == "RTSTRUCT" else lade_seg_1912(f, meta)
+        out += [(n, m) for n, m in masken.items() if re.search(rx_segment, n)]
+    return out
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("plan1912", "fetch1912"):
+    _faelle = sys.argv[2:] or list(FAELLE_1912)
+    cmd_plan(_faelle) if sys.argv[1] == "plan1912" else cmd_fetch(_faelle)
