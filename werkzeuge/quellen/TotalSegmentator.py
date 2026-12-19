@@ -433,3 +433,203 @@ def render():
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
     render()
+
+
+# =========================================================================== VIELFALT 19.12.2026
+# Auftrag 19.12.2026: Pathologie-Fälle, sofern meta.csv sie ausweist. meta.csv hat die Spalten „pathology“
+# (no_pathology, tumor, vascular, trauma, inflammation, bleeding, other, unclear) und „pathology_location“
+# (thorax, abdomen, extremity, …) – nur grobe Kategorien, keine genaue Diagnose. Deshalb werden nur Fälle
+# aufgenommen, deren Befund im Bild eindeutig sichtbar ist; die Beschreibung kennzeichnet, was aus dem Label
+# stammt und was aus der Sichtung. Kandidaten (feste Liste) werden einzeln per Range-Request geladen:
+#     python3 -I TotalSegmentator.py fetch1912 [fall …]    # nur ct.nii.gz der Kandidaten
+#     python3 -I TotalSegmentator.py explore1912 [fall …]  # Übersichten nach staging/…/_intern/
+#     python3 -I TotalSegmentator.py render1912            # finale PNGs + Manifest NUR für die neuen IDs
+KANDIDATEN_1912 = {   # Fall: (pathology, pathology_location, study_type, Alter, Geschlecht) laut meta.csv
+    "s0633": ("trauma", "extremity", "ct upper leg", 79, "f"),
+    "s1359": ("trauma", "extremity", "ct hip", 47, "m"),
+    "s0320": ("vascular", "abdomen", "ct angiography abdomen-pelvis-leg", 78, "m"),
+    "s0091": ("vascular", "abdomen", "ct angiography neck-thx-abd-pelvis", 84, "m"),
+    "s0294": ("tumor", "thorax", "ct chest-chest", 49, "m"),
+    "s0215": ("tumor", "thorax", "ct chest-chest", 56, "f"),
+}
+
+
+def fetch1912(faelle):
+    """Nur ct.nii.gz der Kandidaten per Range-Request aus dem ZIP (wie fetch(); zipfile prüft die CRC32)."""
+    z = kt.remote_zip(ZIP_URL)
+    for fall in faelle:
+        dest = RAW / fall / "ct.nii.gz"
+        if dest.exists() and dest.stat().st_size > 0:
+            print(fall, "vorhanden", flush=True)
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_suffix(".part")
+        tmp.write_bytes(z.read(f"{ROOT}/{fall}/ct.nii.gz"))
+        tmp.replace(dest)
+        print(fall, dest.stat().st_size, "Bytes", flush=True)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fetch1912":
+    fetch1912(sys.argv[2:] or list(KANDIDATEN_1912))
+
+
+def sagittal(vol, i):
+    """RAS-Volumen -> sagittale Schicht (Bild links = ventral, oben = kranial)."""
+    return vol[i, ::-1, ::-1].T
+
+
+def explore1912(faelle):
+    """Übersichten je Kandidat (nur _intern): koronare Schicht durch die Körpermitte und je nach Kategorie
+    sagittale Mittellinie (Gefäß) bzw. zweite koronare Ebene (Trauma) bzw. axiale Schicht (Tumor Thorax)."""
+    INTERN.mkdir(parents=True, exist_ok=True)
+    pfade, lab = [], []
+    for fall in faelle:
+        patho, ort, studie, alter, sex = KANDIDATEN_1912[fall]
+        ct = lade(fall).astype(np.float32)
+        nx, ny, nz = ct.shape
+        koerper = ct > -500
+        ys = np.where(koerper.any(axis=(0, 2)))[0]
+        xs = np.where(koerper.any(axis=(1, 2)))[0]
+        jm, im_ = int(ys.mean()), int(xs.mean())
+        fenster = {"trauma": (500, 2000), "vascular": (150, 600), "tumor": (-600, 1500)}[patho]
+        ansichten = [("kor", koronar(ct, jm))]
+        if patho == "trauma":
+            ansichten.append(("kor2", koronar(ct, int(ys.min() + 0.35 * (ys.max() - ys.min())))))
+        elif patho == "vascular":
+            ansichten.append(("sag", sagittal(ct, im_)))
+        else:
+            kz = int(np.argmax((ct[:, :, :] < -500).sum(axis=(0, 1)) * (koerper.sum(axis=(0, 1)) > 0)))
+            ansichten.append(("ax", axial(ct, kz)))
+        for name, sl in ansichten:
+            L, W = fenster
+            g = kt.window(sl, L, W)
+            p = INTERN / f"vf1912_e_{fall}_{name}.png"
+            Image.fromarray(g).save(p)
+            pfade.append(p)
+            lab.append(f"{fall} {patho}/{ort} {name} {alter}{sex} {ct.shape}")
+        print(fall, ct.shape, patho, ort, studie, flush=True)
+    kt.contact_sheet(pfade, INTERN / "vf1912_k_explore.jpg", cols=4, cell=300, labels=lab)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "explore1912":
+    explore1912(sys.argv[2:] or list(KANDIDATEN_1912))
+
+
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026: Rendern + Manifest
+GEPRUEFT_1912 = "Ja – Befund im Bild visuell nachvollzogen (KI-Sichtung), ärztliche Freigabe empfohlen"
+HINWEIS_1912 = ("Diagnose im Datensatz nur als grobe Kategorie (meta.csv: pathology/pathology_location) angegeben; die "
+                "genaue Befundbeschreibung beruht auf der Bildsichtung (KI) und ist ärztlich zu prüfen. " + HINWEIS)
+BILDER_1912 = []      # dict(id, fall, ebene axial|koronar|sagittal, idx, fenster=(L, W)) – nach Sichtung gefüllt
+T_1912 = {}           # Texte je id (wie TEXTE, plus diagnose, befund_kurz, vielfalt)
+
+
+def render_1912(b, out):
+    ct = lade(b["fall"])
+    sl = {"axial": axial, "koronar": koronar, "sagittal": sagittal}[b["ebene"]](ct, b["idx"])
+    x0, y0, x1, y1 = koerper_bbox(sl)
+    L, W = b["fenster"]
+    g = kt.window(sl[y0:y1, x0:x1], L, W)
+    img = Image.fromarray(g).resize((g.shape[1] * FAKTOR, g.shape[0] * FAKTOR), Image.LANCZOS)
+    n = ct.shape[{"axial": 2, "koronar": 1, "sagittal": 0}[b["ebene"]]]
+    lage = {"axial": "axiale Schicht k", "koronar": "koronare Schicht j", "sagittal": "sagittale Schicht i"}[b["ebene"]]
+    orient = {"axial": "radiologische Orientierung", "koronar": "Bild links = Patient rechts, kranial oben",
+              "sagittal": "ventral links, kranial oben"}[b["ebene"]]
+    bearb = (f"aus NIfTI (1,5 mm isotrop) gerendert, Fenster W{W}/L{L}, {lage}={b['idx']} (Schicht {b['idx'] + 1} "
+             f"von {n}), {orient}, auf die Körperkontur zugeschnitten, {FAKTOR}-fach vergrößert (Lanczos)")
+    kt.save_png(img, out)
+    return out, bearb, img.size
+
+
+def vorschau1912():
+    pfade = []
+    for b in BILDER_1912:
+        p, bearb, size = render_1912(b, INTERN / f"vf1912_v_{b['id']}.png")
+        a = Image.open(p)
+        a.thumbnail((1024, 1024))
+        a.save(INTERN / f"vf1912_a_{b['id']}.png")
+        print(p.name, size, "|", bearb, flush=True)
+        pfade.append(p)
+
+
+def render1912():
+    alt = {r["staging_datei"] for r in kt.Manifest(KEY).entries()}
+    man = kt.Manifest(KEY)
+    for b in BILDER_1912:
+        out = STAGE / f"TotalSegmentator_{b['id']}.png"
+        if str(out) in alt:
+            raise SystemExit(f"{out.name}: Konflikt mit bestehendem Eintrag – Abbruch")
+        patho, ort, studie, alter, sex = KANDIDATEN_1912[b["fall"]]
+        p, bearb, size = render_1912(b, out)
+        t = dict(T_1912[b["id"]])
+        zusatz = t.pop("hinweis_zusatz", "")
+        man.add(**dict(GEMEINSAM, geprueft=GEPRUEFT_1912, **t), staging_datei=str(p),
+                patient=f"{'männlich' if sex == 'm' else 'weiblich'}, {alter} Jahre",
+                label_original=(f"meta.csv: pathology={patho}; pathology_location={ort}; study_type={studie}; "
+                                f"age={alter}; gender={sex}"),
+                original_id=f"{b['fall']}/ct.nii.gz, {bearb.split(', ')[2]}",
+                original_url=f"{ZIP_URL}#{ROOT}/{b['fall']}/ct.nii.gz",
+                namensnennung="Bild: Wasserthal et al., TotalSegmentator-Datensatz v3.0.0 (Zenodo), CC BY 4.0, bearbeitet",
+                bearbeitung=bearb + "; als 8-bit-PNG gespeichert", hinweise=HINWEIS_1912 + (" " + zusatz if zusatz else ""))
+        print("ok", p.name, size, flush=True)
+
+
+
+# Auswahl nach Sichtung (_intern/vf1912_k_explore*.jpg): nur s0320 zeigt einen eindeutig deutbaren Befund
+# (infrarenales Bauchaortenaneurysma mit Stentgraft). Verworfen: s0294/s0215 (Tumor Thorax: nur 8–11 cm
+# Scanlänge, kein sicher abgrenzbarer Tumor), s0091 (Gefäß: Aorta auf Nierenhöhe normal weit, Befund unklar),
+# s0633 (Trauma: Hüftendoprothese, Frakturlage nicht sicher beurteilbar), s1359 (Trauma: kleines Sichtfeld,
+# Fraktur nicht sicher abgrenzbar).
+BILDER_1912 = [
+    dict(id="s0320_aorta_axial", fall="s0320", ebene="axial", idx=165, fenster=(40, 400)),
+    dict(id="s0320_aorta_sagittal", fall="s0320", ebene="sagittal", idx=137, fenster=(40, 400)),
+]
+
+
+_AAA = dict(fachgebiet="Radiologie; Gefäßchirurgie; Angiologie", modalitaet_kurz="CT-Abdomen",
+            befund_kurz="Bauchaortenaneurysma-Stentgraft",
+            diagnose=("Infrarenales Bauchaortenaneurysma, am ehesten Zustand nach endovaskulärer Versorgung (EVAR) – "
+                      "Bildbefund; Datensatz-Label nur Kategorie „vascular“ (Abdomen)"),
+            hinweis_zusatz=("Stentgraft aus dem Bild abgeleitet (zwei gleich weite Prothesenschenkel, im Angiofenster "
+                            "metalldichte Marker), im Datensatz nicht dokumentiert."))
+T_1912 = {
+    "s0320_aorta_axial": dict(
+        _AAA, modalitaet="CT-Angiographie Abdomen/Becken/Beine, axial, Weichteilfenster W400/L40 (1,5 mm isotrop)",
+        koerperregion="Abdomen, infrarenale Aorta (Höhe der unteren Nierenpole)",
+        titel="Infrarenales Bauchaortenaneurysma mit Stentgraft – CT axial",
+        beschreibung=(
+            "Axiale CT-Angiographie des Abdomens auf Höhe der unteren Nierenpole im Weichteilfenster, radiologische "
+            "Darstellung (Patient rechts = Bildseite links). Die infrarenale Aorta ist ventral der Wirbelsäule auf etwa "
+            "5 cm Durchmesser aufgeweitet, ihre Wand zart verkalkt. Der Aneurysmasack ist überwiegend mit hypodensem "
+            "Thrombusmaterial gefüllt; im dorsalen Anteil liegen zwei runde, gleich große, kontrastierte Lumina von je "
+            "etwa 1,5 cm – am ehesten die beiden Schenkel einer Stentgraft-Prothese. Rechts neben der Aorta die "
+            "V. cava inferior, rechts dorsal der untere Pol der rechten Niere mit kortikomedullärer Kontrastierung, "
+            "ringsum Dünn- und Dickdarmschlingen."),
+        lernhinweise=(
+            "Ein Bauchaortenaneurysma liegt ab 3 cm Durchmesser vor; ab etwa 5,5 cm (Frauen 5 cm) oder bei raschem "
+            "Wachstum wird die Ausschaltung empfohlen – offen chirurgisch oder endovaskulär (EVAR). Nach EVAR sind "
+            "lebenslange Kontrollen nötig, um Endoleaks (Kontrastmittel im Aneurysmasack) und Sackwachstum zu erkennen."),
+        vielfalt=("Mann, 78 Jahre (laut meta.csv), CT-Angiographie; erster Gefäßbefund im TotalSegmentator-Ordner – "
+                  "Gegenstück zu den Normalbefunden s0913/s0760.")),
+    "s0320_aorta_sagittal": dict(
+        _AAA, modalitaet=("CT-Angiographie Abdomen/Becken/Beine, sagittale Rekonstruktion, Weichteilfenster W400/L40 "
+                          "(1,5 mm isotrop)"),
+        koerperregion="Abdomen und Becken, Mittellinie (Aorta abdominalis, Lendenwirbelsäule)",
+        titel="Infrarenales Bauchaortenaneurysma mit Stentgraft – CT sagittal",
+        beschreibung=(
+            "Sagittale Rekonstruktion der CT-Angiographie durch die Aorta abdominalis (ventral links, kranial oben). "
+            "Die Aorta zieht als kontrastiertes Rohr vor der Lendenwirbelsäule nach kaudal; infrarenal ist sie über "
+            "etwa 8 cm spindelförmig auf etwa 5–6 cm aufgeweitet. Der Aneurysmasack ist mit hypodensem Thrombus "
+            "gefüllt, das kontrastierte Lumen läuft gleichmäßig weit und glatt begrenzt hindurch (am ehesten "
+            "Stentgraft); auf dieser Schicht kein Kontrastmittel im Thrombus. Daneben Leber, Darmschlingen, Harnblase "
+            "und Symphyse; im lumbosakralen Bandscheibenfach eine strichförmige Gasansammlung (Vakuumphänomen)."),
+        lernhinweise=(
+            "Die sagittale Rekonstruktion zeigt Länge und Lage des Aneurysmas und den Abstand zu den Nierenarterien "
+            "(Aneurysmahals), der über die Eignung für EVAR entscheidet. Kontrastmittel im Thrombus des Sacks wäre ein "
+            "Hinweis auf ein Endoleak."),
+        vielfalt=("Gleicher Patient wie die axiale Aufnahme (Mann, 78 Jahre); zeigt die Längsausdehnung des Aneurysmas "
+                  "und den Verlauf der Prothese.")),
+}
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("vorschau1912", "render1912"):
+    vorschau1912() if sys.argv[1] == "vorschau1912" else render1912()

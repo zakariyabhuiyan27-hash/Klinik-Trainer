@@ -8,6 +8,11 @@ am Original geprüft. Bei Quellen mit „Je Datei prüfen“ wurde jede einzelne
 was zu sehen ist, Lernhinweise, Quelle, Lizenz, Bildnachweis und Bearbeitung.
 Maschinenlesbar steht dasselbe in `bildindex.csv` (UTF-8, Semikolon).
 
+## Krankheitsabdeckung
+
+`Krankheitsabdeckung.xlsx` zeigt für eine Zielliste von 133 häufigen, prüfungsrelevanten Krankheiten,
+welche schon mit Bild im Archiv sind (mit KT-IDs) und wo noch kein frei nutzbares Bild gefunden wurde.
+
 ## Katalog aller zugänglichen Bilder
 
 `katalog/` listet je Datenbank **alle** öffentlich zugänglichen Bilder (rund 418.000 Zeilen aus 17 Datensätzen):

@@ -15,6 +15,9 @@ Ablauf
    („reproduced/adapted with permission“, „courtesy of“, „©“, „copyright“) enthalten.
    Ergänzend wurde der Urheberrechtsstatus per PubMed-Werkzeug (get_copyright_status) abgefragt
    (Ergebnis je Bild in ``hinweise``).
+   Ergänzung 19.12.2026: Da Open-i zeitweise nur eine HTML-Wartungsseite lieferte, wurden weitere Kandidaten
+   über die PubMed-Suche (MCP-Werkzeug: Titel-/Journalsuche, PMID→PMCID) ermittelt; Lizenz- und Legendenprüfung
+   unverändert am S3-Bestand. Abbildungen, die dort nur als WebP vorliegen, werden nicht verarbeitet.
 3. Originalabbildung (JPG aus dem S3-Bestand) laden; ggf. ein Einzelpanel ausschneiden (nur bei
    Lizenzen, die Bearbeitung erlauben), auf max. 2048 px; Röntgen/CT/Sonografie als PNG.
 4. Manifest mit vollständiger Zitation (Autoren, Titel, Journal, Jahr, Abbildungsnummer, DOI, PMCID).
@@ -929,6 +932,482 @@ AUSWAHL: list[dict] = [
          extra="Pfeile aus der Originalpublikation.",
          vielfalt=("Typischer Fall einer ödematös-interstitiellen Pankreatitis mit peripankreatischer Flüssigkeit; im "
                    "Fallbericht zusätzlich Pneumomediastinum und diabetische Ketoazidose.")),
+    dict(pmcid="PMC8761870", fig="Fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Gastroenterologie; Viszeralchirurgie; Notfallmedizin; Onkologie",
+         modalitaet="Ösophagogastroduodenoskopie (Weißlicht), Notfallendoskopie (a) und Kontrollendoskopie (b)",
+         modalitaet_kurz="Endoskopie-Magen", koerperregion="Magen (Antrum, kleine Kurvatur)", befund_kurz="Blutendes-Magenulkus",
+         titel="Blutendes Ulkus an der kleinen Kurvatur des Antrums – in der Kontrolle Magenkarzinom",
+         diagnose=("Blutendes Ulcus ventriculi an der kleinen Kurvatur des Antrums; in der Kontrollendoskopie tumorartige Läsion, "
+                   "bioptisch gut differenziertes Adenokarzinom (Fallbericht)"),
+         beschreibung=(
+             "Zwei endoskopische Weißlichtaufnahmen des Magens nebeneinander. a (Notfallendoskopie): tiefes, scharf begrenztes "
+             "Ulkus mit weißlich-gelbem Fibrinbelag am Grund und gerötetem, aufgeworfenem Randwall; am linken unteren Ulkusrand "
+             "ein dunkelroter bis schwarzer, knopfartiger Gefäßstumpf bzw. Koagel, daneben frische Blutspuren. b "
+             "(Kontrollendoskopie): an gleicher Stelle eine flache, unregelmäßig begrenzte, weißlich belegte Läsion mit leicht "
+             "erhabener, geröteter Umgebung (laut Legende tumorartige Läsion, bioptisch gut differenziertes Adenokarzinom); rechts "
+             "unten der Pylorus. Keine Einblendungen im Bild."),
+         lernhinweise=(
+             "Forrest-Klassifikation der Ulkusblutung: Ia spritzend, Ib sickernd, IIa sichtbarer Gefäßstumpf, IIb Koagel, IIc "
+             "Hämatin, III fibrinbelegt; ab IIa endoskopische Blutstillung plus hochdosierter PPI. Magenulzera immer biopsieren "
+             "und endoskopisch kontrollieren – wie hier kann sich ein Karzinom dahinter verbergen; H.-pylori-Status und "
+             "NSAR-Anamnese klären."),
+         patient="männlich, 86 Jahre (laut Fallbericht)",
+         extra="Bezeichnungen a/b aus der Originalabbildung; Forrest-Stadium in der Legende nicht angegeben.",
+         vielfalt=("Erstes Bild zum Ulcus ventriculi: blutendes Ulkus mit Gefäßstumpf und Kontrollbild desselben Patienten "
+                   "(Verlauf ist Lernziel: Malignität hinter einem Ulkus).")),
+    dict(pmcid="PMC6386757", fig="Fig11", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Viszeralchirurgie; Gastroenterologie",
+         modalitaet="CT des Abdomens ohne Kontrastmittel, axial, Weichteilfenster",
+         modalitaet_kurz="CT-Abdomen", koerperregion="Abdomen (Colon descendens, linker Mittelbauch)",
+         befund_kurz="Divertikulitis-Colon-descendens",
+         titel="Akute Divertikulitis des Colon descendens: Wandverdickung und Fettgewebsimbibierung (CT)",
+         diagnose=("Akute Divertikulitis des Colon descendens (Abbildung aus einer Übersichtsarbeit zur Appendicitis epiploica, "
+                   "dort als Differenzialdiagnose)"),
+         beschreibung=(
+             "Axiale native CT des Abdomens im Weichteilfenster (radiologische Konvention). Im linken Mittelbauch (Bild rechts) "
+             "ist das Colon descendens segmental wandverdickt, das umgebende perikolische Fettgewebe streifig verdichtet "
+             "(Fettgewebsimbibierung, weißer Pfeil); an der Vorderwand liegt laut Legende ein entzündetes Divertikel "
+             "(Pfeilspitze). Übrige Darmschlingen mit Luft und Stuhl, rechte Niere mit Nierenbecken, Aorta und V. cava vor der "
+             "Lendenwirbelsäule. Keine freie Luft und kein Abszess abgrenzbar."),
+         lernhinweise=(
+             "Die akute Divertikulitis betrifft meist Sigma bzw. Colon descendens („Linksappendizitis“): Schmerz im linken "
+             "Unterbauch, Fieber, CRP-Anstieg. Die CT sichert die Diagnose und zeigt Komplikationen (Abszess, Perforation, "
+             "freie Luft) für die Klassifikation; DD Appendicitis epiploica (fettdichter ovaler Herd mit Randsaum), "
+             "Kolonkarzinom, ischämische Kolitis."),
+         patient="männlich, 55 Jahre (laut Legende)", extra="Pfeil und Pfeilspitze aus der Originalpublikation.",
+         vielfalt="Typischer Fall einer unkomplizierten linksseitigen Divertikulitis in der nativen CT."),
+    dict(pmcid="PMC6944718", fig="Fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Radiologie; Viszeralchirurgie; Notfallmedizin",
+         modalitaet="Röntgen-Thorax p.a. im Stehen", modalitaet_kurz="Roentgen-Thorax",
+         koerperregion="Thorax und Oberbauch (Zwerchfellkuppeln)", befund_kurz="Pneumoperitoneum-freie-Luft",
+         titel="Freie Luft unter der rechten Zwerchfellkuppel (Röntgen-Thorax im Stehen)",
+         diagnose="Spontanes Pneumoperitoneum bei Duodenaldivertikulose, konservativ behandelt (Fallbericht)",
+         beschreibung=(
+             "Posterior-anteriore Thoraxaufnahme im Stehen. Unter der rechten Zwerchfellkuppel zeichnet sich eine schmale, "
+             "sichelförmige Aufhellung zwischen Zwerchfell und Leberoberkante ab (freie intraperitoneale Luft), sodass das "
+             "Zwerchfell als feine Linie erscheint. Links unter dem Zwerchfell Magenblase und lufthaltiges Kolon (normal). Lungen "
+             "ohne Infiltrate, kleiner kalkdichter Herd links hilär, Herz nicht vergrößert, Aorta elongiert; schlanker Thorax "
+             "eines älteren Patienten."),
+         lernhinweise=(
+             "Freie Luft sammelt sich im Stehen unter den Zwerchfellkuppeln – rechts gut sichtbar zwischen Zwerchfell und Leber, "
+             "links leicht mit Magenblase oder Kolon zu verwechseln; sensitiver ist die CT. Häufigste Ursache ist eine "
+             "Hohlorganperforation (Ulkus, Divertikel) – hier ausnahmsweise ein spontanes, konservativ behandeltes "
+             "Pneumoperitoneum; nach Laparotomie/Laparoskopie ist freie Luft einige Tage normal. DD Chilaiditi-Syndrom."),
+         patient="männlich, 83 Jahre (laut Fallbericht)",
+         extra="Die freie Luft ist schmal – für Quizfragen ggf. vergrößerten Ausschnitt anbieten.",
+         vielfalt="Erstes Bild zum Pneumoperitoneum: typische Luftsichel rechts subphrenisch, ungewöhnliche (spontane) Ursache."),
+    dict(pmcid="PMC6626877", fig="fig0005", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Pädiatrie; Kinderchirurgie; Radiologie",
+         modalitaet=("Röntgen Abdomen a.p. im Liegen (A) und im Stehen (B) sowie Sonographie des linken Oberbauchs im "
+                     "Längsschnitt (C)"),
+         modalitaet_kurz="Roentgen-Sono-Abdomen", koerperregion="Abdomen", befund_kurz="Duenndarmileus-Invagination-Kind",
+         titel="Mechanischer Dünndarmileus mit Spiegeln und Invaginat im Ultraschall (Kind)",
+         diagnose=("Hochgradiger mechanischer Dünndarmileus durch Dünndarm-Dünndarm-Invagination mit submukösem "
+                   "Ileumhamartom als Leitstruktur (Fallbericht)"),
+         beschreibung=(
+             "Dreiteilige Abbildung. A: Abdomenübersicht a.p. im Liegen (Marker „R“, „Supine“) mit zahlreichen stark "
+             "gasgeblähten, zentral gelegenen Dünndarmschlingen mit Kerckring-Falten, im Becken kaum Darmgas. B: Aufnahme im "
+             "Stehen mit vielen unterschiedlich hohen Flüssigkeitsspiegeln in den geblähten Schlingen („Stufenleiter“). C: "
+             "Sonographie des linken Oberbauchs (Beschriftung „LONG LT“, „LUQ LAT-MED“) mit einem rundlichen Darmquerschnitt aus "
+             "mehreren Wandschichten (Darm-in-Darm, Kokardenbild) neben flüssigkeitsgefüllten Schlingen; laut Legende das "
+             "Invaginat. Nur technische Beschriftungen, keine Patientendaten."),
+         lernhinweise=(
+             "Mechanischer Dünndarmileus im Röntgen: zentral geblähte Dünndarmschlingen mit Kerckring-Falten, Spiegel im "
+             "Stehen, wenig Gas im Kolon. Beim Kind ist die Invagination eine typische Ileusursache (meist ileokolisch, 6 Monate "
+             "bis 3 Jahre); Methode der Wahl ist die Sonographie (Kokarden-/Pseudokidney-Zeichen). Jenseits des Kleinkindalters "
+             "an eine Leitstruktur denken (Meckel-Divertikel, Polyp, Lymphom, hier Hamartom) – dann meist Operation."),
+         patient="männlich, 5 Jahre (laut Fallbericht)",
+         extra=KIND + " Panelbuchstaben, Seitenmarker und Ultraschall-Einblendungen aus der Originalabbildung.",
+         vielfalt=("Erstes Ileus- und Invaginationsbild im Archiv: Kind mit Dünndarm-Dünndarm-Invagination (nicht die "
+                   "klassische ileokolische Form); Röntgen liegend/stehend und Sonographie in einer Abbildung.")),
+    dict(pmcid="PMC4864560", fig="fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Neurologie; Neurochirurgie; Radiologie; Intensivmedizin",
+         modalitaet="CT des Schädels nativ, axial, Hirnfenster, sechs Schichten von kaudal nach kranial",
+         modalitaet_kurz="CT-Kopf", koerperregion="Gehirn (rechter Frontallappen)", befund_kurz="Intrazerebrale-Blutung-frontal-rechts",
+         titel="Große intrazerebrale Blutung rechts frontal mit Ödem und Mittellinienverlagerung (CT)",
+         diagnose=("Intrazerebrale Blutung rechts frontal mit Hirnödem, Mittellinienverlagerung und Ventrikeleinbruch bei "
+                   "Thrombozytopenie/DIC im Rahmen einer MERS-Coronavirus-Infektion (Fallbericht)"),
+         beschreibung=(
+             "Sechs axiale native CT-Schichten des Schädels im Hirnfenster (oben links kaudal, unten rechts kranial; "
+             "radiologische Konvention). Im rechten Frontallappen (Bild links) eine große, lobulierte, hyperdense Blutung mit "
+             "schmalem hypodensem Ödemsaum; sie komprimiert das rechte Vorderhorn und verlagert die Mittellinie nach links, laut "
+             "Legende mit Einbruch in das Ventrikelsystem. Frontal in der Mittellinie ein kleiner metalldichter Punkt (am ehesten "
+             "Fremdmaterial). In den obersten Schichten nur noch Randanteile der Blutung bzw. regelrechtes Hirnparenchym."),
+         lernhinweise=(
+             "Frische Blutung ist im nativen CT hyperdens, das umgebende Ödem hypodens. Lobärblutungen bei jüngeren Patienten "
+             "sprechen gegen eine hypertensive Ursache – an Gerinnungsstörung, Gefäßmalformation, Tumor oder "
+             "Sinusvenenthrombose denken. Akut: Blutdrucksenkung, Gerinnung normalisieren, neurochirurgische Beurteilung bei "
+             "Raumforderung und Ventrikeleinbruch."),
+         patient="weiblich, 34 Jahre (laut Fallbericht)",
+         extra="Kleiner metalldichter Punkt frontal in der Legende nicht erklärt.",
+         vielfalt="Erstes Bild zur intrazerebralen Blutung: atypische Lobärblutung bei junger Frau mit Gerinnungsstörung, Schichtserie."),
+    dict(pmcid="PMC8456642", fig="Fig3", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Neurologie; Orthopädie; Neurochirurgie; Radiologie",
+         modalitaet="MRT der Lendenwirbelsäule, T2-gewichtet, sagittal (links) und axial (rechts)",
+         modalitaet_kurz="MRT-LWS", koerperregion="Lendenwirbelsäule (Segment L5/S1)", befund_kurz="Bandscheibenvorfall-L5-S1",
+         titel="Bandscheibenvorfall L5/S1 mit Kompression der rechten S1-Wurzel (MRT T2)",
+         diagnose="Lumbaler Bandscheibenvorfall L5/S1 mit Kompression der rechten Nervenwurzel S1 (Abbildung aus einer Ischialgie-Studie)",
+         beschreibung=(
+             "Zweiteilige T2-gewichtete MRT der Lendenwirbelsäule. Links sagittal: die unteren Bandscheiben sind signalgemindert "
+             "(dehydriert); im Segment L5/S1 wölbt sich Bandscheibengewebe nach dorsal in den Spinalkanal und engt den hellen "
+             "Liquorraum ein. Rechts axial in Höhe L5/S1: dunkle Bandscheibe mit dorsalem Vorfall, der den Duralsack mit den hellen "
+             "Nervenwurzeln verdrängt; laut Legende wird die rechte S1-Wurzel komprimiert. Keine Beschriftungen im Bild."),
+         lernhinweise=(
+             "Ein Vorfall L5/S1 komprimiert meist die Wurzel S1: Schmerz und Hypästhesie an Fußaußenrand/Fußsohle, Schwäche der "
+             "Plantarflexion (Zehenspitzengang), abgeschwächter Achillessehnenreflex, positives Lasègue-Zeichen. Bildgebung nur "
+             "bei Warnzeichen (Parese, Kauda-Syndrom, Tumor-/Infektverdacht) oder Therapieversagen nach etwa 6 Wochen; ein "
+             "Kauda-Syndrom ist ein Notfall."),
+         patient="unbekannt",
+         vielfalt="Typischer Fall eines Vorfalls L5/S1 in zwei Ebenen (sagittal und axial)."),
+    dict(pmcid="PMC4653233", fig="Fig5", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Rheumatologie; Orthopädie; Radiologie",
+         modalitaet="Röntgen der Halswirbelsäule seitlich (links) und Beckenübersicht a.p. (rechts)",
+         modalitaet_kurz="Roentgen-HWS-Becken", koerperregion="Halswirbelsäule und Becken (Iliosakralgelenke)",
+         befund_kurz="Bambusstab-HWS-Sakroiliitis",
+         titel="Spondylitis ankylosans: Bambusstab-HWS und ankylosierte Iliosakralgelenke (Röntgen)",
+         diagnose="Axiale Spondyloarthritis (Spondylitis ankylosans, Morbus Bechterew) mit Bambusstabwirbelsäule (Fallserie)",
+         beschreibung=(
+             "Zweiteilige Röntgenabbildung. Links Halswirbelsäule seitlich: die Wirbelkörper sind über durchgehende, schlanke "
+             "Knochenspangen an den Vorderkanten verbunden (Syndesmophyten), Zwischenwirbelräume und Wirbelgelenke erscheinen "
+             "knöchern überbrückt – die HWS wirkt wie ein starrer „Bambusstab“. Rechts Beckenübersicht a.p.: beide "
+             "Iliosakralgelenke sind nicht mehr als Gelenkspalt abgrenzbar (knöcherne Ankylose), die Hüftgelenke sind erhalten. "
+             "Unten rechts ein angeschnittener Abbildungsbuchstabe; keine Patientendaten."),
+         lernhinweise=(
+             "Leitsymptom der axialen Spondyloarthritis ist der entzündliche Rückenschmerz junger Erwachsener (Beginn < 45 Jahre, "
+             "nächtlich, Besserung bei Bewegung); HLA-B27 in etwa 90 %. Frühzeichen ist die Sakroiliitis (MRT: Knochenmarködem), "
+             "spät folgen Syndesmophyten und Bambusstab. Komplikationen: Wirbelsäulenfrakturen nach Bagatelltrauma, Uveitis "
+             "anterior; Therapie Bewegung, NSAR, TNF- bzw. IL-17-Blocker."),
+         patient="männlich, 52 Jahre (laut Fallserie)",
+         vielfalt="Typischer Spätbefund mit Ankylose von HWS und Iliosakralgelenken nach über 20 Jahren Krankheitsdauer."),
+    dict(pmcid="PMC6791616", fig="F3", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Pathologie; Gastroenterologie; Onkologie",
+         modalitaet="Histologie, HE-Färbung, Duodenalbiopsie (mittlere Vergrößerung)",
+         modalitaet_kurz="Histologie-HE", koerperregion="Duodenum (Schleimhaut)", befund_kurz="Zottenatrophie-Zoeliakie",
+         titel="Zottenatrophie mit intraepithelialer Lymphozytose (Duodenalbiopsie, HE)",
+         diagnose=("Zöliakie-Phänotyp nach Immuncheckpoint-Inhibitor-Therapie (Pembrolizumab) bei bis dahin unbekannter "
+                   "Zöliakie-Anamnese (Fallbericht)"),
+         beschreibung=(
+             "Histologischer Schnitt einer Duodenalbiopsie in HE-Färbung. Statt schlanker, fingerförmiger Zotten zeigt die "
+             "Oberfläche nur plumpe, verkürzte und verbreiterte Zottenreste (Zottenatrophie). Die Lamina propria ist dicht von "
+             "Lymphozyten und Plasmazellen durchsetzt und verbreitert; im Oberflächenepithel liegen auffallend viele kleine, "
+             "dunkle Kerne intraepithelialer Lymphozyten. In der Tiefe angeschnittene Krypten mit Becherzellen; oben weißer "
+             "Hintergrund."),
+         lernhinweise=(
+             "Histologische Trias der Zöliakie: intraepitheliale Lymphozytose (> 25/100 Epithelzellen), Kryptenhyperplasie, "
+             "Zottenatrophie (Marsh-Oberhuber 3). Diagnostik unter glutenhaltiger Kost: Transglutaminase-IgA plus Gesamt-IgA, "
+             "dann Duodenalbiopsien. DD der Zottenatrophie: Medikamente (Olmesartan, Checkpoint-Inhibitoren), Lambliasis, CVID, "
+             "tropische Sprue, Morbus Whipple."),
+         patient="männlich, 79 Jahre (laut Fallbericht)",
+         vielfalt="Erstes Histologiebild zur Zöliakie; Besonderheit: Manifestation unter Immuntherapie (DD medikamentöse Enteropathie)."),
+    dict(pmcid="PMC10463833", fig="Fig1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Nephrologie; Pathologie; Rheumatologie",
+         modalitaet="Histologie, PAS-Färbung, Nierenbiopsie (Glomerulus, starke Vergrößerung, Maßstab 50 µm)",
+         modalitaet_kurz="Histologie-PAS", koerperregion="Niere (Glomerulus)", befund_kurz="Halbmond-Glomerulonephritis-ANCA",
+         titel="Rasch progrediente Glomerulonephritis: zellulärer Halbmond im Glomerulus (PAS)",
+         diagnose="Nekrotisierende Halbmond-Glomerulonephritis bei MPO-ANCA-assoziierter Vaskulitis nach COVID-19 (Fallbericht)",
+         beschreibung=(
+             "PAS-gefärbter Schnitt einer Nierenbiopsie mit einem großen Glomerulus in der Bildmitte (Maßstab 50 µm rechts "
+             "unten). Der Kapselraum ist großenteils von einem zellreichen, halbmondförmigen Proliferat aus Epithelzellen und "
+             "Fasermaterial ausgefüllt (Halbmond), das das Kapillarkonvolut nach links oben drängt; der schwarze Pfeil weist laut "
+             "Legende auf den Befund. Die Bowman-Kapsel ist als kräftig PAS-positive, magentafarbene Linie zu sehen. Ringsum "
+             "Tubuli, links oben einer mit PAS-positivem Zylinder, und ein lymphozytäres interstitielles Infiltrat."),
+         lernhinweise=(
+             "Halbmonde in > 50 % der Glomeruli kennzeichnen die rasch progrediente Glomerulonephritis (RPGN): "
+             "Nierenfunktionsverlust in Tagen bis Wochen, nephritisches Sediment (Akanthozyten, Erythrozytenzylinder). "
+             "Immunfluoreszenz: linear (Anti-GBM), granulär (Immunkomplex, z. B. Lupus, IgA) oder pauci-immun (ANCA-Vaskulitis). "
+             "Notfall: Steroidstoß plus Rituximab bzw. Cyclophosphamid, ggf. Plasmapherese."),
+         patient="weiblich, 67 Jahre (laut Fallbericht)",
+         vielfalt="Erstes Bild zur Glomerulonephritis: typischer zellulärer Halbmond bei pauci-immuner (MPO-ANCA-)Vaskulitis."),
+    dict(pmcid="PMC10594721", fig="Fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Endokrinologie; Neurochirurgie; Radiologie; Hämatologie",
+         modalitaet="MRT der Sellaregion, T1-gewichtet nach Kontrastmittel, koronar (A) und sagittal (B)",
+         modalitaet_kurz="MRT-Kopf", koerperregion="Sellaregion (Hypophyse)", befund_kurz="Hypophysenmakroadenom",
+         titel="Hypophysenmakroadenom mit suprasellärer Ausdehnung (MRT T1 mit Kontrastmittel)",
+         diagnose=("Hypophysenmakroadenom (2 × 1,9 × 1,5 cm); später Hypophysenapoplexie unter BTK-Inhibitor-Therapie einer CLL "
+                   "(Fallbericht; Bild vor der Apoplexie)"),
+         beschreibung=(
+             "Kontrastverstärkte T1-gewichtete MRT in zwei Ebenen. A (koronar): in der Sella turcica eine rundliche, mäßig "
+             "kontrastmittelaufnehmende Raumforderung (roter Pfeil), die nach oben über das Diaphragma sellae hinaus in Richtung "
+             "Chiasma opticum reicht; darüber Seitenventrikel und Großhirn. B (sagittal): dieselbe Raumforderung in der "
+             "erweiterten Sella mit suprasellärem Anteil unter dem dritten Ventrikel (roter Pfeil), davor die Keilbeinhöhle. Laut "
+             "Legende 2 × 1,9 × 1,5 cm; im Bild nur Orientierungsbuchstaben."),
+         lernhinweise=(
+             "Makroadenom = Hypophysenadenom ≥ 1 cm: Symptome durch Raumforderung (bitemporale Hemianopsie, Kopfschmerz), "
+             "Hormonausfall (Hypopituitarismus) oder Hormonexzess (Prolaktin, GH, ACTH). Basisdiagnostik: Gesichtsfeld, "
+             "Prolaktin, IGF-1, Kortisol, TSH/fT4, Gonadotropine. Die Hypophysenapoplexie (Einblutung) ist ein Notfall mit "
+             "plötzlichem Kopfschmerz, Sehstörung und Nebenniereninsuffizienz – sofort Hydrocortison."),
+         patient="unbekannt",
+         vielfalt="Erstes Bild zum Hypophysenadenom: typisches Makroadenom mit suprasellärer Ausdehnung in zwei Ebenen."),
+    dict(pmcid="PMC8540565", fig="medicina-57-01080-f001", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Dermatologie; Immunologie",
+         modalitaet="Klinisches Farbfoto (Rücken)", modalitaet_kurz="Hautfoto", koerperregion="Rücken",
+         befund_kurz="Pemphigus-vulgaris",
+         titel="Pemphigus vulgaris: schlaffe Blasen und verkrustete Erosionen am Rücken",
+         diagnose="Pemphigus vulgaris (Abbildung aus einer Übersichtsarbeit)",
+         beschreibung=(
+             "Klinisches Farbfoto eines Rückenausschnitts bei mittelbraunem Hauttyp. Zentral und unten großflächige, "
+             "unregelmäßig begrenzte, teils konfluierende Erosionen mit hellrotem, nässendem Grund, bedeckt von braun-schwarzen, "
+             "hämorrhagischen Krusten; am Rand weißliche Epidermisfetzen als Reste eingerissener, schlaffer Blasen. Verstreut "
+             "weitere kleine verkrustete Läsionen, rechts oben einzelne dunkle Papeln bzw. Krusten. Übrige Haut intakt, einzelne "
+             "Haare im Bild, kein Gesicht."),
+         lernhinweise=(
+             "Pemphigus vulgaris: intraepidermale Blasen durch Autoantikörper gegen Desmoglein 3 (und 1) – schlaffe, leicht "
+             "platzende Blasen, großflächige Erosionen, positives Nikolski-Zeichen, fast immer Mundschleimhautbefall. Abgrenzung "
+             "zum bullösen Pemphigoid (subepidermal, pralle Blasen, Juckreiz, ältere Patienten). Diagnose: Histologie plus "
+             "direkte Immunfluoreszenz; Therapie systemische Steroide und Rituximab."),
+         patient="unbekannt",
+         vielfalt="Erstes Bild zu blasenbildenden Autoimmundermatosen: Erosionen und Krusten am Rücken bei dunklerem Hauttyp."),
+    dict(pmcid="PMC6142763", fig="fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Geburtshilfe; Gynäkologie; Radiologie",
+         modalitaet="Transabdominale Sonographie, Sagittalschnitte (a, b) in der 19. Schwangerschaftswoche",
+         modalitaet_kurz="Sono-Schwangerschaft", koerperregion="Unterbauch (Uterus, Zervix, Harnblase)",
+         befund_kurz="Placenta-praevia-totalis",
+         titel="Placenta praevia totalis im transabdominalen Ultraschall (19. SSW)",
+         diagnose="Placenta praevia totalis (Fallbericht: inkarzerierter Uterus mit scheinbar kurzer Zervix)",
+         beschreibung=(
+             "Zwei transabdominale sagittale Ultraschallbilder mit englischen Beschriftungen. a: links oben der Fet, rechts oben "
+             "die Harnblase; die Plazenta („PLACENTA“) liegt als homogen echoreiches Gewebe am unteren Uterinsegment und bedeckt "
+             "den Bereich des inneren Muttermunds (Orientierung „Superior“/„Inferior“). b: Harnblase oben, darunter die Plazenta "
+             "(gelber Pfeil) vor dem Untersucherfinger in der Vagina („finger“, Pfeilspitzen) und dem äußeren Muttermund "
+             "(„external os“). Keine Patientendaten im Bild."),
+         lernhinweise=(
+             "Placenta praevia: Plazenta liegt ganz oder teilweise über dem inneren Muttermund; Leitsymptom ist die schmerzlose "
+             "vaginale Blutung im 3. Trimenon – keine digitale Untersuchung vor Ausschluss per Ultraschall (transvaginal sicher). "
+             "Eine tiefe Lage im 2. Trimenon wandert oft noch nach kranial (Kontrolle um 32 SSW); bei persistierender Praevia "
+             "Sectio, an Plazenta accreta denken (Zustand nach Sectio)."),
+         patient="weiblich, 26 Jahre, 19. SSW (laut Fallbericht)",
+         extra="Englische Beschriftungen, Pfeil und Pfeilspitzen aus der Originalabbildung.",
+         vielfalt="Erstes Bild zur Placenta praevia: frühe Schwangerschaft (19. SSW), Besonderheit inkarzerierter Uterus."),
+    dict(pmcid="PMC4549350", fig="Fig1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Pädiatrie; Kinderorthopädie; Radiologie",
+         modalitaet="Röntgen Becken a.p. (a) und Lauenstein-/Froschaufnahme (b)", modalitaet_kurz="Roentgen-Becken",
+         koerperregion="Becken und Hüftgelenke", befund_kurz="Morbus-Perthes",
+         titel="Morbus Perthes: abgeflachter, fragmentierter Hüftkopf (Röntgen a.p. und Lauenstein)",
+         diagnose="Morbus Perthes (Legg-Calvé-Perthes-Erkrankung) bei einem Mädchen, Fragmentationsstadium (Abbildung aus einer Fallserie)",
+         beschreibung=(
+             "Zwei Röntgenaufnahmen eines kindlichen Beckens mit offenen Wachstumsfugen; über dem kleinen Becken projiziert sich "
+             "jeweils ein runder, metalldichter Gonadenschutz. a (a.p.): der Hüftkopf links (Bild rechts) ist im Vergleich zur "
+             "Gegenseite abgeflacht, verdichtet und unregelmäßig fragmentiert, die Epiphyse niedriger; der rechte Hüftkopf ist "
+             "rund. b (Froschstellung): Femora abduziert und außenrotiert, Abflachung und Fragmentation der linken "
+             "Femurkopfepiphyse ebenfalls sichtbar. Am rechten Rand von a ein Messmaßstab; laut Legende Fragmentation und "
+             "Höhenverlust des lateralen Pfeilers."),
+         lernhinweise=(
+             "Morbus Perthes = idiopathische avaskuläre Hüftkopfnekrose im Kindesalter (meist 4–8 Jahre, Jungen häufiger): "
+             "Hinken, Leisten- oder Knieschmerz, eingeschränkte Abduktion und Innenrotation. Stadien nach Waldenström "
+             "(Initial-, Kondensations-, Fragmentations-, Reparationsstadium); prognostisch wichtig sind die Höhe des lateralen "
+             "Pfeilers und das Erkrankungsalter. DD Coxitis fugax, Epiphyseolysis capitis femoris, septische Arthritis."),
+         patient="weiblich, Kind (Alter nicht angegeben)",
+         extra=KIND + (" Seitenangabe beruht auf der Bildsichtung (Legende ohne Seite) – bitte ärztlich prüfen. Gonadenschutz "
+                       "im Bild."),
+         vielfalt="Erstes Bild zum Morbus Perthes: Mädchen (seltener betroffen), Fragmentationsstadium in zwei Projektionen."),
+    dict(pmcid="PMC11098208", fig="F5", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Rheumatologie; Innere Medizin; Orthopädie",
+         modalitaet="Klinische Farbfotos (Collage A/B): rechter Fuß von dorsal, vor und nach Therapie",
+         modalitaet_kurz="Hautfoto", koerperregion="Rechter Fuß (Großzehengrundgelenk)", befund_kurz="Gicht-Podagra-Tophus",
+         titel="Podagra mit Tophus am rechten Großzehengrundgelenk – vor und nach einem Jahr Therapie",
+         diagnose="Chronische Gicht mit Podagra und Tophus am rechten Großzehengrundgelenk (Fallserie; B nach 1 Jahr Therapie)",
+         beschreibung=(
+             "Zweiteilige Fotocollage des rechten Fußes von oben, aufgenommen in häuslicher Umgebung (Boden, Hausschuh, "
+             "Sitzbezug). A: das Großzehengrundgelenk ist medial deutlich geschwollen und vorgewölbt, darüber eine kräftige, "
+             "livide-rote, glänzende Rötung, die auf den Fußrücken ausstrahlt (laut Legende sichtbare Tophusablagerung). B: "
+             "derselbe Fuß nach einem Jahr medikamentöser Therapie – Schwellung und Rötung zurückgebildet, nur noch leichte "
+             "Prominenz und kleine rötliche Punkte; der Fuß steht auf einem Hausschuh. Keine Gesichter, nur die Buchstaben A/B."),
+         lernhinweise=(
+             "Der akute Gichtanfall (Podagra) beginnt oft nachts mit stärksten Schmerzen, Schwellung und Rötung des "
+             "Großzehengrundgelenks; Auslöser Alkohol, purinreiche Kost, Diuretika. Diagnose: negativ doppelbrechende "
+             "Uratnadeln im Punktat, Harnsäure im Anfall oft normal. Anfall: NSAR, Colchicin oder Steroide; langfristig "
+             "Harnsäuresenkung (Ziel < 6 mg/dl) bei Tophi oder häufigen Anfällen. DD septische Arthritis, Erysipel."),
+         patient="unbekannt (Fallserie zu Gichttophi)",
+         extra="Verlaufsbild desselben Patienten (A/B) – der Therapieverlauf ist Lernziel. Private Umgebung im Hintergrund, nicht identifizierend.",
+         vielfalt="Erstes Bild zur Gicht: klinisches Podagra mit Verlauf nach Harnsäuresenkung."),
+    dict(pmcid="PMC7490313", fig="Fig2", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Angiologie; Intensivmedizin; Radiologie",
+         modalitaet="Ultraschall (B-Bild) im Querschnitt der rechten Leiste, Kompressionssonographie-Protokoll",
+         modalitaet_kurz="Sono-Gefaesse", koerperregion="Rechte Leiste (V. femoralis, A. femoralis superficialis)",
+         befund_kurz="Tiefe-Beinvenenthrombose-V-femoralis",
+         titel="Tiefe Beinvenenthrombose: Thrombus in der V. femoralis (Ultraschall quer)",
+         diagnose="Tiefe Beinvenenthrombose der rechten V. femoralis bei einem Traumapatienten auf der Intensivstation (Studienabbildung)",
+         beschreibung=(
+             "Ultraschall-B-Bild im Querschnitt der rechten Leiste im Hochformat, ohne Geräteeinblendungen. In der Bildmitte die "
+             "rundliche, echoarme V. femoralis („a“), in deren Lumen wandständiges, etwas echoreicheres Material liegt "
+             "(Thrombus, zwei weiße Pfeile); links daneben die A. femoralis superficialis („b“). Oberhalb Haut, Subkutis und "
+             "Faszien als helle Linien. Die Kompressionsprüfung selbst ist nicht dokumentiert (Einzelbild)."),
+         lernhinweise=(
+             "Hauptkriterium der TVT in der Kompressionssonographie ist die fehlende Komprimierbarkeit der Vene unter "
+             "Schallkopfdruck (die Arterie bleibt rund); frische Thromben sind oft echoarm, die Vene ist erweitert. Vorgehen nach "
+             "Wells-Score und D-Dimer; Therapie Antikoagulation (DOAK oder niedermolekulares Heparin) für mindestens 3 Monate. "
+             "Komplikationen: Lungenembolie, postthrombotisches Syndrom."),
+         patient="unbekannt (Traumapatient auf der Intensivstation)",
+         extra="Beschriftungen a/b und Pfeile aus der Originalabbildung.",
+         vielfalt="Erstes Bild zur tiefen Beinvenenthrombose: Querschnitt mit wandständigem Thrombus (keine Kompressionsserie)."),
+    dict(pmcid="PMC9421948", fig="1", label="Figure 1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Hämatologie; Onkologie; Labormedizin",
+         modalitaet=("Collage A–F: Blut- bzw. Knochenmarkausstriche (panoptische Färbung, Ölimmersion) und "
+                     "Knochenmarkhistologie in HE (E)"),
+         modalitaet_kurz="Blutausstrich", koerperregion="Blut und Knochenmark", befund_kurz="AML-Auerstaebchen",
+         titel="Akute myeloische Leukämie: Blasten mit Auerstäbchen (Ausstrich und Knochenmark)",
+         diagnose="Akute myeloische Leukämie (AML) mit CSF3R-Mutation; Auerstäbchen in Blasten, Neutrophilen und Monozyten (Fallbericht)",
+         beschreibung=(
+             "Sechsteilige Collage. A–C: große unreife Zellen (Blasten) mit hohem Kern-Plasma-Verhältnis, feinem Chromatin, teils "
+             "Nukleolen und blau-grauem Zytoplasma; Sternchen und Pfeile markieren feine, rötliche, stäbchenförmige Einschlüsse "
+             "im Zytoplasma (Auerstäbchen). D: segmentkernige Granulozyten, einer (Sternchen) laut Legende mit Auerstäbchen. E: "
+             "Knochenmarkhistologie in HE mit dichtem, monotonem Zellinfiltrat und zwei Fettvakuolen. F: Übersicht mit "
+             "zahlreichen Blasten zwischen Erythrozyten. Im Bild nur Buchstaben und Markierungen."),
+         lernhinweise=(
+             "Auerstäbchen (Kondensate azurophiler, MPO-positiver Granula) beweisen die myeloische Linie einer akuten Leukämie; "
+             "AML ab 20 % Blasten in Blut oder Knochenmark (bei definierenden genetischen Veränderungen auch darunter). Bündel "
+             "von Auerstäbchen (Faggot-Zellen) sprechen für eine Promyelozytenleukämie – Notfall wegen DIC. Klinik: Anämie, "
+             "Infekte, Blutungen; Diagnostik mit Zytologie, Immunphänotypisierung, Zyto- und Molekulargenetik."),
+         patient="unbekannt",
+         extra="Sternchen, Pfeile und Buchstaben aus der Originalabbildung; Auerstäbchen sind fein – für Quizfragen ggf. Ausschnittvergrößerung.",
+         vielfalt="Erstes Bild zur akuten Leukämie; ergänzt die PBC-Normalzellen und unreifen Granulozyten um Blasten mit Auerstäbchen."),
+    dict(pmcid="PMC9234059", fig="1", label="Figure 1", art="foto", geprueft=G_EINZELN, schwaerzen=[(395, 0, 709, 20)],
+         fachgebiet="Gynäkologie und Geburtshilfe; Radiologie; Notfallmedizin",
+         modalitaet="Sonographie mit Power-Doppler (Foto des Gerätebildschirms), Adnexregion",
+         modalitaet_kurz="Sono-Doppler", koerperregion="Unterbauch (Adnexe)", befund_kurz="Ovarialtorsion-Whirlpool-Zeichen",
+         titel="Ovarialtorsion: Whirlpool-Zeichen des verdrehten Gefäßstiels (Doppler-Sonographie)",
+         diagnose="Akute Ovarialtorsion bei Ovarialthekom in der Schwangerschaft (Fallbericht)",
+         beschreibung=(
+             "Foto eines Ultraschallbildschirms (leichtes Moiré) mit Geräte-Einblendungen am linken und rechten Rand; die "
+             "Kopfzeile mit Klinikname und Datum wurde geschwärzt. Im konvexen Schallfenster liegt eine Adnexraumforderung; im "
+             "Doppler-Fenster (Kasten) stellt sich der Gefäßstiel als runde, spiralig eingedrehte Struktur mit kreisförmigem "
+             "Doppler-Signal dar („Whirlpool-Zeichen“, rosa Pfeil). Umgebend echoarmes, inhomogenes Gewebe; Bildqualität mäßig."),
+         lernhinweise=(
+             "Ovarialtorsion: plötzlicher, einseitiger Unterbauchschmerz mit Übelkeit, meist bei vergrößertem Ovar (Zyste, "
+             "Tumor, Stimulation, Schwangerschaft). Das Whirlpool-Zeichen ist spezifisch; erhaltener Doppler-Fluss schließt eine "
+             "Torsion nicht aus. Notfall-Laparoskopie mit organerhaltender Detorquierung; DD Extrauteringravidität, "
+             "Appendizitis, rupturierte Zyste."),
+         patient="weiblich, 35 Jahre, schwanger (laut Fallbericht)",
+         extra=("Kopfzeile mit Klinikname und Untersuchungsdatum geschwärzt (eingebrannte Daten). Foto eines Bildschirms mit "
+                "Moiré; übrige Einblendungen sind technische Geräteparameter."),
+         vielfalt="Erstes Bild zur Ovarialtorsion: Whirlpool-Zeichen im Doppler bei einer Schwangeren mit Ovarialtumor."),
+    # Weitere Kandidaten über die PubMed-Suche (MCP) gefunden, da Open-i am 19.12. zeitweise nur eine HTML-Wartungsseite
+    # lieferte; Lizenz und Abbildung wie oben live im PMC-OA-Bestand (S3) geprüft.
+    dict(pmcid="PMC9250664", fig="F1", art="roentgen", geprueft=G_EINZELN,
+         fachgebiet="Gastroenterologie; Viszeralchirurgie; Radiologie",
+         modalitaet="Abdomensonographie (B-Bild), Gallenblase im Quer- und Längsschnitt (zwei Bilder)",
+         modalitaet_kurz="Sono-Abdomen", koerperregion="Rechter Oberbauch (Gallenblase)", befund_kurz="Akute-Cholezystitis-Wandverdickung",
+         titel="Akute Cholezystitis: verdickte Gallenblasenwand ohne Steine (Ultraschall)",
+         diagnose="Akute akalkulöse Cholezystitis nach COVID-19-Impfung (Fallbericht)",
+         beschreibung=(
+             "Zwei Ultraschallbilder des rechten Oberbauchs mit grünlichem Farbstich (Beschriftung „GALLBLADDER“). Links die "
+             "Gallenblase im Querschnitt mit deutlich verdickter, echoreicher, geschichteter Wand; die Wanddicke ist mit "
+             "Messkreuzen auf 0,77 cm vermessen (Einblendung unten links). Rechts die Gallenblase im Längsschnitt unter der Leber, "
+             "ebenfalls mit verdickter Wand und echofreiem Lumen. Konkremente mit Schallschatten sind nicht zu erkennen. Am Rand "
+             "nur technische Geräteeinblendungen."),
+         lernhinweise=(
+             "Sonographische Zeichen der akuten Cholezystitis: Wandverdickung > 3 mm (oft geschichtet), "
+             "Gallenblasenhydrops, pericholezystische Flüssigkeit, sonographisches Murphy-Zeichen; meist mit Steinen (Steine "
+             "mit dorsalem Schallschatten). Die akalkulöse Form tritt bei Schwerkranken (Intensivstation, Sepsis, Verbrennung) "
+             "auf und hat eine höhere Komplikationsrate. Therapie: Antibiose und frühe Cholezystektomie bzw. Drainage."),
+         patient="männlich, 29 Jahre (laut Fallbericht)",
+         extra="Messkreuze, Beschriftungen und grünlicher Farbstich aus der Originalabbildung.",
+         vielfalt="Erstes Bild zur akuten Cholezystitis: akalkulöse Form mit Wandverdickung (ohne Gallensteine)."),
+    dict(pmcid="PMC4198260", fig="F0001", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Urologie; Nephrologie; Radiologie",
+         modalitaet="A: Röntgen-Abdomenübersicht (Leeraufnahme, abfotografiert); B: Foto der operativ entfernten Steine",
+         modalitaet_kurz="Roentgen-Abdomen", koerperregion="Nieren beidseits", befund_kurz="Ausgusssteine-beidseits",
+         titel="Beidseitige Nierenbeckenausgusssteine (Röntgen-Leeraufnahme und Steinpräparat)",
+         diagnose="Beidseitige komplette Nierenbeckenausgusssteine (Korallensteine) (Fallbericht)",
+         beschreibung=(
+             "Zweiteilige Abbildung. A: Abdomen-Leeraufnahme (vom Leuchtkasten abfotografiert, bläulicher Farbton) mit "
+             "beidseits großen, verzweigten, kalkdichten Konkrementen, die Nierenbecken und Kelche wie ein Ausguss füllen "
+             "(Korallen- bzw. Ausgusssteine); dazwischen die Lendenwirbelsäule, darunter Darmgas. B: auf grünem OP-Tuch mehrere "
+             "braune, korallenartig verzweigte Steinfragmente nach offener Operation neben einem metallenen Wundhaken als "
+             "Größenvergleich. Keine Patientendaten im Bild."),
+         lernhinweise=(
+             "Ausgusssteine bestehen meist aus Struvit (Magnesium-Ammonium-Phosphat) und entstehen bei chronischen Infektionen "
+             "mit ureasebildenden Keimen (Proteus, Klebsiella); sie verursachen oft nur Flankenschmerz, Hämaturie und "
+             "rezidivierende Harnwegsinfekte. Standarddiagnostik bei Koliken ist die Low-Dose-Nativ-CT; Therapie bei "
+             "Ausgusssteinen perkutane Nephrolithotomie, Infektsanierung und Steinanalyse."),
+         patient="weiblich, 50 Jahre (laut Fallbericht)",
+         extra="Röntgenbild vom Leuchtkasten abfotografiert (Farbstich, Spiegelungen); Buchstaben A/B aus der Originalabbildung.",
+         vielfalt="Erstes Bild zur Urolithiasis: ausgeprägter beidseitiger Befund (Ausgusssteine) statt Harnleiterstein."),
+    dict(pmcid="PMC11543994", fig="F1", art="foto", geprueft=G_EINZELN, schwaerzen=[(478, 14, 537, 62), (693, 14, 772, 62)],
+         fachgebiet="Neurochirurgie; Neurologie; Radiologie",
+         modalitaet="MRT des Kopfes, T1-gewichtet nach Kontrastmittel, axial (A), sagittal (B) und koronar (C)",
+         modalitaet_kurz="MRT-Kopf", koerperregion="Gehirn (Konvexität, frontoparietal)", befund_kurz="Meningeom-Konvexitaet",
+         titel="Riesiges Konvexitätsmeningeom: homogen kontrastmittelaufnehmender Tumor (MRT T1 mit Kontrastmittel)",
+         diagnose="Riesiges Konvexitätsmeningeom, präoperativ embolisiert und reseziert (Fallbericht)",
+         beschreibung=(
+             "Drei kontrastverstärkte T1-gewichtete MRT-Schnitte (A axial, B sagittal, C koronar). Unter der Schädelkalotte liegt "
+             "ein sehr großer, breitbasig der Dura anliegender, scharf begrenzter Tumor, der kräftig und weitgehend homogen "
+             "Kontrastmittel aufnimmt; er verdrängt das Hirngewebe deutlich und komprimiert das Ventrikelsystem. Die Grenzfläche "
+             "zwischen Tumor und Hirn ist glatt (extraaxiale Lage). Technische Beschriftungen bzw. Klinikname oben rechts in B "
+             "und C wurden geschwärzt; ein grauer Balken oben in B stammt aus der Originalabbildung."),
+         lernhinweise=(
+             "Meningeome sind die häufigsten primären intrakraniellen Tumoren (meist benigne, Frauen häufiger): extraaxial, "
+             "breitbasig an der Dura, homogen kontrastmittelaufnehmend, oft mit „dural tail“ und Hyperostose der Kalotte. "
+             "Kleine asymptomatische Meningeome werden beobachtet, symptomatische (Kopfschmerz, Krampfanfall, Sehstörung) "
+             "operiert; sehr gefäßreiche Tumoren können vorher embolisiert werden."),
+         patient="weiblich, 24 Jahre (laut Fallbericht)",
+         extra=("Beschriftungen (u. a. Klinikname) oben rechts in Panel B und C geschwärzt; grauer Balken oben in B bereits in "
+                "der Originalabbildung (dort unkenntlich gemacht)."),
+         vielfalt="Erstes Bild zum Meningeom: Extrembeispiel (Riesenmeningeom bei junger Frau) in drei Ebenen."),
+    dict(pmcid="PMC11399459", fig="F1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Rheumatologie; Innere Medizin; Orthopädie",
+         modalitaet="Klinische Farbfotos (Collage A/B): beide Hände von palmar (A) und dorsal (B)",
+         modalitaet_kurz="Hautfoto", koerperregion="Beide Hände", befund_kurz="Ulnardeviation-rheumatoide-Arthritis",
+         titel="Rheumatoide Arthritis: Ulnardeviation der Finger beider Hände",
+         diagnose="Chronische rheumatoide Arthritis mit Ulnardeviation (ulnarem Drift) der Finger beidseits (Fallbericht)",
+         beschreibung=(
+             "Zweiteilige Fotocollage beider Hände einer älteren Frau auf dunkelblauer Unterlage, kein Gesicht im Bild (rote "
+             "Armreifen, bunte Kleidung). A (palmar): die Finger beider Hände weichen in den Fingergrundgelenken deutlich nach "
+             "ulnar (zur Kleinfingerseite) ab, die Hohlhände wirken abgeflacht. B (dorsal): ausgeprägte Ulnardeviation der "
+             "Langfinger beidseits mit prominenten Fingergrundgelenken, eingesunkenen Zwischenknochenräumen "
+             "(Interosseus-Atrophie) und hervortretenden Strecksehnen; faltige, dünne Haut. Akute Rötung oder Schwellung ist "
+             "nicht zu erkennen."),
+         lernhinweise=(
+             "Die Ulnardeviation in den Fingergrundgelenken ist eine typische Spätdeformität der rheumatoiden Arthritis, neben "
+             "Schwanenhals- und Knopflochdeformität; früh zeigt sich eine symmetrische Polyarthritis der Grund- und Mittelgelenke "
+             "mit Morgensteifigkeit > 30 min. Diagnostik: Rheumafaktor, Anti-CCP, CRP/BSG, Röntgen/Sono (Erosionen); früher "
+             "Therapiebeginn mit Methotrexat soll Deformitäten verhindern. DD: Fingerpolyarthrose (Heberden-/Bouchard-Knoten), "
+             "Psoriasis-Arthritis, Jaccoud-Arthropathie beim SLE (reponibel)."),
+         patient="weiblich, 62 Jahre (laut Fallbericht)",
+         extra="Schmuck und Kleidung im Bild, nicht identifizierend; Buchstaben A/B aus der Originalabbildung.",
+         vielfalt="Erstes Bild zur rheumatoiden Arthritis: fortgeschrittene Handdeformität (Ulnardeviation) bei dunklerem Hauttyp."),
+    dict(pmcid="PMC8378418", fig="FIG1", art="foto", geprueft=G_EINZELN, schwaerzen=[(0, 0, 750, 5)],
+         fachgebiet="Kardiologie; Nephrologie; Notfallmedizin",
+         modalitaet="12-Kanal-EKG (3 × 4 Ableitungen plus Rhythmusstreifen V1, II, V5) auf rosa Millimeterpapier",
+         modalitaet_kurz="EKG-12-Kanal", koerperregion="Herz", befund_kurz="Hyperkaliaemie-zeltfoermige-T-Wellen",
+         titel="Hyperkaliämie: zeltförmige T-Wellen, AV-Block I° und breite QRS-Komplexe (12-Kanal-EKG)",
+         diagnose=("Schwere Hyperkaliämie (Serumkalium initial über 8 mmol/l) mit AV-Block I. Grades, passagerem "
+                   "Linksschenkelblock und zeltförmigen T-Wellen (Fallbericht)"),
+         beschreibung=(
+             "12-Kanal-EKG auf rosa Millimeterpapier mit drei Zeilen à vier Ableitungen und drei Rhythmusstreifen (V1, II, V5); "
+             "am Zeilenanfang die Eichzacken. Sinusrhythmus um 100/min mit P-Wellen vor den QRS-Komplexen; die QRS-Komplexe "
+             "sind deutlich verbreitert (Linksschenkelblock-Konfiguration mit tiefen S-Zacken in V1–V3). Auffallend sind sehr "
+             "hohe, spitze, schmalbasige und symmetrische T-Wellen vor allem in V2–V4 („zeltförmig“). Laut Legende PQ-Zeit "
+             "222 ms (AV-Block I°) und QRS 174 ms. Ein abgeschnittener Kopfzeilenrest am oberen Rand wurde geschwärzt."),
+         lernhinweise=(
+             "EKG-Stufen der Hyperkaliämie: hohe, spitze T-Wellen → PQ-Verlängerung und P-Abflachung → QRS-Verbreiterung → "
+             "Sinuswellen-Muster, Kammerflimmern oder Asystolie; das EKG korreliert nur grob mit dem Kaliumwert. Bei EKG-"
+             "Veränderungen sofort Calciumgluconat i. v. (Membranstabilisierung), dann Insulin-Glukose, β2-Mimetika, "
+             "Kaliumelimination (Diuretika, Binder, Dialyse). Pseudohyperkaliämie (Hämolyse) ausschließen."),
+         patient="weiblich, 48 Jahre (laut Fallbericht)",
+         extra="Oberer Bildrand (abgeschnittene, unleserliche Kopfzeile) 5 px hoch geschwärzt.",
+         vielfalt="Erstes EKG zur Hyperkaliämie: ausgeprägtes Bild mit zeltförmigen T-Wellen plus Leitungsstörungen (AV-Block I°, LSB)."),
+    dict(pmcid="PMC13349365", fig="FIG1", art="foto", geprueft=G_EINZELN,
+         fachgebiet="Hämatologie; Innere Medizin; Infektiologie",
+         modalitaet="Peripherer Blutausstrich, Wright-Giemsa-Färbung, 1000× (Foto des Mikroskopbildes)",
+         modalitaet_kurz="Blutausstrich", koerperregion="Peripheres Blut", befund_kurz="Sichelzellen-HbSS",
+         titel="Sichelzellkrankheit: zahlreiche Sichelzellen im Blutausstrich",
+         diagnose=("Sichelzellkrankheit (HbSS) bei einem jungen Mann mit Zustand nach Splenektomie; aplastische Krise durch "
+                   "Parvovirus B19 (Fallbericht)"),
+         beschreibung=(
+             "Peripherer Blutausstrich in Wright-Giemsa-Färbung, offenbar vom Bildschirm bzw. Okular abfotografiert (leichte "
+             "Unschärfe, Randabschattung). Zwischen vielen runden, blassrosa Erythrozyten liegen zahlreiche langgestreckte, "
+             "sichel- bis spindelförmige, kräftiger gefärbte Erythrozyten (Sichelzellen, Drepanozyten). Links oben ein "
+             "Leukozyt mit bohnenförmigem, violettem Kern; verstreut kleine violette Punkte (Thrombozyten). Laut Legende keine "
+             "Fragmentozyten."),
+         lernhinweise=(
+             "Sichelzellen entstehen durch Polymerisation von HbS bei Sauerstoffmangel; folgen Vaso-Okklusion (Schmerzkrisen, "
+             "akutes Thoraxsyndrom, Milzinfarkte bis zur Autosplenektomie) und chronische Hämolyse. Diagnose: "
+             "Hb-Elektrophorese/HPLC. Plötzlicher Hb-Abfall mit fehlenden Retikulozyten spricht für eine aparegenerative "
+             "(aplastische) Krise durch Parvovirus B19; bei Asplenie Impfungen und Infektprophylaxe beachten."),
+         patient="männlich, 22 Jahre (laut Fallbericht)",
+         extra="Foto eines Mikroskop- bzw. Bildschirmbildes mit eingeschränkter Schärfe.",
+         vielfalt="Erstes Bild zur Sichelzellkrankheit: typischer HbSS-Ausstrich mit vielen Sichelzellen."),
 ]
 
 

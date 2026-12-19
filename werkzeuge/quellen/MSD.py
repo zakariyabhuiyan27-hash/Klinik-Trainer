@@ -836,3 +836,313 @@ KONTAKTBOGEN = set(['BRATS_433_t1km_axial', 'liver_72_axial', 'liver_77_axial', 
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render":
     cmd_render(sys.argv[2:])   # optional: nur bestimmte Bild-IDs rendern
+
+
+# =========================================================================== VIELFALT 19.12.2026
+# Auftrag 19.12.2026: mehr Organbefunde für Fälle. Task04_Hippocampus war als einziger Task noch nicht vertreten;
+# Herz (linker Vorhof), Prostata und Milz waren nur mit je einem Fall vertreten -> je ein weiterer Fall zum Vergleich.
+# Feste Auswahl (Kandidaten nach Label-Statistik raw/MSD/<task>_labelstat.json bzw. Dateigröße), Lizenz je Task aus
+# dataset.json („licence“: „CC-BY-SA 4.0“, beim Rendern erneut geprüft). Nur die neuen IDs werden gerendert:
+#     python3 -I MSD.py fetch1912                 # dataset.json + Bild/Label der neuen Fälle per Range-Request
+#     python3 -I MSD.py vorschau1912 [id …]       # Probe-Render nach staging/MSD/_intern/ (Sichtprüfung)
+#     python3 -I MSD.py render1912 [id …]         # finale PNGs + Manifest-Einträge NUR für die neuen IDs
+#     python3 -I MSD.py vielfalt1912              # „vielfalt“ in die Bestandseinträge derselben Tasks nachtragen
+FAELLE_1912 = [
+    ("Task04_Hippocampus", "hippocampus_056"), ("Task04_Hippocampus", "hippocampus_368"),   # Kandidaten (größte
+    ("Task04_Hippocampus", "hippocampus_288"),                                              # Ausschnitte)
+    ("Task02_Heart", "la_020"),          # kleinster linker Vorhof der Label-Statistik (ca. 69 ml) vs. la_004 (125 ml)
+    ("Task05_Prostate", "prostate_17"),  # kleine Drüse (PZ ≈ TZ, zusammen ca. 34 ml) vs. BPH-Fall prostate_47 (72 ml)
+    ("Task09_Spleen", "spleen_3"),       # normal große Milz (ca. 158 ml) vs. Splenomegalie spleen_8 (500 ml)
+]
+
+
+def cmd_fetch1912():
+    for task in sorted({t for t, _ in FAELLE_1912}):
+        dj = dataset_json(task)
+        print(task, "licence:", dj.get("licence"), "| reference:", dj.get("reference"), "| labels:", dj.get("labels"),
+              "| modality:", dj.get("modality"), flush=True)
+    for task, fall in FAELLE_1912:
+        for teil in ("imagesTr", "labelsTr"):
+            p = fetch_member(task, f"{task}/{teil}/{fall}.nii.gz")
+            print("  ", p.relative_to(RAW), p.stat().st_size, flush=True)
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fetch1912":
+    cmd_fetch1912()
+
+
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026: Bilder
+# k = Schicht mit größter Organ-/Labelfläche (bzw. für Task02 automatisch die Ebene mit größter Vorhoffläche)
+BILDER_1912 = [
+    # (unmarkierte Hippocampus-Fassung nach Sichtung verworfen: 47 × 42-Voxel-Ausschnitt ohne Overlay kaum deutbar)
+    dict(id="hippocampus_056_sagittal_markiert", task="Task04_Hippocampus", fall="hippocampus_056",
+         ebene="sagittal_hippo", k=17, fenster="mrt", labels=[(1, "gelb"), (2, "cyan")]),
+    dict(id="la_020_sagittal", task="Task02_Heart", fall="la_020", ebene="sagittal_la", k=None, fenster="mrt"),
+    dict(id="la_020_sagittal_markiert", task="Task02_Heart", fall="la_020", ebene="sagittal_la", k=None, fenster="mrt",
+         labels=[(1, "gelb")]),
+    dict(id="prostate_17_t2_axial", task="Task05_Prostate", fall="prostate_17", ebene="axial", k=11, kanal=0,
+         fenster="mrt", fokus_mm=90),
+    dict(id="prostate_17_t2_axial_markiert", task="Task05_Prostate", fall="prostate_17", ebene="axial", k=11, kanal=0,
+         fenster="mrt", fokus_mm=90, labels=[(1, "gelb"), (2, "cyan")]),
+    dict(id="spleen_3_axial", task="Task09_Spleen", fall="spleen_3", ebene="axial", k=26, fenster=(40, 400)),
+    dict(id="spleen_3_axial_markiert", task="Task09_Spleen", fall="spleen_3", ebene="axial", k=26, fenster=(40, 400),
+         labels=[(1, "gruen")]),
+]
+
+
+def render_hippo_1912(b, out):
+    """Task04: kleiner T1-Ausschnitt (1 mm isotrop) um einen Hippocampus. Sagittale Schicht k (1. Array-Achse,
+    RAS laut Header): Darstellung anterior links, superior oben; 8-fach vergrößert (Grauwerte Lanczos, Labels
+    nächster Nachbar), Labelkonturen wie in render_bild."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage as ndi
+    a, lab, zooms = lade_fall(b["task"], b["fall"])
+    k = b["k"]
+    sl = a[k].T[::-1, ::-1]              # (A, S) -> Zeilen = superior oben, Spalten = anterior links
+    ls = lab[k].T[::-1, ::-1]
+    lo, hi = np.percentile(sl, [0.5, 99.5])
+    g = (np.clip((sl - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)
+    f = 8
+    h, w = g.shape[0] * f, g.shape[1] * f
+    img = Image.fromarray(g).resize((w, h), Image.LANCZOS).convert("RGB")
+    schritte = ["aus NIfTI gerendert, Grauwerte linear zwischen 0,5. und 99,5. Perzentil",
+                f"sagittale Schicht k={k} (Schicht {k + 1} von {a.shape[0]}, Ebene mit größter Hippocampusfläche), "
+                f"Darstellung anterior links/superior oben gemäß NIfTI-Header",
+                "vollständiger Datensatz-Ausschnitt (keine weitere Beschneidung)", f"{f}-fach vergrößert (Lanczos)"]
+    if b.get("labels"):
+        arr = np.asarray(img).astype(np.float32)
+        for wert, farbe in b["labels"]:
+            m = np.asarray(Image.fromarray(((ls == wert) * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)) > 0
+            rand = m & ~ndi.binary_erosion(m, iterations=2)
+            c = np.array(FARBEN[farbe], np.float32)
+            arr[m] = arr[m] * 0.78 + c * 0.22
+            arr[rand] = c
+        img = Image.fromarray(arr.astype(np.uint8))
+        schritte.append("Konturen und halbtransparente Flächen der Original-Segmentierung eingezeichnet (" +
+                        ", ".join(f"{farbe} = Label {wert}" for wert, farbe in b["labels"]) + ")")
+    kt.save_png(img, out)
+    return out, "; ".join(schritte), img.size
+
+
+def render_1912(b, out=None):
+    """Neue Bilder: Hippocampus über render_hippo_1912, alle übrigen über das unveränderte render_bild."""
+    if b["ebene"] == "sagittal_hippo":
+        return render_hippo_1912(b, out or kt.staging_dir(KEY) / f"MSD_{b['id']}.png")
+    if out is None:
+        return render_bild(b)
+    b2 = dict(b, id="vf1912_tmp_" + b["id"])          # render_bild schreibt nach staging/MSD/MSD_<id>.png
+    p, bearb, size = render_bild(b2)
+    p.replace(out)
+    return out, bearb, size
+
+
+def cmd_vorschau1912(ids=None):
+    """Probe-Render NUR nach staging/MSD/_intern/ (Sichtprüfung); bestehende Dateien werden nicht berührt."""
+    intern = kt.staging_dir(KEY) / "_intern"
+    pfade = []
+    for b in BILDER_1912:
+        if ids and b["id"] not in ids:
+            continue
+        p, bearb, size = render_1912(b, intern / f"vf1912_v_{b['id']}.png")
+        print(p.name, size, "|", bearb, flush=True)
+        pfade.append(p)
+    kt.contact_sheet(pfade, intern / "vf1912_k_vorschau.jpg", cols=4, cell=300,
+                     labels=[p.stem.replace("vf1912_v_", "") for p in pfade])
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau1912":
+    cmd_vorschau1912(sys.argv[2:])
+
+
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026: Texte + Manifest
+T_1912 = {
+    "hippocampus_056_sagittal_markiert": dict(
+        fachgebiet="Radiologie; Neuroradiologie; Neurologie; Psychiatrie; Anatomie",
+        modalitaet="MRT Kopf, T1-gewichtet (3D, 1 mm isotrop), sagittaler Datensatz-Ausschnitt um den Hippocampus",
+        modalitaet_kurz="MRT-Kopf",
+        koerperregion="Gehirn, mesialer Temporallappen (Hippocampus); Seite im Datensatz nicht angegeben",
+        befund_kurz="Hippocampus-Anatomie",
+        titel="Hippocampus – Kopf und Körper/Schwanz markiert (MRT, sagittal)",
+        diagnose=("Normalanatomie des Hippocampus (Segmentierungsdatensatz; Kollektiv laut MSD: gesunde Erwachsene und "
+                  "Erwachsene mit nicht-affektiver Psychose, keine Diagnose je Fall)"),
+        beschreibung=(
+            "Kleiner sagittaler Ausschnitt (etwa 4,7 × 4,2 cm) einer T1-gewichteten MRT um den Hippocampus, Darstellung "
+            "anterior links und superior oben. Der Hippocampus verläuft als graues, längliches Band von "
+            "anterior-inferior nach posterior-superior; unmittelbar darüber liegt als dunkler Streifen das "
+            "liquorgefüllte Unterhorn des Seitenventrikels, darunter signalreiche weiße Substanz. Der Ausschnitt ist mit "
+            "1-mm-Voxeln stark vergrößert und wirkt entsprechend unscharf; ohne Markierung ist die Struktur nur schwer "
+            "abzugrenzen."),
+        farbschluessel=("gelb = Hippocampuskopf (Label 1 „Anterior“), cyan = Hippocampuskörper und -schwanz "
+                        "(Label 2 „Posterior“)"),
+        lernhinweise=(
+            "Der Hippocampus ist zentral für das Gedächtnis; seine Atrophie ist ein frühes MRT-Zeichen der "
+            "Alzheimer-Demenz und wird koronar beurteilt (MTA-Score nach Scheltens). Eine einseitige Hippocampussklerose "
+            "(Volumenminderung, T2/FLAIR-Signalanhebung) ist die häufigste Ursache der Temporallappenepilepsie."),
+        vielfalt=("Erstes Hippocampus-Bild im Archiv (typische Normalanatomie, nur Datensatz-Ausschnitt); keine "
+                  "Patientenangaben im Datensatz.")),
+}
+T_1912["la_020_sagittal"] = _wie(
+    "la_004_sagittal", koerperregion="Herz und Mediastinum, Sagittalschicht durch den linken Vorhof",
+    titel="Linker Vorhof in der Kardio-MRT – sagittale Schicht (Vergleichsfall)",
+    beschreibung=(
+        "Paramediane, annähernd sagittale Erfassungsschicht einer 3D-Kardio-MRT mit hellem Blutsignal (Darstellung: "
+        "kranial oben, ventral links, dorsal rechts). Oben ist der Aortenbogen angeschnitten, dorsal zieht die "
+        "signalreiche Aorta descendens entlang der Wirbelsäule nach kaudal. Der linke Vorhof liegt als glatt begrenzter, "
+        "signalreicher Hohlraum im dorsalen Herzabschnitt unmittelbar vor der Aorta descendens, ventral davon die "
+        "hellen Blutvolumina von Ausflusstrakt und Herzkammern. Kaudal sind Leber und Oberbauchgefäße angeschnitten; "
+        "dorsal unten ein streifenförmiges Bildartefakt."),
+    lernhinweise=(
+        "Das Volumen des linken Vorhofs ist ein Marker für diastolische Funktionsstörung und Vorhofflimmern; "
+        "vergrößerte Vorhöfe begünstigen Thromben im Vorhofohr. Vor einer Pulmonalvenenisolation werden Vorhof- und "
+        "Pulmonalvenenanatomie mit CT oder MRT dargestellt."),
+    vielfalt=("Zweiter Fall des Tasks: kleinerer linker Vorhof (laut Segmentierung ca. 69 ml gegenüber ca. 125 ml bei "
+              "la_004); keine Patientenangaben im Datensatz."))
+T_1912["la_020_sagittal_markiert"] = dict(
+    T_1912["la_020_sagittal"], titel="Linker Vorhof in der Kardio-MRT – Vorhof markiert (Vergleichsfall)",
+    farbschluessel="gelb = linker Vorhof (Label 1 „left atrium“, Volumen laut Segmentierung ca. 69 ml)",
+    vielfalt="Markierte Fassung des kleineren Vorhofs (ca. 69 ml); Vergleich: la_004 markiert (ca. 125 ml).")
+T_1912["prostate_17_t2_axial"] = _wie(
+    "prostate_47_t2_axial", befund_kurz="Prostata-Zonenanatomie",
+    diagnose=("Zonale Prostataanatomie (Labels periphere Zone und Transitionalzone); Drüse laut Segmentierung ca. 34 ml "
+              "mit breiter, homogener peripherer Zone; kein Tumorlabel im Datensatz"),
+    koerperregion="Becken, Prostata auf Höhe der Mittdrüse",
+    titel="Zonale Anatomie der Prostata ohne wesentliche Hyperplasie – MRT T2",
+    beschreibung=(
+        "Axiale T2-gewichtete MRT der Prostata (Ausschnitt 9 × 9 cm) auf Höhe der Mittdrüse, radiologische Darstellung "
+        "gemäß Datei-Header. Die periphere Zone umgibt die Drüse dorsal und seitlich als breiter, homogen "
+        "signalreicher Saum ohne fokale Signalminderung. Die zentral-ventral gelegene Transitionalzone ist klein und "
+        "enthält einzelne kleine, gemischt signalgebende Knötchen um die Harnröhre; ventral das signalarme "
+        "fibromuskuläre Stroma. Dorsal im Rektum ein großer signalfreier ovaler Ballon (am ehesten Endorektalspule)."),
+    lernhinweise=(
+        "Die normale periphere Zone ist in T2 hell – ein dunkler Bezirk dort ist karzinomverdächtig (vgl. "
+        "ProstateX-0192 im TCIA-Ordner). Die Transitionalzone vergrößert sich mit dem Alter (BPH) und drängt die "
+        "periphere Zone nach dorsal; Volumenschätzung: Länge × Breite × Höhe × 0,52."),
+    vielfalt=("Vergleichsfall zur BPH (prostate_47, ca. 72 ml): kleinere Drüse (ca. 34 ml), periphere und "
+              "Transitionalzone etwa gleich groß; keine Patientenangaben im Datensatz."))
+T_1912["prostate_17_t2_axial_markiert"] = dict(
+    T_1912["prostate_17_t2_axial"], titel="Zonale Anatomie der Prostata – Zonen markiert (Vergleichsfall)",
+    farbschluessel="gelb = periphere Zone (Label 1 „PZ“, ca. 19 ml), cyan = Transitionalzone (Label 2 „TZ“, ca. 16 ml)",
+    vielfalt="Markierte Fassung der kleinen Drüse (ca. 34 ml); Vergleich: prostate_47 markiert (BPH, ca. 72 ml).")
+T_1912["spleen_3_axial"] = _wie(
+    "spleen_8_axial", befund_kurz="Milz-Normalbefund",
+    diagnose=("Milz normal groß (Label „spleen“; Volumen laut Segmentierung ca. 158 ml) – Kollektiv: Patienten unter "
+              "Chemotherapie bei Lebermetastasen"),
+    koerperregion="Oberbauch, Höhe Milzhilus",
+    titel="Normal große Milz – CT Oberbauch",
+    beschreibung=(
+        "Axiale kontrastverstärkte CT des Oberbauchs in portalvenöser Phase, radiologische Darstellung. Die Milz liegt "
+        "dorsolateral im linken Oberbauch, ist homogen kontrastiert, glatt begrenzt und normal groß (etwa 9 × 7 cm auf "
+        "dieser Schicht); am Milzhilus kontrastierte Milzgefäße. Die Leber ist groß angeschnitten und homogen, rechts "
+        "dorsal die kräftig kontrastierte rechte Niere; mittig Aorta und Wirbelkörper, ventral links der flüssigkeits- "
+        "und luftgefüllte Magen."),
+    lernhinweise=(
+        "Die normale Milz misst etwa 4 × 7 × 11 cm („4711-Regel“, Volumen ca. 100–250 ml); eine Splenomegalie spricht "
+        "u. a. für portale Hypertension, hämatologische Erkrankungen oder Infektionen. In der arteriellen Phase wirkt "
+        "die Milz physiologisch fleckig, in der portalvenösen Phase homogen."),
+    vielfalt=("Normalbefund als Gegenstück zur Splenomegalie (spleen_8, ca. 500 ml): Milzvolumen ca. 158 ml, "
+              "Schichtdicke 5 mm; keine Patientenangaben im Datensatz."))
+T_1912["spleen_3_axial_markiert"] = dict(
+    T_1912["spleen_3_axial"], titel="Normal große Milz – Milz markiert",
+    farbschluessel="grün = Milz (Label 1 „spleen“, Volumen laut Segmentierung ca. 158 ml)",
+    vielfalt="Markierte Fassung der normal großen Milz; Vergleich: spleen_8 markiert (Splenomegalie, ca. 500 ml).")
+HINWEISE_1912 = {
+    "hippocampus_056_sagittal_markiert": (
+        "Datensatz enthält nur kleine Ausschnitte um den Hippocampus (hier 41 × 47 × 42 Voxel, 1 mm), keine Angaben zu "
+        "Seite, Patient oder Diagnose; stark vergrößert. Unmarkierte Fassung wegen schlechter Erkennbarkeit nicht "
+        "aufgenommen. Orientierung anhand der Labels (Kopf = „Anterior“) und der Anatomie bestätigt."),
+    "la_020_sagittal": HINWEIS_TASK["Task02_Heart"],
+    "la_020_sagittal_markiert": HINWEIS_TASK["Task02_Heart"],
+    "prostate_17_t2_axial": HINWEIS_TASK["Task05_Prostate"],
+    "prostate_17_t2_axial_markiert": HINWEIS_TASK["Task05_Prostate"],
+    "spleen_3_axial": "Schichtdicke 5 mm; Milzvolumen aus der Segmentierung berechnet (nicht im Datensatz befundet).",
+    "spleen_3_axial_markiert": ("Schichtdicke 5 mm; Milzvolumen aus der Segmentierung berechnet (nicht im Datensatz "
+                                "befundet)."),
+}
+# Kernbilder einzeln geprüft (Read-Tool), markierte Fassungen per Kontaktbogen _intern/vf1912_k_vorschau.jpg;
+# Hippocampus: einzige Fassung, Einzelsichtung
+KONTAKTBOGEN_1912 = {"la_020_sagittal_markiert", "prostate_17_t2_axial_markiert", "spleen_3_axial_markiert"}
+VIELFALT_BESTAND_1912 = {
+    "la_004_sagittal": ("Typischer Fall des Tasks: großer linker Vorhof (laut Segmentierung ca. 125 ml) – Vergleich mit "
+                        "dem kleineren Vorhof la_020 (ca. 69 ml)."),
+    "la_004_sagittal_markiert": "Markierte Fassung des großen Vorhofs (ca. 125 ml); Vergleich: la_020 markiert (ca. 69 ml).",
+    "prostate_47_t2_axial": ("Typischer BPH-Fall: vergrößerte, knotige Transitionalzone (Drüse ca. 72 ml) – Gegenstück "
+                             "zur kleinen Drüse mit breiter peripherer Zone (prostate_17, ca. 34 ml)."),
+    "prostate_47_t2_axial_markiert": "Markierte Fassung des BPH-Falls (ca. 72 ml); Vergleich: prostate_17 markiert.",
+    "spleen_8_axial": ("Typischer Fall einer leichten Splenomegalie (ca. 500 ml, 7,5-mm-Schichten) – Gegenstück zur "
+                       "normal großen Milz spleen_3 (ca. 158 ml)."),
+    "spleen_8_axial_markiert": "Markierte Fassung der Splenomegalie; Vergleich: spleen_3 markiert (Normalbefund).",
+}
+for _id, _v in VIELFALT_BESTAND_1912.items():
+    T[_id]["vielfalt"] = _v       # damit ein vollständiges Neu-Rendern dieselben Manifestzeilen erzeugt
+
+
+def cmd_render1912(ids=None):
+    """Rendert NUR die neuen Bilder (BILDER_1912) und hängt ihre Manifest-Einträge an (Felder wie cmd_render)."""
+    alt_ids = {b["id"] for b in BILDER}
+    man = kt.Manifest(KEY)
+    for b in BILDER_1912:
+        if ids and b["id"] not in ids:
+            continue
+        if b["id"] in alt_ids:
+            raise SystemExit(f"{b['id']}: Konflikt mit bestehendem Bild – Abbruch")
+        task, fall = b["task"], b["fall"]
+        dj = dataset_json(task)
+        if dj.get("licence") != "CC-BY-SA 4.0":
+            raise SystemExit(f"Lizenz in {task}/dataset.json unerwartet: {dj.get('licence')}")
+        p, bearb, size = render_1912(b)
+        t = dict(T_1912[b["id"]])
+        farbschluessel = t.pop("farbschluessel", None)
+        beschreibung = t.pop("beschreibung")
+        if farbschluessel:
+            beschreibung += (" In dieser Fassung ist die Original-Segmentierung des Datensatzes als Kontur mit "
+                             "halbtransparenter Fläche eingezeichnet: " + farbschluessel + ".")
+        bild = f"{task}/imagesTr/{fall}.nii.gz"
+        url = f"{BASE}{task}.tar#{bild}"
+        if farbschluessel:
+            url += f" (Labels: {BASE}{task}.tar#{task}/labelsTr/{fall}.nii.gz)"
+        man.add(
+            quelle_key=KEY, staging_datei=str(p), **t, beschreibung=beschreibung,
+            patient="keine Angaben im Datensatz (anonymisiert)",
+            label_original=(f"dataset.json labels {json.dumps(dj.get('labels'), ensure_ascii=False)}; "
+                            f"modality {json.dumps(dj.get('modality'), ensure_ascii=False)}; "
+                            f"Fall {fall} (labelsTr/{fall}.nii.gz)"),
+            original_id=f"{bild}, {bearb.split('; ')[1]}", original_url=url,
+            datensatz_url="http://medicaldecathlon.com/", lizenz="CC BY-SA 4.0",
+            lizenz_url=kt.LIZENZ_URLS["CC BY-SA 4.0"],
+            urheber=(f"Medical Segmentation Decathlon (Antonelli M, Simpson AL et al.); Bilddaten: "
+                     f"{URHEBER_TASK.get(task, str(dj.get('reference', '')).strip())} ({task})"),
+            namensnennung=(f"Bild: Medical Segmentation Decathlon ({task}), CC BY-SA 4.0, bearbeitet"
+                           + (" (Segmentierung farbig eingezeichnet)" if farbschluessel else "")),
+            zitation=ZIT_MSD + ZIT_TASK.get(task, ""),
+            bearbeitung=bearb + "; als 8-bit-PNG gespeichert",
+            hinweise=(HINWEIS_SA + " " + HINWEISE_1912[b["id"]] + (HINWEIS_OV if farbschluessel else "")),
+            geprueft=GEPRUEFT_KB if b["id"] in KONTAKTBOGEN_1912 else GEPRUEFT,
+        )
+        print("ok", p.name, size, flush=True)
+
+
+def cmd_vielfalt_bestand_1912():
+    """Trägt NUR das Feld „vielfalt“ in bestehende Manifestzeilen ein (übrige Zeilen bleiben zeichengleich)."""
+    pfad = kt.Manifest(KEY).path
+    neu, n = [], 0
+    for zeile in pfad.read_text(encoding="utf-8").splitlines():
+        if not zeile.strip():
+            continue
+        e = json.loads(zeile)
+        bild_id = Path(e["staging_datei"]).stem.removeprefix("MSD_")
+        if bild_id in VIELFALT_BESTAND_1912 and not e.get("vielfalt"):
+            e["vielfalt"] = VIELFALT_BESTAND_1912[bild_id]
+            zeile = json.dumps(e, ensure_ascii=False)
+            n += 1
+        neu.append(zeile)
+    tmp = pfad.with_suffix(".tmp")
+    tmp.write_text("".join(z + "\n" for z in neu), encoding="utf-8")
+    tmp.replace(pfad)
+    print(n, "bestehende Einträge um „vielfalt“ ergänzt")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render1912":
+    cmd_render1912(sys.argv[2:])
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vielfalt1912":
+    cmd_vielfalt_bestand_1912()

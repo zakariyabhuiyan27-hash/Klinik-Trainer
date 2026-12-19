@@ -1420,3 +1420,372 @@ def cmd_vorschau1912(ids=None):
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau1912":
     cmd_vorschau1912(sys.argv[2:])
+
+
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026: Texte
+PATIENT.update({
+    "nsclcrg_r01010": "männlich, 72 Jahre (bei histologischer Diagnose); ehemaliger Raucher, 60 Packungsjahre",
+    "upenn00350": "männlich, 65 Jahre (64,8 Jahre bei der Untersuchung)",
+    "cmmd_d20419": "weiblich, 48 Jahre",
+    "cmmd_d20721": "weiblich, 60 Jahre",
+    "prostatex0192": "männlich, 68 Jahre (DICOM-Altersangabe)",
+    "ccrcc00194": "weiblich, ca. 52 Jahre (51,7 Jahre bei Diagnose); Raucherin (17,5 Packungsjahre)",
+})
+LABEL.update({
+    "nsclcrg_r01010": ("NSCLC-Radiogenomics-Klinikdaten: histology Squamous cell carcinoma, G2 Moderately differentiated, "
+                       "pathological T3 N0 M0, tumor location RUL, pleural invasion Yes, lymphovascular invasion Absent, "
+                       "EGFR/KRAS/ALK Wildtype, smoking Former (60 pack years), gg >0–25 %; DICOM SEG „3D Slicer "
+                       "segmentation result“ (1 Segment, Code „Heart“ – tatsächlich Tumorsegmentierung)"),
+    "upenn00350": ("UPENN-GBM-Klinikdaten: de-novo-Glioblastom, IDH1 Wildtype, MGMT Methylated, KPS 80, Überleben "
+                   "622 Tage nach Operation (Deceased); AIMI-SEG (radiologist corrected): Enhancing Lesion, Necrosis, Edema"),
+    "cmmd_d20419": ("CMMD-Klinikdaten: leftright L, age 48, abnormality mass, classification Malignant, "
+                    "subtype HER2-enriched"),
+    "cmmd_d20721": "CMMD-Klinikdaten: leftright R, age 60, abnormality mass, classification Malignant, subtype Luminal B",
+    "prostatex0192": ("PROSTATEx-Befundtabelle (prostatex_findings2): fid 1, zone PZ, ggg 4 (Gleason Grade Group), "
+                      "pos 31.2186 41.3789 -1.29214 (Patientenkoordinaten, mm)"),
+    "ccrcc00194": ("CPTAC-CCRCC-Klinikdaten: primary diagnosis Renal cell carcinoma, NOS (ICD-O 8312/3), tumor grade G3, "
+                   "AJCC 7th pT2b NX, Stage IV, tumor largest dimension 12.0 cm, unifocal; RTSTRUCT „LT KIDNEY - 1“ "
+                   "(CPTAC-CCRCC-Tumor-Annotations)"),
+})
+_NSCLC = dict(fachgebiet="Radiologie; Pneumologie; Thoraxchirurgie; Onkologie",
+              modalitaet="CT Thorax (präoperative Dünnschicht-CT, 1,25 mm), axial, Lungenfenster W1500/L-600",
+              modalitaet_kurz="CT-Thorax", koerperregion="Thorax, Höhe der Lungenspitzen/oberen Thoraxapertur",
+              befund_kurz="Plattenepithelkarzinom-Lunge",
+              diagnose=("Nicht-kleinzelliges Lungenkarzinom: Plattenepithelkarzinom (G2), pT3 N0 M0, rechter Oberlappen "
+                        "(NSCLC-Radiogenomics-Klinikdaten)"),
+              beschreibung=(
+                  "Axiale Dünnschicht-CT des Thorax im Lungenfenster auf Höhe der Lungenspitzen, radiologische "
+                  "Darstellung (Patient rechts = Bildseite links). Im rechten Oberlappen liegt eine große, solide, "
+                  "lobuliert begrenzte Raumforderung von etwa 5,5 cm, die medial bis an das obere Mediastinum rechts der "
+                  "Trachea heranreicht. Der Tumorrand ist unscharf mit feinen spikulären Ausläufern, im angrenzenden "
+                  "Lungenparenchym milchglasartige und retikuläre Verdichtungen. Die linke Lunge ist auf dieser Höhe frei, "
+                  "die Trachea mittelständig, im Ösophagus etwas Luft. Außerhalb des Körpers ist eine wellige Kontur von "
+                  "Kleidung bzw. Decke angeschnitten."),
+              lernhinweise=(
+                  "Plattenepithelkarzinome liegen häufig zentral bzw. mediastinumnah und sind eng mit dem Rauchen "
+                  "assoziiert (hier 60 Packungsjahre). Für das T-Stadium zählen Tumorgröße und Infiltration von Pleura, "
+                  "Thoraxwand oder Mediastinum (hier laut Datensatz Pleurainvasion, pT3); die Mediastinalinfiltration "
+                  "wird im Weichteilfenster beurteilt."))
+T_1912 = {
+    "NSCLC-RG_R01-010_ct_axial": dict(
+        _NSCLC, titel="Plattenepithelkarzinom im rechten Oberlappen – CT",
+        vielfalt=("Mann, 72 Jahre, ehemaliger Raucher (60 Packungsjahre); großes, mediastinumnahes Plattenepithelkarzinom "
+                  "(pT3 N0) im rechten Oberlappen – Gegenstück zum kleinen peripheren Adenokarzinom-Rundherd im linken "
+                  "Oberlappen (LIDC-IDRI-0377, Stadium IA).")),
+    "NSCLC-RG_R01-010_ct_axial_markiert": dict(
+        _NSCLC, titel="Plattenepithelkarzinom im rechten Oberlappen – Tumor markiert",
+        farbschluessel=("rot = Tumor (Original-Segmentierung des Datensatzes, ca. 90 ml; im DICOM SEG fälschlich mit dem "
+                        "Code „Heart“ bezeichnet)"),
+        vielfalt=("Markierte Fassung desselben Schnittbilds (Mann, 72 Jahre, pT3 N0); die Kontur umfasst den soliden "
+                  "Tumor, nicht den milchglasartigen Randsaum.")),
+}
+_GBM = dict(fachgebiet="Radiologie; Neuroradiologie; Neurochirurgie; Neuroonkologie",
+            modalitaet="MRT Kopf, T1-gewichtet nach Gadolinium (T1-KM, Navigationssequenz „stealth-post“), axial",
+            modalitaet_kurz="MRT-Kopf", koerperregion="Gehirn, Höhe der Seitenventrikel (oberhalb der Orbitae)",
+            befund_kurz="Glioblastom",
+            diagnose="Glioblastom (de novo, UPENN-GBM), IDH1-Wildtyp, MGMT-Promotor methyliert (Klinikdaten)",
+            beschreibung=(
+                "Axiale T1-gewichtete MRT nach Gadoliniumgabe oberhalb der Orbitae auf Höhe der Seitenventrikel, "
+                "radiologische Darstellung (Patient rechts = Bildseite links). Rechts temporoparietal, kortexnah, liegt "
+                "eine rundliche, etwa 2,5 cm große Läsion mit kräftiger, ringförmiger Kontrastmittelanreicherung und "
+                "zentral nicht anreichernder, hypointenser Nekrose. Das umgebende Marklager ist ausgedehnt T1-hypointens "
+                "(perifokales Ödem), in der Nachbarschaft kräftig kontrastierte kortikale Gefäße. Die Seitenventrikel "
+                "sind nicht wesentlich verlagert, die linke Hemisphäre ist unauffällig; am vorderen Bildrand ist die "
+                "lufthaltige Stirnhöhle angeschnitten."),
+            lernhinweise=(
+                "Ringförmige Anreicherung mit zentraler Nekrose und perifokalem Ödem ist typisch für das Glioblastom; "
+                "Differenzialdiagnosen sind Metastase und Hirnabszess (Diffusionsrestriktion im Abszesszentrum). Die "
+                "MGMT-Promotor-Methylierung ist ein günstiger prognostischer und prädiktiver Marker für das Ansprechen auf "
+                "Temozolomid."))
+T_1912.update({
+    "UPENN-GBM-00350_t1km_axial": dict(
+        _GBM, titel="Glioblastom rechts temporoparietal – MRT T1 mit Kontrastmittel",
+        vielfalt=("Mann, 65 Jahre, IDH-Wildtyp, MGMT methyliert, KPS 80; kleinere, kortexnahe temporoparietale Ringläsion "
+                  "rechts – Gegenstück zum großen frontotemporalen Glioblastom (ReMIND-113, Frau, 50 Jahre).")),
+    "UPENN-GBM-00350_t1km_axial_markiert": dict(
+        _GBM, titel="Glioblastom rechts temporoparietal – Tumoranteile markiert",
+        farbschluessel=("rot = kontrastmittelanreichernder Tumor (ca. 15 ml), gelb = Nekrose (ca. 3 ml), cyan = "
+                        "peritumorales Ödem (Label „Edema“, ca. 57 ml); radiologisch korrigierte KI-Segmentierung "
+                        "(BAMF/AIMI)"),
+        vielfalt=("Markierte Fassung desselben Schnittbilds; zeigt, dass das Ödem ein Vielfaches des anreichernden "
+                  "Tumorvolumens umfasst.")),
+})
+_MG = dict(fachgebiet="Radiologie; Gynäkologie/Senologie; Onkologie", modalitaet_kurz="Mammographie",
+           befund_kurz="Mammakarzinom")
+T_1912.update({
+    "CMMD_D2-0419_links_MLO": dict(
+        _MG, modalitaet="Digitale Mammographie, mediolateral-oblique Projektion (MLO), linke Brust",
+        koerperregion="Linke Brust", titel="Mammakarzinom links (HER2-enriched) – Mammographie MLO",
+        diagnose="Mammakarzinom, biopsiegesichert maligne, molekularer Subtyp HER2-enriched (CMMD-Klinikdaten)",
+        beschreibung=(
+            "Digitale Mammographie der linken Brust in mediolateral-obliquer Projektion (oben kranial/axillär, Mamille "
+            "rechts im Profil). In der unteren Brusthälfte, im mittleren bis dorsalen Drittel, liegt ein etwa 3 cm großer, "
+            "sehr dichter Herd mit unregelmäßiger, teils unscharfer Begrenzung und strangförmigen Ausläufern in das "
+            "umgebende Drüsengewebe. Das übrige Drüsengewebe ist streifig-fleckig verteilt, dazwischen reichlich "
+            "Fettgewebe. Am oberen Bildrand liegt eine ovale dichte Struktur (am ehesten axillärer Lymphknoten), am "
+            "unteren Bildrand ist die Unterbrustfalte angeschnitten. Keine eingebrannten Beschriftungen."),
+        lernhinweise=(
+            "Malignitätskriterien eines Herdbefunds sind unregelmäßige Form, unscharfe oder spikulierte Begrenzung und "
+            "hohe Dichte (BI-RADS 4–5); ein verdächtiger Herd wird in zwei Ebenen (CC und MLO) lokalisiert und bioptisch "
+            "gesichert. HER2-positive Karzinome wachsen oft rasch und werden gezielt mit Anti-HER2-Therapie (z. B. "
+            "Trastuzumab) behandelt."),
+        vielfalt=("Frau, 48 Jahre, linke Brust, Subtyp HER2-enriched; großer, sehr dichter Herd in der unteren Brusthälfte "
+                  "in MLO-Projektion – native Digitalmammographie im Unterschied zum spikulierten Filmbefund rechts "
+                  "(CBIS-DDSM P00039).")),
+    "CMMD_D2-0721_rechts_CC": dict(
+        _MG, modalitaet="Digitale Mammographie, kraniokaudale Projektion (CC), rechte Brust",
+        koerperregion="Rechte Brust, laterale Hälfte", titel="Mammakarzinom rechts lateral (Luminal B) – Mammographie CC",
+        diagnose="Mammakarzinom, biopsiegesichert maligne, molekularer Subtyp Luminal B (CMMD-Klinikdaten)",
+        beschreibung=(
+            "Digitale Mammographie der rechten Brust in kraniokaudaler Projektion (Mamille links im Profil; oben = "
+            "lateral laut DICOM-Orientierung). In der lateralen (äußeren) Brusthälfte, im mittleren Drittel zwischen "
+            "Mamille und Thoraxwand, liegt ein etwa 1,5–2 cm großer, rundlich-lobulierter Herd erhöhter Dichte mit "
+            "unscharfer, teils mikrolobulierter Begrenzung. Das Drüsengewebe ist heterogen dicht und streifig, Haut und "
+            "Mamille sind unauffällig. Am oberen Bildrand sind außerhalb der Brust Weichteile angeschnitten; keine "
+            "eingebrannten Beschriftungen."),
+        lernhinweise=(
+            "In der CC-Projektion lässt sich ein Herd nur lateral oder medial zuordnen – erst zusammen mit der "
+            "MLO-Aufnahme ergibt sich der Quadrant (am häufigsten oberer äußerer Quadrant). Luminal-B-Karzinome sind "
+            "hormonrezeptorpositiv mit hoher Proliferation (Ki-67) bzw. HER2-Positivität; neben der endokrinen Therapie "
+            "wird häufig eine Chemotherapie erwogen."),
+        vielfalt=("Frau, 60 Jahre, rechte Brust, Subtyp Luminal B; kleinerer Herd in CC-Projektion bei heterogen dichtem "
+                  "Drüsengewebe – ergänzt den großen HER2-positiven Herd (CMMD D2-0419) und den spikulierten Filmbefund "
+                  "(CBIS-DDSM P00039).")),
+})
+_PX = dict(fachgebiet="Radiologie; Urologie; Onkologie", modalitaet_kurz="MRT-Prostata",
+           koerperregion="Prostata (Mittelgeschoss), kleines Becken", befund_kurz="Prostatakarzinom",
+           diagnose=("Prostatakarzinom der peripheren Zone links, Gleason-Gradgruppe 4 (PROSTATEx-2-Befundtabelle, "
+                     "bioptisch gesichert)"))
+T_1912.update({
+    "ProstateX-0192_t2_axial": dict(
+        _PX, modalitaet="MRT Prostata (multiparametrisch, 3 T), T2-gewichtete TSE, axial",
+        titel="Prostatakarzinom in der linken peripheren Zone – MRT T2",
+        beschreibung=(
+            "Axiale T2-gewichtete MRT der Prostata (Ausschnitt 9 × 9 cm), radiologische Darstellung (Patient rechts = "
+            "Bildseite links, ventral oben). Rechts stellt sich die periphere Zone als normal signalreicher, "
+            "sichelförmiger Saum dar; links posterolateral (Bildseite rechts) ist dieser helle Saum durch ein homogen "
+            "signalarmes, unscharf begrenztes Areal von etwa 1,2 cm ersetzt. Die zentrale Drüse (Transitionalzone) ist "
+            "inhomogen und überwiegend signalarm. Dorsal grenzt das Rektum an, seitlich liegen die Levatormuskulatur "
+            "und das signalreiche Fett der Fossa ischioanalis."),
+        lernhinweise=(
+            "In der peripheren Zone ist die Diffusion (ADC/DWI) die führende Sequenz für den PI-RADS-Score, T2 dient der "
+            "Lokalisation: Ein Karzinom ersetzt das normal helle T2-Signal durch einen dunklen Bezirk. "
+            "Differenzialdiagnosen eines T2-dunklen Areals in der peripheren Zone sind Prostatitis, Narbe und "
+            "Einblutung nach Biopsie."),
+        vielfalt=("Mann, 68 Jahre, Läsion periphere Zone links, Gleason-Gradgruppe 4 – erster Prostatakarzinom-Fall im "
+                  "Archiv (die MSD-Prostata zeigt Zonenanatomie/BPH); Paar mit der ADC-Karte derselben Schicht.")),
+    "ProstateX-0192_adc_axial": dict(
+        _PX, modalitaet="MRT Prostata (multiparametrisch, 3 T), ADC-Karte aus diffusionsgewichteter EPI, axial",
+        titel="Prostatakarzinom in der linken peripheren Zone – MRT ADC-Karte",
+        beschreibung=(
+            "ADC-Karte (apparent diffusion coefficient) derselben Schichtposition und desselben Ausschnitts, "
+            "radiologische Darstellung. Links posterolateral in der peripheren Zone (Bildseite rechts) liegt ein scharf "
+            "begrenzter, rundlicher, deutlich signalarmer Herd von etwa 1–1,3 cm (eingeschränkte Diffusion), der sich "
+            "klar vom helleren übrigen Prostatagewebe abhebt. Die ADC-Karte ist mit 2-mm-Pixeln grob aufgelöst und "
+            "wirkt durch die Vergrößerung weichgezeichnet; außerhalb der Organe punktförmiges Hintergrundrauschen."),
+        lernhinweise=(
+            "Dunkel in der ADC-Karte (und hell in der hohen b-Wert-DWI) bedeutet eingeschränkte Diffusion durch dicht "
+            "gepackte Tumorzellen; ein fokaler, deutlich hypointenser Herd < 1,5 cm entspricht PI-RADS 4, ab 1,5 cm "
+            "PI-RADS 5. Der ADC-Wert korreliert invers mit dem Gleason-Grad."),
+        vielfalt=("Gleicher Patient und gleiche Schicht wie die T2-Aufnahme (Paar T2/ADC); zeigt den Befund in der für "
+                  "die periphere Zone führenden Sequenz.")),
+})
+_NZK = dict(fachgebiet="Radiologie; Urologie; Onkologie",
+            modalitaet=("CT Abdomen/Becken, kontrastverstärkt (Kontrastmittel bereits im Nierenbecken), axial, "
+                        "Weichteilfenster W400/L40"),
+            modalitaet_kurz="CT-Abdomen", koerperregion="Mittelbauch, Höhe des rechten Nierenbeckens",
+            befund_kurz="Nierenzellkarzinom",
+            diagnose=("Nierenzellkarzinom links (Kollektion CPTAC-CCRCC, klarzelliges NZK; Klinikdaten: „Renal cell "
+                      "carcinoma, NOS“, G3, pT2b, Stadium IV, größter Durchmesser 12 cm)"),
+            beschreibung=(
+                "Axiale kontrastverstärkte CT des Abdomens im Weichteilfenster, radiologische Darstellung (Patient rechts "
+                "= Bildseite links). Die linke Nierenloge wird von einer sehr großen, etwa 13 × 9 cm messenden, lobuliert "
+                "begrenzten Raumforderung eingenommen; sie besteht aus kräftig anreichernden soliden Randanteilen und "
+                "ausgedehnten zentralen hypodensen (nekrotisch-zystischen) Arealen und verdrängt das Colon descendens "
+                "nach lateral. Die rechte Niere ist regelrecht kontrastiert, im rechten Nierenbecken bereits "
+                "ausgeschiedenes Kontrastmittel. Leber, Gallenblase und das kontrastmittelgefüllte Kolon der rechten "
+                "Flexur sind angeschnitten; Aorta und Wirbelsäule mittelständig."),
+            lernhinweise=(
+                "Große Nierentumoren mit nekrotischem Zentrum und hypervaskulären soliden Anteilen sind typisch für das "
+                "klarzellige Nierenzellkarzinom. Beim Staging auf Tumorzapfen in Nierenvene und V. cava, Lymphknoten, "
+                "Nebenniere und Fernmetastasen (Lunge, Knochen) achten – die klassische Trias Flankenschmerz, Hämaturie "
+                "und tastbarer Tumor ist selten vollständig."))
+T_1912.update({
+    "CPTAC-CCRCC_C3N-00194_ct_axial": dict(
+        _NZK, titel="Großes Nierenzellkarzinom links – CT",
+        vielfalt=("Frau, ca. 52 Jahre, linke Niere, 12 cm, G3, Stadium IV – größter und am stärksten nekrotischer "
+                  "Nierentumor im Archiv; Gegenstück zum rechtsseitigen exophytischen klarzelligen NZK eines 56-jährigen "
+                  "Mannes in arterieller Phase (KiTS-00026).")),
+    "CPTAC-CCRCC_C3N-00194_ct_axial_markiert": dict(
+        _NZK, titel="Großes Nierenzellkarzinom links – Tumor markiert",
+        farbschluessel=("rot = Tumor (manuelle Annotation „LT KIDNEY - 1“ aus CPTAC-CCRCC-Tumor-Annotations, Volumen "
+                        "ca. 630 ml)"),
+        vielfalt="Markierte Fassung desselben Schnittbilds; die Kontur zeigt die Ausdehnung über die ganze linke Nierenloge."),
+})
+HINWEISE_1912 = {
+    "NSCLC-RG_R01-010_ct_axial": ("Präoperative Dünnschicht-CT (Serie „THINS“); Operation laut Datensatz 52 Tage später. "
+                                  "Wellige Kontur außerhalb des Körpers = Kleidung/Decke."),
+    "NSCLC-RG_R01-010_ct_axial_markiert": ("Kontur = Original-Tumorsegmentierung des Datensatzes; der Segmentcode im "
+                                           "DICOM SEG lautet fälschlich „Heart“, die Lage auf dem Tumor wurde visuell "
+                                           "geprüft. Ränder ± 1–2 Pixel."),
+    "UPENN-GBM-00350_t1km_axial": ("CaPTk-vorverarbeitete Serie (Navigationssequenz „stealth-post“); Schicht oberhalb der "
+                                   "Orbitae gewählt (keine Gesichtsanteile), Stirnhöhle angeschnitten."),
+    "UPENN-GBM-00350_t1km_axial_markiert": ("Schicht oberhalb der Orbitae (keine Gesichtsanteile). Markierung = KI-"
+                                            "Segmentierung (BAMF, AIMI Annotations) mit radiologischer Korrektur "
+                                            "(„radiologist 11 corrected“), eigenes Analyseergebnis DOI "
+                                            "10.5281/zenodo.8345959 (CC BY 4.0); Ränder ± 1–2 Pixel."),
+    "CMMD_D2-0419_links_MLO": ("Digitale Mammographie (8 bit) ohne eingebrannte Beschriftung (DICOM BurnedInAnnotation "
+                               "„NO“); keine Läsionsmarkierung im Datensatz – Herdlage visuell bestimmt, Seite und Diagnose "
+                               "laut Klinikdaten. Größenangabe grob (Pixelabstand 0,094 mm am Detektor)."),
+    "CMMD_D2-0721_rechts_CC": ("Digitale Mammographie (8 bit) ohne eingebrannte Beschriftung (DICOM BurnedInAnnotation "
+                               "„NO“); keine Läsionsmarkierung im Datensatz – Herdlage visuell bestimmt, Seite und Diagnose "
+                               "laut Klinikdaten; Orientierung (oben = lateral) aus DICOM PatientOrientation."),
+    "ProstateX-0192_t2_axial": ("Läsionslage aus der Koordinate der Befundtabelle auf die Schicht übertragen und visuell "
+                                "bestätigt; Ausschnitt um die Prostata. Paar mit der ADC-Karte."),
+    "ProstateX-0192_adc_axial": ("ADC-Originalauflösung 2 mm (128 × 120 Pixel), deshalb stark vergrößert und weich; "
+                                 "Paar mit der T2-Aufnahme."),
+    "CPTAC-CCRCC_C3N-00194_ct_axial": ("Im Annotationsdatensatz ist zusätzlich eine Läsion „LT RENAL VEIN - 1“ (linke "
+                                       "Nierenvene, auf einer Thorax-CT-Serie) annotiert – nicht Teil dieses Bildes."),
+    "CPTAC-CCRCC_C3N-00194_ct_axial_markiert": ("Kontur = manuelle Tumorannotation (RTSTRUCT, CPTAC-CCRCC-Tumor-"
+                                                "Annotations, DOI 10.7937/skq4-qx48, CC BY 4.0); Ränder ± 1–2 Pixel."),
+}
+PUB_1912 = {
+    "nsclc_radiogenomics": ("Bakr S, Gevaert O, Echegaray S, et al. A radiogenomic dataset of non-small cell lung cancer. "
+                            "Sci Data 2018;5:180202. doi:10.1038/sdata.2018.202"),
+    "upenn_gbm": ("Bakas S, Sako C, Akbari H, et al. The University of Pennsylvania glioblastoma (UPenn-GBM) cohort: "
+                  "advanced MRI, clinical, genomics, & radiomics. Sci Data 2022;9:453. doi:10.1038/s41597-022-01560-7"),
+    "prostatex": ("Litjens G, Debats O, Barentsz J, Karssemeijer N, Huisman H. Computer-aided detection of prostate cancer "
+                  "in MRI. IEEE Trans Med Imaging 2014;33:1083-1092. doi:10.1109/TMI.2014.2303821"),
+}
+# Kernbilder einzeln geprüft (Read-Tool auf _intern/vf1912_a_*.png), markierte Fassungen per Kontaktbogen
+KONTAKTBOGEN_1912 = {"NSCLC-RG_R01-010_ct_axial_markiert", "UPENN-GBM-00350_t1km_axial_markiert",
+                     "CPTAC-CCRCC_C3N-00194_ct_axial_markiert"}
+# Ergänzung „vielfalt“ für bereits vorhandene Einträge derselben Diagnosen (nur dieses Feld wird nachgetragen)
+VIELFALT_BESTAND_1912 = {
+    "LIDC-IDRI-0377_ct_axial": ("Typischer Fall der TCIA-Lungenkarzinom-Reihe: kleiner peripherer Rundherd im linken "
+                                "Oberlappen, Adenokarzinom Stadium IA (laut Datensatz) – Gegenstück zum großen "
+                                "mediastinumnahen Plattenepithelkarzinom (NSCLC-RG R01-010)."),
+    "LIDC-IDRI-0377_ct_axial_markiert": ("Markierte Fassung des kleinen peripheren Adenokarzinom-Rundherds (Stadium IA); "
+                                         "Vergleich: großes Plattenepithelkarzinom NSCLC-RG R01-010."),
+    "ReMIND-113_t1km_axial": ("Typischer Fall der Glioblastom-Reihe: Frau, 50 Jahre, große frontotemporale Raumforderung "
+                              "mit girlandenförmiger Anreicherung – im Gegensatz zur kleineren temporoparietalen Ringläsion "
+                              "UPENN-GBM-00350 (Mann, 65 Jahre)."),
+    "ReMIND-113_flair_axial": ("Frau, 50 Jahre (wie ReMIND-113 T1-KM); FLAIR-Gegenstück mit ausgedehntem Ödem – Vergleich "
+                               "der Ödemausdehnung mit der markierten UPENN-GBM-00350."),
+    "CBIS-DDSM_P00039_rechts_CC": ("Typischer Fall der Mammakarzinom-Reihe: spikulierter Herd rechts, digitalisierte "
+                                   "Filmmammographie (Malignität laut Datensatz) – Vergleich mit den digitalen "
+                                   "CMMD-Aufnahmen D2-0419 (HER2-enriched) und D2-0721 (Luminal B)."),
+    "CBIS-DDSM_P00039_rechts_MLO": ("MLO-Gegenstück desselben spikulierten Herdes (Filmmammographie); Vergleich mit der "
+                                    "digitalen MLO-Aufnahme CMMD D2-0419."),
+    "KiTS-00026_ct_axial": ("Typischer Fall der Nierenzellkarzinom-Reihe: Mann, 56 Jahre, exophytisches klarzelliges NZK "
+                            "rechts in arterieller Phase (pT2a N0 M0) – Gegenstück zum 12-cm-Tumor links im Stadium IV "
+                            "(CPTAC-CCRCC C3N-00194)."),
+    "KiTS-00026_ct_axial_markiert": ("Markierte Fassung (Niere und Tumor) des rechtsseitigen NZK (Mann, 56 Jahre); "
+                                     "Vergleich: CPTAC-CCRCC C3N-00194 markiert."),
+}
+for _id, _v in VIELFALT_BESTAND_1912.items():
+    T[_id]["vielfalt"] = _v       # damit ein vollständiges Neu-Rendern dieselben Manifestzeilen erzeugt
+
+
+def _zitat_bereinigt(text):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(text)).replace("&amp;", "&")).strip()
+
+
+@lru_cache(maxsize=1)
+def _quellen_zitate():
+    """Zitationen aus dem IDC-collections_index bzw. analysis_results_index (Originaltext der Datenquelle)."""
+    import ast
+    c = idc()
+    c.fetch_index("collections_index")
+    c.fetch_index("analysis_results_index")
+    out = {}
+    for _, r in c.collections_index.iterrows():
+        src = ast.literal_eval(r.sources) if isinstance(r.sources, str) else list(r.sources)
+        for s in src:
+            s = dict(s)
+            if s.get("source_type") == "original_data":
+                out.setdefault(r.collection_id, _zitat_bereinigt(s.get("citation", "")))
+    for _, r in c.analysis_results_index.iterrows():
+        out[r.analysis_result_id] = _zitat_bereinigt(r.citation)
+    return out
+
+
+def cmd_render1912(ids=None):
+    """Rendert NUR die neuen Bilder (BILDER_1912) und hängt ihre Manifest-Einträge an."""
+    alt_ids = {b["id"] for b in BILDER}
+    man = kt.Manifest(KEY)
+    ix = idc().index
+    zit = _quellen_zitate()
+    for b in BILDER_1912:
+        if ids and b["id"] not in ids:
+            continue
+        if b["id"] in alt_ids:
+            raise SystemExit(f"{b['id']}: Konflikt mit bestehendem Bild – Abbruch")
+        img, bearb, r, zusatz, pos = render_1912(b)
+        lizenzen = {r.license_short_name} | {x.license_short_name for x in zusatz}
+        if not lizenzen <= ERLAUBT or len(lizenzen) != 1:
+            raise SystemExit(f"{b['id']}: Lizenz unzulässig/uneinheitlich: {lizenzen}")
+        lizenz = lizenzen.pop()
+        p = kt.save_png(img, STAGE / f"TCIA_{b['id']}.png")
+        name, _ = KOLLEKTION[r.collection_id]
+        doi = r.source_DOI
+        study = ix.loc[ix.SeriesInstanceUID == r.SeriesInstanceUID, "StudyInstanceUID"].iloc[0]
+        t = dict(T_1912[b["id"]])
+        farbschluessel = t.pop("farbschluessel", None)
+        beschreibung = t.pop("beschreibung")
+        if farbschluessel:
+            beschreibung += " In dieser Fassung ist die Segmentierung als Kontur eingezeichnet: " + farbschluessel + "."
+        zitate = [zit[r.collection_id]] + ([PUB_1912[r.collection_id]] if r.collection_id in PUB_1912 else [])
+        urheber = f"{name}-Kollektion, The Cancer Imaging Archive (TCIA), bereitgestellt über NCI Imaging Data Commons"
+        nennung = f"Bild: {name}, The Cancer Imaging Archive (TCIA)/NCI IDC, {lizenz}, bearbeitet"
+        ar_ids = sorted({str(x.analysis_result_id) for x in zusatz if str(x.analysis_result_id) not in ("None", "nan", "")})
+        for ar in ar_ids:
+            zitate.append(zit[ar])
+            urheber += "; Segmentierung/Annotation: " + zit[ar].split(" (")[0] + " (" + ar + ")"
+        if ar_ids:
+            nennung += " (Markierung: " + ", ".join({"bamf_aimi_annotations": "BAMF/AIMI-Annotationen",
+                                                       "cptac_ccrcc_tumor_annotations": "CPTAC-CCRCC-Tumor-Annotations"}
+                                                      .get(a, a) for a in ar_ids) + f", {lizenz})"
+        oid = f"{name} / {r.PatientID} / SeriesInstanceUID {r.SeriesInstanceUID} ({pos})"
+        if zusatz:
+            oid += "; Konturen aus " + ", ".join(f"{x.Modality}-Serie {x.SeriesInstanceUID}" for x in zusatz)
+        man.add(
+            quelle_key=KEY, staging_datei=str(p), **t, beschreibung=beschreibung,
+            patient=PATIENT[b["fall"]], label_original=LABEL[b["fall"]], original_id=oid,
+            original_url=(f"https://viewer.imaging.datacommons.cancer.gov/v3/viewer/?StudyInstanceUIDs={study}"
+                          f"&SeriesInstanceUIDs={r.SeriesInstanceUID}"),
+            datensatz_url=f"https://doi.org/{doi}", lizenz=lizenz, lizenz_url=kt.LIZENZ_URLS[lizenz],
+            urheber=urheber, namensnennung=nennung,
+            zitation=" – ".join(zitate) + f". – {ZIT_TCIA}. – {ZIT_IDC}",
+            bearbeitung=bearb + "; als 8-bit-PNG gespeichert",
+            hinweise=HINWEIS_ALLG + " " + HINWEISE_1912[b["id"]],
+            geprueft=GEPRUEFT_KB if b["id"] in KONTAKTBOGEN_1912 else GEPRUEFT,
+        )
+        print("ok", p.name, img.size, lizenz, flush=True)
+
+
+def cmd_vielfalt_bestand_1912():
+    """Trägt NUR das Feld „vielfalt“ in bestehende Manifestzeilen ein (Reihenfolge und alle übrigen Felder bleiben
+    zeichengleich; Zeilen, die das Feld schon haben, bleiben unberührt)."""
+    pfad = kt.Manifest(KEY).path
+    neu, n = [], 0
+    for zeile in pfad.read_text(encoding="utf-8").splitlines():
+        if not zeile.strip():
+            continue
+        e = json.loads(zeile)
+        bild_id = Path(e["staging_datei"]).stem.removeprefix("TCIA_")
+        if bild_id in VIELFALT_BESTAND_1912 and not e.get("vielfalt"):
+            e["vielfalt"] = VIELFALT_BESTAND_1912[bild_id]
+            zeile = json.dumps(e, ensure_ascii=False)
+            n += 1
+        neu.append(zeile)
+    tmp = pfad.with_suffix(".tmp")
+    tmp.write_text("".join(z + "\n" for z in neu), encoding="utf-8")
+    tmp.replace(pfad)
+    print(n, "bestehende Einträge um „vielfalt“ ergänzt")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "render1912":
+    cmd_render1912(sys.argv[2:])
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vielfalt1912":
+    cmd_vielfalt_bestand_1912()
