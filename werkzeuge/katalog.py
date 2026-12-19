@@ -7,7 +7,8 @@ Aufruf (aus /home/user/Klinik-Trainer):
     python3 -I werkzeuge/katalog.py listen               # nur fehlende Verzeichnislisten nachladen
     python3 -I werkzeuge/katalog.py readme               # Bilder/katalog/README.md neu erzeugen
 
-Ergebnis: Bilder/katalog/<Nr>_<key>_katalog.csv (UTF-8 mit BOM, Trennzeichen ";"), eine Zeile je Bild:
+Ergebnis: Bilder/katalog/<Nr>_<key>_katalog.csv (UTF-8 mit BOM, Trennzeichen ";"), eine Zeile je Bild; sehr große
+Kataloge zusätzlich als gzip-Teilkatalog <Nr>_<key>_<Teil>_katalog.csv.gz (ISIC: TBP-Kacheln). Spalten:
     quelle_key; bild_id; patient_id; diagnose_original; diagnose_de; merkmale; lizenz; download; im_archiv
 "download" ist ein Pfad im jeweiligen Archiv (erste Pfadkomponente = Archivdatei, siehe README) oder eine URL.
 "im_archiv" nennt die KT-ID(s), wenn das Bild schon im Bildarchiv liegt (Abgleich über die Original-ID in
@@ -25,6 +26,7 @@ import ast
 import collections
 import csv
 import gzip
+import io
 import json
 import os
 import re
@@ -107,26 +109,81 @@ def lese_csv(p, delim=",", enc="utf-8-sig"):
         return [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f, delimiter=delim)]
 
 
+def katalog_datei(key, teil=""):
+    """Hauptkatalog <Nr>_<key>_katalog.csv bzw. gzip-Teilkatalog <Nr>_<key>_<teil>_katalog.csv.gz."""
+    return KAT / (f"{NR[key]}_{key}_{teil}_katalog.csv.gz" if teil else f"{NR[key]}_{key}_katalog.csv")
+
+
+def katalog_dateien(key):
+    """Vorhandene Katalogdateien einer Quelle: Hauptdatei zuerst, danach die gzip-Teilkataloge."""
+    haupt = katalog_datei(key)
+    return ([haupt] if haupt.exists() else []) + sorted(KAT.glob(f"{NR[key]}_{key}_*_katalog.csv.gz"))
+
+
+def lies_katalog(p):
+    with (gzip.open(p, "rt", encoding="utf-8-sig", newline="") if p.name.endswith(".gz")
+          else open(p, encoding="utf-8-sig", newline="")) as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+def _entpackt(p):
+    """Größe einer .gz-Datei nach dem Entpacken (gzip-Trailer ISIZE, < 4 GB)."""
+    with open(p, "rb") as f:
+        f.seek(-4, 2)
+        return int.from_bytes(f.read(4), "little")
+
+
+def _oeffne(p):
+    """Schreibdatei (UTF-8 mit BOM) über <name>.tmp; .gz reproduzierbar: mtime 0, im gzip-Kopf der CSV-Name."""
+    tmp = p.with_name(p.name + ".tmp")
+    if not p.name.endswith(".gz"):
+        return tmp, open(tmp, "w", encoding="utf-8-sig", newline=""), None
+    roh = open(tmp, "wb")
+    gz = gzip.GzipFile(filename=p.name[:-3], mode="wb", compresslevel=9, fileobj=roh, mtime=0)
+    return tmp, io.TextIOWrapper(gz, encoding="utf-8-sig", newline=""), roh
+
+
 def schreibe(key, zeilen):
-    """zeilen: Iterable von (bild_id, patient_id, diag_orig, diag_de, merkmale, lizenz, download, abgleich)."""
+    """zeilen: Iterable von (bild_id, patient_id, diag_orig, diag_de, merkmale, lizenz, download, abgleich[, teil]).
+    Zeilen ohne "teil" -> Hauptkatalog, mit "teil" -> gzip-Teilkatalog (katalog_datei); der Archiv-Abgleich
+    (Spalte im_archiv) gilt für alle Dateien der Quelle."""
     arch = archiv(key)
     KAT.mkdir(parents=True, exist_ok=True)
-    p = KAT / f"{NR[key]}_{key}_katalog.csv"
-    n, kts, diag = 0, set(), collections.Counter()
-    tmp = p.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f, delimiter=";", lineterminator="\n")
-        w.writerow(SPALTEN)
-        for b, pid, do, dd, mm, liz, dl, ab in zeilen:
+    offen, kts = {}, set()  # teil -> [Pfad, tmp, Textdatei, Rohdatei, writer, Zeilen, Diagnosen]
+    try:
+        for b, pid, do, dd, mm, liz, dl, ab, *teil in zeilen:
+            t = teil[0] if teil else ""
+            if t not in offen:
+                p = katalog_datei(key, t)
+                tmp, f, roh = _oeffne(p)
+                w = csv.writer(f, delimiter=";", lineterminator="\n")
+                w.writerow(SPALTEN)
+                offen[t] = [p, tmp, f, roh, w, 0, collections.Counter()]
+            o = offen[t]
             ia = arch.get(ab, []) if ab else []
             kts.update(ia)
-            diag[dd] += 1
-            w.writerow([key, b, pid, do, dd, mm, liz, dl, ",".join(ia)])
-            n += 1
-    tmp.replace(p)
+            o[4].writerow([key, b, pid, do, dd, mm, liz, dl, ",".join(ia)])
+            o[5] += 1
+            o[6][dd] += 1
+    except BaseException:
+        for _, tmp, f, roh, *_ in offen.values():
+            f.close()
+            if roh:
+                roh.close()
+            tmp.unlink(missing_ok=True)
+        raise
+    n = 0
+    for p, tmp, f, roh, _, k, diag in offen.values():
+        f.close()  # bei .gz: schreibt den gzip-Trailer
+        if roh:
+            roh.close()
+        tmp.replace(p)
+        n += k
+        print(f"{p.name}: {k} Zeilen, {p.stat().st_size / 1e6:.1f} MB"
+              + (f" (entpackt {_entpackt(p) / 1e6:.1f} MB)" if p.name.endswith(".gz") else "")
+              + f", {len(diag)} Diagnosen", flush=True)
     alle_kt = {k for v in arch.values() for k in v}
-    print(f"{p.name}: {n} Zeilen, {p.stat().st_size / 1e6:.1f} MB, {len(diag)} Diagnosen, "
-          f"Archiv-Abgleich {len(kts)}/{len(alle_kt)} KT-IDs", flush=True)
+    print(f"  Archiv-Abgleich {len(kts)}/{len(alle_kt)} KT-IDs", flush=True)
     if alle_kt - kts:
         print("  ohne Katalogtreffer:", ", ".join(sorted(alle_kt - kts)[:12]))
     return n
@@ -861,6 +918,7 @@ ISIC_SUCHE = "https://api.isic-archive.com/api/v2/images/search/"
 ISIC_Q = "copyright_license:CC-0 OR copyright_license:CC-BY"
 ISIC_OK = ("CC-0", "CC-BY")
 ISIC_SEITE = "https://api.isic-archive.com/images/{}/"  # stabile Bildseite (keine ablaufenden S3-Links)
+ISIC_TBP_TEIL = "TBP-Kacheln"  # TBP-Kacheln/-Übersichtskacheln -> 12_ISIC_TBP-Kacheln_katalog.csv.gz (Dateigröße)
 
 
 def _isic_ordner():
@@ -1211,7 +1269,7 @@ def _isic_zeile(r):
            ("ACHTUNG Kopf/Hals – vor Nutzung prüfen/verpixeln" + ("" if kopf else " (Übersichtsaufnahme)"))
            if kopf or bt in ISIC_UEBERSICHT or (not teile and "overview" in bt) else "")
     return (iid, str(c.get("patient_id") or ""), do, dd, mm, str(r.get("copyright_license") or ""),
-            ISIC_SEITE.format(iid), iid)
+            ISIC_SEITE.format(iid), iid, ISIC_TBP_TEIL if bt.startswith("TBP") else "")
 
 
 def _isic_zeilen(d=None):
@@ -1285,15 +1343,32 @@ UEBERSICHT = """| Quelle | Umfang (ca.) | Zugang | Lizenz |
 """
 
 
+def _isic_dateien(z):
+    """README-Absatz zu den beiden ISIC-Dateien (Zeilen, Größe, Inhalt, Öffnen der .gz)."""
+    if not z:
+        return ""
+    t = ["- Zwei Dateien (wegen der Dateigröße geteilt, gleiches Format, Archiv-Abgleich `im_archiv` in beiden):\n"]
+    for d in z["teile"]:
+        was = ("nur Kacheln aus der 3D-Ganzkörperfotografie (TBP-Kacheln und TBP-Übersichtskacheln), je Bild nur "
+               "ca. 100–150 px – für Lehrfälle meist zu klein" if d["roh"] else
+               "dermatoskopische, klinische (Nahaufnahme/Übersicht) und RCM-Bilder")
+        t.append(f"  - `{d['name']}`: {d['n']:,} Bilder, {d['mb']:.1f} MB"
+                 + (f" (gzip, entpackt {d['roh']:.1f} MB)" if d["roh"] else "") + f" – {was}; häufigste Diagnosen: "
+                 + "; ".join(f"{a} ({b:,})" for a, b in d["top"]) + ".\n")
+    t.append("  Die `.gz`-Datei vor dem Öffnen entpacken (Mac: Doppelklick im Finder oder `gunzip -k <datei>.csv.gz`; "
+             "Windows: 7-Zip), dann die `.csv` in Excel öffnen.\n")
+    return "".join(t)
+
+
 def readme():
     zeilen = []
     for k, _ in QUELLEN:
-        p = KAT / f"{NR[k]}_{k}_katalog.csv"
-        if not p.exists():
+        dateien = katalog_dateien(k)  # Hauptkatalog + ggf. gzip-Teilkataloge (ISIC: TBP-Kacheln)
+        if not dateien:
             zeilen.append((k, None))
             continue
-        with open(p, encoding="utf-8-sig", newline="") as f:
-            rs = list(csv.DictReader(f, delimiter=";"))
+        teile = [(p, lies_katalog(p)) for p in dateien]
+        rs = [r for _, tr in teile for r in tr]
         diag = collections.Counter(r["diagnose_de"] for r in rs)
         if k in ("NIH-CXR14",):
             diag = collections.Counter(t for r in rs for t in r["diagnose_de"].split(" + "))
@@ -1310,8 +1385,13 @@ def readme():
         pats = {r["patient_id"] for r in rs if r["patient_id"]}
         lz = collections.Counter(r["lizenz"] for r in rs)  # Lizenz je Bild (ISIC) -> Verteilung angeben
         liz = lz.most_common(1)[0][0] if len(lz) == 1 else " / ".join(f"{a} {b:,}" for a, b in lz.most_common())
-        zeilen.append((k, dict(n=len(rs), mb=p.stat().st_size / 1e6, pat=len(pats), arch=sum(1 for r in rs if r["im_archiv"]),
-                               top=diag.most_common(10 if k == "ISIC" else 6), datei=p.name, liz=liz)))
+        info = [dict(name=p.name, n=len(tr), mb=p.stat().st_size / 1e6,
+                     roh=_entpackt(p) / 1e6 if p.name.endswith(".gz") else None,
+                     top=collections.Counter(r["diagnose_de"].split(" – ")[0] for r in tr).most_common(3)) for p, tr in teile]
+        datei = (f"`{info[0]['name']}`" if len(info) == 1 else " + ".join(
+            f"`{d['name']}` ({d['n']:,} Z., {d['mb']:.1f} MB{' gzip' if d['roh'] else ''})" for d in info))
+        zeilen.append((k, dict(n=len(rs), mb=sum(d["mb"] for d in info), pat=len(pats), arch=sum(1 for r in rs if r["im_archiv"]),
+                               top=diag.most_common(10 if k == "ISIC" else 6), datei=datei, liz=liz, teile=info)))
     gesamt = sum(z["n"] for _, z in zeilen if z)
     mb = sum(z["mb"] for _, z in zeilen if z)
     t = [f"""# Bildkataloge – alle zugänglichen Bilder je Datenbank
@@ -1319,11 +1399,15 @@ def readme():
 Stand: {time.strftime('%d.%m.%Y')} · erzeugt mit `python3 -I werkzeuge/katalog.py alle` und `… readme`.
 Die Kataloge listen **jedes verfügbare Bild** der Datensätze aus deren Metadaten – es wurden dafür **keine Bilder
 geladen**. Sie dienen dazu, gezielt weitere Patientinnen/Patienten derselben Diagnose (Vielfalt) auszuwählen und die
-Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **{gesamt:,} Zeilen** in {sum(1 for _, z in zeilen if z)} Dateien
-({mb:.1f} MB).
+Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **{gesamt:,} Zeilen** in {sum(len(z['teile']) for _, z in zeilen if z)} Dateien
+({mb:.1f} MB, .gz-Dateien komprimiert gezählt).
 
 ## Dateiformat
-`<Nr>_<key>_katalog.csv` (Nr = Ordnernummer im Bildarchiv), UTF-8 mit BOM, Trennzeichen `;`, eine Zeile je Bild:
+`<Nr>_<key>_katalog.csv` (Nr = Ordnernummer im Bildarchiv), UTF-8 mit BOM, Trennzeichen `;`, eine Zeile je Bild.
+Sehr große Kataloge sind geteilt: der Teilkatalog `<Nr>_<key>_<Teil>_katalog.csv.gz` hat dasselbe Format, ist aber
+gzip-komprimiert – erst entpacken (Mac: Doppelklick im Finder oder `gunzip -k <datei>.csv.gz`; Windows: 7-Zip
+„Hier entpacken“), dann die `.csv` wie gewohnt in Excel öffnen; in Python/Colab direkt lesbar mit
+`pandas.read_csv("<datei>.csv.gz", sep=";")`. Spalten:
 
 | Spalte | Inhalt |
 |---|---|
@@ -1348,7 +1432,7 @@ Gesichtsbildern ausschließen).
 """]
     for k, z in zeilen:
         if z:
-            t.append(f"| {NR[k]} | {k} | `{z['datei']}` | {z['n']:,} | {z['pat'] or '–'} | {z['arch']} | {z['mb']:.1f} | {z['liz']} |\n")
+            t.append(f"| {NR[k]} | {k} | {z['datei']} | {z['n']:,} | {z['pat'] or '–'} | {z['arch']} | {z['mb']:.1f} | {z['liz']} |\n")
         else:
             t.append(f"| {NR[k]} | {k} | – | noch nicht erstellt | | | | |\n")
     t.append("\n## Häufigste Diagnosen (diagnose_de)\n")
@@ -1380,7 +1464,7 @@ Gesichtsbildern ausschließen).
 - Labels stammen aus den Datensätzen (teils automatisch/NLP, z. B. NIH) – vor Lehreinsatz ärztlich prüfen.
 
 ## ISIC – Lesehilfe
-- Bildtyp: dermatoskopisch (mit Kontakt/Polarisation, falls angegeben), klinisch (Nahaufnahme/Übersicht),
+""" + _isic_dateien(dict(zeilen).get("ISIC")) + """- Bildtyp: dermatoskopisch (mit Kontakt/Polarisation, falls angegeben), klinisch (Nahaufnahme/Übersicht),
   **TBP-Kachel** = Ausschnitt aus einer 3D-Ganzkörperfotografie (Total Body Photography, ca. 100–150 px, Weißlicht oder
   kreuzpolarisiert; Übersichtskachel = größerer Ausschnitt), RCM = konfokale Reflexionsmikroskopie.
 - Alter = `age_approx` (auf 5 Jahre gerundet). „Aufnahmetag“ = `acquisition_day` (Bezugspunkt im Archiv nicht

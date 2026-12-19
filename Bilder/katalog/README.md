@@ -3,11 +3,15 @@
 Stand: 19.12.2026 · erzeugt mit `python3 -I werkzeuge/katalog.py alle` und `… readme`.
 Die Kataloge listen **jedes verfügbare Bild** der Datensätze aus deren Metadaten – es wurden dafür **keine Bilder
 geladen**. Sie dienen dazu, gezielt weitere Patientinnen/Patienten derselben Diagnose (Vielfalt) auszuwählen und die
-Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **751,580 Zeilen** in 18 Dateien
-(149.1 MB).
+Bilder bei Bedarf vollständig herunterzuladen. Insgesamt **751,580 Zeilen** in 19 Dateien
+(99.7 MB, .gz-Dateien komprimiert gezählt).
 
 ## Dateiformat
-`<Nr>_<key>_katalog.csv` (Nr = Ordnernummer im Bildarchiv), UTF-8 mit BOM, Trennzeichen `;`, eine Zeile je Bild:
+`<Nr>_<key>_katalog.csv` (Nr = Ordnernummer im Bildarchiv), UTF-8 mit BOM, Trennzeichen `;`, eine Zeile je Bild.
+Sehr große Kataloge sind geteilt: der Teilkatalog `<Nr>_<key>_<Teil>_katalog.csv.gz` hat dasselbe Format, ist aber
+gzip-komprimiert – erst entpacken (Mac: Doppelklick im Finder oder `gunzip -k <datei>.csv.gz`; Windows: 7-Zip
+„Hier entpacken“), dann die `.csv` wie gewohnt in Excel öffnen; in Python/Colab direkt lesbar mit
+`pandas.read_csv("<datei>.csv.gz", sep=";")`. Spalten:
 
 | Spalte | Inhalt |
 |---|---|
@@ -41,7 +45,7 @@ Gesichtsbildern ausschließen).
 | 16 | PBC | `16_PBC_katalog.csv` | 17,092 | – | 33 | 3.0 | CC BY 4.0 |
 | 15 | NCT-CRC | `15_NCT-CRC_katalog.csv` | 107,180 | – | 27 | 9.4 | CC BY 4.0 |
 | 11 | SCIN | `11_SCIN_katalog.csv` | 10,407 | 5033 | 50 | 4.0 | SCIN Data Use License |
-| 12 | ISIC | `12_ISIC_katalog.csv` | 333,084 | 8127 | 50 | 84.2 | CC-BY 280,267 / CC-0 52,817 |
+| 12 | ISIC | `12_ISIC_katalog.csv` (98,617 Z., 29.7 MB) + `12_ISIC_TBP-Kacheln_katalog.csv.gz` (234,467 Z., 5.1 MB gzip) | 333,084 | 8127 | 50 | 34.8 | CC-BY 280,267 / CC-0 52,817 |
 | 20 | CirCor | `20_CirCor_katalog.csv` | 3,163 | 942 | 5 | 0.8 | ODC-BY 1.0 |
 | 19 | MIT-BIH | `19_MIT-BIH_katalog.csv` | 48 | 48 | 21 | 0.0 | ODC-BY 1.0 |
 | 21 | CHB-MIT | `21_CHB-MIT_katalog.csv` | 676 | 24 | 3 | 0.1 | ODC-BY 1.0 |
@@ -107,6 +111,10 @@ Spalte `download` = Pfad innerhalb der unten genannten Archivdatei (bzw. URL); a
 - Labels stammen aus den Datensätzen (teils automatisch/NLP, z. B. NIH) – vor Lehreinsatz ärztlich prüfen.
 
 ## ISIC – Lesehilfe
+- Zwei Dateien (wegen der Dateigröße geteilt, gleiches Format, Archiv-Abgleich `im_archiv` in beiden):
+  - `12_ISIC_katalog.csv`: 98,617 Bilder, 29.7 MB – dermatoskopische, klinische (Nahaufnahme/Übersicht) und RCM-Bilder; häufigste Diagnosen: benigne o. n. A. (53,609); melanozytärer Nävus (27,969); Basalzellkarzinom (2,925).
+  - `12_ISIC_TBP-Kacheln_katalog.csv.gz`: 234,467 Bilder, 5.1 MB (gzip, entpackt 54.6 MB) – nur Kacheln aus der 3D-Ganzkörperfotografie (TBP-Kacheln und TBP-Übersichtskacheln), je Bild nur ca. 100–150 px – für Lehrfälle meist zu klein; häufigste Diagnosen: benigne o. n. A. (216,736); ohne Diagnose (16,990); melanozytärer Nävus (243).
+  Die `.gz`-Datei vor dem Öffnen entpacken (Mac: Doppelklick im Finder oder `gunzip -k <datei>.csv.gz`; Windows: 7-Zip), dann die `.csv` in Excel öffnen.
 - Bildtyp: dermatoskopisch (mit Kontakt/Polarisation, falls angegeben), klinisch (Nahaufnahme/Übersicht),
   **TBP-Kachel** = Ausschnitt aus einer 3D-Ganzkörperfotografie (Total Body Photography, ca. 100–150 px, Weißlicht oder
   kreuzpolarisiert; Übersichtskachel = größerer Ausschnitt), RCM = konfokale Reflexionsmikroskopie.

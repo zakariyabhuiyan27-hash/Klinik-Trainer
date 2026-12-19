@@ -1209,7 +1209,8 @@ FAELLE_1912 = {
     # (BAMF/AIMI-Annotationen, eigenes Analyseergebnis in IDC, CC BY 4.0).
     "upenn00350": dict(col="upenn_gbm", pat="UPENN-GBM-00350",
                        regeln=[("t1km", "MR", r"stealth-post|[Pp]ost"), ("flair", "MR", r"[Ff][Ll][Aa][Ii][Rr]"),
-                               ("seg", "SEG", r"radiologist \d+ corrected")]),
+                               ("seg", "SEG", r"radiologist \d+ corrected")],
+                       uid_endung={"seg": ".1722971748.365707"}),   # SEG mit Referenz auf die T1-KM-Serie
     # Nierenzellkarzinom (CPTAC-CCRCC): kontrastverstärkte CT Abdomen/Becken + manuelle Tumorkontur (RTSTRUCT).
     "ccrcc00194": dict(col="cptac_ccrcc", pat="C3N-00194",
                        regeln=[("ct", "CT", r"^ABD/PEL\s+3\.0\s+B40f$"), ("seg", "RTSTRUCT", r"KIDNEY")],
@@ -1219,6 +1220,16 @@ FAELLE_1912 = {
     "cmmd_kand1912": dict(col="cmmd", pat=["D2-0721", "D2-0622", "D2-0419", "D2-0370", "D1-1166",
                                            "D1-0813", "D1-1030", "D1-0949", "D1-0854", "D1-0694"],
                           regeln=[("mg", "MG", None)]),
+    # Prostatakarzinom (PROSTATEx, multiparametrische MRT 3 T): Kandidatenpool mit Befunden der peripheren Zone,
+    # Gleason-Gradgruppe 4–5 laut prostatex_findings2 (ProstateX-2); ausgewählt wird der am besten sichtbare Herd.
+    "prostatex_kand1912": dict(col="prostatex", pat=["ProstateX-0077", "ProstateX-0192", "ProstateX-0195",
+                                                     "ProstateX-0103", "ProstateX-0196"],
+                               regeln=[("t2", "MR", r"^t2_tse_tra$"), ("adc", "MR", r"_ADC$")]),
+    # Ausgewählt nach Sichtung (Kontaktbögen _intern/vf1912_k_cmmd*.jpg, vf1912_k_prostatex.jpg):
+    "cmmd_d20419": dict(col="cmmd", pat="D2-0419", regeln=[("mg", "MG", None)]),
+    "cmmd_d20721": dict(col="cmmd", pat="D2-0721", regeln=[("mg", "MG", None)]),
+    "prostatex0192": dict(col="prostatex", pat="ProstateX-0192",
+                          regeln=[("t2", "MR", r"^t2_tse_tra$"), ("adc", "MR", r"_ADC$")]),
 }
 FAELLE.update(FAELLE_1912)
 
@@ -1278,3 +1289,134 @@ def _seg_masken(fall, meta, rx_segment):  # noqa: F811 – erweitert um RTSTRUCT
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in ("plan1912", "fetch1912"):
     _faelle = sys.argv[2:] or list(FAELLE_1912)
     cmd_plan(_faelle) if sys.argv[1] == "plan1912" else cmd_fetch(_faelle)
+
+
+# --------------------------------------------------------------------------- VIELFALT 19.12.2026: Bilder
+# z = Schichtindex im nach Position sortierten Volumen (0 = kaudalste Schicht); alle Bilder visuell geprüft.
+BILDER_1912 = [
+    dict(id="NSCLC-RG_R01-010_ct_axial", fall="nsclcrg_r01010", art="schicht", rolle="ct", z=238, fenster=(-600, 1500)),
+    dict(id="NSCLC-RG_R01-010_ct_axial_markiert", fall="nsclcrg_r01010", art="schicht", rolle="ct", z=238,
+         fenster=(-600, 1500), marken=[("seg", r"^1:", (255, 45, 45))]),
+    # Schicht oberhalb der Orbitae (keine Gesichtsanteile; Schichten ≤ 112 zeigen Orbitadach/Bulbi)
+    dict(id="UPENN-GBM-00350_t1km_axial", fall="upenn00350", art="schicht", rolle="t1km", z=116, fenster="mrt"),
+    dict(id="UPENN-GBM-00350_t1km_axial_markiert", fall="upenn00350", art="schicht", rolle="t1km", z=116, fenster="mrt",
+         marken=[("seg", r"Enhancing", (255, 45, 45)), ("seg", r"Necrosis", (255, 215, 0)), ("seg", r"Edema", (0, 215, 255))]),
+    dict(id="CMMD_D2-0419_links_MLO", fall="cmmd_d20419", art="mg_digital", rolle="mg", seite="L",
+         ansicht="medio-lateral oblique"),
+    dict(id="CMMD_D2-0721_rechts_CC", fall="cmmd_d20721", art="mg_digital", rolle="mg", seite="R", ansicht="cranio-caudal"),
+    # Ausschnitt 90 × 90 mm um die Prostata; Zentrum relativ zur Läsionskoordinate (prostatex_findings2, fid 1)
+    dict(id="ProstateX-0192_t2_axial", fall="prostatex0192", art="mr_ausschnitt", rolle="t2", fid=1, mm=90,
+         versatz_mm=(-10, -12)),
+    dict(id="ProstateX-0192_adc_axial", fall="prostatex0192", art="mr_ausschnitt", rolle="adc", fid=1, mm=90,
+         versatz_mm=(-10, -12), ziel_px=720),
+    dict(id="CPTAC-CCRCC_C3N-00194_ct_axial", fall="ccrcc00194", art="schicht", rolle="ct", z=95, fenster=(40, 400)),
+    dict(id="CPTAC-CCRCC_C3N-00194_ct_axial_markiert", fall="ccrcc00194", art="schicht", rolle="ct", z=95,
+         fenster=(40, 400), marken=[("seg", r"KIDNEY", (255, 45, 45))]),
+]
+KOLLEKTION.update({
+    "nsclc_radiogenomics": ("NSCLC Radiogenomics", "Data for NSCLC Radiogenomics Collection"),
+    "upenn_gbm": ("UPENN-GBM", "Multi-parametric magnetic resonance imaging (mpMRI) scans for de novo Glioblastoma "
+                  "(GBM) patients from the University of Pennsylvania Health System (UPENN-GBM)"),
+    "cmmd": ("CMMD", "The Chinese Mammography Database (CMMD): An online mammography database with biopsy confirmed "
+             "types for machine diagnosis of breast"),
+    "prostatex": ("PROSTATEx", "SPIE-AAPM PROSTATEx Challenge Data"),
+    "cptac_ccrcc": ("CPTAC-CCRCC", "The Clinical Proteomic Tumor Analysis Consortium Clear Cell Renal Cell Carcinoma "
+                    "Collection (CPTAC-CCRCC)"),
+})
+# Konturtext je Fall (ersetzt den allgemeinen Text „Original-Segmentierung (DICOM SEG)“ aus render_bild)
+KONTUR_1912 = {
+    "nsclcrg_r01010": "Kontur der Original-Tumorsegmentierung des Datensatzes (3D Slicer, DICOM SEG) eingezeichnet",
+    "upenn00350": ("Konturen der radiologisch korrigierten KI-Segmentierung (BAMF/AIMI-Annotationen, DICOM SEG) "
+                   "eingezeichnet"),
+    "ccrcc00194": ("Kontur der manuellen Tumorannotation (CPTAC-CCRCC-Tumor-Annotations, DICOM RTSTRUCT) "
+                   "eingezeichnet"),
+}
+
+
+def _befund_pos(fall, fid):
+    """Läsionskoordinate (Patientenkoordinaten, mm) aus der IDC-Klinik-Tabelle prostatex_findings2."""
+    kf = idc().get_clinical_table("prostatex_findings2") if hasattr(idc(), "get_clinical_table") else None
+    if kf is None:
+        import glob
+        import pandas as pd
+        kf = pd.read_parquet(glob.glob(str(Path.home() / ".local/share/IDC/*/clinical_data/prostatex_findings2*"))[0])
+    pat = FAELLE[fall]["pat"]
+    x = kf[(kf.dicom_patient_id == pat) & (kf.fid.astype(int) == int(fid))].iloc[0]
+    return np.array([float(v) for v in str(x.pos).split()]), x
+
+
+def render_1912(b):
+    """-> (PIL.Image, Bearbeitungstext, Hauptserie, Zusatzserien, Positionsangabe) für BILDER_1912."""
+    import pydicom
+    art = b["art"]
+    if art == "schicht":
+        img, bearb, r = render_bild(b)
+        zusatz = []
+        if b.get("marken"):
+            bearb = bearb.replace("Konturen der Original-Segmentierung (DICOM SEG) eingezeichnet", KONTUR_1912[b["fall"]])
+            zusatz = [x for _, x in serien_aufloesen(b["fall"])["seg"].iterrows()]
+        return img, bearb, r, zusatz, re.search(r"axiale Schicht \d+ von \d+", bearb).group(0)
+    if art == "mr_ausschnitt":
+        r = _serie(b["fall"], b["rolle"])
+        v, m = _volumen(b["fall"], r.SeriesInstanceUID)
+        pos, _ = _befund_pos(b["fall"], b["fid"])
+        z = int(np.argmin(np.abs(m["pos"] - pos @ m["normal"])))
+        d = pos - m["ipp"][z]
+        sp_r, sp_c = m["spacing"]
+        zeile = d @ m["iop"][3:] / sp_r + b["versatz_mm"][0] / sp_r
+        spalte = d @ m["iop"][:3] / sp_c + b["versatz_mm"][1] / sp_c
+        hr, hc = b["mm"] / 2 / sp_r, b["mm"] / 2 / sp_c
+        y0, y1, x0, x1 = int(round(zeile - hr)), int(round(zeile + hr)), int(round(spalte - hc)), int(round(spalte + hc))
+        if y0 < 0 or x0 < 0 or y1 > v.shape[1] or x1 > v.shape[2]:
+            raise ValueError(f"{b['id']}: Ausschnitt außerhalb des Bildes")
+        g = radiologisch(_mr_grau(v[z])[y0:y1, x0:x1], m)
+        ziel = b.get("ziel_px")
+        f = (ziel / g.shape[1]) if ziel else _faktor(*g.shape)
+        img = Image.fromarray(g).resize((round(g.shape[1] * f), round(g.shape[0] * f)), Image.LANCZOS)
+        bearb = (f"aus DICOM gerendert, Grauwerte linear zwischen 0,5. und 99,5. Perzentil des Gewebesignals, axiale "
+                 f"Schicht {z + 1} von {v.shape[0]} (Serie „{_beschr(r)}“, Pixel {sp_c:g} mm), Ausschnitt "
+                 f"{b['mm']} × {b['mm']} mm um die Prostata, radiologische Orientierung, "
+                 f"{f:.0f}-fach vergrößert (Lanczos)")
+        return img, bearb, r, [], f"axiale Schicht {z + 1} von {v.shape[0]}"
+    if art == "mg_digital":
+        r = _serie(b["fall"], b["rolle"])
+        treffer = []
+        for pf in sorted(serien_ordner(b["fall"], r.SeriesInstanceUID).glob("*.dcm")):
+            d = pydicom.dcmread(pf)
+            ansicht = d.ViewCodeSequence[0].CodeMeaning if "ViewCodeSequence" in d else str(getattr(d, "ViewPosition", ""))
+            if str(getattr(d, "ImageLaterality", "")) == b["seite"] and ansicht == b["ansicht"]:
+                treffer.append(d)
+        if len(treffer) != 1:
+            raise ValueError(f"{b['id']}: {len(treffer)} passende Aufnahmen")
+        d = treffer[0]
+        if d.PhotometricInterpretation != "MONOCHROME2" or int(d.BitsStored) != 8:
+            raise ValueError(f"{b['id']}: unerwartetes Pixelformat {d.PhotometricInterpretation}/{d.BitsStored}")
+        a = d.pixel_array
+        img = kt.fit_max(Image.fromarray(a.astype(np.uint8)), 2048)
+        bearb = (f"aus DICOM (digitale Mammographie, 8 bit, MONOCHROME2) übernommen, Grauwerte unverändert, "
+                 f"Originalorientierung, von {a.shape[1]} × {a.shape[0]} px auf {img.size[0]} × {img.size[1]} px "
+                 f"verkleinert (Lanczos)")
+        return img, bearb, r, [], f"Aufnahme SOPInstanceUID {d.SOPInstanceUID}"
+    raise ValueError(art)
+
+
+def cmd_vorschau1912(ids=None):
+    """Probe-Render NUR nach staging/TCIA/_intern/ (Sichtprüfung), schreibt keine Staging-Dateien."""
+    pfade = []
+    for b in BILDER_1912:
+        if ids and b["id"] not in ids:
+            continue
+        img, bearb, r, zusatz, pos = render_1912(b)
+        pz = kt.save_png(img, INTERN / f"vf1912_v_{b['id']}.png")
+        ans = img.copy()
+        ans.thumbnail((1024, 1024))
+        ans.save(INTERN / f"vf1912_a_{b['id']}.png")           # verkleinerte Ansicht für die Sichtung
+        print(pz.name, img.size, r.license_short_name, "|", bearb, "|", pos, flush=True)
+        pfade.append(pz)
+    if len(pfade) > 1:
+        kt.contact_sheet(pfade, INTERN / "vf1912_k_vorschau.jpg", cols=4, cell=330,
+                         labels=[p.stem.replace("vf1912_v_", "") for p in pfade])
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "vorschau1912":
+    cmd_vorschau1912(sys.argv[2:])
