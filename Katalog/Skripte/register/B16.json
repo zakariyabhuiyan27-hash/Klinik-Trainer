@@ -1,0 +1,428 @@
+[
+[
+"SR – sinus rhythm",
+16748,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Sinusrhythmus (normaler Grundrhythmus)"
+],
+[
+"NORM – normal ECG",
+9514,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"normales EKG"
+],
+[
+"ABQRS – abnormal QRS",
+3327,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"auffälliger QRS-Komplex"
+],
+[
+"IMI – inferior myocardial infarction",
+2676,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Hinterwandinfarkt (inferiorer Herzinfarkt)"
+],
+[
+"ASMI – anteroseptal myocardial infarction",
+2357,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"anteroseptaler Herzinfarkt (Vorderwand/Septum)"
+],
+[
+"LVH – left ventricular hypertrophy",
+2132,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"linksventrikuläre Hypertrophie (verdickte linke Herzkammer)"
+],
+[
+"NDT – non-diagnostic T abnormalities",
+1825,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische T-Wellen-Veränderungen (nicht diagnostisch)"
+],
+[
+"LAFB – left anterior fascicular block",
+1623,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"linksanteriorer Hemiblock"
+],
+[
+"AFIB – atrial fibrillation",
+1514,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Vorhofflimmern"
+],
+[
+"ISC_ – non-specific ischemic",
+1272,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische Ischämiezeichen (Minderdurchblutung)"
+],
+[
+"PVC – ventricular premature complex",
+1143,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"ventrikuläre Extrasystole (Extraschlag aus der Kammer)"
+],
+[
+"IRBBB – incomplete right bundle branch block",
+1118,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"inkompletter Rechtsschenkelblock"
+],
+[
+"STD_ – non-specific ST depression",
+1009,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische ST-Senkung"
+],
+[
+"VCLVH – voltage criteria (QRS) for left ventricular hypertrophy",
+875,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Spannungskriterien für linksventrikuläre Hypertrophie"
+],
+[
+"STACH – sinus tachycardia",
+826,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Sinustachykardie (zu schneller Sinusrhythmus)"
+],
+[
+"1AVB – first degree AV block",
+793,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"AV-Block 1. Grades"
+],
+[
+"IVCD – non-specific intraventricular conduction disturbance (block)",
+787,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische intraventrikuläre Leitungsstörung"
+],
+[
+"SARRH – sinus arrhythmia",
+772,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Sinusarrhythmie"
+],
+[
+"NST_ – non-specific ST changes",
+767,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische ST-Veränderungen"
+],
+[
+"ISCAL – ischemic in anterolateral leads",
+659,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in anterolateralen Ableitungen"
+],
+[
+"SBRAD – sinus bradycardia",
+637,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Sinusbradykardie (zu langsamer Sinusrhythmus)"
+],
+[
+"QWAVE – Q waves present",
+548,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Q-Zacken vorhanden"
+],
+[
+"CRBBB – complete right bundle branch block",
+541,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"kompletter Rechtsschenkelblock"
+],
+[
+"CLBBB – complete left bundle branch block",
+536,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"kompletter Linksschenkelblock"
+],
+[
+"ILMI – inferolateral myocardial infarction",
+478,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"inferolateraler Herzinfarkt"
+],
+[
+"LOWT – low amplitude T-waves",
+438,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"flache T-Wellen"
+],
+[
+"LAO/LAE – left atrial overload/enlargement",
+426,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Belastung/Vergrößerung des linken Vorhofs"
+],
+[
+"NT_ – non-specific T-wave changes",
+423,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische T-Wellen-Veränderungen"
+],
+[
+"PAC – atrial premature complex",
+398,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"supraventrikuläre Extrasystole (Extraschlag aus dem Vorhof)"
+],
+[
+"AMI – anterior myocardial infarction",
+353,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Vorderwandinfarkt"
+],
+[
+"LPR – prolonged PR interval",
+340,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"verlängerte PQ-Zeit (PR-Intervall)"
+],
+[
+"PACE – normal functioning artificial pacemaker",
+294,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Herzschrittmacher (normal arbeitend)"
+],
+[
+"INVT – inverted T-waves",
+294,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"negative T-Wellen"
+],
+[
+"ALMI – anterolateral myocardial infarction",
+288,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"anterolateraler Herzinfarkt"
+],
+[
+"ISCIN – ischemic in inferior leads",
+218,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in inferioren Ableitungen"
+],
+[
+"INJAS – subendocardial injury in anteroseptal leads",
+214,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"subendokardiale Schädigung anteroseptal"
+],
+[
+"LMI – lateral myocardial infarction",
+201,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Seitenwandinfarkt (lateral)"
+],
+[
+"LVOLT – low QRS voltages in the frontal and horizontal leads",
+182,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Niedervoltage (kleine QRS-Ausschläge)"
+],
+[
+"DIG – digitalis-effect",
+181,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Digitalis-Wirkung im EKG"
+],
+[
+"ISCIL – ischemic in inferolateral leads",
+179,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in inferolateralen Ableitungen"
+],
+[
+"LPFB – left posterior fascicular block",
+177,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"linksposteriorer Hemiblock"
+],
+[
+"ISCAS – ischemic in anteroseptal leads",
+169,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in anteroseptalen Ableitungen"
+],
+[
+"SVARR – supraventricular arrhythmia",
+157,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"supraventrikuläre Arrhythmie"
+],
+[
+"INJAL – subendocardial injury in anterolateral leads",
+145,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"subendokardiale Schädigung anterolateral"
+],
+[
+"ISCLA – ischemic in lateral leads",
+140,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in lateralen Ableitungen"
+],
+[
+"RVH – right ventricular hypertrophy",
+126,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"rechtsventrikuläre Hypertrophie (verdickte rechte Herzkammer)"
+],
+[
+"LNGQT – long QT-interval",
+117,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"verlängerte QT-Zeit"
+],
+[
+"ANEUR – ST-T changes compatible with ventricular aneurysm",
+104,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"ST-T-Veränderungen passend zu Herzwandaneurysma"
+],
+[
+"RAO/RAE – right atrial overload/enlargement",
+99,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Belastung/Vergrößerung des rechten Vorhofs"
+],
+[
+"EL – electrolytic disturbance or drug (former EDIS)",
+96,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Elektrolytstörung oder Medikamentenwirkung"
+],
+[
+"BIGU – bigeminal pattern (unknown origin, SV or Ventricular)",
+82,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Bigeminus (jeder 2. Schlag ein Extraschlag)"
+],
+[
+"WPW – Wolf-Parkinson-White syndrome",
+79,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Wolff-Parkinson-White-Syndrom (zusätzliche Leitungsbahn)"
+],
+[
+"ILBBB – incomplete left bundle branch block",
+77,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"inkompletter Linksschenkelblock"
+],
+[
+"AFLT – atrial flutter",
+73,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Vorhofflattern"
+],
+[
+"HVOLT – high QRS voltage",
+62,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"hohe QRS-Spannung"
+],
+[
+"IPLMI – inferoposterolateral myocardial infarction",
+51,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"inferoposterolateraler Herzinfarkt"
+],
+[
+"ISCAN – ischemic in anterior leads",
+44,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Ischämie in anterioren Ableitungen"
+],
+[
+"TAB_ – T-wave abnormality",
+35,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"T-Wellen-Auffälligkeit"
+],
+[
+"IPMI – inferoposterior myocardial infarction",
+33,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"inferoposteriorer Herzinfarkt"
+],
+[
+"SEHYP – septal hypertrophy",
+29,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Septumhypertrophie (verdickte Herzscheidewand)"
+],
+[
+"STE_ – non-specific ST elevation",
+28,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"unspezifische ST-Hebung"
+],
+[
+"SVTAC – supraventricular tachycardia",
+27,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"supraventrikuläre Tachykardie"
+],
+[
+"PSVT – paroxysmal supraventricular tachycardia",
+24,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"paroxysmale supraventrikuläre Tachykardie (anfallsartig)"
+],
+[
+"TRIGU – trigeminal pattern (unknown origin, SV or Ventricular)",
+20,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Trigeminus (jeder 3. Schlag ein Extraschlag)"
+],
+[
+"INJIN – subendocardial injury in inferior leads",
+18,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"subendokardiale Schädigung inferior"
+],
+[
+"INJLA – subendocardial injury in lateral leads",
+17,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"subendokardiale Schädigung lateral"
+],
+[
+"PMI – posterior myocardial infarction",
+17,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Hinterwandinfarkt (posterior)"
+],
+[
+"3AVB – third degree AV block",
+16,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"AV-Block 3. Grades (totaler AV-Block)"
+],
+[
+"INJIL – subendocardial injury in inferolateral leads",
+15,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"subendokardiale Schädigung inferolateral"
+],
+[
+"2AVB – second degree AV block",
+14,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"AV-Block 2. Grades"
+],
+[
+"PRC(S) – premature complex(es)",
+10,
+"SCP-Codes (Wahrscheinlichkeit in %)",
+"Extrasystole(n)"
+]
+]

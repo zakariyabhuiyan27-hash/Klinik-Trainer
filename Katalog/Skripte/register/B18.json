@@ -1,0 +1,44 @@
+[
+[
+"Murmur Absent",
+695,
+"Herzgeräusch (Murmur)",
+"kein Herzgeräusch"
+],
+[
+"Murmur Present",
+179,
+"Herzgeräusch (Murmur)",
+"Herzgeräusch vorhanden"
+],
+[
+"Murmur Unknown",
+68,
+"Herzgeräusch (Murmur)",
+"unklar"
+],
+[
+"Systolic murmur: Holosystolic",
+101,
+"Systolisch: Zeitpunkt",
+null
+],
+[
+"Systolic murmur: Early-systolic",
+59,
+"Systolisch: Zeitpunkt",
+null
+],
+[
+"Systolic murmur: Mid-systolic",
+17,
+"Systolisch: Zeitpunkt",
+null
+],
+[
+"Systolic murmur: Late-systolic",
+1,
+"Systolisch: Zeitpunkt",
+null
+]
+]

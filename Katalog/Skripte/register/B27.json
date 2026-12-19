@@ -1,0 +1,578 @@
+[
+[
+"Acinar Cell Carcinoma, Adrenal Cortical Carcinoma, Carcinosarcoma, Chondrosarcoma, Colon Adenocarcinoma, Ewing Sarcoma, Gastrointestinal Stromal Tumor, Head and Neck Squamous Cell Carcinoma, Invasive Breast Carcinoma, Invasive Breast Carcinoma of No Special Type, Leiomyosarcoma, Lung Adenocarcinoma, Lung Squamous Cell Carcinoma, Malignant Peripheral Nerve Sheath Tumor, Melanoma, Merkel Cell Carcinoma, Mesothelial Neoplasm, Mucoepidermoid Carcinoma, Myxofibrosarcoma, Neuroendocrine Carcinoma, Non-Small Cell Carcinoma, Osteosarcoma, Pancreatic Adenocarcinoma, Renal Cell Carcinoma, Not Otherwise Specified, Rhabdomyosarcoma, Spindle Cell Sarcoma, Synovial Sarcoma, Transitional Cell Carcinoma, Urothelial Carcinoma",
+919,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Acute Myeloid Leukemia",
+128,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Adenocarcinoma",
+16,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Adenocarcinoma, Adrenocortical Carcinoma, Anal Cancer, Anal Squamous Cell Carcinoma, Astrocytoma, Bladder Cancer, Brain Cancer, Breast Cancer, Cervical Cancer, Cervical Squamous Cell Carcinoma, Cholangiocarcinoma, Colorectal Cancer, Esophageal Carcinoma, Ewing sarcoma - Peripheral PNET, Gastrointestinal Stromal Tumor, Glioblastoma Multiforme, Glioma, Head and Neck Cancer, Head and Neck Squamous Cell Carcinoma, Hodgkin Lymphoma, Kidney Cancer, Leukemia, Liver Cancer, Lung Adenocarcinoma, Lung Cancer, Lung Squamous Cell Carcinoma, Lymphoma, Melanoma, Mesothelioma, Multiple Myeloma, Nasopharyngeal Cancer, Neuroendocrine cancer (NOS), Non-small Cell Lung Cancer, Osteosarcoma, Ovarian Cancer, Pancreatic Cancer, Prostate Cancer, Sarcomas, Skin Cancer, Small Cell Lung Cancer, Squamous Cell Carcinoma, Thyroid Cancer, Thymoma, Urothelial - bladder cancer (NOS), Uveal Melanoma, Wilms Tumor",
+3124,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Adenocarcinoma, Breast Ductal Carcinoma, Glioblastoma, Melanoma, Breast Lobular Carcinoma, Mucinous Adenocarcinoma, Squamous Cell Carcinoma",
+382,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Adenocarcinoma, Squamous Cell Carcinoma, Carcinoma, Neuroendocrine Carcinoma",
+272,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Adrenocortical Carcinoma",
+157,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Anal Cancer",
+30,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Bladder Cancer",
+66,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Bladder Endothelial Carcinoma",
+604,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Brain Cancer",
+228,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Breast Cancer",
+22289,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Breast Cancer, Non-Cancer",
+6775,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Breast Cancer, Non-small Cell Lung Cancer, Hodgkin Lymphoma, Small Cell Lung Cancer, Thyroid Cancer, Adenocarcinoma, Melanoma, Head and Neck Cancer, Prostate Cancer, Mesothelioma, Ovarian Cancer, Colon Cancer",
+513,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Breast Invasive Carcinoma",
+235,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Burkitt Lymphoma",
+388,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"COVID-19 (non-cancer)",
+7617,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Cervical Cancer",
+171,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Cervical Squamous Cell Carcinoma",
+211,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Cervical Squamous Cell Carcinoma, Endocervical Adenocarcinoma",
+364,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Cholangiocarcinoma",
+51,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Clear Cell Carcinoma",
+319,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Colon Cancer",
+1014,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Colon Mucinous Adenocarcinoma",
+1,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Colon Precancer",
+30,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Colon adenocarcinoma",
+568,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Colorectal Cancer",
+872,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Corpus Endometrial Carcinoma",
+396,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Cutaneous Melanoma",
+589,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Diffuse Large B-Cell Lymphoma, Not Otherwise Specified",
+43,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Ductal Adenocarcinoma",
+302,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Ductal adenocarcinoma",
+21,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Esophageal Carcinoma",
+202,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Esophageal Carcinoma, Head and Neck Squamous Cell Carcinoma, Lung Adenocarcinoma, Lung Squamous Cell Carcinoma, Lung Other, Pancreatic Adenocarcinoma, Thymoma, Colon adenocarcinoma",
+279,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Ewing sarcoma - Peripheral PNET, Melanoma, Neuroendocrine cancer (NOS), Osteosarcoma, Anal Squamous Cell Carcinoma, Urothelial - bladder cancer (NOS), Pancreatic Adenocarcinoma, Rectal Adenocarcinoma, Colon adenocarcinoma, Lung Squamous Cell Carcinoma",
+689,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Gastroesophageal Cancer",
+58,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Glioblastoma",
+3332,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Glioblastoma Multiforme",
+833,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Glioma",
+136,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Head and Neck Cancer",
+112,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Head and Neck Squamous Cell Carcinoma",
+548,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Healthy Controls (non-cancer)",
+80,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Hepatocellular carcinoma",
+211,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Kidney Cancer",
+210,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Kidney Chromophobe",
+128,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Kidney Renal Clear Cell Carcinoma",
+976,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Kidney Renal Papillary Cell Carcinoma",
+338,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Leukemia",
+246,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Liver Cancer",
+120,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Liver Hepatocellular Carcinoma",
+614,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Low Grade GLioma",
+516,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lung Adenocarcinoma",
+1042,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lung Cancer",
+2925,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lung Cancer, Non-Cancer",
+73574,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lung Cancer, Non-Cancer, Metastatic disease",
+1308,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lung Squamous Cell Carcinoma",
+603,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lymphadenopathy (non-cancer)",
+176,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lymphoid Neoplasm Diffuse Large B-cell Lymphoma",
+48,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Lymphoma, Melanoma, Non-small Cell Lung Cancer",
+1014,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Melanoma",
+293,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Melanoma, Squamous Cell Carcinoma, Malignant Peripheral Nerve Sheath Tumor, Skin Fibrous Histiocytoma",
+282,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Mesothelioma",
+87,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Metastatic disease, Bladder Cancer, Breast Cancer, Colon Cancer, Kidney Cancer, Lung Cancer, Prostate Cancer, Soft-tissue Sarcoma, Skin Cancer",
+55,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Multiple Myeloma",
+472,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Non-Cancer",
+359,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Non-Small Cell Carcinoma",
+28,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Non-Small Cell Carcinoma, Lung Adenocarcinoma, Lung Squamous Cell Carcinoma",
+1175,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Non-diseased",
+971,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Non-small Cell Lung Cancer",
+1981,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Normal (non-cancer)",
+4,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Not Applicable",
+2616,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Ovarian Cancer",
+175,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Ovarian Serous Cystadenocarcinoma",
+912,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Pancreas Cancer",
+76,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Pancreatic Adenocarcinoma",
+231,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Pancreatic Cancer",
+40,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Pancreatic Ductal Adenocarcinoma",
+100,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Pancreatic ductal adenocarcinoma",
+185,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Paraganglioma, Pheochromocytoma",
+179,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Prostate Cancer",
+4455,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Prostate Cancer, Anal Cancer",
+116,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Prostate Cancer, Non-Cancer",
+349,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Rectal Adenocarcinoma",
+175,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Rhabdomyosarcoma",
+403,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Sarcomas",
+426,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Soft-tissue Sarcoma",
+102,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Squamous Cell Carcinoma",
+255,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Stomach Adenocarcinoma",
+511,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Testicular Germ Cell",
+150,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Thymoma",
+124,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Thyroid Cancer",
+514,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Uterine Carcinosarcoma",
+57,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Uterine Corpus Endometrial Carcinoma",
+786,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Uveal Melanoma",
+80,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Various",
+4491,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+],
+[
+"Vestibular Schwannoma (non-cancer)",
+669,
+"Krebsart der Sammlung (Untersuchungen)",
+null
+]
+]

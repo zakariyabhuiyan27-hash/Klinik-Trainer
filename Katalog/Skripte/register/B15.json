@@ -1,0 +1,314 @@
+[
+[
+"bbps-2-3",
+1148,
+"Befund (Finding)",
+"Darmvorbereitung gut (Boston Bowel Preparation Scale 2–3)"
+],
+[
+"polyps",
+1028,
+"Befund (Finding)",
+"Polypen (Schleimhautwucherungen)"
+],
+[
+"cecum",
+1009,
+"Befund (Finding)",
+"Zäkum (Blinddarm, Beginn des Dickdarms)"
+],
+[
+"dyed-lifted-polyps",
+1002,
+"Befund (Finding)",
+"angefärbter, unterspritzter Polyp (vor Abtragung)"
+],
+[
+"pylorus",
+999,
+"Befund (Finding)",
+"Pylorus (Magenpförtner)"
+],
+[
+"dyed-resection-margins",
+989,
+"Befund (Finding)",
+"angefärbter Abtragungsrand (nach Polypenentfernung)"
+],
+[
+"z-line",
+932,
+"Befund (Finding)",
+"Z-Linie (Übergang Speiseröhre zu Magen)"
+],
+[
+"retroflex-stomach",
+764,
+"Befund (Finding)",
+"Magen in Inversion (Endoskop zurückgebogen)"
+],
+[
+"bbps-0-1",
+646,
+"Befund (Finding)",
+"Darmvorbereitung schlecht (Boston Bowel Preparation Scale 0–1)"
+],
+[
+"ulcerative-colitis-grade-2",
+443,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 2"
+],
+[
+"esophagitis-a",
+403,
+"Befund (Finding)",
+"Refluxösophagitis LA-Grad A (leichte Speiseröhrenentzündung)"
+],
+[
+"retroflex-rectum",
+391,
+"Befund (Finding)",
+"Rektum in Inversion (Mastdarm, Endoskop zurückgebogen)"
+],
+[
+"esophagitis-b-d",
+260,
+"Befund (Finding)",
+"Refluxösophagitis LA-Grad B–D (deutliche Speiseröhrenentzündung)"
+],
+[
+"ulcerative-colitis-grade-1",
+201,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 1"
+],
+[
+"ulcerative-colitis-grade-3",
+133,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 3"
+],
+[
+"impacted-stool",
+131,
+"Befund (Finding)",
+"festsitzender Stuhl"
+],
+[
+"barretts-short-segment",
+53,
+"Befund (Finding)",
+"Barrett-Ösophagus, kurzes Segment"
+],
+[
+"barretts",
+41,
+"Befund (Finding)",
+"Barrett-Ösophagus (Umbau der Speiseröhrenschleimhaut durch Reflux)"
+],
+[
+"ulcerative-colitis-grade-0-1",
+35,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 0–1 (chronische Dickdarmentzündung)"
+],
+[
+"ulcerative-colitis-grade-2-3",
+28,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 2–3"
+],
+[
+"ulcerative-colitis-grade-1-2",
+11,
+"Befund (Finding)",
+"Colitis ulcerosa Grad 1–2"
+],
+[
+"ileum",
+9,
+"Befund (Finding)",
+"Ileum (letzter Dünndarmabschnitt)"
+],
+[
+"hemorrhoids",
+6,
+"Befund (Finding)",
+"Hämorrhoiden"
+],
+[
+"dyed lifted polyps (Video)",
+94,
+"Videos: Befund 1",
+null
+],
+[
+"polyps (Video)",
+77,
+"Videos: Befund 1",
+"Polypen (Schleimhautwucherungen)"
+],
+[
+"BBPS 0-1 (Video)",
+34,
+"Videos: Befund 1",
+null
+],
+[
+"BBPS 2-3 (Video)",
+31,
+"Videos: Befund 1",
+null
+],
+[
+"dyed resection margins (Video)",
+19,
+"Videos: Befund 1",
+null
+],
+[
+"ulcer (Video)",
+17,
+"Videos: Befund 1",
+"Ulkus (Geschwür)"
+],
+[
+"colitis (Video)",
+15,
+"Videos: Befund 1",
+null
+],
+[
+"snare resection (Video)",
+13,
+"Videos: Befund 1",
+null
+],
+[
+"self-expanding stent (Video)",
+10,
+"Videos: Befund 1",
+null
+],
+[
+"anastomosis (Video)",
+7,
+"Videos: Befund 1",
+"Anastomose (operative Darmverbindung)"
+],
+[
+"clip placement (Video)",
+6,
+"Videos: Befund 1",
+null
+],
+[
+"pylorus (Video)",
+5,
+"Videos: Befund 1",
+"Pylorus (Magenpförtner)"
+],
+[
+"cancer (Video)",
+4,
+"Videos: Befund 1",
+null
+],
+[
+"cecum (Video)",
+4,
+"Videos: Befund 1",
+"Zäkum (Blinddarm, Beginn des Dickdarms)"
+],
+[
+"ERCP (Video)",
+4,
+"Videos: Befund 1",
+null
+],
+[
+"GAVE (Video)",
+4,
+"Videos: Befund 1",
+null
+],
+[
+"parasites (Video)",
+4,
+"Videos: Befund 1",
+null
+],
+[
+"barrett's oesophagus (Video)",
+3,
+"Videos: Befund 1",
+null
+],
+[
+"cancer, colorectal  (Video)",
+3,
+"Videos: Befund 1",
+null
+],
+[
+"cavity of anastomotic leak (Video)",
+3,
+"Videos: Befund 1",
+null
+],
+[
+"esophagitis (Video)",
+3,
+"Videos: Befund 1",
+null
+],
+[
+"Z-line (Video)",
+3,
+"Videos: Befund 1",
+null
+],
+[
+"gastric banding perforated (Video)",
+2,
+"Videos: Befund 1",
+null
+],
+[
+"reduced view (Video)",
+2,
+"Videos: Befund 1",
+null
+],
+[
+"retroflex stomach (Video)",
+2,
+"Videos: Befund 1",
+null
+],
+[
+"varices (Video)",
+2,
+"Videos: Befund 1",
+null
+],
+[
+"hemorrhoids (Video)",
+1,
+"Videos: Befund 1",
+"Hämorrhoiden"
+],
+[
+"optimal view (Video)",
+1,
+"Videos: Befund 1",
+null
+],
+[
+"stenosis (Video)",
+1,
+"Videos: Befund 1",
+null
+]
+]

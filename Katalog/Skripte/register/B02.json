@@ -1,0 +1,44 @@
+[
+[
+"fractured = 1 (Fraktur)",
+719,
+"Fraktur (fractured)",
+"Fraktur (Knochenbruch)"
+],
+[
+"hand (Fraktur)",
+440,
+"Körperregion + Fraktur",
+"Fraktur Hand"
+],
+[
+"leg (Fraktur)",
+263,
+"Körperregion + Fraktur",
+"Fraktur Bein"
+],
+[
+"hip (Fraktur)",
+63,
+"Körperregion + Fraktur",
+"Fraktur Hüfte"
+],
+[
+"shoulder (Fraktur)",
+63,
+"Körperregion + Fraktur",
+"Fraktur Schulter"
+],
+[
+"mixed (Fraktur)",
+106,
+"Körperregion + Fraktur",
+"Fraktur gemischt (mehrere Regionen)"
+],
+[
+"hardware",
+99,
+"Metall/Implantat sichtbar (hardware)",
+"Osteosynthese-Material/Implantat im Röntgen"
+]
+]

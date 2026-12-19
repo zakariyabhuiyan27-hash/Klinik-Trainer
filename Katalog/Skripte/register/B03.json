@@ -1,0 +1,290 @@
+[
+[
+"no_pathology",
+404,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"tumor",
+237,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"unclear",
+155,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"vascular",
+154,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"trauma",
+92,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"inflammation",
+86,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"other",
+61,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"bleeding",
+15,
+"Krankhafter Befund (pathology)",
+null
+],
+[
+"ct thorax-abdomen-pelvis",
+143,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct neck-thorax-abdomen-pelvis",
+114,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct abdomen-pelvis",
+87,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct thorax-neck",
+79,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct neck",
+65,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography head",
+65,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct pelvis",
+55,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct thorax-abdomen",
+54,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography neck-thx-abd-pelvis-leg",
+50,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct abdomen",
+48,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct polytrauma",
+48,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct heart-thorakale aorta",
+46,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct spine",
+41,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct  intervention ",
+40,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct thorax-chest",
+39,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct aortic valve",
+34,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct heart",
+34,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography pelvis-leg",
+17,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography thorax-abdomen-pelvis",
+17,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography thorax",
+14,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct thorax",
+14,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography abdomen-pelvis",
+14,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography abdomen-pelvis-leg",
+13,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct left artrium",
+13,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct  operation",
+12,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct abdomen ",
+12,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct upper leg left",
+11,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct angiography neck",
+6,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct whole body",
+6,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct head",
+6,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct chest",
+5,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct orbita",
+4,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct head ",
+4,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct hip right",
+4,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct coronary arteries",
+3,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct polytrauma head",
+2,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct upper limb both",
+1,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct lower limb left",
+1,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct gesichtshead",
+1,
+"Untersuchungsart (study_type)",
+null
+],
+[
+"ct headbasis-felsenleg",
+1,
+"Untersuchungsart (study_type)",
+null
+]
+]

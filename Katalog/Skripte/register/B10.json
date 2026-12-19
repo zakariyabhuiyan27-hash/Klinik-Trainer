@@ -1,0 +1,662 @@
+[
+[
+"Benign",
+53609,
+"Diagnose (genaueste Stufe)",
+"gutartig"
+],
+[
+"Nevus",
+14895,
+"Diagnose (genaueste Stufe)",
+"Nävus (Muttermal)"
+],
+[
+"Nevus, Dysplastic",
+6928,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Basal cell carcinoma",
+2721,
+"Diagnose (genaueste Stufe)",
+"Basalzellkarzinom (weißer Hautkrebs)"
+],
+[
+"Benign - Other",
+2482,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Seborrheic keratosis",
+1925,
+"Diagnose (genaueste Stufe)",
+"seborrhoische Keratose (Alterswarze)"
+],
+[
+"Nevus, NOS, Junctional",
+1858,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, NOS, Compound",
+1442,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Solar or actinic keratosis",
+1250,
+"Diagnose (genaueste Stufe)",
+"aktinische Keratose (Lichtschaden, Krebsvorstufe)"
+],
+[
+"Melanoma, NOS",
+1223,
+"Diagnose (genaueste Stufe)",
+"Melanom (schwarzer Hautkrebs), nicht näher bezeichnet"
+],
+[
+"Squamous cell carcinoma, NOS",
+923,
+"Diagnose (genaueste Stufe)",
+"Plattenepithelkarzinom der Haut"
+],
+[
+"Melanoma in situ",
+900,
+"Diagnose (genaueste Stufe)",
+"Melanom in situ (frühes, nicht eingedrungenes Melanom)"
+],
+[
+"Nevus, NOS, Dermal",
+832,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive",
+635,
+"Diagnose (genaueste Stufe)",
+"invasives Melanom"
+],
+[
+"Nevus, Congenital",
+536,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Clark",
+420,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Solar lentigo",
+411,
+"Diagnose (genaueste Stufe)",
+"Lentigo solaris (Altersfleck)"
+],
+[
+"Lichen planus like keratosis",
+348,
+"Diagnose (genaueste Stufe)",
+"Lichen-planus-artige Keratose"
+],
+[
+"Nevus, Atypical",
+331,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Dermatofibroma",
+326,
+"Diagnose (genaueste Stufe)",
+"Dermatofibrom (gutartiger Bindegewebsknoten)"
+],
+[
+"Fibroepithelial polyp",
+301,
+"Diagnose (genaueste Stufe)",
+"fibroepithelialer Polyp (Stielwarze)"
+],
+[
+"Nevus, Atypical, Dysplastic, or Clark",
+288,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Lentigo NOS",
+261,
+"Diagnose (genaueste Stufe)",
+"Lentigo (Linsenfleck)"
+],
+[
+"Hemangioma",
+217,
+"Diagnose (genaueste Stufe)",
+"Hämangiom (Blutschwamm)"
+],
+[
+"Atypical melanocytic neoplasm",
+212,
+"Diagnose (genaueste Stufe)",
+"atypische melanozytäre Neubildung"
+],
+[
+"Squamous cell carcinoma in situ",
+204,
+"Diagnose (genaueste Stufe)",
+"Plattenepithelkarzinom in situ (Morbus Bowen)"
+],
+[
+"Atypical intraepithelial melanocytic proliferation",
+171,
+"Diagnose (genaueste Stufe)",
+"atypische intraepitheliale melanozytäre Proliferation"
+],
+[
+"Melanoma in situ, Lentigo maligna type",
+164,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, Superficial spreading",
+155,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Seborrheic keratosis, Clonal",
+150,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Lentiginous",
+113,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Verruca",
+97,
+"Diagnose (genaueste Stufe)",
+"Verruca (Warze)"
+],
+[
+"Basal cell carcinoma, Superficial",
+94,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma in situ, associated with a nevus",
+94,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, Nodular",
+90,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Lentigo simplex",
+84,
+"Diagnose (genaueste Stufe)",
+"Lentigo simplex (Linsenfleck)"
+],
+[
+"Nevus, Recurrent or persistent",
+78,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Combined",
+68,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Angiokeratoma",
+65,
+"Diagnose (genaueste Stufe)",
+"Angiokeratom"
+],
+[
+"Blue nevus",
+64,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, Associated with a nevus",
+61,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Collision - Only benign proliferations",
+60,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Basal cell carcinoma, Nodular",
+58,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Benign soft tissue proliferations - Vascular",
+57,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Lymphangioma",
+56,
+"Diagnose (genaueste Stufe)",
+"Lymphangiom"
+],
+[
+"Nevus, Spitz",
+55,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Collision - At least one malignant proliferation",
+55,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Squamous cell carcinoma in situ, Bowens disease",
+49,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Actinic keratosis, Hypertrophic",
+47,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma in situ, Superficial spreading",
+46,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma metastasis",
+39,
+"Diagnose (genaueste Stufe)",
+"Melanom-Metastase"
+],
+[
+"Basal cell carcinoma, Infiltrating",
+39,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, On chronically sun-exposed skin or lentigo maligna melanoma",
+37,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Scar",
+37,
+"Diagnose (genaueste Stufe)",
+"Narbe"
+],
+[
+"Squamous cell carcinoma, Invasive, Keratoacanthoma-type",
+35,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Neurofibroma",
+26,
+"Diagnose (genaueste Stufe)",
+"Neurofibrom"
+],
+[
+"Nevus, Congenital, by histopathological pattern",
+20,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Actinic keratosis, Lichenoid",
+16,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Kaposi sarcoma",
+16,
+"Diagnose (genaueste Stufe)",
+"Kaposi-Sarkom"
+],
+[
+"Nevus, Reed",
+14,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Vascular spider",
+14,
+"Diagnose (genaueste Stufe)",
+"Spider-Nävus (Gefäßspinne)"
+],
+[
+"Ink-spot lentigo",
+13,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Malignant",
+13,
+"Diagnose (genaueste Stufe)",
+"bösartig"
+],
+[
+"Paget disease, Mammary",
+13,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma in situ, Recurrent or persistent",
+12,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Pyogenic granuloma",
+11,
+"Diagnose (genaueste Stufe)",
+"pyogenes Granulom (Gefäßknoten)"
+],
+[
+"Melanoma Invasive, Arising in a congenital nevus",
+10,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Hemangioma, Cherry",
+10,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Indeterminate epidermal proliferations",
+9,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Blue nevus, Common",
+9,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Clear cell acanthoma",
+9,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Basal cell carcinoma, Sclerosing or morpheaform",
+9,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Malignant epidermal proliferations",
+8,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Halo",
+7,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Indeterminate",
+7,
+"Diagnose (genaueste Stufe)",
+"unklar (weder sicher gut- noch bösartig)"
+],
+[
+"Nevus, Acral",
+7,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Sebaceous hyperplasia",
+7,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma in situ, Acral or acral-lentiginous",
+7,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Epidermal nevus",
+6,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Atypical Spitz tumor",
+5,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Subcorneal and intracorneal hemorrhage",
+5,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, Acral or Acral-lentiginous",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Mucosal melanotic macule",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Hemorrhage",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Exogenous",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Atypical proliferative nodules in congenital melanocytic nevus",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Baso-squamous carcinoma",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Actinic keratosis, Bowenoid",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Dermatofibrosarcoma protuberans",
+4,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Spilus",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Angiofibroma",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Large cell acanthoma",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Dermatofibroma, Cellular",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Basal cell carcinoma, Fibroeipthelial",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Benign epidermal proliferations",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Squamous cell carcinoma, Invasive, NOS, well differentiated",
+3,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Inflammatory or infectious diseases",
+2,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Hemorrhagic lesions",
+2,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Tattoo",
+2,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Sebaceous adenoma",
+2,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Warty dyskeratoma",
+2,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Melanoma Invasive, Nevoid",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Basal cell carcinoma, Combined subtypes",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Foreign body granuloma",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Actinic keratosis, Acantholytic",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Cafe au lait macule or patch",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Nevus, Deep penetrating",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Angiofibroma, Facial",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Tricholemmoma",
+1,
+"Diagnose (genaueste Stufe)",
+null
+],
+[
+"Porokeratosis",
+1,
+"Diagnose (genaueste Stufe)",
+null
+]
+]

@@ -1,0 +1,547 @@
+[
+[
+"ct",
+6500,
+"Bildart (image_type)"
+],
+[
+"mri",
+4368,
+"Bildart (image_type)"
+],
+[
+"x_ray",
+2334,
+"Bildart (image_type)"
+],
+[
+"ultrasound",
+1007,
+"Bildart (image_type)"
+],
+[
+"angiography",
+761,
+"Bildart (image_type)"
+],
+[
+"echocardiogram",
+646,
+"Bildart (image_type)"
+],
+[
+"cta",
+539,
+"Bildart (image_type)"
+],
+[
+"pet",
+527,
+"Bildart (image_type)"
+],
+[
+"endoscopy",
+407,
+"Bildart (image_type)"
+],
+[
+"ekg",
+344,
+"Bildart (image_type)"
+],
+[
+"mra",
+295,
+"Bildart (image_type)"
+],
+[
+"fundus_photograph",
+167,
+"Bildart (image_type)"
+],
+[
+"oct",
+157,
+"Bildart (image_type)"
+],
+[
+"eeg",
+137,
+"Bildart (image_type)"
+],
+[
+"dsa",
+110,
+"Bildart (image_type)"
+],
+[
+"colonoscopy",
+103,
+"Bildart (image_type)"
+],
+[
+"broncoscopy",
+102,
+"Bildart (image_type)"
+],
+[
+"venogram",
+62,
+"Bildart (image_type)"
+],
+[
+"egd",
+59,
+"Bildart (image_type)"
+],
+[
+"scintigraphy",
+54,
+"Bildart (image_type)"
+],
+[
+"mrcp",
+36,
+"Bildart (image_type)"
+],
+[
+"ercp",
+35,
+"Bildart (image_type)"
+],
+[
+"mammography",
+29,
+"Bildart (image_type)"
+],
+[
+"cystoscopy",
+27,
+"Bildart (image_type)"
+],
+[
+"gastroscopy",
+23,
+"Bildart (image_type)"
+],
+[
+"emg",
+22,
+"Bildart (image_type)"
+],
+[
+"laryngoscopy",
+21,
+"Bildart (image_type)"
+],
+[
+"arthroscopy",
+20,
+"Bildart (image_type)"
+],
+[
+"opg",
+17,
+"Bildart (image_type)"
+],
+[
+"spect",
+12,
+"Bildart (image_type)"
+],
+[
+"autofluorescence",
+8,
+"Bildart (image_type)"
+],
+[
+"tractography",
+3,
+"Bildart (image_type)"
+],
+[
+"myelogram",
+1,
+"Bildart (image_type)"
+],
+[
+"contrast",
+2378,
+"Technik (image_technique)"
+],
+[
+"t2",
+1483,
+"Technik (image_technique)"
+],
+[
+"t1",
+1304,
+"Technik (image_technique)"
+],
+[
+"flair",
+467,
+"Technik (image_technique)"
+],
+[
+"no_contrast",
+228,
+"Technik (image_technique)"
+],
+[
+"doppler",
+218,
+"Technik (image_technique)"
+],
+[
+"tracer",
+215,
+"Technik (image_technique)"
+],
+[
+"fat_suppression",
+166,
+"Technik (image_technique)"
+],
+[
+"ir",
+139,
+"Technik (image_technique)"
+],
+[
+"fluorescence",
+96,
+"Technik (image_technique)"
+],
+[
+"intensity_projection",
+71,
+"Technik (image_technique)"
+],
+[
+"dwi",
+57,
+"Technik (image_technique)"
+],
+[
+"mip",
+52,
+"Technik (image_technique)"
+],
+[
+"stir",
+42,
+"Technik (image_technique)"
+],
+[
+"cone_beam",
+36,
+"Technik (image_technique)"
+],
+[
+"spectral_domain",
+33,
+"Technik (image_technique)"
+],
+[
+"b_scan",
+23,
+"Technik (image_technique)"
+],
+[
+"spin_echo",
+16,
+"Technik (image_technique)"
+],
+[
+"nbi",
+13,
+"Technik (image_technique)"
+],
+[
+"m_mode",
+6,
+"Technik (image_technique)"
+],
+[
+"composite",
+2,
+"Technik (image_technique)"
+],
+[
+"brain",
+3358,
+"Körperregion/Organ (site)"
+],
+[
+"lung",
+2308,
+"Körperregion/Organ (site)"
+],
+[
+"abdomen",
+2037,
+"Körperregion/Organ (site)"
+],
+[
+"heart",
+1954,
+"Körperregion/Organ (site)"
+],
+[
+"bone",
+1930,
+"Körperregion/Organ (site)"
+],
+[
+"chest",
+1875,
+"Körperregion/Organ (site)"
+],
+[
+"liver",
+1658,
+"Körperregion/Organ (site)"
+],
+[
+"spine",
+1470,
+"Körperregion/Organ (site)"
+],
+[
+"kidney",
+1350,
+"Körperregion/Organ (site)"
+],
+[
+"eye",
+1280,
+"Körperregion/Organ (site)"
+],
+[
+"skin",
+1047,
+"Körperregion/Organ (site)"
+],
+[
+"bowel",
+979,
+"Körperregion/Organ (site)"
+],
+[
+"skull",
+846,
+"Körperregion/Organ (site)"
+],
+[
+"mouth",
+829,
+"Körperregion/Organ (site)"
+],
+[
+"colorectal",
+705,
+"Körperregion/Organ (site)"
+],
+[
+"pelvis",
+674,
+"Körperregion/Organ (site)"
+],
+[
+"lymph_node",
+662,
+"Körperregion/Organ (site)"
+],
+[
+"stomach",
+537,
+"Körperregion/Organ (site)"
+],
+[
+"head",
+530,
+"Körperregion/Organ (site)"
+],
+[
+"pancreas",
+477,
+"Körperregion/Organ (site)"
+],
+[
+"mediastinum",
+386,
+"Körperregion/Organ (site)"
+],
+[
+"breast",
+354,
+"Körperregion/Organ (site)"
+],
+[
+"ovary",
+225,
+"Körperregion/Organ (site)"
+],
+[
+"esophagous",
+224,
+"Körperregion/Organ (site)"
+],
+[
+"peritoneum",
+193,
+"Körperregion/Organ (site)"
+],
+[
+"retroperitoneum",
+151,
+"Körperregion/Organ (site)"
+],
+[
+"gi",
+139,
+"Körperregion/Organ (site)"
+],
+[
+"uterus",
+73,
+"Körperregion/Organ (site)"
+],
+[
+"abdomino_perlvic",
+30,
+"Körperregion/Organ (site)"
+],
+[
+"h&e",
+2347,
+"Färbung/Test (pathology_test)"
+],
+[
+"ihc",
+1451,
+"Färbung/Test (pathology_test)"
+],
+[
+"immunostaining",
+198,
+"Färbung/Test (pathology_test)"
+],
+[
+"pas",
+164,
+"Färbung/Test (pathology_test)"
+],
+[
+"fish",
+136,
+"Färbung/Test (pathology_test)"
+],
+[
+"ki67",
+100,
+"Färbung/Test (pathology_test)"
+],
+[
+"immunofluorescence",
+97,
+"Färbung/Test (pathology_test)"
+],
+[
+"methenamine_silver",
+84,
+"Färbung/Test (pathology_test)"
+],
+[
+"masson_trichrome",
+79,
+"Färbung/Test (pathology_test)"
+],
+[
+"giemsa",
+77,
+"Färbung/Test (pathology_test)"
+],
+[
+"immunoreactivity",
+65,
+"Färbung/Test (pathology_test)"
+],
+[
+"culture",
+55,
+"Färbung/Test (pathology_test)"
+],
+[
+"gram",
+35,
+"Färbung/Test (pathology_test)"
+],
+[
+"papanicolaou",
+32,
+"Färbung/Test (pathology_test)"
+],
+[
+"congo_red",
+25,
+"Färbung/Test (pathology_test)"
+],
+[
+"nuclear_staining",
+18,
+"Färbung/Test (pathology_test)"
+],
+[
+"cytoplasmatic_staining",
+16,
+"Färbung/Test (pathology_test)"
+],
+[
+"alcian_blue",
+16,
+"Färbung/Test (pathology_test)"
+],
+[
+"acid_fast",
+15,
+"Färbung/Test (pathology_test)"
+],
+[
+"blue_stain",
+13,
+"Färbung/Test (pathology_test)"
+],
+[
+"van_gieson",
+12,
+"Färbung/Test (pathology_test)"
+],
+[
+"ziehl_neelsen",
+10,
+"Färbung/Test (pathology_test)"
+],
+[
+"methylene_blue",
+7,
+"Färbung/Test (pathology_test)"
+],
+[
+"red_stain",
+5,
+"Färbung/Test (pathology_test)"
+],
+[
+"green_birefringence",
+5,
+"Färbung/Test (pathology_test)"
+],
+[
+"cotton_blue",
+5,
+"Färbung/Test (pathology_test)"
+]
+]

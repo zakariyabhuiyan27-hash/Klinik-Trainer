@@ -1,0 +1,62 @@
+[
+[
+"Other",
+4213,
+"Ebene (Plane)",
+"andere Ebene"
+],
+[
+"Fetal brain",
+3092,
+"Ebene (Plane)",
+"Gehirn des Fetus"
+],
+[
+"Fetal thorax",
+1718,
+"Ebene (Plane)",
+"Brustkorb des Fetus"
+],
+[
+"Maternal cervix",
+1626,
+"Ebene (Plane)",
+"Gebärmutterhals der Mutter"
+],
+[
+"Fetal femur",
+1040,
+"Ebene (Plane)",
+"Oberschenkelknochen des Fetus"
+],
+[
+"Fetal abdomen",
+711,
+"Ebene (Plane)",
+"Bauch des Fetus"
+],
+[
+"Trans-thalamic",
+1638,
+"Hirnebene (Brain_plane)",
+"transthalamische Ebene"
+],
+[
+"Trans-cerebellum",
+714,
+"Hirnebene (Brain_plane)",
+"transzerebelläre Ebene (Kleinhirn)"
+],
+[
+"Trans-ventricular",
+597,
+"Hirnebene (Brain_plane)",
+"transventrikuläre Ebene"
+],
+[
+"Other",
+143,
+"Hirnebene (Brain_plane)",
+"andere Hirnebene"
+]
+]

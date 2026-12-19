@@ -1,0 +1,1268 @@
+[
+[
+"Eczema",
+488,
+"Hauptdiagnose (höchstes Gewicht)",
+"Ekzem"
+],
+[
+"Allergic Contact Dermatitis",
+270,
+"Hauptdiagnose (höchstes Gewicht)",
+"allergisches Kontaktekzem"
+],
+[
+"Urticaria",
+214,
+"Hauptdiagnose (höchstes Gewicht)",
+"Urtikaria (Nesselsucht)"
+],
+[
+"Insect Bite",
+185,
+"Hauptdiagnose (höchstes Gewicht)",
+"Insektenstich"
+],
+[
+"Folliculitis",
+142,
+"Hauptdiagnose (höchstes Gewicht)",
+"Follikulitis (Haarbalgentzündung)"
+],
+[
+"Psoriasis",
+109,
+"Hauptdiagnose (höchstes Gewicht)",
+"Psoriasis (Schuppenflechte)"
+],
+[
+"Tinea",
+93,
+"Hauptdiagnose (höchstes Gewicht)",
+"Tinea (Hautpilz)"
+],
+[
+"Impetigo",
+69,
+"Hauptdiagnose (höchstes Gewicht)",
+"Impetigo contagiosa (Borkenflechte)"
+],
+[
+"Herpes Zoster",
+68,
+"Hauptdiagnose (höchstes Gewicht)",
+"Herpes Zoster (Gürtelrose)"
+],
+[
+"Pigmented purpuric eruption",
+62,
+"Hauptdiagnose (höchstes Gewicht)",
+"pigmentierte purpurische Dermatose"
+],
+[
+"Acne",
+61,
+"Hauptdiagnose (höchstes Gewicht)",
+"Akne"
+],
+[
+"Drug Rash",
+58,
+"Hauptdiagnose (höchstes Gewicht)",
+"Arzneimittelexanthem (Ausschlag durch Medikament)"
+],
+[
+"Herpes Simplex",
+55,
+"Hauptdiagnose (höchstes Gewicht)",
+"Herpes simplex (Bläschen durch Herpesvirus)"
+],
+[
+"Acute dermatitis, NOS",
+46,
+"Hauptdiagnose (höchstes Gewicht)",
+"akute Dermatitis (Hautentzündung), nicht näher bezeichnet"
+],
+[
+"Pityriasis rosea",
+44,
+"Hauptdiagnose (höchstes Gewicht)",
+"Pityriasis rosea (Röschenflechte)"
+],
+[
+"Irritant Contact Dermatitis",
+39,
+"Hauptdiagnose (höchstes Gewicht)",
+"toxisch-irritatives Kontaktekzem"
+],
+[
+"Tinea Versicolor",
+37,
+"Hauptdiagnose (höchstes Gewicht)",
+"Pityriasis versicolor (Kleienpilzflechte)"
+],
+[
+"CD - Contact dermatitis",
+36,
+"Hauptdiagnose (höchstes Gewicht)",
+"Kontaktdermatitis"
+],
+[
+"Keratosis pilaris",
+32,
+"Hauptdiagnose (höchstes Gewicht)",
+"Keratosis pilaris (Reibeisenhaut)"
+],
+[
+"Lichen Simplex Chronicus",
+32,
+"Hauptdiagnose (höchstes Gewicht)",
+"Lichen simplex chronicus (verdickte Haut durch Kratzen)"
+],
+[
+"Rosacea",
+29,
+"Hauptdiagnose (höchstes Gewicht)",
+"Rosazea"
+],
+[
+"Viral Exanthem",
+29,
+"Hauptdiagnose (höchstes Gewicht)",
+"virales Exanthem (Virusausschlag)"
+],
+[
+"Lichen planus/lichenoid eruption",
+28,
+"Hauptdiagnose (höchstes Gewicht)",
+"Lichen ruber planus (Knötchenflechte) / lichenoider Ausschlag"
+],
+[
+"O/E - ecchymoses present",
+28,
+"Hauptdiagnose (höchstes Gewicht)",
+"Ekchymosen (flächige Hautblutungen)"
+],
+[
+"Granuloma annulare",
+27,
+"Hauptdiagnose (höchstes Gewicht)",
+"Granuloma anulare (ringförmige Knötchen)"
+],
+[
+"Leukocytoclastic Vasculitis",
+25,
+"Hauptdiagnose (höchstes Gewicht)",
+"leukozytoklastische Vaskulitis (Entzündung kleiner Hautgefäße)"
+],
+[
+"Hypersensitivity",
+24,
+"Hauptdiagnose (höchstes Gewicht)",
+"Überempfindlichkeitsreaktion"
+],
+[
+"Photodermatitis",
+23,
+"Hauptdiagnose (höchstes Gewicht)",
+"Photodermatitis (lichtbedingte Hautentzündung)"
+],
+[
+"Abrasion, scrape, or scab",
+23,
+"Hauptdiagnose (höchstes Gewicht)",
+"Schürfwunde oder Kruste"
+],
+[
+"Prurigo nodularis",
+22,
+"Hauptdiagnose (höchstes Gewicht)",
+"Prurigo nodularis (stark juckende Knoten)"
+],
+[
+"Purpura",
+21,
+"Hauptdiagnose (höchstes Gewicht)",
+"Purpura (punktförmige Hautblutungen)"
+],
+[
+"Stasis Dermatitis",
+21,
+"Hauptdiagnose (höchstes Gewicht)",
+"Stauungsdermatitis (bei Venenschwäche)"
+],
+[
+"Scabies",
+21,
+"Hauptdiagnose (höchstes Gewicht)",
+"Skabies (Krätze)"
+],
+[
+"Verruca vulgaris",
+20,
+"Hauptdiagnose (höchstes Gewicht)",
+"Verruca vulgaris (gewöhnliche Warze)"
+],
+[
+"Acute and chronic dermatitis",
+19,
+"Hauptdiagnose (höchstes Gewicht)",
+"akute und chronische Dermatitis"
+],
+[
+"Intertrigo",
+19,
+"Hauptdiagnose (höchstes Gewicht)",
+"Intertrigo (Entzündung in Hautfalten)"
+],
+[
+"Molluscum Contagiosum",
+18,
+"Hauptdiagnose (höchstes Gewicht)",
+"Molluscum contagiosum (Dellwarzen)"
+],
+[
+"Scar Condition",
+18,
+"Hauptdiagnose (höchstes Gewicht)",
+"Narbe"
+],
+[
+"Chronic dermatitis, NOS",
+17,
+"Hauptdiagnose (höchstes Gewicht)",
+"chronische Dermatitis, nicht näher bezeichnet"
+],
+[
+"Abscess",
+17,
+"Hauptdiagnose (höchstes Gewicht)",
+"Abszess (Eiteransammlung)"
+],
+[
+"Cellulitis",
+17,
+"Hauptdiagnose (höchstes Gewicht)",
+"Phlegmone/Erysipel (bakterielle Hautinfektion)"
+],
+[
+"Miliaria",
+15,
+"Hauptdiagnose (höchstes Gewicht)",
+"Miliaria (Hitzepickel)"
+],
+[
+"Perioral Dermatitis",
+15,
+"Hauptdiagnose (höchstes Gewicht)",
+"periorale Dermatitis"
+],
+[
+"Seborrheic Dermatitis",
+14,
+"Hauptdiagnose (höchstes Gewicht)",
+"seborrhoisches Ekzem"
+],
+[
+"Actinic Keratosis",
+12,
+"Hauptdiagnose (höchstes Gewicht)",
+"aktinische Keratose (Lichtschaden, Krebsvorstufe)"
+],
+[
+"Inflicted skin lesions",
+10,
+"Hauptdiagnose (höchstes Gewicht)",
+"selbst zugefügte Hautveränderungen"
+],
+[
+"Cutaneous lupus",
+10,
+"Hauptdiagnose (höchstes Gewicht)",
+"kutaner Lupus erythematodes"
+],
+[
+"Xerosis",
+9,
+"Hauptdiagnose (höchstes Gewicht)",
+"Xerosis (trockene Haut)"
+],
+[
+"Lichen nitidus",
+9,
+"Hauptdiagnose (höchstes Gewicht)",
+"Lichen nitidus"
+],
+[
+"Hemangioma",
+9,
+"Hauptdiagnose (höchstes Gewicht)",
+"Hämangiom (Blutschwamm)"
+],
+[
+"Infected eczema",
+8,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Ecthyma",
+8,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"SCC/SCCIS",
+8,
+"Hauptdiagnose (höchstes Gewicht)",
+"Plattenepithelkarzinom (auch in situ)"
+],
+[
+"Erythema multiforme",
+7,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Livedo reticularis",
+7,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pityriasis lichenoides",
+7,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"SK/ISK",
+7,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Basal Cell Carcinoma",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+"Basalzellkarzinom (weißer Hautkrebs)"
+],
+[
+"Confluent and reticulate papillomatosis",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Dermatofibroma",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Post-Inflammatory hyperpigmentation",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hidradenitis",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cutaneous sarcoidosis",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Superficial wound of body region",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erythema ab igne",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cutaneous T Cell Lymphoma",
+6,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Skin infection",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cyst",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Onychomycosis",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Traumatic petechiae",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Burn of skin",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Melanocytic Nevus",
+5,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Geographic tongue",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cutaneous larva migrans",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichenified eczematous dermatitis",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Keratosis",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Candida intertrigo",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acanthosis nigricans",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichen spinulosus",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"O/E - petechiae on skin",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Melasma",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Paronychia",
+4,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Contact purpura",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pityriasis alba",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Remove from labeling tool",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichen striatus",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Porokeratosis",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Bullous Pemphigoid",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"O/E - pustules",
+3,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Animal bite - wound",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Perforating dermatosis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"O/E - petechiae present",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Skin and soft tissue atypical mycobacterial infection",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Grover's disease",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Foot ulcer",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Deep fungal infection",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hematoma of skin",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Koebner phenomenon",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Milia",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Idiopathic guttate hypomelanosis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Venous Stasis Ulcer",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Kaposi's sarcoma of skin",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erythema nodosum",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Morphea/Scleroderma",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Dermatitis herpetiformis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erythema gyratum repens",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Clavus",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Chilblain",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Annular erythema",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Amyloidosis of skin",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"AKV - Acrokeratosis verruciformis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hand foot and mouth disease",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Vitiligo",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acute constitutional eczema",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Inverse psoriasis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Prurigo",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Parapsoriasis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Rheumatoid nodule",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Epidermal nevus",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pyogenic granuloma",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Syphilis",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichenoid myxedema",
+2,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hyperpigmentation",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Onychodystrophy",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Sweet syndrome",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Fox-Fordyce disease",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"wound/abrasion",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erosion of skin",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Post-Inflammatory hypopigmentation",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hemosiderin pigmentation of skin due to venous insufficiency",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Blister",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichen sclerosus",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cutaneous metastasis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Condyloma acuminatum",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Allergic contact dermatitis caused by allergenic hapten derived from plant",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acute vesicular dermatitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Skin ulcer",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acute-on-chronic dyshidrotic eczema of hands",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Photocontact dermatitis [berloque dermatitis]",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pemphigus vulgaris",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lymphangioma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erythema migrans",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"varicose vein",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Erythema dyschromicum perstans",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Morbilliform eruption",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Adnexal neoplasm",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Cheilitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Keratolysis exfoliativa",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Localized skin infection",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Eruptive xanthoma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acne keloidalis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Arsenical keratosis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Melanoma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+"Melanom (schwarzer Hautkrebs)"
+],
+[
+"Foreign body reaction of the skin",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"relapsing polychondritis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Lichenified eczema",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Burn of forearm",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Knuckle pads",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"TMEP - telangiectasia macularis eruptiva perstans",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Traumatic blister",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Inflammatory dermatosis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Fungal dermatosis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pityriasis rubra pilaris",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"HK - Hyperkeratosis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Varicose veins of lower extremity",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Sunburn",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"pathergy",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Fungal dermatitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Contact dermatitis, NOS",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"B-Cell Cutaneous Lymphoma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Vasculitis of the skin",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"O/E - vesicles present",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Necrobiosis lipoidica",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acne urticata",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Candida",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Elephantiasis nostras",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Berloque dermatitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Hemosiderin pigmentation of lower limb due to varicose veins of lower limb",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"On examination - follicular pustules",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Leukonychia",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Poikiloderma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Ichthyosis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Agminate folliculitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Phytophotodermatitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Eruptive odontogenic cyst",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Keratoderma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Ecthyma gangrenosum",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pyoderma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Majocchi granuloma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Acute dermatitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Histiocytosis of skin",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pincer nail deformity",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Infection of skin",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Skin lesion in drug addict",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"unilateral laterothoracic exanthem",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Diffuse xanthoma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Localised cutaneous vasculitis",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Pressure ulcer",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Jessner lymphocytic infiltrate",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Poisoning by nematocyst",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Local infection of wound",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"hyperlinear palm",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Contact dermatitis caused by Rhus diversiloba",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Melanin pigmentation due to exogenous substance",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Traction alopecia",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Nail dystrophy",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Actinic granuloma",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Traumatic ulcer",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Abrasion and/or friction burn of thigh without infection",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Petechiae",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+],
+[
+"Chicken pox exanthem",
+1,
+"Hauptdiagnose (höchstes Gewicht)",
+null
+]
+]

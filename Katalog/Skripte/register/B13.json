@@ -1,0 +1,56 @@
+[
+[
+"TUM – colorectal adenocarcinoma epithelium",
+15550,
+"Klasse (Kürzel)",
+"Darmkrebs-Epithel (kolorektales Adenokarzinom)"
+],
+[
+"MUS – smooth muscle",
+14128,
+"Klasse (Kürzel)",
+"glatte Muskulatur"
+],
+[
+"LYM – lymphocytes",
+12191,
+"Klasse (Kürzel)",
+"Lymphozyten (Abwehrzellen)"
+],
+[
+"DEB – debris",
+11851,
+"Klasse (Kürzel)",
+"Zelltrümmer/Nekrose"
+],
+[
+"ADI – adipose tissue",
+11745,
+"Klasse (Kürzel)",
+"Fettgewebe"
+],
+[
+"BACK – background",
+11413,
+"Klasse (Kürzel)",
+"Hintergrund (kein Gewebe)"
+],
+[
+"STR – cancer-associated stroma",
+10867,
+"Klasse (Kürzel)",
+"tumorassoziiertes Bindegewebe (Stroma)"
+],
+[
+"MUC – mucus",
+9931,
+"Klasse (Kürzel)",
+"Schleim"
+],
+[
+"NORM – normal colon mucosa",
+9504,
+"Klasse (Kürzel)",
+"normale Dickdarmschleimhaut"
+]
+]

@@ -1,0 +1,62 @@
+[
+[
+"BRATS",
+750,
+"Aufgabe",
+"Hirntumor (Gliom)"
+],
+[
+"LeftAtrium",
+30,
+"Aufgabe",
+"Herz (linker Vorhof)"
+],
+[
+"Liver",
+201,
+"Aufgabe",
+"Leber und Lebertumor"
+],
+[
+"Hippocampus",
+390,
+"Aufgabe",
+"Hippocampus (Gedächtnisregion im Gehirn)"
+],
+[
+"PROSTATE",
+48,
+"Aufgabe",
+"Prostata (Übergangs- und periphere Zone)"
+],
+[
+"Lung",
+95,
+"Aufgabe",
+"Lungentumor"
+],
+[
+"Pancreas",
+420,
+"Aufgabe",
+"Bauchspeicheldrüse und Pankreastumor"
+],
+[
+"HepaticVessel",
+443,
+"Aufgabe",
+"Lebergefäße und Lebertumor"
+],
+[
+"Spleen",
+61,
+"Aufgabe",
+"Milz"
+],
+[
+"Colon",
+190,
+"Aufgabe",
+"Dickdarmkrebs (Kolonkarzinom)"
+]
+]

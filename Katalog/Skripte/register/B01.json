@@ -1,0 +1,92 @@
+[
+[
+"No Finding",
+60361,
+"Befunde (Finding Labels)",
+"kein Befund (unauffällig)"
+],
+[
+"Infiltration",
+19894,
+"Befunde (Finding Labels)",
+"Infiltrat (Verdichtung im Lungengewebe)"
+],
+[
+"Effusion",
+13317,
+"Befunde (Finding Labels)",
+"Pleuraerguss (Flüssigkeit im Pleuraspalt)"
+],
+[
+"Atelectasis",
+11559,
+"Befunde (Finding Labels)",
+"Atelektase (nicht belüfteter, kollabierter Lungenabschnitt)"
+],
+[
+"Nodule",
+6331,
+"Befunde (Finding Labels)",
+"Rundherd (Knoten bis 3 cm)"
+],
+[
+"Mass",
+5782,
+"Befunde (Finding Labels)",
+"Raumforderung (Herd über 3 cm)"
+],
+[
+"Pneumothorax",
+5302,
+"Befunde (Finding Labels)",
+"Pneumothorax (Luft im Pleuraspalt)"
+],
+[
+"Consolidation",
+4667,
+"Befunde (Finding Labels)",
+"Konsolidierung (flächige Verdichtung der Lunge)"
+],
+[
+"Pleural_Thickening",
+3385,
+"Befunde (Finding Labels)",
+"Pleuraverdickung (verdicktes Rippenfell)"
+],
+[
+"Cardiomegaly",
+2776,
+"Befunde (Finding Labels)",
+"Kardiomegalie (vergrößertes Herz)"
+],
+[
+"Emphysema",
+2516,
+"Befunde (Finding Labels)",
+"Emphysem (überblähte Lunge mit zerstörten Lungenbläschen)"
+],
+[
+"Edema",
+2303,
+"Befunde (Finding Labels)",
+"Lungenödem (Wasser in der Lunge)"
+],
+[
+"Fibrosis",
+1686,
+"Befunde (Finding Labels)",
+"Fibrose (Lungenvernarbung)"
+],
+[
+"Pneumonia",
+1431,
+"Befunde (Finding Labels)",
+"Pneumonie (Lungenentzündung)"
+],
+[
+"Hernia",
+227,
+"Befunde (Finding Labels)",
+"Hernie (Zwerchfellbruch, Hiatushernie)"
+]
+]
