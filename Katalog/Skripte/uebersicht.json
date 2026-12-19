@@ -15,6 +15,21 @@
   "hinweis": null
  },
  {
+  "kid": "F02",
+  "fach": "Alle Fächer (echte Fälle)",
+  "name": "Europe PMC – alle frei zugänglichen Fallberichte",
+  "nutzbar": "Je Fall prüfen (Spalte „nutzbar“)",
+  "inhalt": "Alle frei zugänglichen Fallberichte (Publikationstyp Case Reports) aller Jahre bis 2026: Titel, Jahr, Zeitschrift, Anfang der Zusammenfassung, MeSH-Begriffe, Schlüsselwörter, Lizenz, Link; Hinweis, ob schon in F01",
+  "lizenz": "Je Artikel (Lizenz laut Europe PMC)",
+  "pflichten": null,
+  "link": "https://europepmc.org/",
+  "datei": "Faelle/F02a…F02f_Fallberichte-EuropePMC-….xlsx (6 Dateien nach Jahren)",
+  "anzahl": 421406,
+  "einheit": "Fallberichte (Artikel)",
+  "status": "jeder Fallbericht einzeln",
+  "hinweis": "Eine Zeile pro Artikel, nach Jahren auf 6 Dateien F02a–F02f verteilt."
+ },
+ {
   "kid": "B01",
   "fach": "Radiologie (Röntgen)",
   "name": "NIH ChestX-ray14",
@@ -384,7 +399,7 @@
   "pflichten": "Lizenz jeder Datei prüfen, Urheber nennen. Bei CC BY-SA bearbeitete Fassung wieder unter CC BY-SA.",
   "link": "https://commons.wikimedia.org",
   "datei": "Bilder/B25_Wikimedia-Commons-Medizin.xlsx",
-  "anzahl": 2326,
+  "anzahl": 5747,
   "einheit": "Dateien",
   "status": "Teilstand",
   "hinweis": "Wikimedia begrenzt automatische Abfragen; Fortsetzung mit dem Skript möglich."
@@ -521,8 +536,8 @@
   "datei": null,
   "anzahl": null,
   "einheit": null,
-  "status": "über MultiCaRe erfasst (bis 2023)",
-  "hinweis": "Fallberichte 1990–2023 stecken in F01/B30. Fallberichte ab 2024 brauchen die NCBI-Schnittstelle (eutils.ncbi.nlm.nih.gov), die hier noch nicht freigeschaltet ist."
+  "status": "über F01, F02 und B30 erfasst",
+  "hinweis": "Fallberichte: alle Jahre als Artikel in F02 (Europe PMC), 1990–2023 zusätzlich als Einzelfälle in F01 und Bilder in B30 (MultiCaRe). Übrige Artikeltypen (Studien, Übersichten) nicht katalogisiert."
  },
  {
   "kid": "B35",

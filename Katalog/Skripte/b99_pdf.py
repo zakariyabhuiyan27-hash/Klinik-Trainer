@@ -5,7 +5,12 @@ rows = json.load(open(os.path.join(K, 'Skripte', 'uebersicht.json')))
 by = {r['kid']: r for r in rows}
 def info(r):
     if not r.get('datei'): return {}
-    wb = openpyxl.load_workbook(os.path.join(K, r['datei']), read_only=True)
+    p = os.path.join(K, r['datei'])
+    if not os.path.exists(p):
+        g = sorted(glob.glob(os.path.join(K, 'Faelle', r['kid'] + '*_*.xlsx')) + glob.glob(os.path.join(K, 'Bilder', r['kid'] + '*_*.xlsx')))
+        if not g: return {}
+        p = g[0]
+    wb = openpyxl.load_workbook(p, read_only=True)
     d = {str(a): b for a, b in list(wb['Info'].iter_rows(min_row=2, values_only=True)) if a}; wb.close(); return d
 def pick(d, *keys):
     for k in d:
@@ -18,7 +23,7 @@ def badge(t):
     t = str(t or '')
     c = 'ja' if t.startswith('Ja') else 'nein' if t.startswith('Nein') else 'je' if t.startswith('Je') else 'unklar'
     return f'<span class="b {c}">{E(t)}</span>'
-GROUPS = [('Echte Patientenfälle', ['F01', 'B31']), ('Röntgen, CT, MRT', ['B01', 'B02', 'B32', 'B03', 'B04', 'B27', 'B26', 'B29', 'B38']),
+GROUPS = [('Echte Patientenfälle', ['F01', 'F02', 'B31']), ('Röntgen, CT, MRT', ['B01', 'B02', 'B32', 'B03', 'B04', 'B27', 'B26', 'B29', 'B38']),
  ('Ultraschall', ['B06', 'B07', 'B36', 'B37']), ('Haut (Dermatologie)', ['B09', 'B10', 'B11', 'B08']), ('Pathologie und Blut', ['B12', 'B13', 'B14']),
  ('Endoskopie', ['B15']), ('Augenheilkunde', ['B05', 'B35']), ('Biosignale: EKG, EEG, Herztöne', ['B16', 'B41', 'B17', 'B18', 'B19', 'B28']),
  ('Infektionen, klinische Fotos, Sammlungen', ['B24', 'B25']), ('Illustrationen und Anatomie', ['B21', 'B22', 'B23', 'B20']),
@@ -47,8 +52,8 @@ td {{ border-bottom: 1px solid #e2e8f0; padding: 1.5mm 2mm; vertical-align: top;
 <h1>Bild- und Fallkatalog für Klinik Trainer</h1>
 <div class="sub">Frei lizenzierte medizinische Datenbanken: was drin ist, wie viel, unter welcher Lizenz und wo es liegt. Stand: {kat.STAND}</div>
 <div class="tiles"><div class="tile"><div class="n">{fmt(tot_img)}</div><div class="t">Bilder, Signale und Untersuchungen einzeln beschrieben</div></div>
-<div class="tile"><div class="n">{fmt(by["F01"]["anzahl"])}</div><div class="t">echte Patientenfälle aus Fallberichten (MultiCaRe)</div></div>
-<div class="tile"><div class="n">{n_files}</div><div class="t">Excel-Kataloge (je Datenbank eine Datei)</div></div>
+<div class="tile"><div class="n">{fmt(by["F01"]["anzahl"])}</div><div class="t">echte Einzelfälle aus Fallberichten (MultiCaRe){(" + " + fmt(by["F02"]["anzahl"]) + " Fallbericht-Artikel (Europe PMC)") if by.get("F02") and by["F02"].get("anzahl") else ""}</div></div>
+<div class="tile"><div class="n">{n_files}</div><div class="t">Datenbanken mit eigenem Excel-Katalog</div></div>
 <div class="tile"><div class="n">{len([r for r in rows if not r["kid"].startswith("N")])}</div><div class="t">nutzbare oder zu prüfende Quellen erfasst</div></div></div>
 <h2>So findest du ein Bild oder einen Fall</h2><div class="steps">
 <div class="step"><b>Übersicht öffnen:</b> Katalog/00_Uebersicht_Bild-und-Fallkatalog.xlsx, Blatt „Diagnose-Register“. Dort nach dem deutschen Begriff filtern (z. B. „Pneumonie“). Jede Zeile nennt Datenbank, Anzahl, Katalogdatei und die Spalte, nach der du dort filterst.</div>

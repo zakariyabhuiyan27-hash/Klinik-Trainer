@@ -6,15 +6,19 @@ src = openpyxl.load_workbook(os.path.join(REPO, 'Klinik Trainer – Frei nutzbar
 orig = [r for r in src['Datenbanken'].iter_rows(min_row=4, values_only=True) if r and len(r) > 1 and r[1] and r[1] != 'Datenbank']
 lizenzen = [tuple(list(r) + [None] * 4)[:4] for r in src['Lizenzen erklärt'].iter_rows(min_row=3, values_only=True) if r and r[0]]
 def datei(kid):
+    if kid == 'F02': return 'Faelle/F02a…F02f_Fallberichte-EuropePMC-….xlsx (6 Dateien nach Jahren)' if glob.glob(os.path.join(kat.KAT, 'Faelle', 'F02*_*.xlsx')) else None
     f = sorted(glob.glob(os.path.join(kat.KAT, 'Bilder', kid + '_*.xlsx')) + glob.glob(os.path.join(kat.KAT, 'Faelle', kid + '_*.xlsx')))
     return os.path.relpath(f[0], kat.KAT) if f else None
+def dateien(kid):
+    return sorted(os.path.relpath(f, kat.KAT) for f in glob.glob(os.path.join(kat.KAT, 'Bilder', kid + '*_*.xlsx')) + glob.glob(os.path.join(kat.KAT, 'Faelle', kid + '*_*.xlsx')))
 def zahl(kid):
-    f = datei(kid)
-    if not f: return None
-    wb = openpyxl.load_workbook(os.path.join(kat.KAT, f), read_only=True)
-    names = [n for n in wb.sheetnames if n != 'Info']; sh = Q.ZAEHLBLATT.get(kid, names[0])
-    n = sum(wb[s].max_row - 1 for s in names if sh == '*' or s == sh or (s.startswith(sh + ' ') and s[len(sh) + 1:].isdigit()))
-    wb.close(); return n
+    n = 0
+    for f in dateien(kid):
+        wb = openpyxl.load_workbook(os.path.join(kat.KAT, f), read_only=True)
+        names = [x for x in wb.sheetnames if x != 'Info']; sh = Q.ZAEHLBLATT.get(kid, names[0])
+        n += sum(wb[s].max_row - 1 for s in names if sh == '*' or s == sh or (s.startswith(sh + ' ') and s[len(sh) + 1:].isdigit()))
+        wb.close()
+    return n or None
 rows, nein = [], []
 for r in orig:
     fach, name, kn, inhalt, lic, pfl, nutzen, link = (list(r) + [None] * 8)[:8]
@@ -33,6 +37,7 @@ for r in rows:
     r['status'], r['hinweis'] = st
     if r['link'] and not str(r['link']).startswith('http'): r['link'] = 'https://' + str(r['link'])
 rows.sort(key=lambda r: (r['kid'][0] != 'F', r['kid'][0] == 'N', r['kid']))
+rows = [r for r in rows if not (r['kid'] == 'F02' and not r['datei'])]
 json.dump(rows, open(os.path.join(kat.KAT, 'Skripte', 'uebersicht.json'), 'w'), ensure_ascii=False, indent=1)
 DB = pd.DataFrame({'Katalog-ID': [r['kid'] for r in rows], 'Datenbank': [r['name'] for r in rows], 'Fachgebiet': [r['fach'] for r in rows],
  'Inhalt': [r['inhalt'] for r in rows], 'Für Klinik Trainer nutzbar': [r['nutzbar'] for r in rows], 'Lizenz': [r['lizenz'] for r in rows],
@@ -56,10 +61,11 @@ def rx(terms):
         if t.isupper() and len(t) <= 5: parts.append(r'(?-i:\b' + re.escape(t) + r'\b)')
         else: parts.append(r'\b' + re.escape(t))
     return re.compile('|'.join(parts), re.I)
+FREI['F02'] = ['Titel des Fallberichts', 'MeSH-Begriffe', 'Schlüsselwörter']
 for kid, cols in FREI.items():
-    f = fn.get(kid)
-    if not f: continue
-    df = pd.read_excel(os.path.join(kat.KAT, f), sheet_name=1, usecols=lambda c: c in cols)
+    fl = dateien(kid); f = fn.get(kid)
+    if not fl: continue
+    df = pd.concat([pd.read_excel(os.path.join(kat.KAT, x), sheet_name=1, usecols=lambda c: c in cols) for x in fl])
     text = df.fillna('').astype(str).agg(' | '.join, axis=1)
     for de_, en in suchbegriffe.PAARE:
         n = int(text.str.contains(rx(en)).sum())
@@ -69,6 +75,7 @@ R = pd.DataFrame(reg); R['_s'] = R['Deutsch'].fillna('~' + R['Befund/Diagnose la
 R = R.sort_values(['_s', 'Anzahl'], ascending=[True, False]).drop(columns='_s')
 FQ = pd.DataFrame([
  ('F01', 'MultiCaRe – Fallberichte (PubMed Central 1990–2023)', 'Volltext-Fälle aus Fallberichten: Alter, Geschlecht, Titel, MeSH, Schlüsselwörter, Falltext-Anfang, Link zum Artikel', 'Faelle/' + os.path.basename(fn.get('F01') or '')),
+ ('F02', 'Europe PMC – alle frei zugänglichen Fallberichte (alle Jahre)', 'Eine Zeile pro Fallbericht: Titel, Jahr, Zeitschrift, Anfang der Zusammenfassung, MeSH, Schlüsselwörter, Lizenz, Link; Spalte „Schon in F01“', fn.get('F02')),
  ('B31', 'COVID-19 Image Data Collection', 'Fallnotizen mit Verlauf (Intensivstation, Intubation, Überleben, Laborwerte) zu jedem Bild', fn.get('B31')),
  ('B09', 'SCIN', 'Fälle mit Beschwerden, Dauer, Körperstelle, Diagnosen von Dermatologen und bis zu 3 Fotos', fn.get('B09')),
  ('B16', 'PTB-XL', 'EKG je Patient mit Alter, Geschlecht, Größe, Gewicht, Befundtext und Diagnose-Codes', fn.get('B16')),
@@ -78,7 +85,6 @@ FQ = pd.DataFrame([
  ('B27', 'IDC / TCIA', 'Tumorpatienten: Untersuchungen mit Alter, Geschlecht, Modalität; klinische Tabellen auf den Sammlungsseiten (DOI)', fn.get('B27')),
  ('B32', 'GRAZPEDWRI-DX (Lizenz unklar)', 'Kinder nach Handgelenkstrauma: Alter, Geschlecht, AO-Frakturtyp, Gips', fn.get('B32')),
  ('B08', 'PAD-UFES-20 (noch nicht katalogisiert)', 'Hautkrebs-Patienten mit Anamnese (Rauchen, Sonne, Familie, Beschwerden) – Datei von Mendeley im Browser laden', None),
- ('offen', 'Fallberichte ab 2024 (PubMed Central)', 'Brauchen die NCBI-Schnittstelle (eutils.ncbi.nlm.nih.gov); nach Freischaltung mit gleichem Aufbau wie F01 ergänzbar', None),
 ], columns=['Katalog-ID', 'Quelle', 'Was steht drin', 'Katalogdatei'])
 SB = pd.DataFrame(suchbegriffe.PAARE, columns=['Deutsch', 'Englisch (Suchbegriffe für Filter „enthält“)'])
 LZ = pd.DataFrame(lizenzen, columns=['Lizenz', 'Für Klinik Trainer nutzbar?', 'Bearbeiten erlaubt (Pfeile, Zuschnitt, KI)?', 'Was wir tun müssen'])
@@ -93,7 +99,7 @@ info = [
  ('3. Bild öffnen', 'Link in der Zeile anklicken (Bildseite, Viewer oder Direkt-Download) oder das genannte Archiv herunterladen und die Datei unter „Pfad im Datensatz“ öffnen.'),
  ('4. Vor der Nutzung', 'Spalte „Für Klinik Trainer nutzbar“ und Blatt „Info“ (Lizenz, Zitat) beachten. Ja = nutzbar mit Quellenangabe; ND = nur unverändert; Share-Alike = Bearbeitungen unter gleicher Lizenz; Nein/Unklar = nicht verwenden bzw. erst klären. Keine Rechtsberatung.'),
  ('Freitext-Quellen', 'MultiCaRe (F01, B30), CDC PHIL (B24), Commons (B25), Servier (B21), OpenStax (B22), COVID (B31): Die Quellen sind englisch. Im Blatt „Suchbegriffe DE-EN“ stehen passende englische Suchwörter; in Excel Textfilter „enthält“ oder Strg+F nutzen.'),
- ('Echte Fälle', 'Blatt „Fall-Quellen“: F01 MultiCaRe (96.428 Fälle) und weitere Quellen mit Falldaten.'),
+ ('Echte Fälle', 'Blatt „Fall-Quellen“: F01 MultiCaRe (96.428 Einzelfälle 1990–2023), F02 alle frei zugänglichen Fallberichte aller Jahre (Europe PMC) und weitere Quellen mit Falldaten.'),
  ('Ordner', 'Katalog/00_Uebersicht_… (diese Datei), Katalog/Bilder (B-Dateien), Katalog/Faelle (F-Dateien), Katalog/Skripte (Python-Skripte zum Neuerzeugen), Katalog/LIESMICH.md, Katalog/Datenbanken-Uebersicht.pdf'),
  ('Stand', kat.STAND)]
 kat.write_book(os.path.join(kat.KAT, '00_Uebersicht_Bild-und-Fallkatalog.xlsx'), info, [
