@@ -147,12 +147,16 @@ def label_counts(series, sep=None):
 
 def nutzbar(lic):
     """Einordnung einer Lizenzangabe für Klinik Trainer (kommerzielle Nutzung)."""
-    l = str(lic or '').upper().replace('_', ' ').replace('-', ' ')
-    if not l.strip() or l in ('NAN', 'NONE'): return 'Unklar'
+    raw = str(lic or '')
+    l = ' ' + raw.upper().replace('_', ' ').replace('-', ' ') + ' '
+    if not raw.strip() or l.strip() in ('NAN', 'NONE'): return 'Unklar'
     if ' NC' in l or 'NONCOMMERCIAL' in l.replace(' ', '') or 'NON COMMERCIAL' in l: return 'Nein (nur nicht-kommerziell)'
-    if ' ND' in l or 'NODERIV' in l.replace(' ', ''): return 'Ja, aber nur unverändert (ND)'
-    if 'CC0' in l or 'PUBLIC DOMAIN' in l or l.startswith('PD') or 'GEMEINFREI' in l: return 'Ja'
-    if 'CC BY' in l or 'CCBY' in l or 'ODC BY' in l or 'ODBL' in l or 'ODC' in l: return 'Ja'
+    if 'CREDENTIALED' in l or 'RESTRICTED' in l or 'DATA USE AGREEMENT' in l: return 'Nein (nur mit Zugangsvertrag)'
+    if ' ND' in l or 'NODERIV' in l.replace(' ', '') or 'NO DERIVATIVES' in l: return 'Ja, aber nur unverändert (ND)'
+    if 'CC0' in l or 'CC 0 ' in l or 'CC ZERO' in l or 'PUBLIC DOMAIN' in l or l.strip().startswith('PD') or 'GEMEINFREI' in l: return 'Ja'
+    if 'SHAREALIKE' in l.replace(' ', '') or 'CC BY SA' in l: return 'Ja (Share-Alike: Bearbeitungen unter gleicher Lizenz)'
+    if 'GNU GENERAL PUBLIC' in l or ' GPL' in l: return 'Ja (GPL: Weitergabe unter GPL)'
+    if any(k in l for k in ['CC BY', 'CCBY', 'CREATIVE COMMONS ATTRIBUTION', 'ODC BY', 'ODBL', 'OPEN DATA COMMONS', 'MIT LICENSE', 'BSD', 'APACHE']): return 'Ja'
     return 'Unklar'
 
 def uniq_list(s):

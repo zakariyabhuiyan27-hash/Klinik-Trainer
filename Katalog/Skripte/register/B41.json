@@ -1,0 +1,128 @@
+[
+[
+"Myocardial infarction",
+368,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Myokardinfarkt (Herzinfarkt)"
+],
+[
+"Healthy control",
+80,
+"PTB: Aufnahmegrund (Reason for admission)",
+"gesunde Kontrollperson"
+],
+[
+"n/a",
+27,
+"PTB: Aufnahmegrund (Reason for admission)",
+"keine Angabe"
+],
+[
+"Cardiomyopathy",
+17,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Kardiomyopathie (Herzmuskelerkrankung)"
+],
+[
+"Bundle branch block",
+17,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Schenkelblock"
+],
+[
+"Dysrhythmia",
+16,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzrhythmusstörung"
+],
+[
+"Hypertrophy",
+7,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Hypertrophie (Wandverdickung)"
+],
+[
+"Valvular heart disease",
+6,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzklappenerkrankung"
+],
+[
+"Myocarditis",
+4,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Myokarditis (Herzmuskelentzündung)"
+],
+[
+"Stable angina",
+2,
+"PTB: Aufnahmegrund (Reason for admission)",
+"stabile Angina pectoris"
+],
+[
+"Heart failure (NYHA 2)",
+1,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzinsuffizienz NYHA 2"
+],
+[
+"Heart failure (NYHA 3)",
+1,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzinsuffizienz NYHA 3"
+],
+[
+"Heart failure (NYHA 4)",
+1,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzinsuffizienz NYHA 4"
+],
+[
+"Palpitation",
+1,
+"PTB: Aufnahmegrund (Reason for admission)",
+"Herzklopfen"
+],
+[
+"Unstable angina",
+1,
+"PTB: Aufnahmegrund (Reason for admission)",
+"instabile Angina pectoris"
+],
+[
+"Challenge 2017: A",
+758,
+"Challenge 2017: Label",
+"Vorhofflimmern"
+],
+[
+"Challenge 2017: N",
+5076,
+"Challenge 2017: Label",
+"normaler Sinusrhythmus"
+],
+[
+"Challenge 2017: O",
+2415,
+"Challenge 2017: Label",
+"anderer Rhythmus"
+],
+[
+"Challenge 2017: ~",
+279,
+"Challenge 2017: Label",
+"zu verrauscht zum Beurteilen"
+],
+[
+"Challenge 2016: normal",
+2575,
+"Challenge 2016: Label",
+"Herzton normal"
+],
+[
+"Challenge 2016: auffällig (krankhaft)",
+665,
+"Challenge 2016: Label",
+"Herzton auffällig (krankhaft)"
+]
+]
