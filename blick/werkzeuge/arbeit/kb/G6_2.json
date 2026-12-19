@@ -1,0 +1,113 @@
+{
+"entities": [
+{
+ "id": "suprakondylaere-humerusfraktur",
+ "art": "krankheit",
+ "name": "Suprakondyläre Humerusfraktur",
+ "synonyme": ["Suprakondyläre Fraktur", "Suprakondyläre Oberarmfraktur", "Suprakondylärer Humerusbruch", "Supracondylar humerus fracture", "Supracondylar fracture"],
+ "teilrichtig": ["Distale Humerusfraktur", "Ellenbogenfraktur", "Ellenbogenbruch", "Humerusfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Kindliche Frakturen",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Querer bis schräger Bruch knapp oberhalb der Humeruskondylen (Gelenkrollen am Ellenbogen); in der Seitaufnahme ist das untere Fragment meist nach hinten verschoben und das Capitulum liegt hinter der vorderen Humeruslinie.",
+ "merkmale": [
+  "Bruch oberhalb der Kondylen (metaphysär), das Gelenk selbst ist nicht beteiligt",
+  "Unteres Fragment nach dorsal (streckseitig) verschoben und abgekippt (Extensionstyp)",
+  "Vordere Humeruslinie schneidet das Capitulum humeri (Oberarmköpfchen) nicht mehr im mittleren Drittel",
+  "Fettpolsterzeichen: angehobenes vorderes oder sichtbares hinteres Fettpolster als indirektes Zeichen",
+  "Oberes Fragment kann beugeseitig als spitzer Knochenspieß nach vorne ragen"
+ ],
+ "pathophysiologie": "Typisch bei Kindern um 5–7 Jahre nach Sturz auf den ausgestreckten Arm (Extensionstyp, weit über 90 %). Der überstreckte Ellenbogen hebelt das Olekranon (Ellenhaken) gegen die dünne Knochenregion oberhalb der Kondylen. Das scharfe obere Fragment kann nach vorne in die Ellenbeuge drücken und dort die A. brachialis (Oberarmarterie) und Nerven verletzen.",
+ "ddx": [
+  {"name": "Condylus-radialis-Fraktur", "abgrenzung": "Hier zieht die Bruchlinie schräg durch die äußere Gelenkrolle bis ins Gelenk (Gelenkfraktur). Bei der suprakondylären Fraktur verläuft der Bruch quer oberhalb der Kondylen, ohne Gelenkbeteiligung."},
+  {"name": "Ellenbogenluxation", "abgrenzung": "Radius und Ulna stehen nicht mehr im Gelenk zum Humerus, der Humerus ist meist intakt. Bei der suprakondylären Fraktur stehen Radiusköpfchen und Olekranon regelrecht zum unteren Fragment."},
+  {"name": "Radiusköpfchen-Subluxation", "abgrenzung": "Die Chassaignac-Lähmung (Pronatio dolorosa) beim Kleinkind entsteht durch Zug am Arm, das Röntgen ist normal. Hier ist ein Bruch sichtbar."},
+  {"name": "Olekranonfraktur", "abgrenzung": "Der Bruch liegt in der Elle am Ellenhaken, nicht im Oberarm. Bei der suprakondylären Fraktur ist die Ulna intakt."}
+ ],
+ "klinik": "Starke Schmerzen und Schwellung am Ellenbogen, das Kind hält den Arm schonend. Bei Verschiebung sichtbare Fehlstellung. Gefahr für die A. brachialis (Pulsverlust, kalte blasse Hand) und für Nerven, beim Extensionstyp am häufigsten den N. interosseus anterior (Ast des N. medianus: kein runder Spitzgriff zwischen Daumen und Zeigefinger), außerdem N. radialis und N. ulnaris.",
+ "diagnostik": "Zuerst Klinik: Durchblutung (Radialispuls, Nagelbettfüllung), Motorik und Sensibilität (DMS) aller drei Handnerven dokumentieren. Dann Röntgen des Ellenbogens in zwei Ebenen; in der Seitaufnahme vordere Humeruslinie und Fettpolsterzeichen prüfen. Einteilung nach Gartland (I nicht verschoben, II verschoben mit erhaltener hinterer Kortikalis, III komplett verschoben) oder nach von Laer.",
+ "therapie": "Nicht verschobene Brüche: Ruhigstellung in Beugung (Oberarmgips oder Blount-Schlinge) für etwa 3–4 Wochen. Verschobene Brüche: geschlossene Reposition in Narkose und Fixierung mit gekreuzten Kirschner-Drähten (Spickdrähte). Bei pulsloser, schlecht durchbluteter Hand sofort reponieren; bleibt die Durchblutung danach schlecht, wird das Gefäß operativ dargestellt.",
+ "pruefung": [
+  "Häufigste Ellenbogenfraktur im Kindesalter, Gipfel etwa 5–7 Jahre",
+  "Weit überwiegend Extensionstyp nach Sturz auf den ausgestreckten Arm",
+  "Vordere Humeruslinie muss das mittlere Drittel des Capitulum humeri schneiden",
+  "Gefürchtet: Verletzung der A. brachialis, Nervenschäden, Kompartmentsyndrom mit Volkmann-Kontraktur (Krallenhand durch Muskelnekrose)",
+  "Spätfolge einer Fehlstellung: Cubitus varus (O-Stellung des Ellenbogens)"
+ ],
+ "merksatz": "Kind fällt auf die Hand, Ellenbogen dick: Erst Puls und Nerven, dann die Linie vorne durchs Köpfchen.",
+ "fall": {
+  "leitsymptom": "Ein 6-jähriger Junge wird nach einem Sturz vom Klettergerüst mit einem stark geschwollenen rechten Ellenbogen gebracht.",
+  "anamnese": ["Hat sich mit dem ausgestreckten Arm abgefangen", "Weint, bewegt den Arm nicht", "Keine Vorerkrankungen"],
+  "befund": ["Ellenbogen deutlich geschwollen, sichtbare Fehlstellung", "Radialispuls schwach tastbar, Hand warm, Nagelbettfüllung unter 2 Sekunden", "Daumen und Zeigefinger können keinen runden Spitzgriff (kein „O“) bilden", "Gefühl an der Hand erhalten"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Befund von Durchblutung, Motorik und Sensibilität dokumentieren, dann Röntgen Ellenbogen in zwei Ebenen", "ok": true, "warum": "Die Bildgebung zeigt Bruch und Verschiebung; der Gefäß- und Nervenstatus muss vorher festgehalten sein."},
+   {"t": "MRT des Ellenbogens", "ok": false, "warum": "Aufwendig und beim Kind oft nur in Narkose möglich; für die Frakturdiagnose reicht das Röntgen."},
+   {"t": "Sofortige Angiographie (Gefäßdarstellung)", "ok": false, "warum": "Die Hand ist warm und durchblutet; eine Gefäßdarstellung ist nur bei anhaltender Minderdurchblutung nach Reposition angezeigt."},
+   {"t": "Nur a.p.-Aufnahme, weil die Seitaufnahme schmerzt", "ok": false, "warum": "Gerade die Seitaufnahme zeigt Verschiebung, vordere Humeruslinie und Fettpolsterzeichen."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine komplett verschobene Fraktur. Wie behandelst du?", "optionen": [
+   {"t": "Geschlossene Reposition in Narkose und Fixierung mit gekreuzten Kirschner-Drähten", "ok": true, "warum": "Standard bei verschobenen Brüchen: stellt die Achse wieder her und hält sie sicher; die Drähte werden nach wenigen Wochen entfernt."},
+   {"t": "Oberarmgips in Streckstellung für 6 Wochen", "ok": false, "warum": "Verschobene Brüche halten im Gips nicht sicher, und die Streckstellung ist hier falsch."},
+   {"t": "Abwarten, das Wachstum korrigiert die Fehlstellung", "ok": false, "warum": "Am unteren Oberarm werden Dreh- und Varusfehler kaum ausgeglichen; es droht ein Cubitus varus."},
+   {"t": "Offene Reposition und Plattenosteosynthese", "ok": false, "warum": "Beim Kind reichen meist Reposition und Drähte; eine Platte ist hier nicht Standard."}
+  ]}
+ }
+},
+{
+ "id": "unterarmschaftfraktur",
+ "art": "krankheit",
+ "name": "Unterarmschaftfraktur",
+ "synonyme": ["Unterarmschaftbruch", "Radius- und Ulnaschaftfraktur", "Komplette Unterarmschaftfraktur", "Unterarmfraktur beider Knochen", "Both-bone forearm fracture", "Forearm shaft fracture"],
+ "teilrichtig": ["Unterarmfraktur", "Radiusfraktur", "Ulnafraktur", "Radiusschaftfraktur", "Ulnaschaftfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Frakturen der oberen Extremität",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Brüche von Radius (Speiche) und Ulna (Elle) im Schaftbereich, meist auf ähnlicher Höhe, mit Verschiebung oder Achsknick des Unterarms.",
+ "merkmale": [
+  "Frakturlinien in Radius- und Ulnaschaft, oft auf gleicher Höhe",
+  "Achsabweichung (Abknickung) und/oder Verschiebung der Fragmente",
+  "Beim Kind oft nur gering verschoben oder inkomplett",
+  "Ellenbogen und Handgelenk müssen mit abgebildet sein, um Luxationen auszuschließen"
+ ],
+ "pathophysiologie": "Entsteht durch Sturz auf die Hand mit Biegung oder Drehung des Unterarms oder durch einen direkten Schlag. Radius und Ulna bilden mit Ellenbogen und Handgelenk einen Ring: Bricht ein Knochen verschoben, ist oft auch der andere gebrochen oder ein Gelenk ausgerenkt. Kindlicher Knochen ist elastischer, deshalb sind die Brüche oft weniger verschoben oder inkomplett.",
+ "ddx": [
+  {"name": "Monteggia-Fraktur", "abgrenzung": "Ulnaschaftfraktur plus Luxation des Radiusköpfchens am Ellenbogen. Bei der reinen Unterarmschaftfraktur sind beide Knochen gebrochen und der Ellenbogen steht regelrecht."},
+  {"name": "Galeazzi-Fraktur", "abgrenzung": "Radiusschaftfraktur plus Luxation im distalen Radioulnargelenk (Speichen-Ellen-Gelenk am Handgelenk). Bei der Unterarmschaftfraktur sind beide Schäfte gebrochen, das Handgelenk steht."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Sie liegt in der handgelenknahen Metaphyse, wenige Zentimeter über dem Gelenk. Bei der Schaftfraktur liegen die Brüche weiter oben in der Mitte der Knochen."},
+  {"name": "Grünholzfraktur", "abgrenzung": "Bei der Grünholzfraktur ist nur die Kortikalis einer Seite gebrochen, der Knochen ist verbogen statt in Fragmente zerlegt. Sind Fragmente gegeneinander verschoben, liegt eine Schaftfraktur vor."}
+ ],
+ "klinik": "Schmerzen, Schwellung und oft sichtbare Fehlstellung des Unterarms; das Drehen des Unterarms (Pro- und Supination) ist schmerzhaft aufgehoben. Durchblutung, Motorik und Sensibilität der Hand prüfen und an ein Kompartmentsyndrom (gefährlicher Druckanstieg in der Muskelloge) denken.",
+ "diagnostik": "Röntgen des ganzen Unterarms in zwei Ebenen mit Ellenbogen und Handgelenk, damit Monteggia- und Galeazzi-Verletzungen nicht übersehen werden. Die Längsachse des Radius muss in jeder Ebene auf das Capitulum humeri (Oberarmköpfchen) zeigen. Klinisch DMS (Durchblutung, Motorik, Sensibilität) dokumentieren.",
+ "therapie": "Kinder: wenig verschobene Brüche nach Reposition im Oberarmgips; welche Achsabweichung toleriert wird, hängt von Alter und Bruchhöhe ab. Instabile Brüche beim Kind: ESIN (elastisch-stabile intramedulläre Nagelung, biegsame Titannägel im Markraum). Erwachsene: fast immer offene Reposition und Plattenosteosynthese beider Knochen, damit die Unterarmdrehung erhalten bleibt.",
+ "pruefung": [
+  "Bei jeder Unterarmfraktur Ellenbogen und Handgelenk mit abbilden",
+  "Monteggia: Ulnafraktur plus Radiusköpfchenluxation; Galeazzi: Radiusfraktur plus Luxation im distalen Radioulnargelenk",
+  "Erwachsene: Plattenosteosynthese; Kinder: Gips oder ESIN",
+  "Drehfehler korrigieren sich auch beim Kind nicht durch Wachstum",
+  "Komplikation: Kompartmentsyndrom"
+ ],
+ "merksatz": "MUGR: Monteggia – Ulna bricht, Galeazzi – Radius bricht. Und immer beide Gelenke mit aufs Bild!",
+ "fall": {
+  "leitsymptom": "Ein 9-jähriges Mädchen kommt nach einem Sturz vom Trampolin mit Schmerzen und einem sichtbaren Knick im linken Unterarm.",
+  "anamnese": ["Beim Sprung seitlich auf den ausgestreckten Arm gefallen", "Keine Vorerkrankungen", "Letzte Mahlzeit vor 2 Stunden"],
+  "befund": ["Unterarm in der Mitte leicht abgeknickt und deutlich geschwollen", "Drehen des Unterarms schmerzbedingt nicht möglich", "Radialispuls tastbar, Finger warm, Gefühl intakt", "Ellenbogen und Handgelenk äußerlich unauffällig"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen des gesamten Unterarms in zwei Ebenen mit Ellenbogen und Handgelenk", "ok": true, "warum": "Zeigt beide Knochen und die Nachbargelenke, damit auch Luxationsfrakturen erkannt werden."},
+   {"t": "Röntgen nur der schmerzhaften Stelle in einer Ebene", "ok": false, "warum": "Eine Ebene und ein kleiner Ausschnitt übersehen Verschiebungen und Luxationen der Nachbargelenke."},
+   {"t": "CT des Unterarms", "ok": false, "warum": "Unnötige Strahlenbelastung ohne Zusatznutzen bei einer Schaftfraktur."},
+   {"t": "Sofortige Reposition ohne Bildgebung", "ok": false, "warum": "Vor der Reposition muss die Bruchform bekannt sein; auch eine Luxation könnte vorliegen."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt Brüche beider Unterarmknochen in Schaftmitte mit leichtem Achsknick. Wie behandelst du?", "optionen": [
+   {"t": "Reposition in Narkose und Oberarmgips mit Röntgenkontrollen, bei Instabilität ESIN", "ok": true, "warum": "Beim Kind reicht oft die geschlossene Behandlung; rutscht der Bruch, halten biegsame Nägel im Markraum die Stellung."},
+   {"t": "Plattenosteosynthese beider Knochen wie beim Erwachsenen", "ok": false, "warum": "Beim Kind meist nicht nötig; Platten bedeuten große Schnitte und eine spätere Metallentfernung."},
+   {"t": "Elastische Binde ohne Ruhigstellung", "ok": false, "warum": "Ein Schaftbruch mit Achsknick muss ruhiggestellt werden, sonst verschiebt er sich weiter."},
+   {"t": "Abwarten, das Wachstum gleicht alles aus", "ok": false, "warum": "Achsfehler werden nur begrenzt, Drehfehler gar nicht ausgeglichen; die Unterarmdrehung kann dauerhaft eingeschränkt bleiben."}
+  ]}
+ }
+}
+]
+}

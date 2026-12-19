@@ -1,0 +1,177 @@
+{
+ "entities": [
+  {
+   "id": "schlafstadium-w",
+   "art": "befundmuster",
+   "name": "Schlafstadium W (Wachzustand)",
+   "synonyme": ["Stadium W", "Wachstadium", "Wachzustand", "wach", "Wake", "Wachheit", "entspannter Wachzustand"],
+   "teilrichtig": ["Alpha-Rhythmus", "Alpha-Wellen"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "pneumo"],
+   "gruppe": "Schlafstadien",
+   "stufe": "vorklinik",
+   "relevanz": 2,
+   "kurzbild": "30-s-Epoche mit durchgehendem Alpha-Rhythmus (8–13 Hz), okzipital am deutlichsten, und hohem Muskeltonus im Kinn-EMG; bei offenen Augen stattdessen Lidschläge und rasche Augenbewegungen.",
+   "merkmale": [
+    "Alpha-Rhythmus in mehr als der Hälfte der Epoche, okzipital (O2–M1) am stärksten",
+    "Hoher, kontinuierlicher Tonus im Kinn-EMG (Elektromyogramm, Muskelaktivität)",
+    "EOG (Elektrookulogramm, Augenbewegungen): bei geschlossenen Augen ruhig, bei offenen Augen Lidschläge und rasche Augenbewegungen",
+    "Keine Schlafspindeln, K-Komplexe oder Deltawellen"
+   ],
+   "pathophysiologie": "Bedeutung: Im entspannten Wachzustand mit geschlossenen Augen erzeugen Thalamus und Sehrinde den Alpha-Rhythmus. Nach den Regeln der AASM (American Academy of Sleep Medicine, amerikanische Fachgesellschaft für Schlafmedizin) wird eine 30-s-Epoche als W gewertet, wenn mehr als 50 % Alpha-Rhythmus vorliegen. Der hohe Muskeltonus unterscheidet Wachheit vom REM-Schlaf.",
+   "ddx": [
+    {"name": "Schlafstadium N1 (Einschlafstadium)", "abgrenzung": "Alpha verschwindet und wird durch flache Theta-Aktivität ersetzt, dazu langsame, rollende Augenbewegungen. Hier ist Alpha durchgehend vorhanden."},
+    {"name": "REM-Schlaf (Schlafstadium R)", "abgrenzung": "Auch flaches EEG mit raschen Augenbewegungen möglich, aber der Kinn-Muskeltonus ist im REM-Schlaf fast aufgehoben. Hier ist der Tonus hoch."},
+    {"name": "Schlafstadium N2", "abgrenzung": "Zeigt Schlafspindeln und K-Komplexe auf flachem Hintergrund – hier fehlen diese Wellen."}
+   ],
+   "klinik": "Klinische Bedeutung: Wachphasen in der Nacht werden gezählt; viele Wachphasen nach dem Einschlafen sprechen für Durchschlafstörungen, z. B. bei Insomnie (Schlaflosigkeit), Schlafapnoe oder Schmerzen. Aus Schlafzeit und Bettzeit ergibt sich die Schlafeffizienz. Häufige kurze Weckreaktionen (Arousals) mit Alpha-Aktivität zeigen einen zerstückelten Schlaf an.",
+   "diagnostik": "Polysomnographie (PSG, Schlafableitung im Schlaflabor) mit EEG (z. B. F4–M1, C4–M1, O2–M1), EOG und Kinn-EMG; Auswertung in 30-s-Epochen nach den AASM-Regeln. Für W zählen Alpha bei geschlossenen Augen bzw. Lidschläge, Lesebewegungen und hoher Tonus bei offenen Augen.",
+   "therapie": "",
+   "pruefung": [
+    "W: > 50 % Alpha (Augen zu), okzipital betont",
+    "Kinn-EMG hoch im Wachzustand, am niedrigsten im REM-Schlaf",
+    "Schlafstadien werden in 30-s-Epochen ausgewertet (AASM)"
+   ],
+   "merksatz": "Alpha hinten, Kinn gespannt – der Mensch ist wach, nicht im Schlummerland."
+  },
+  {
+   "id": "schlafstadium-n1",
+   "art": "befundmuster",
+   "name": "Schlafstadium N1 (Einschlafstadium)",
+   "synonyme": ["Stadium N1", "N1-Schlaf", "Einschlafstadium", "Leichtschlaf N1", "NREM 1", "Non-REM-Stadium 1", "Stadium 1"],
+   "teilrichtig": ["Leichtschlaf", "NREM-Schlaf", "Non-REM-Schlaf"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "pneumo"],
+   "gruppe": "Schlafstadien",
+   "stufe": "vorklinik",
+   "relevanz": 2,
+   "kurzbild": "Flaches, gemischtfrequentes EEG mit überwiegender Theta-Aktivität (4–7 Hz), der Alpha-Rhythmus ist verschwunden; langsame, rollende Augenbewegungen, aber noch keine Spindeln oder K-Komplexe.",
+   "merkmale": [
+    "Alpha-Rhythmus verschwindet (unter 50 % der Epoche)",
+    "Niedrigamplitudige, gemischtfrequente Aktivität, vor allem Theta (4–7 Hz)",
+    "Langsame, rollende Augenbewegungen im EOG",
+    "Vertex-Wellen (steile Wellen über dem Scheitel) möglich",
+    "Kinn-EMG geringer als im Wachzustand, aber noch vorhanden; keine Spindeln oder K-Komplexe"
+   ],
+   "pathophysiologie": "Bedeutung: N1 ist das kurze Übergangsstadium vom Wachen zum Schlafen. Die Aktivität zwischen Thalamus und Hirnrinde verlangsamt sich, Alpha weicht Theta. Man ist leicht weckbar und erlebt diese Phase oft noch nicht als Schlaf; N1 macht beim Gesunden nur etwa 2–5 % der Nacht aus.",
+   "ddx": [
+    {"name": "Schlafstadium W (Wachzustand)", "abgrenzung": "Durchgehender Alpha-Rhythmus und hoher Muskeltonus. Hier ist Alpha verschwunden."},
+    {"name": "Schlafstadium N2", "abgrenzung": "Schlafspindeln (11–16 Hz) und K-Komplexe sind vorhanden. Hier fehlen beide noch."},
+    {"name": "REM-Schlaf (Schlafstadium R)", "abgrenzung": "Ähnlich flaches EEG, aber rasche (nicht langsame) Augenbewegungen und fast aufgehobener Kinntonus. Hier langsame Augenbewegungen und noch erhaltener Tonus."}
+   ],
+   "klinik": "Klinische Bedeutung: Ein hoher N1-Anteil spricht für einen oberflächlichen, zerstückelten Schlaf, z. B. bei Schlafapnoe. Beim Einschlafen treten häufig harmlose Einschlafzuckungen auf. Beginnt der Schlaf direkt mit REM-Schlaf statt mit N1/N2, ist das ein Hinweis auf eine Narkolepsie (Schlafkrankheit mit Tagesschläfrigkeit).",
+   "diagnostik": "Polysomnographie mit Auswertung in 30-s-Epochen: N1, wenn Alpha unter 50 % fällt und flache Theta-Aktivität überwiegt. Ab der ersten Schlafspindel oder dem ersten K-Komplex wird N2 gewertet.",
+   "therapie": "",
+   "pruefung": [
+    "N1: Alpha weg, Theta (4–7 Hz), langsame rollende Augenbewegungen",
+    "Vertex-Wellen sind typisch für N1",
+    "Kürzestes Stadium, etwa 2–5 % der Schlafzeit"
+   ],
+   "merksatz": "Alpha geht, Theta kommt, die Augen rollen – willkommen beim Einschlafen."
+  },
+  {
+   "id": "schlafstadium-n2",
+   "art": "befundmuster",
+   "name": "Schlafstadium N2",
+   "synonyme": ["Stadium N2", "N2-Schlaf", "NREM 2", "Non-REM-Stadium 2", "Stadium 2", "stabiler Leichtschlaf"],
+   "teilrichtig": ["Leichtschlaf", "NREM-Schlaf", "Non-REM-Schlaf"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "pneumo"],
+   "gruppe": "Schlafstadien",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Flacher, gemischtfrequenter Hintergrund mit Schlafspindeln (11–16 Hz, zentral betont) und K-Komplexen (große steile Welle mit positiver Folgewelle, frontal betont).",
+   "merkmale": [
+    "Schlafspindeln: spindelförmige 11–16-Hz-Aktivität, mindestens 0,5 s lang, frontozentral bis zentral betont",
+    "K-Komplex: steile negative Welle mit nachfolgender positiver Komponente, mindestens 0,5 s lang, frontal am größten",
+    "Niedrigamplitudiger, gemischtfrequenter Hintergrund (Theta)",
+    "Keine Augenbewegungen, Kinn-EMG niedrig"
+   ],
+   "pathophysiologie": "Bedeutung: N2 ist das häufigste Schlafstadium (etwa die Hälfte der Nacht). Schlafspindeln entstehen im Thalamus und schirmen die Hirnrinde von äußeren Reizen ab; sie spielen eine Rolle beim Festigen von Gedächtnisinhalten. K-Komplexe sind große, gleichzeitige Antworten der Hirnrinde, oft auf leise Reize, und schützen den Schlaf.",
+   "ddx": [
+    {"name": "Schlafstadium N1 (Einschlafstadium)", "abgrenzung": "Flache Theta-Aktivität ohne Spindeln und ohne K-Komplexe."},
+    {"name": "Schlafstadium N3 (Tiefschlaf)", "abgrenzung": "Mindestens 20 % der Epoche bestehen aus großen, langsamen Deltawellen (0,5–2 Hz, über 75 µV). Hier überwiegt ein flacher Hintergrund mit einzelnen K-Komplexen."},
+    {"name": "REM-Schlaf (Schlafstadium R)", "abgrenzung": "Rasche Augenbewegungen und Muskelatonie, keine Spindeln und keine K-Komplexe."}
+   ],
+   "klinik": "Klinische Bedeutung: Bei Gesunden macht N2 etwa 45–55 % der Schlafzeit aus. Benzodiazepine und ähnliche Schlafmittel vermehren Spindeln und N2 auf Kosten des Tiefschlafs. Ein K-Komplex mit nachfolgender Weckreaktion (Arousal) kann Folge eines Atemereignisses oder einer Beinbewegung sein.",
+   "diagnostik": "Polysomnographie in 30-s-Epochen: N2, sobald eine Spindel oder ein K-Komplex ohne Weckreaktion auftritt und die Kriterien für N3 nicht erfüllt sind. Spindeln sieht man am besten zentral (C4–M1), K-Komplexe frontal (F4–M1).",
+   "therapie": "",
+   "pruefung": [
+    "N2: Schlafspindeln (11–16 Hz) + K-Komplexe",
+    "Häufigstes Stadium (etwa 50 % der Nacht)",
+    "Benzodiazepine: mehr Spindeln, weniger Tiefschlaf"
+   ],
+   "merksatz": "Spindel und K – N2 ist da."
+  },
+  {
+   "id": "schlafstadium-n3",
+   "art": "befundmuster",
+   "name": "Schlafstadium N3 (Tiefschlaf)",
+   "synonyme": ["Stadium N3", "N3-Schlaf", "Tiefschlaf", "Slow-Wave-Schlaf", "slow wave sleep", "Delta-Schlaf", "NREM 3", "Non-REM-Stadium 3"],
+   "teilrichtig": ["NREM-Schlaf", "Non-REM-Schlaf", "Delta-Wellen", "langsame Wellen"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "pneumo"],
+   "gruppe": "Schlafstadien",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Hochamplitudige, langsame Deltawellen (0,5–2 Hz, über 75 µV) in mindestens 20 % der Epoche, frontal am höchsten.",
+   "merkmale": [
+    "Deltawellen 0,5–2 Hz mit über 75 µV von Spitze zu Spitze",
+    "Mindestens 20 % der Epoche (6 von 30 s) mit langsamen Wellen",
+    "Frontal (F4–M1) am größten, okzipital niedriger",
+    "Frontale Deltawellen werden im EOG mitgeschrieben – keine echten Augenbewegungen",
+    "Kinn-EMG niedrig"
+   ],
+   "pathophysiologie": "Bedeutung: Im Tiefschlaf schwingen große Verbände von Nervenzellen der Hirnrinde gemeinsam zwischen aktiven und ruhigen Phasen (langsame Oszillationen). Man ist am schwersten weckbar, der Schlaf gilt als besonders erholsam, und Wachstumshormon wird vermehrt ausgeschüttet. N3 überwiegt in der ersten Nachthälfte und nimmt mit dem Alter ab.",
+   "ddx": [
+    {"name": "Schlafstadium N2", "abgrenzung": "Spindeln und K-Komplexe auf flachem Hintergrund; langsame Wellen machen weniger als 20 % der Epoche aus."},
+    {"name": "REM-Schlaf (Schlafstadium R)", "abgrenzung": "Flaches, gemischtfrequentes EEG mit raschen Augenbewegungen und Muskelatonie statt großer Deltawellen."},
+    {"name": "Generalisierte Spike-Wave-Komplexe", "abgrenzung": "Streng rhythmische Komplexe mit Spitzen vor jeder langsamen Welle. Tiefschlaf-Delta ist unregelmäßig und hat keine Spitzen."}
+   ],
+   "klinik": "Klinische Bedeutung: Aus dem Tiefschlaf heraus entstehen Parasomnien wie Schlafwandeln (Somnambulismus) und Pavor nocturnus (nächtliches Aufschrecken), typisch in der ersten Nachthälfte und häufig bei Kindern. Wer aus dem Tiefschlaf geweckt wird, ist oft verwirrt (Schlaftrunkenheit). Ältere Menschen haben deutlich weniger Tiefschlaf.",
+   "diagnostik": "Polysomnographie: N3, wenn mindestens 20 % der 30-s-Epoche aus langsamen Wellen von 0,5–2 Hz mit über 75 µV bestehen, frontal gemessen. Zusätzlich können Spindeln vorkommen.",
+   "therapie": "",
+   "pruefung": [
+    "N3: ≥ 20 % Delta (0,5–2 Hz, > 75 µV), frontal gemessen",
+    "Tiefschlaf überwiegt in der 1. Nachthälfte und nimmt im Alter ab",
+    "Schlafwandeln und Pavor nocturnus entstehen aus N3",
+    "Höchste Weckschwelle im N3"
+   ],
+   "merksatz": "Große, langsame Wellen – im Tiefschlaf weckt dich nicht mal Hundebellen."
+  },
+  {
+   "id": "rem-schlaf",
+   "art": "befundmuster",
+   "name": "REM-Schlaf (Schlafstadium R)",
+   "synonyme": ["REM-Schlaf", "REM", "Stadium R", "Stadium REM", "paradoxer Schlaf", "Traumschlaf", "rapid eye movement sleep"],
+   "fach": "neuro",
+   "faecher": ["neuro", "physio", "pneumo"],
+   "gruppe": "Schlafstadien",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Flaches, gemischtfrequentes EEG ohne Spindeln und K-Komplexe, rasche, gegenphasige Augenbewegungen im EOG und fast aufgehobener Kinn-Muskeltonus (Atonie).",
+   "merkmale": [
+    "Niedrigamplitudiges, gemischtfrequentes EEG, oft Sägezahnwellen",
+    "Rasche Augenbewegungen: gegenphasige (spiegelbildliche) Auslenkungen in E1 und E2",
+    "Niedrigster Kinn-EMG-Tonus der Nacht (Muskelatonie), kurze phasische Zuckungen möglich",
+    "Keine Schlafspindeln, keine K-Komplexe"
+   ],
+   "pathophysiologie": "Bedeutung: Im REM-Schlaf (REM = rapid eye movements, rasche Augenbewegungen) ist das Gehirn ähnlich aktiv wie im Wachzustand, man träumt lebhaft. Kerne im Hirnstamm (Pons, Brücke) hemmen gleichzeitig die Nervenzellen für die Skelettmuskeln – die Muskulatur ist schlaff, damit Träume nicht ausgelebt werden. Deshalb heißt dieses Stadium auch „paradoxer Schlaf“.",
+   "ddx": [
+    {"name": "Schlafstadium W (Wachzustand)", "abgrenzung": "Auch rasche Augenbewegungen möglich, aber der Kinntonus ist hoch und bei geschlossenen Augen herrscht Alpha vor."},
+    {"name": "Schlafstadium N1 (Einschlafstadium)", "abgrenzung": "Langsame, rollende statt rascher Augenbewegungen, und der Kinntonus ist noch erhalten."},
+    {"name": "Schlafstadium N2", "abgrenzung": "Schlafspindeln und K-Komplexe, keine raschen Augenbewegungen."}
+   ],
+   "klinik": "Klinische Bedeutung: REM-Phasen werden zum Morgen hin länger; der erste REM-Schlaf beginnt normalerweise etwa 90 Minuten nach dem Einschlafen. Fehlt die Atonie, leben Betroffene ihre Träume aus (REM-Schlaf-Verhaltensstörung), oft ein Frühzeichen von Parkinson-Krankheit oder Lewy-Körper-Demenz. REM-Schlaf direkt beim Einschlafen spricht für eine Narkolepsie; viele Antidepressiva unterdrücken den REM-Schlaf.",
+   "diagnostik": "Polysomnographie: R, wenn flaches gemischtfrequentes EEG, niedrigster Kinntonus und rasche Augenbewegungen vorliegen. Echte Augenbewegungen erkennt man an gegenphasigen Auslenkungen in E1 und E2, weil die Elektroden an beiden äußeren Lidwinkeln sitzen. Bei Verdacht auf eine REM-Schlaf-Verhaltensstörung zusätzlich Video und Muskel-Ableitungen an Armen und Beinen.",
+   "therapie": "",
+   "pruefung": [
+    "REM: flaches EEG, rasche Augenbewegungen, Muskelatonie",
+    "Erster REM-Schlaf nach etwa 90 min, REM-Anteile nehmen zum Morgen zu",
+    "Fehlende Atonie → REM-Schlaf-Verhaltensstörung (Frühzeichen von Parkinson)",
+    "REM-Schlaf direkt beim Einschlafen → Narkolepsie"
+   ],
+   "merksatz": "Augen flitzen, Muskeln schlaff – im REM-Schlaf träumt man ohne Kraft."
+  }
+ ]
+}

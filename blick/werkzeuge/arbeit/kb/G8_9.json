@@ -1,0 +1,101 @@
+{
+  "vergleiche": [
+    {
+      "id": "lymphozyt-vs-monozyt",
+      "titel": "Lymphozyt oder Monozyt?",
+      "entities": ["lymphozyt", "monozyt"],
+      "merkmale": [
+        {"merkmal": "Größe", "werte": {"lymphozyt": "klein bis mittel, etwa 1- bis 1,5-facher Erythrozytendurchmesser", "monozyt": "groß, etwa doppelter Erythrozytendurchmesser"}},
+        {"merkmal": "Kernform", "werte": {"lymphozyt": "rund, höchstens leicht oval", "monozyt": "nieren- oder hufeisenförmig, gefaltet"}},
+        {"merkmal": "Chromatin", "werte": {"lymphozyt": "dicht, schollig verklumpt", "monozyt": "locker, netzig-strähnig"}},
+        {"merkmal": "Kern-Plasma-Relation", "werte": {"lymphozyt": "hoch, der Kern füllt fast die ganze Zelle", "monozyt": "niedriger, breites Zytoplasma"}},
+        {"merkmal": "Zytoplasma", "werte": {"lymphozyt": "schmaler, klarer, hellblauer Saum", "monozyt": "breit, graublau und matt („Milchglas“)"}},
+        {"merkmal": "Vakuolen und Granula", "werte": {"lymphozyt": "keine Vakuolen, keine Granula", "monozyt": "häufig Vakuolen, staubfeine Granulation"}},
+        {"merkmal": "Kontur", "werte": {"lymphozyt": "rund und glatt", "monozyt": "oft unregelmäßig mit Ausläufern"}}
+      ],
+      "fazit": "Entscheidend sind Kern und Chromatin: rund und dicht beim Lymphozyten, gefaltet und locker beim Monozyten mit graublauem Milchglas-Zytoplasma."
+    },
+    {
+      "id": "neutrophil-eosinophil-basophil",
+      "titel": "Welcher Granulozyt ist es?",
+      "entities": ["neutrophiler-granulozyt-segmentkernig", "eosinophiler-granulozyt", "basophiler-granulozyt"],
+      "merkmale": [
+        {"merkmal": "Farbe der Granula", "werte": {"neutrophiler-granulozyt-segmentkernig": "blassrosa bis zart violett", "eosinophiler-granulozyt": "leuchtend orangerot", "basophiler-granulozyt": "dunkelviolett bis schwarz"}},
+        {"merkmal": "Größe der Granula", "werte": {"neutrophiler-granulozyt-segmentkernig": "fein, staubartig", "eosinophiler-granulozyt": "grob, gleich groß", "basophiler-granulozyt": "grob, unterschiedlich groß"}},
+        {"merkmal": "Kern sichtbar?", "werte": {"neutrophiler-granulozyt-segmentkernig": "gut sichtbar", "eosinophiler-granulozyt": "gut sichtbar", "basophiler-granulozyt": "meist von den Granula verdeckt"}},
+        {"merkmal": "Kernform", "werte": {"neutrophiler-granulozyt-segmentkernig": "2–5 Segmente mit dünnen Fäden", "eosinophiler-granulozyt": "meist zweilappig („Brillenkern“)", "basophiler-granulozyt": "zwei- bis dreilappig, kaum erkennbar"}},
+        {"merkmal": "Anteil an den Leukozyten", "werte": {"neutrophiler-granulozyt-segmentkernig": "etwa 50–70 %", "eosinophiler-granulozyt": "etwa 1–4 %", "basophiler-granulozyt": "unter 1 %"}},
+        {"merkmal": "Typische Vermehrung", "werte": {"neutrophiler-granulozyt-segmentkernig": "bakterielle Infektion, Entzündung, Kortison", "eosinophiler-granulozyt": "Allergie, Asthma, Würmer, Medikamente", "basophiler-granulozyt": "chronische myeloische Leukämie und andere myeloproliferative Neoplasien"}},
+        {"merkmal": "Hauptaufgabe", "werte": {"neutrophiler-granulozyt-segmentkernig": "Bakterien und Pilze fressen und abtöten", "eosinophiler-granulozyt": "Parasitenabwehr, allergische Entzündung", "basophiler-granulozyt": "Histaminfreisetzung bei allergischer Sofortreaktion"}}
+      ],
+      "fazit": "Die Granulafarbe entscheidet: fein und rosa = neutrophil, grob und orangerot = eosinophil, grob und schwarzviolett mit verdecktem Kern = basophil."
+    },
+    {
+      "id": "promyelozyt-myelozyt-metamyelozyt",
+      "titel": "Promyelozyt, Myelozyt oder Metamyelozyt?",
+      "entities": ["promyelozyt", "myelozyt", "metamyelozyt"],
+      "merkmale": [
+        {"merkmal": "Größe", "werte": {"promyelozyt": "am größten, etwa 2- bis 2,5-facher Erythrozytendurchmesser", "myelozyt": "mittelgroß", "metamyelozyt": "etwas kleiner, etwa 1,5- bis 2-fach"}},
+        {"merkmal": "Kernform", "werte": {"promyelozyt": "rund bis oval", "myelozyt": "rund bis oval, ohne Einbuchtung", "metamyelozyt": "nieren- bzw. bohnenförmig eingebuchtet"}},
+        {"merkmal": "Chromatin", "werte": {"promyelozyt": "noch fein und aufgelockert", "myelozyt": "verdichtet, grobsträhnig", "metamyelozyt": "grobschollig und dicht"}},
+        {"merkmal": "Granula", "werte": {"promyelozyt": "reichlich grobe, violett-rote azurophile (primäre) Granula, auch über dem Kern", "myelozyt": "feine spezifische (sekundäre) Granula", "metamyelozyt": "feine Granulation"}},
+        {"merkmal": "Zytoplasma", "werte": {"promyelozyt": "breit, bläulich mit violetten Granula", "myelozyt": "blassrosa bis rosa-violett", "metamyelozyt": "breit, blass grau-rosa"}},
+        {"merkmal": "Teilungsfähig?", "werte": {"promyelozyt": "ja", "myelozyt": "ja – letzte teilungsfähige Stufe", "metamyelozyt": "nein, reift nur noch"}}
+      ],
+      "fazit": "Die Kernform ordnet die Reihe: rund mit groben Azurgranula = Promyelozyt, rund mit feinen spezifischen Granula = Myelozyt, Nierenform = Metamyelozyt."
+    },
+    {
+      "id": "adenokarzinom-vs-kolonschleimhaut",
+      "titel": "Tumorepithel oder normale Kolonschleimhaut?",
+      "entities": ["kolorektales-adenokarzinom", "normale-kolonschleimhaut"],
+      "merkmale": [
+        {"merkmal": "Becherzellen", "werte": {"kolorektales-adenokarzinom": "fehlen oder stark vermindert", "normale-kolonschleimhaut": "reichlich"}},
+        {"merkmal": "Kernlage", "werte": {"kolorektales-adenokarzinom": "mehrreihig bis zur Zelloberfläche (pseudostratifiziert), Polarität aufgehoben", "normale-kolonschleimhaut": "einreihig, basal aufgereiht"}},
+        {"merkmal": "Kernform und -größe", "werte": {"kolorektales-adenokarzinom": "groß, länglich (zigarrenförmig) oder bläschenförmig, unterschiedlich geformt", "normale-kolonschleimhaut": "klein, rund bis oval, gleichförmig"}},
+        {"merkmal": "Nukleolen", "werte": {"kolorektales-adenokarzinom": "oft deutlich sichtbar", "normale-kolonschleimhaut": "unauffällig"}},
+        {"merkmal": "Architektur", "werte": {"kolorektales-adenokarzinom": "unregelmäßige, verzweigte oder solide Verbände, kaum Stroma dazwischen", "normale-kolonschleimhaut": "regelmäßige, gerade Krypten mit Lamina propria dazwischen"}},
+        {"merkmal": "Lumeninhalt", "werte": {"kolorektales-adenokarzinom": "oft „schmutzige Nekrose“ mit Kerntrümmern", "normale-kolonschleimhaut": "Schleim"}},
+        {"merkmal": "Umgebung", "werte": {"kolorektales-adenokarzinom": "desmoplastisches Stroma oder direkt aneinanderliegende Drüsen", "normale-kolonschleimhaut": "lockere Lamina propria mit Lymphozyten und Plasmazellen"}}
+      ],
+      "fazit": "Becherzellen und kleine basale Kerne sprechen für normale Schleimhaut; große, mehrreihige Zigarrenkerne ohne Becherzellen mit schmutziger Nekrose sprechen für das Karzinom."
+    },
+    {
+      "id": "lymphknoten-metastase-vs-tumorfrei",
+      "titel": "Wächterlymphknoten: Metastase oder tumorfrei?",
+      "entities": ["lymphknotenmetastase-mammakarzinom", "tumorfreier-lymphknoten"],
+      "merkmale": [
+        {"merkmal": "Farbe in der Übersicht", "werte": {"lymphknotenmetastase-mammakarzinom": "helle, rosa-violette Areale verdrängen das Dunkelblau", "tumorfreier-lymphknoten": "überwiegend dunkelblau mit hellerem Mark"}},
+        {"merkmal": "Architektur", "werte": {"lymphknotenmetastase-mammakarzinom": "Rinde, Follikel und Mark teilweise oder ganz ersetzt", "tumorfreier-lymphknoten": "Kapsel, Follikel, Parakortex und Mark erhalten"}},
+        {"merkmal": "Zellverbände", "werte": {"lymphknotenmetastase-mammakarzinom": "kohäsive Nester und Stränge, oft mit Retraktionsspalten", "tumorfreier-lymphknoten": "einzeln liegende Zellen, keine Nester"}},
+        {"merkmal": "Zellgröße", "werte": {"lymphknotenmetastase-mammakarzinom": "große Zellen, Kerne zwei- bis dreimal so groß wie Lymphozytenkerne", "tumorfreier-lymphknoten": "kleine, gleichförmige Lymphozyten"}},
+        {"merkmal": "Kerne", "werte": {"lymphknotenmetastase-mammakarzinom": "chromatinreich oder bläschenförmig, unregelmäßig, mit Nukleolen", "tumorfreier-lymphknoten": "rund, dunkel, gleichförmig"}},
+        {"merkmal": "Stroma", "werte": {"lymphknotenmetastase-mammakarzinom": "rosafarbenes, kollagenreiches desmoplastisches Stroma um die Nester", "tumorfreier-lymphknoten": "zartes Gerüst mit Sinus und Makrophagen"}}
+      ],
+      "fazit": "Kohäsive Nester großer atypischer Zellen in rosa Stroma beweisen die Metastase; eine erhaltene Architektur aus kleinen, gleichförmigen Lymphozyten spricht für einen tumorfreien Knoten."
+    }
+  ],
+  "reihen": [
+    {
+      "id": "granulopoese-reifung",
+      "titel": "Granulopoese: Reifungsreihe ordnen",
+      "frage": "Ordne die Zellen (aus Ausstrichen verschiedener Personen) von der unreifsten zur reifsten Stufe.",
+      "schritte": [
+        {"kt": "KT-0162", "label": "Promyelozyt", "text": "Größte Zelle mit rundem bis ovalem Kern, noch feinem Chromatin und reichlich groben azurophilen Granula – frühe, teilungsfähige Stufe."},
+        {"kt": "KT-0163", "label": "Myelozyt", "text": "Runder Kern ohne Einbuchtung, schon verdichtetes Chromatin und feine spezifische Granula – die letzte Stufe, die sich noch teilen kann."},
+        {"kt": "KT-0164", "label": "Metamyelozyt", "text": "Der Kern wird nieren- bzw. bohnenförmig eingebuchtet, das Chromatin grobschollig – ab hier keine Teilung mehr."},
+        {"kt": "KT-0160", "label": "Stabkerniger Granulozyt", "text": "Der Kern ist zu einem überall gleich breiten Band gebogen, aber noch nicht in Segmente geteilt."},
+        {"kt": "KT-0161", "label": "Segmentkerniger Granulozyt", "text": "Der Kern ist in Segmente geteilt, die nur über dünne Chromatinfäden verbunden sind – die reife Endstufe im Blut."}
+      ]
+    },
+    {
+      "id": "erythropoese-reifung",
+      "titel": "Erythropoese: Reifung der kernhaltigen Vorstufen",
+      "frage": "Ordne die kernhaltigen roten Vorstufen (aus verschiedenen Ausstrichen) von unreif nach reif.",
+      "schritte": [
+        {"kt": "KT-0173", "label": "Frühe (basophile bis polychromatische) Stufe", "text": "Größte Zelle mit schachbrettartig verklumptem Kern und kräftig blau-violettem Zytoplasma – es ist noch wenig Hämoglobin gebildet."},
+        {"kt": "KT-0710", "label": "Polychromatischer Erythroblast", "text": "Radspeichenartig verklumpter Kern und graublauer Saum – das Hämoglobin nimmt zu, das Zytoplasma wird grauer."},
+        {"kt": "KT-0174", "label": "Orthochromatischer Erythroblast", "text": "Kleiner, homogen dunkler (pyknotischer) Kern und grau-rosa Zytoplasma wie beim Erythrozyten – als Nächstes wird der Kern ausgestoßen."}
+      ]
+    }
+  ]
+}

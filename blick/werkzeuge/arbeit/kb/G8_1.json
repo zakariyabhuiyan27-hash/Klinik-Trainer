@@ -1,0 +1,185 @@
+{
+  "entities": [
+    {
+      "id": "lymphknotenmetastase-mammakarzinom",
+      "art": "krankheit",
+      "name": "Lymphknotenmetastase eines Mammakarzinoms",
+      "synonyme": ["Lymphknotenmetastase", "Lymphknotenmetastase bei Mammakarzinom", "Mammakarzinom-Metastase im Lymphknoten", "Sentinel-Lymphknotenmetastase", "Wächterlymphknoten mit Metastase", "Karzinommetastase im Lymphknoten", "Makrometastase", "Lymph node metastasis", "Breast cancer lymph node metastasis"],
+      "teilrichtig": ["Metastase", "Karzinom", "Mammakarzinom", "Tumorzellnester", "Tumorgewebe"],
+      "fach": "patho",
+      "faecher": ["patho", "onko", "gyn"],
+      "gruppe": "Lymphknotenpathologie",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "In der Übersicht ist das dunkelblaue Lymphgewebe durch hellere, rosa-violette Flächen ersetzt; stark vergrößert sieht man Nester großer Tumorzellen neben kleinen Lymphozyten.",
+      "merkmale": [
+        "Übersicht: hellere, eosinophile (rosa) Areale verdrängen das dunkelblaue lymphatische Gewebe",
+        "Kohäsive Nester und Stränge großer Tumorzellen, oft von hellen Retraktionsspalten (Schrumpfungsspalten) umgeben",
+        "Tumorkerne zwei- bis dreimal so groß wie Lymphozytenkerne, chromatinreich, teils mit Nukleolen (Kernkörperchen)",
+        "Rosafarbenes, kollagenreiches desmoplastisches Stroma (Bindegewebsreaktion) um die Nester",
+        "Reste von Lymphgewebe als dunkelblaue, sichelförmige Säume unter der Kapsel"
+      ],
+      "pathophysiologie": "Tumorzellen des Mammakarzinoms (Brustkrebs) brechen in Lymphgefäße ein und werden mit der Lymphe zum ersten Lymphknoten des Abflussgebiets getragen, meist in der Achsel. Dort siedeln sie sich zuerst im Randsinus (Lymphraum direkt unter der Kapsel) an, vermehren sich und verdrängen nach und nach das lymphatische Gewebe. Die Metastase ahmt oft das Wachstumsmuster des Primärtumors nach, hier kohäsive Nester, und löst eine bindegewebige (desmoplastische) Stromareaktion aus.",
+      "ddx": [
+        {"name": "Tumorfreier Lymphknoten", "abgrenzung": "Im tumorfreien Lymphknoten sind Rinde mit dunkelblauen Follikeln, Parakortex und Mark erhalten; die Zellen sind klein und gleichförmig und bilden keine kohäsiven Nester großer Zellen."},
+        {"name": "Sinushistiozytose", "abgrenzung": "Sinushistiozyten (Makrophagen in den Lymphsinus) liegen locker und einzeln in den Sinus, haben kleine, blande Kerne und oft Pigment; sie bilden keine festen Zellnester mit großen, chromatinreichen Kernen."},
+        {"name": "Malignes Lymphom", "abgrenzung": "Beim Lymphom ist der Lymphknoten von einer monotonen Population einzeln liegender lymphatischer Zellen durchsetzt; es fehlen kohäsive Nester und desmoplastisches Stroma, Zytokeratin ist negativ."},
+        {"name": "Follikelhyperplasie", "abgrenzung": "Bei reaktiver Follikelhyperplasie sind die Lymphfollikel vergrößert und vermehrt, aber die Architektur bleibt erhalten; helle Keimzentren enthalten gemischte Lymphozyten und Makrophagen, keine Tumorzellverbände."}
+      ],
+      "klinik": "Lymphknotenmetastasen machen meist keine Beschwerden und werden oft erst bei der Operation gefunden. Größere Metastasen können als derbe, schmerzlose, schlecht verschiebliche Knoten in der Achsel tastbar sein. Der Lymphknotenstatus ist einer der wichtigsten Prognosefaktoren beim Mammakarzinom.",
+      "diagnostik": "Bei klinisch und sonografisch unauffälliger Achsel wird bei der Operation der Sentinel-Lymphknoten (Wächterlymphknoten, erster Lymphknoten im Abflussgebiet) mit radioaktivem Tracer und/oder Farbstoff markiert und entfernt. Der Pathologe untersucht ihn in dünnen Scheiben in der HE-Färbung (Hämatoxylin-Eosin-Färbung); bei Unklarheit hilft Immunhistochemie mit Zytokeratin (Epithelmarker). Verdächtige Lymphknoten werden vorher sonografisch gesteuert stanzbiopsiert.",
+      "therapie": "Die Therapie richtet sich nach dem Gesamtstadium und der Tumorbiologie und wird im interdisziplinären Tumorboard festgelegt. Bei Befall folgen meist Bestrahlung und eine systemische Therapie (endokrine Therapie, Chemotherapie, Anti-HER2-Therapie je nach Rezeptorstatus). Eine komplette Achselausräumung ist heute nur noch in ausgewählten Fällen nötig, bei wenigen befallenen Wächterlymphknoten oft nicht.",
+      "pruefung": [
+        "Größenklassen im Sentinel-Lymphknoten: isolierte Tumorzellen ≤ 0,2 mm = pN0(i+), Mikrometastase > 0,2–2 mm = pN1mi, Makrometastase > 2 mm",
+        "Metastasen siedeln sich zuerst im Randsinus an, weil dort die zuführende Lymphe einströmt",
+        "Lymphknotenmetastase ist ein regionärer Befall (N-Kategorie), keine Fernmetastase (M-Kategorie)",
+        "Retraktionsspalten um Tumornester sind Fixierungsartefakte und keine Lymphgefäßeinbrüche (es fehlt die Endothelauskleidung)",
+        "Einzelne Tumorzellen werden mit Zytokeratin-Immunhistochemie sicher von Lymphozyten und Histiozyten abgegrenzt"
+      ],
+      "merksatz": "Rosa im Blau ist im Lymphknoten nie schlau: Helle Flecken im dunklen Lymphgewebe zuerst als Metastase verdächtigen.",
+      "fall": {
+        "leitsymptom": "Eine 58-jährige Frau stellt sich mit einem selbst getasteten, schmerzlosen Knoten in der linken Brust vor.",
+        "anamnese": ["Knoten seit etwa vier Wochen bemerkt, langsam größer werdend", "Seit sechs Jahren nach den Wechseljahren, keine Hormonersatztherapie", "Keine Voroperationen an der Brust"],
+        "befund": ["Derber, schlecht verschieblicher Knoten von etwa 2 cm im oberen äußeren Quadranten links", "Achsel klinisch und im Ultraschall unauffällig", "Stanzbiopsie der Brust: invasives Karzinom, Hormonrezeptor-positiv, HER2-negativ"],
+        "diagnostik": {"frage": "Wie klärst du den Lymphknotenstatus bei unauffälliger Achsel?", "optionen": [
+          {"t": "Sentinel-Lymphknoten-Biopsie bei der Brustoperation", "ok": true, "warum": "Bei unauffälliger Achsel ist die Wächterlymphknoten-Biopsie Standard: Der erste Lymphknoten des Abflussgebiets wird markiert, entfernt und feingeweblich untersucht."},
+          {"t": "Primäre komplette Achselausräumung", "ok": false, "warum": "Die vollständige Ausräumung hat deutlich mehr Nebenwirkungen (z. B. Lymphödem, Armschwellung) und ist bei unauffälliger Achsel nicht mehr Standard."},
+          {"t": "Nur die Brust operieren, Lymphknoten nicht untersuchen", "ok": false, "warum": "Der Lymphknotenstatus ist ein zentraler Prognosefaktor und steuert die weitere Therapie; er muss bestimmt werden."},
+          {"t": "PET-CT (Positronenemissions-Computertomografie) statt Operation der Lymphknoten", "ok": false, "warum": "Bildgebung kann kleine Metastasen nicht ausschließen und ersetzt beim frühen Mammakarzinom die histologische Untersuchung nicht."}]},
+        "therapie": {"frage": "Im Wächterlymphknoten findet sich eine Metastase. Was bedeutet das für die Behandlung?", "optionen": [
+          {"t": "Nodal-positive Erkrankung: Bestrahlung und systemische Therapie werden im Tumorboard stadiengerecht festgelegt", "ok": true, "warum": "Der Lymphknotenbefall erhöht das Stadium und das Rückfallrisiko; die Behandlung bleibt aber heilend (kurativ) und wird interdisziplinär geplant."},
+          {"t": "Nur noch palliative Behandlung, da der Tumor metastasiert ist", "ok": false, "warum": "Eine Lymphknotenmetastase ist ein regionärer Befall, keine Fernmetastase; das Behandlungsziel bleibt die Heilung."},
+          {"t": "Keine weitere Therapie, da der befallene Lymphknoten entfernt ist", "ok": false, "warum": "Der Befall zeigt, dass Tumorzellen streuen können; ohne Nachbehandlung steigt das Rückfallrisiko deutlich."},
+          {"t": "Sofortige beidseitige Mastektomie (Entfernung beider Brüste)", "ok": false, "warum": "Der Lymphknotenbefund ist keine Indikation zur Entfernung der gesunden Gegenseite."}]}
+      }
+    },
+    {
+      "id": "tumorfreier-lymphknoten",
+      "art": "normalbefund",
+      "name": "Tumorfreier Lymphknoten",
+      "synonyme": ["Lymphknoten ohne Metastase", "Normaler Lymphknoten", "Lymphknoten Normalbefund", "Tumorfreier Sentinel-Lymphknoten", "Tumorfreier Wächterlymphknoten", "Normal lymph node", "pN0"],
+      "teilrichtig": ["Lymphknoten", "Lymphatisches Gewebe"],
+      "fach": "patho",
+      "faecher": ["patho", "histo", "onko", "gyn"],
+      "gruppe": "Lymphknotenpathologie",
+      "stufe": "vorklinik",
+      "relevanz": 2,
+      "kurzbild": "Bohnenförmiges Organ mit dünner Kapsel, dunkelblauen Lymphfollikeln in der Rinde und hellerem Mark, ohne fremde Zellverbände.",
+      "merkmale": [
+        "Dünne bindegewebige Kapsel, außen umgeben von Fettgewebe",
+        "Rinde mit rundlichen, dunkelblauen Lymphfollikeln (B-Zone)",
+        "Parakortex (T-Zone) und helleres Mark mit Marksträngen und Sinus",
+        "Kleine, gleichförmige Lymphozyten, keine kohäsiven Nester großer Zellen",
+        "Möglich: Sinusmakrophagen mit Pigment als harmloser Nebenbefund"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Lymphknoten sind Filterstationen der Lymphe. Die Lymphe fließt über zuführende Gefäße in den Randsinus, durch die Sinus der Rinde und des Marks und verlässt den Knoten am Hilus. Dabei werden Antigene von Makrophagen aufgenommen und B-Lymphozyten in den Follikeln sowie T-Lymphozyten im Parakortex aktiviert. Wegen dieser Filterfunktion bleiben auch streuende Tumorzellen hier zuerst hängen.",
+      "ddx": [
+        {"name": "Lymphknotenmetastase eines Mammakarzinoms", "abgrenzung": "Bei einer Metastase ersetzen hellere, rosa-violette Areale mit Nestern großer Tumorzellen das dunkelblaue Lymphgewebe; im tumorfreien Knoten ist die Architektur erhalten."},
+        {"name": "Malignes Lymphom", "abgrenzung": "Beim Lymphom ist die normale Gliederung in Follikel, Parakortex und Mark aufgehoben und durch eine gleichförmige Zellpopulation ersetzt."},
+        {"name": "Follikelhyperplasie", "abgrenzung": "Bei reaktiver Hyperplasie sind die Follikel deutlich vergrößert und vermehrt, mit großen hellen Keimzentren; die Grundarchitektur bleibt aber erhalten."},
+        {"name": "Thymus", "abgrenzung": "Der Thymus hat Läppchen mit dunkler Rinde und hellem Mark mit Hassall-Körperchen (konzentrische Epithelkörperchen), aber keine Lymphfollikel und keine Sinus."}
+      ],
+      "klinik": "Ein tumorfreier Wächterlymphknoten (pN0) bedeutet beim Mammakarzinom eine bessere Prognose. Dann ist keine weitere Operation der Achsel nötig. Pigment in Sinusmakrophagen ist ein häufiger, harmloser Befund.",
+      "diagnostik": "Der entfernte Lymphknoten wird in dünnen Scheiben eingebettet und in der HE-Färbung (Hämatoxylin-Eosin-Färbung) systematisch auf Tumorzellen durchgemustert, besonders im Randsinus. Bei verdächtigen Einzelzellen sichert eine Zytokeratin-Färbung (Epithelmarker) den Befund.",
+      "therapie": "",
+      "pruefung": [
+        "Aufbau: Kapsel – Randsinus – Rinde mit Follikeln (B-Zone) – Parakortex (T-Zone) – Mark mit Marksträngen und Marksinus – Hilus",
+        "Hochendotheliale Venolen (Venolen mit hohem Endothel) im Parakortex sind die Eintrittspforte der Lymphozyten aus dem Blut",
+        "Ein tumorfreier Sentinel-Lymphknoten beim Mammakarzinom erspart die Achselausräumung",
+        "Pigmentbeladene Sinusmakrophagen (z. B. Hämosiderin, Kohlenstaub, Tätowierfarbe) sind meist harmlos"
+      ],
+      "merksatz": "Kapsel, Follikel, Mark und Sinus – alles an seinem Platz, kein Fremdling im Lymphknoten-Haus."
+    },
+    {
+      "id": "kolorektales-adenokarzinom",
+      "art": "krankheit",
+      "name": "Kolorektales Adenokarzinom",
+      "synonyme": ["Kolorektales Karzinom", "Kolorektalkarzinom", "Kolonkarzinom", "Rektumkarzinom", "Dickdarmkarzinom", "Adenokarzinom des Kolons", "Adenokarzinom des Kolorektums", "Adenokarzinom", "Colorectal adenocarcinoma", "Colorectal cancer", "CRC"],
+      "teilrichtig": ["Karzinom", "Tumorepithel", "Darmkrebs", "Maligner Tumor", "Tumorgewebe"],
+      "fach": "patho",
+      "faecher": ["patho", "gastro", "onko", "chir"],
+      "gruppe": "Kolorektales Karzinom",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Atypische Drüsen aus hohem Epithel mit großen, länglichen, mehrreihig gestapelten Kernen ohne Becherzellen, oft mit nekrotischem Zellschutt im Lumen.",
+      "merkmale": [
+        "Drüsige Architektur mit unregelmäßigen, teils verzweigten oder schlitzförmigen Lumina",
+        "Vergrößerte, längliche, zigarrenförmige Kerne, mehrreihig (pseudostratifiziert) und bis in die obere Zellhälfte verschoben",
+        "Becherzellen fehlen, Kernpolarität aufgehoben, deutliche Nukleolen (Kernkörperchen)",
+        "„Schmutzige Nekrose“ (dirty necrosis): Zelltrümmer und Kernstaub in den Drüsenlichtungen",
+        "Gering differenzierte Abschnitte wachsen solide ohne Drüsenlumen"
+      ],
+      "pathophysiologie": "Die meisten kolorektalen Karzinome entstehen über Jahre aus einem Adenom (gutartiger Drüsenpolyp), die sogenannte Adenom-Karzinom-Sequenz. Dabei sammeln sich Mutationen an, klassisch zuerst im APC-Gen (Tumorsuppressorgen), dann in KRAS und TP53. Ein kleinerer Teil entsteht über Mikrosatelliteninstabilität (MSI, Defekt der DNA-Reparatur, z. B. beim Lynch-Syndrom) oder über gezähnte (serratierte) Polypen. Das Karzinom durchbricht die Muscularis mucosae (dünne Muskelschicht der Schleimhaut) und wächst invasiv in die Darmwand.",
+      "ddx": [
+        {"name": "Normale Kolonschleimhaut", "abgrenzung": "Normale Krypten haben reichlich Becherzellen und kleine, basal aufgereihte, gleichförmige Kerne; es gibt keine Mehrreihigkeit, keine großen Nukleolen und keinen Kernstaub im Lumen."},
+        {"name": "Tubuläres Adenom", "abgrenzung": "Ein Adenom zeigt ebenfalls längliche, gestapelte Kerne, wächst aber nicht invasiv: Die Drüsen bleiben oberhalb der Muscularis mucosae, ohne desmoplastisches Stroma und meist ohne schmutzige Nekrose."},
+        {"name": "Tumorassoziiertes (desmoplastisches) Stroma", "abgrenzung": "Stroma besteht aus Kollagenfasern und spindeligen Fibroblasten ohne Drüsen und ohne epitheliale Zellverbände."},
+        {"name": "Nekrose", "abgrenzung": "Reine Nekrose ist eine kernlose, rosa Masse mit Kernstaub, aber ohne erhaltene Drüsen aus atypischem Epithel."},
+        {"name": "Extrazellulärer Schleim (Muzin)", "abgrenzung": "Schleim ist blass blaugraues, fädiges Material ohne Drüsenarchitektur; Tumorepithel kann darin schwimmen, macht aber nicht das Bild aus."}
+      ],
+      "klinik": "Frühe Tumoren machen oft keine Beschwerden. Typisch sind Blut im Stuhl, eine Änderung der Stuhlgewohnheiten (z. B. Wechsel von Verstopfung und Durchfall) und eine Eisenmangelanämie (Blutarmut durch Blutverlust) mit Müdigkeit. Später kommen Gewichtsverlust, Bauchschmerzen und ein Darmverschluss (Ileus) hinzu; häufigster Ort für Fernmetastasen ist die Leber.",
+      "diagnostik": "Goldstandard ist die komplette Koloskopie (Darmspiegelung) mit Biopsie und histologischer Sicherung. Zum Staging gehören CT (Computertomografie) von Thorax und Abdomen, beim Rektumkarzinom zusätzlich MRT (Magnetresonanztomografie) des Beckens. Der Tumormarker CEA (karzinoembryonales Antigen) dient der Verlaufskontrolle, nicht der Diagnose; das Gewebe wird auf MSI (Mikrosatelliteninstabilität) und RAS-Mutationen untersucht.",
+      "therapie": "Kolonkarzinome ohne Fernmetastasen werden onkologisch reseziert, also mit dem zugehörigen Lymphabflussgebiet (mindestens 12 Lymphknoten). Bei Lymphknotenbefall (Stadium III) folgt eine adjuvante Chemotherapie. Beim Rektumkarzinom wird je nach Stadium vor der Operation bestrahlt und Chemotherapie gegeben (neoadjuvant). Bei Fernmetastasen kommen Chemotherapie, zielgerichtete Antikörper je nach RAS-Status und ggf. die Resektion der Metastasen zum Einsatz.",
+      "pruefung": [
+        "Adenom-Karzinom-Sequenz: APC → KRAS → TP53",
+        "„Schmutzige Nekrose“ in Drüsenlichtungen ist typisch und hilft bei Lebermetastasen unklarer Herkunft",
+        "T-Kategorie: pT1 Submukosa, pT2 Muscularis propria, pT3 perikolisches Fettgewebe, pT4 Serosa oder Nachbarorgane",
+        "Mindestens 12 Lymphknoten sollen im Resektat untersucht werden",
+        "Lynch-Syndrom (erblicher Darmkrebs ohne Polyposis): Mikrosatelliteninstabilität, junge Patienten, oft rechtsseitig"
+      ],
+      "merksatz": "Zigarren im Stapel, Becherzellen weg, Dreck im Lumen – so sieht das Kolonkarzinom aus.",
+      "fall": {
+        "leitsymptom": "Ein 67-jähriger Mann bemerkt seit einigen Wochen Blut im Stuhl und ist zunehmend müde.",
+        "anamnese": ["Seit drei Monaten wechselnd Verstopfung und Durchfall", "Ungewollter Gewichtsverlust von 5 kg", "Bisher nie eine Vorsorge-Koloskopie (Darmspiegelung)"],
+        "befund": ["Blasse Haut und Schleimhäute", "Labor: Hämoglobin 9,8 g/dl, niedriges MCV (mittleres Zellvolumen der roten Blutkörperchen) und Ferritin", "Immunologischer Test auf Blut im Stuhl (iFOBT) positiv"],
+        "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+          {"t": "Komplette Koloskopie mit Biopsie", "ok": true, "warum": "Die Darmspiegelung zeigt die Ursache der Blutung, erlaubt die Biopsie zur histologischen Sicherung und sucht zugleich nach weiteren Tumoren oder Polypen."},
+          {"t": "CEA-Bestimmung (karzinoembryonales Antigen) zur Diagnosesicherung", "ok": false, "warum": "CEA ist für die Verlaufskontrolle gedacht; ein normaler Wert schließt ein Karzinom nicht aus, ein erhöhter beweist es nicht."},
+          {"t": "Eisensubstitution und Kontrolle in drei Monaten", "ok": false, "warum": "Eine Eisenmangelanämie mit Blut im Stuhl beim älteren Mann muss sofort abgeklärt werden; Abwarten verzögert die Diagnose."},
+          {"t": "Nur Ultraschall des Bauches", "ok": false, "warum": "Der Ultraschall kann Lebermetastasen zeigen, aber einen Darmtumor weder sicher nachweisen noch histologisch sichern."}]},
+        "therapie": {"frage": "Die Biopsie zeigt ein Adenokarzinom im Sigma (S-förmiger Dickdarmabschnitt); im CT keine Fernmetastasen. Wie behandelst du?", "optionen": [
+          {"t": "Onkologische Sigmaresektion mit Lymphknotenentfernung, bei Lymphknotenbefall adjuvante Chemotherapie", "ok": true, "warum": "Ohne Fernmetastasen ist die Heilung durch radikale Resektion mit dem Lymphabflussgebiet möglich; Lymphknotenbefall (Stadium III) ist die Indikation für eine Chemotherapie nach der Operation."},
+          {"t": "Endoskopische Abtragung des Tumors allein", "ok": false, "warum": "Eine endoskopische Abtragung reicht nur bei sehr frühen Karzinomen mit niedrigem Risiko; ein invasiver Tumor braucht eine Resektion mit Lymphknoten."},
+          {"t": "Alleinige Strahlentherapie des Sigmas", "ok": false, "warum": "Bestrahlung spielt beim Rektumkarzinom vor der Operation eine Rolle, nicht als alleinige Therapie eines Kolonkarzinoms."},
+          {"t": "Rein palliative Chemotherapie", "ok": false, "warum": "Ohne Fernmetastasen besteht ein heilender (kurativer) Ansatz; eine rein palliative Behandlung wäre falsch."}]}
+      }
+    },
+    {
+      "id": "tumorassoziiertes-stroma",
+      "art": "gewebe",
+      "name": "Tumorassoziiertes (desmoplastisches) Stroma",
+      "synonyme": ["Desmoplastisches Stroma", "Tumorstroma", "Tumorassoziiertes Stroma", "Desmoplasie", "Desmoplastische Stromareaktion", "Karzinomassoziiertes Stroma", "Cancer-associated stroma"],
+      "teilrichtig": ["Stroma", "Bindegewebe", "Kollagenes Bindegewebe", "Fibrose"],
+      "fach": "patho",
+      "faecher": ["patho", "onko"],
+      "gruppe": "Tumorbegleitende Befunde",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Kräftig rosa Kollagenfaserbündel mit eingestreuten spindeligen Fibroblastenkernen, teils locker-ödematös aufgelockert, ohne Epithel.",
+      "merkmale": [
+        "Eosinophile (rosa), parallele oder gewellte Kollagenfaserbündel",
+        "Spindelige bis ovale Kerne von Fibroblasten und Myofibroblasten (zusammenziehungsfähige Bindegewebszellen)",
+        "Helle Spalträume oder blass-bläuliche, ödematös-myxoide (schleimartig aufgelockerte) Zwischenräume",
+        "Einzelne Lymphozyten und kleine Gefäße mit Erythrozyten",
+        "Keine Drüsen und keine epithelialen Zellverbände"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Desmoplasie ist die bindegewebige Antwort des Körpers auf invasives Karzinomwachstum. Tumorzellen setzen Wachstumsfaktoren frei (z. B. TGF-β, transformierender Wachstumsfaktor beta), die Fibroblasten zu Myofibroblasten aktivieren und viel Kollagen bilden lassen. Dieses Stroma stützt und versorgt den Tumor, erschwert die Immunabwehr und macht viele Karzinome derb tastbar. Frühes Stroma ist eher myxoid-ödematös, reifes eher kollagenreich und zellarm.",
+      "ddx": [
+        {"name": "Glatte Muskulatur", "abgrenzung": "Glatte Muskulatur bildet geordnete Bündel mit homogenem, fibrillärem Zytoplasma und zentralen, zigarrenförmigen Kernen mit abgerundeten Enden; Fibroblastenkerne im Stroma sind schmaler, spitzer und wellig."},
+        {"name": "Kolorektales Adenokarzinom", "abgrenzung": "Im Tumorepithel sieht man Drüsen oder solide Verbände großer atypischer Zellen; im reinen Stroma fehlt jedes Epithel."},
+        {"name": "Fettgewebe", "abgrenzung": "Fettgewebe besteht aus großen, optisch leeren Zellen mit feinen Membranen, nicht aus dichten rosa Faserbündeln."},
+        {"name": "Narbengewebe", "abgrenzung": "Eine alte Narbe ist sehr zellarm und kollagenreich ohne Tumorbezug; im Einzelbild kann sie ähnlich aussehen, entscheidend ist der Zusammenhang mit invasivem Tumor."}
+      ],
+      "klinik": "Desmoplastisches Stroma macht Karzinome hart und knotig tastbar und kann zu Einziehungen führen (z. B. Hauteinziehung beim Mammakarzinom). Ein hoher Stromaanteil im Tumor (Tumor-Stroma-Verhältnis) gilt beim kolorektalen Karzinom als ungünstiger Prognosefaktor, ebenso unreifes, myxoides Stroma an der Invasionsfront.",
+      "diagnostik": "Erkannt wird es in der HE-Färbung (Hämatoxylin-Eosin-Färbung) am Muster aus Kollagen und aktivierten Fibroblasten in direkter Nachbarschaft zu invasivem Tumor. Spezialfärbungen wie Elastica-van-Gieson (Kollagen rot, Muskulatur gelb) helfen bei der Abgrenzung zur glatten Muskulatur.",
+      "therapie": "",
+      "pruefung": [
+        "Desmoplasie = bindegewebige Stromareaktion auf invasives Karzinomwachstum",
+        "Hoher Stromaanteil (Tumor-Stroma-Verhältnis) ist beim kolorektalen Karzinom prognostisch ungünstig",
+        "Abgrenzung zur glatten Muskulatur: Fibroblastenkerne schmal, spitz und wellig; Muskelkerne zigarrenförmig mit runden Enden",
+        "Desmoplastisches Stroma ist ein Hinweis auf Invasion, nicht auf ein gutartiges Geschehen"
+      ],
+      "merksatz": "Wo der Krebs einbricht, baut der Körper Beton: rosa Kollagen um den Tumor."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "images": [
+  {
+   "kt": "KT-0419", "entity": "schlafstadium-w", "schwierigkeit": 2,
+   "frage": "Welches Schlafstadium liegt vor?",
+   "befund": "Durchgehender Alpha-Rhythmus um 10 Hz, okzipital und zentral am deutlichsten, mit hohem, kontinuierlichem Kinn-Muskeltonus und ruhigem EOG – entspannter Wachzustand mit geschlossenen Augen.",
+   "merkmale": ["Durchgehender Alpha-Rhythmus um 10 Hz (bis etwa 30–40 µV)", "Am deutlichsten in O2–M1 und C4–M1, frontal schwächer", "Hoher, kontinuierlicher Tonus im Kinn-EMG", "EOG ohne Lidschläge und ohne rasche Augenbewegungen"],
+   "hinweise": ["Schau zuerst auf den okzipitalen EEG-Kanal und das Kinn-EMG.", "Über die ganze Epoche läuft ein gleichmäßiger Rhythmus um 10 Hz.", "Dazu ein hoher Muskeltonus – die Augen sind geschlossen, aber die Person ist noch nicht eingeschlafen."],
+   "beschreibung": {"lokalisation": "EEG okzipital und zentral (O2–M1, C4–M1)", "morphologie": "Alpha-Rhythmus um 10 Hz", "verteilung": "Ganze Epoche, okzipital betont", "groesse": "Etwa 30–40 µV", "besonderheiten": "Alpha wird im EOG mitgeschrieben; hoher Kinntonus; EKG regelmäßig"}
+  },
+  {
+   "kt": "KT-0420", "entity": "schlafstadium-n1", "schwierigkeit": 3,
+   "frage": "Welches Schlafstadium liegt vor?",
+   "befund": "Niedrigamplitudiges, gemischtfrequentes EEG mit überwiegend Theta-Aktivität, ohne durchgehenden Alpha-Rhythmus; im EOG kleine steile Transienten und eine langsame Augenbewegung, keine Spindeln oder K-Komplexe; Kinntonus geringer als im Wachzustand.",
+   "merkmale": ["Flache, gemischtfrequente Theta-Aktivität (etwa 10–20 µV)", "Kein durchgehender Alpha-Rhythmus", "Langsame Augenbewegung in E2–M2 bei etwa 24 s", "Keine Schlafspindeln, keine K-Komplexe", "Kinn-EMG noch vorhanden, aber geringer"],
+   "hinweise": ["Was fehlt im Vergleich zum entspannten Wachsein?", "Der okzipitale 10-Hz-Rhythmus ist verschwunden, flache Theta-Wellen überwiegen.", "Eine langsame Augenbewegung, aber noch keine Spindeln und keine K-Komplexe."],
+   "beschreibung": {"lokalisation": "EEG aller Ableitungen, EOG", "morphologie": "Niedrigamplitudige Theta-Aktivität, langsame Augenbewegung", "verteilung": "Diffus", "groesse": "Etwa 10–20 µV", "besonderheiten": "Übergangsstadium ohne markante Graphoelemente (typische Einzelwellen)"}
+  },
+  {
+   "kt": "KT-0421", "entity": "schlafstadium-n2", "schwierigkeit": 2,
+   "frage": "Welches Schlafstadium liegt vor?",
+   "befund": "Flacher, gemischtfrequenter Hintergrund mit einem K-Komplex bei etwa 10,5–11 s (frontal am größten) und Schlafspindeln um 12–14 Hz bei etwa 9,5 s, direkt nach dem K-Komplex und bei 27,5–28,5 s; keine Augenbewegungen, Kinn-EMG niedrig.",
+   "merkmale": ["K-Komplex: steile negative Welle mit positiver Folgekomponente, frontal (F4–M1) und zentral am größten", "Schlafspindeln um 12–14 Hz, frontozentral betont", "Niedrigamplitudiger Theta-Hintergrund", "Keine Augenbewegungen, Kinntonus niedrig"],
+   "hinweise": ["Suche nach kurzen, auffälligen Wellenformen auf flachem Hintergrund.", "Eine große steile Welle mit Nachschwankung, frontal am größten.", "Dazu spindelförmige Gruppen um 12–14 Hz."],
+   "beschreibung": {"lokalisation": "Frontal (F4–M1) und zentral (C4–M1) betont", "morphologie": "K-Komplex und Schlafspindeln", "verteilung": "Frontozentral, okzipital kleiner", "groesse": "Spindeln 12–14 Hz; K-Komplex deutlich höher als der Hintergrund", "besonderheiten": "K-Komplex im EOG frontal mitgeschrieben"}
+  },
+  {
+   "kt": "KT-0422", "entity": "schlafstadium-n3", "schwierigkeit": 1,
+   "frage": "Welches Schlafstadium liegt vor?",
+   "befund": "Über große Teile der Epoche hochamplitudige Deltawellen (etwa 0,5–2 Hz, 75–150 µV), frontal am höchsten; die frontalen Wellen erscheinen auch im EOG; Kinn-EMG niedrig.",
+   "merkmale": ["Langsame Wellen 0,5–2 Hz mit 75–150 µV", "Über große Teile der Epoche (deutlich mehr als 20 %)", "Frontal (F4–M1) am höchsten", "Deltawellen in E1–M2 mitgeschrieben (keine Augenbewegungen)"],
+   "hinweise": ["Wie hoch und wie langsam sind die Wellen?", "Große, sehr langsame Wellen über weite Teile der Epoche, frontal am höchsten.", "Mehr als 20 % der Epoche mit 0,5–2-Hz-Wellen über 75 µV."],
+   "beschreibung": {"lokalisation": "Frontal betont, auch zentral und okzipital", "morphologie": "Hochamplitudige Deltawellen", "verteilung": "Diffus, frontal maximal", "groesse": "Etwa 75–150 µV von Spitze zu Spitze", "besonderheiten": "Erste Nachthälfte (etwa 74 min nach Aufnahmebeginn); EKG mit niedriger Frequenz"}
+  },
+  {
+   "kt": "KT-0423", "entity": "rem-schlaf", "schwierigkeit": 2,
+   "frage": "Welches Schlafstadium liegt vor?",
+   "befund": "Flaches, gemischtfrequentes EEG ohne Spindeln und K-Komplexe; wiederholt rasche, gegenphasige Auslenkungen in E1 und E2 bis etwa 100 µV (rasche Augenbewegungen) und sehr niedriges Kinn-EMG mit kurzer phasischer Aktivierung am Epochenende.",
+   "merkmale": ["Rasche, gegenphasige Auslenkungen in E1–M2 und E2–M2 (u. a. bei 4,5, 5,5, 9,5–10, 15,5 und 17 s)", "Sehr niedriges Kinn-EMG (Atonie), kurze phasische Zuckung bei etwa 29,5 s", "Niedrigamplitudiges, gemischtfrequentes EEG", "Keine Spindeln, keine K-Komplexe"],
+   "hinweise": ["Schau auf die beiden Augenkanäle und das Kinn-EMG.", "Schnelle, spiegelbildliche Auslenkungen in beiden Augenkanälen.", "Dazu ein fast aufgehobener Muskeltonus bei flachem EEG – das Stadium der lebhaften Träume."],
+   "beschreibung": {"lokalisation": "EOG (E1, E2), Kinn-EMG, EEG", "morphologie": "Rasche gegenphasige Augenbewegungen, flaches EEG", "verteilung": "Salvenartig über die Epoche verteilt", "groesse": "Augenbewegungen bis etwa 100 µV", "besonderheiten": "Kurze phasische Muskelaktivierung am Epochenende"}
+  },
+  {
+   "kt": "KT-0424", "entity": "obstruktive-schlafapnoe", "schwierigkeit": 3,
+   "frage": "Welche Apnoeform liegt vor?",
+   "neben": ["Leichte Entsättigung (Tiefpunkt etwa 89 %)"],
+   "befund": "Wiederholte Phasen mit nahezu fehlendem nasalem Atemfluss (etwa 50–67 s und 100–113 s), während Thorax- und Abdomengurt weiter rhythmisch atmen; danach große Erholungsatemzüge und eine zeitverzögerte, leichte Entsättigung bis etwa 89 %.",
+   "merkmale": ["Flusspausen bei etwa 50–67 s und 100–113 s", "Thorax- und Abdomengurt mit fortgesetzten Atemexkursionen", "Große Erholungsatemzüge nach den Apnoen (etwa 68–90 s)", "SaO2 (Sauerstoffsättigung) fällt von etwa 95 % auf 89 %, zeitverzögert um 90 s"],
+   "hinweise": ["Vergleiche den Atemfluss-Kanal mit den beiden Atemgurten.", "Der Fluss fällt mehrfach weg – die Gurte bewegen sich aber weiter.", "Der Patient strengt sich an, doch der obere Atemweg ist verschlossen."],
+   "beschreibung": {"lokalisation": "Nasaler Atemfluss, Thorax- und Abdomengurt, SaO2", "morphologie": "Flussaufhebung bei erhaltener Atemanstrengung", "verteilung": "Zwei Ereignisse im 120-s-Fenster", "groesse": "Etwa 13–17 s je Apnoe; SaO2-Tiefpunkt etwa 89 %", "besonderheiten": "Leichtere Ausprägung; Fluss schon ab etwa 43 s stark vermindert"}
+  },
+  {
+   "kt": "KT-0425", "entity": "zentrale-schlafapnoe", "schwierigkeit": 2,
+   "frage": "Welche Apnoeform liegt vor?",
+   "befund": "Drei Phasen ohne nasalen Atemfluss (etwa 17–30 s, 61–76 s und 100–115 s), in denen auch Thorax- und Abdomengurt keine Atemexkursionen zeigen – nur kleine herzschlagsynchrone Oszillationen; dazwischen große Atemzüge im periodischen Wechsel, SaO2 bis etwa 88 %.",
+   "merkmale": ["Aufgehobener Atemfluss in drei Phasen", "Gurte ohne Atembewegungen, nur kardiogene (herzschlagsynchrone) Oszillationen", "Große Atemzüge zwischen den Pausen → periodisches Muster", "SaO2 (Sauerstoffsättigung) zwischen etwa 96 % und 88 %"],
+   "hinweise": ["Vergleiche Fluss und Atemgurte während der Pausen.", "In den Pausen bewegen sich auch Brust und Bauch nicht – nur winzige Pulswellen.", "Der Atemantrieb selbst fehlt; Pausen und große Atemzüge wechseln sich periodisch ab."],
+   "beschreibung": {"lokalisation": "Nasaler Atemfluss, Thorax- und Abdomengurt, SaO2", "morphologie": "Aufhebung von Fluss und Atemanstrengung, kardiogene Oszillationen", "verteilung": "Drei periodisch wiederkehrende Ereignisse", "groesse": "Je etwa 13–15 s; SaO2-Tiefpunkt etwa 88 %", "besonderheiten": "Periodisches Atemmuster"}
+  },
+  {
+   "kt": "KT-0426", "entity": "obstruktive-schlafapnoe", "schwierigkeit": 2,
+   "frage": "Welche Apnoeform liegt vor?",
+   "neben": ["Ende einer vorausgehenden Apnoe am Fensterbeginn", "Schwere Entsättigung bis 80 %"],
+   "befund": "Vollständig aufgehobener Atemfluss von etwa 33 bis 88 s (etwa 55 s) bei durchgehenden rhythmischen Atembewegungen von Thorax und Abdomen; danach große Erholungsatemzüge und ein zeitverzögerter Sättigungsabfall bis 80 % – schwere obstruktive Apnoe.",
+   "merkmale": ["Flussaufhebung über etwa 55 s (flache Linie)", "Thorax- und Abdomengurt durchgehend mit Atembewegungen (Anstrengung gegen den Verschluss)", "Erholungsatmung vor (etwa 17–33 s) und nach dem Ereignis (ab etwa 90 s)", "Zeitverzögerter SaO2-Abfall (Sauerstoffsättigung) bis 80 % am Fensterende"],
+   "hinweise": ["Achte auf die lange flache Linie im Flusskanal.", "Während der ganzen Pause schreiben die Atemgurte weiter Atembewegungen.", "Atmen gegen einen verschlossenen Rachen – mit tiefer, verzögerter Entsättigung."],
+   "beschreibung": {"lokalisation": "Nasaler Atemfluss, Thorax- und Abdomengurt, SaO2", "morphologie": "Lange Flussaufhebung bei erhaltener Atemanstrengung", "verteilung": "Ein langes Ereignis im Fenster", "groesse": "Etwa 55 s; SaO2-Tiefpunkt 80 %", "besonderheiten": "Schwere Ausprägung; Entsättigung wegen der Kreislaufzeit verzögert"}
+  },
+  {
+   "kt": "KT-0427", "entity": "gemischte-apnoe", "schwierigkeit": 4,
+   "frage": "Welche Apnoeform liegt vor?",
+   "neben": ["Zentrale Apnoe ab etwa 106 s", "Kurzes Artefakt in C4–M1 am Fensterbeginn"],
+   "befund": "Aufgehobener Atemfluss von etwa 32 bis 84 s: in der ersten Hälfte keine Atemanstrengung (nur kardiogene Oszillationen), danach zunehmende Atembewegungen ohne Fluss, bis die Atmung mit großen Atemzügen wieder einsetzt. Ab etwa 106 s folgt eine erneute Pause ohne Anstrengung.",
+   "merkmale": ["Flussaufhebung etwa 32–84 s", "Bis etwa 55 s Gurte ohne Atemanstrengung (zentraler Anteil)", "Danach zunehmende Atembewegungen ohne Fluss (obstruktiver Anteil)", "Ende mit großen Atemzügen; SaO2-Abfall (Sauerstoffsättigung) bis 80 % um 110 s"],
+   "hinweise": ["Teile die lange Atempause in Gedanken in eine erste und eine zweite Hälfte.", "Erst bewegen sich Brust und Bauch gar nicht, dann zunehmend.", "Ein Ereignis mit zwei Mechanismen nacheinander."],
+   "beschreibung": {"lokalisation": "Nasaler Atemfluss, Thorax- und Abdomengurt, SaO2", "morphologie": "Flussaufhebung, erst ohne, dann mit Atemanstrengung", "verteilung": "Ein langes Ereignis und eine beginnende weitere Pause", "groesse": "Etwa 52 s; SaO2-Tiefpunkt 80 %", "besonderheiten": "Beide Mechanismen in einem Ereignis"}
+  }
+ ]
+}

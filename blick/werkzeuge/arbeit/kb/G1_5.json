@@ -1,0 +1,213 @@
+{
+  "entities": [
+    {
+      "id": "lungenemphysem",
+      "art": "krankheit",
+      "name": "Lungenemphysem",
+      "synonyme": ["Emphysem", "Emphysemlunge", "pulmonary emphysema", "emphysema"],
+      "teilrichtig": ["COPD", "Überblähung", "Lungenüberblähung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo"],
+      "gruppe": "Chronische Lungenerkrankungen",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Überblähte, auffallend dunkle Lungen mit tiefstehenden, abgeflachten Zwerchfellen, spärlichen Gefäßen in der Peripherie und schmalem, steilgestelltem „Tropfenherz“.",
+      "merkmale": [
+        "Tiefstehende, abgeflachte Zwerchfelle (mehr als 10 hintere Rippen sichtbar)",
+        "Vermehrte Strahlentransparenz der Lungen",
+        "Rarefizierte (spärliche) Gefäßzeichnung in der Peripherie",
+        "Schmales, steilgestelltes Herz („Tropfenherz“)",
+        "Weite Zwischenrippenräume; im Seitbild vergrößerter Raum hinter dem Brustbein (Fassthorax)"
+      ],
+      "pathophysiologie": "Beim Emphysem werden die Wände der Lungenbläschen (Alveolen) zerstört – meist durch Tabakrauch, der eine Entzündung mit eiweißspaltenden Enzymen (Elastase) unterhält, selten durch einen angeborenen Mangel des Schutzeiweißes Alpha-1-Antitrypsin. Aus vielen kleinen Bläschen werden wenige große Lufträume, die Gasaustauschfläche sinkt. Mit dem elastischen Gewebe gehen die Rückstellkräfte verloren: Die kleinen Atemwege fallen beim Ausatmen zusammen, Luft bleibt gefangen (Air trapping), die Lunge wird überbläht und drückt das Zwerchfell nach unten.",
+      "ddx": [
+        {"name": "Pneumothorax", "abgrenzung": "Beim Pneumothorax ist nur eine Seite betroffen, und eine feine Pleuralinie begrenzt einen gefäßfreien Raum; beim Emphysem sind beide Lungen gleichmäßig überbläht und Gefäße bis in die Peripherie erkennbar."},
+        {"name": "Asthma bronchiale", "abgrenzung": "Ein akuter Asthmaanfall kann vorübergehend überblähen, aber ohne Gefäßverarmung und Bullae; zwischen den Anfällen ist das Röntgenbild meist unauffällig."},
+        {"name": "Normalbefund Röntgen-Thorax", "abgrenzung": "Bei tiefer Einatmung schlanker junger Menschen stehen die Zwerchfelle tief, bleiben aber kuppelförmig gewölbt, und die Gefäßzeichnung reicht regelrecht bis in die Peripherie."},
+        {"name": "Weichteilemphysem", "abgrenzung": "Beim Weichteilemphysem liegt Luft streifig in Haut und Muskulatur außerhalb des Brustkorbs – die Lunge selbst ist nicht überbläht."}
+      ],
+      "klinik": "Langsam zunehmende Atemnot, zuerst bei Belastung, später in Ruhe, oft mit chronischem Husten. Klassisch ist der „Pink Puffer“: schlank bis abgemagert, angestrengte Atmung mit Lippenbremse, lange ohne Blaufärbung. Bei der Untersuchung: fassförmiger Brustkorb, hypersonorer Klopfschall, tiefstehende, wenig verschiebliche Lungengrenzen und leises Atemgeräusch.",
+      "diagnostik": "Lungenfunktion: Obstruktion (FEV1/FVC, Einsekundenkapazität im Verhältnis zur forcierten Vitalkapazität, unter 0,7 nach Bronchodilatation), erhöhtes Residualvolumen in der Bodyplethysmographie (Messung in der Ganzkörperkammer) und erniedrigte DLCO (Diffusionskapazität für Kohlenmonoxid). Das Röntgenbild ist für frühe Stadien unempfindlich. Die CT (Computertomographie) zeigt Verteilung und Bullae, wichtig vor einer Lungenvolumenreduktion. Bei jungen Betroffenen Alpha-1-Antitrypsin im Blut bestimmen.",
+      "therapie": "Rauchstopp ist die wichtigste Maßnahme. Inhalative Bronchodilatatoren (lang wirksame Beta-2-Sympathomimetika und Anticholinergika), bei häufigen Exazerbationen (akuten Verschlechterungen) ggf. inhalatives Kortison; Impfungen, Lungensport und Atemphysiotherapie. Bei dauerhaftem Sauerstoffmangel Langzeitsauerstofftherapie. In ausgewählten Fällen Lungenvolumenreduktion (operativ oder mit Ventilen) oder Lungentransplantation; bei Alpha-1-Antitrypsin-Mangel Ersatz des Eiweißes.",
+      "pruefung": [
+        "Röntgenzeichen: tiefe, flache Zwerchfelle, vermehrte Transparenz, Gefäßrarefizierung, Tropfenherz, im Seitbild vergrößerter Retrosternalraum.",
+        "„Pink Puffer“ (Emphysem-Typ, schlank, ohne Zyanose) gegen „Blue Bloater“ (Bronchitis-Typ mit Zyanose und Ödemen).",
+        "Lungenfunktion: Obstruktion, Überblähung (Residualvolumen und TLC, totale Lungenkapazität, erhöht) und verminderte DLCO.",
+        "Panlobuläres, basal betontes Emphysem bei jungen Menschen → an Alpha-1-Antitrypsin-Mangel denken.",
+        "Zentrilobuläres, oberlappenbetontes Emphysem → typisch für Raucher."
+      ],
+      "merksatz": "Zu viel Luft, zu wenig Gefäß: Flaches Zwerchfell, schmales Herz – die Lunge ist ein aufgeblasener Sack.",
+      "fall": {
+        "leitsymptom": "Ein 61-jähriger, sehr schlanker Mann klagt über seit Jahren zunehmende Atemnot, inzwischen schon beim Anziehen.",
+        "anamnese": [
+          "raucht seit 45 Jahren eine Schachtel am Tag",
+          "wenig Husten, kaum Auswurf",
+          "ungewollter Gewichtsverlust, isst wegen der Atemnot weniger"
+        ],
+        "befund": [
+          "fassförmiger Brustkorb, atmet mit gespitzten Lippen aus (Lippenbremse)",
+          "hypersonorer Klopfschall, sehr leises Atemgeräusch, tiefstehende Lungengrenzen",
+          "SpO₂ (Sauerstoffsättigung) 93 % in Ruhe, keine Blaufärbung"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Lungenfunktion mit Spirometrie, Bodyplethysmographie und Diffusionsmessung", "ok": true, "warum": "Sie beweist die Obstruktion, misst die Überblähung und den gestörten Gasaustausch – Grundlage für Diagnose und Schweregrad."},
+            {"t": "Herzkatheteruntersuchung", "ok": false, "warum": "Es gibt keine Hinweise auf eine koronare Herzkrankheit; die Befunde zeigen eine Lungenerkrankung."},
+            {"t": "Allergietest auf Hausstaubmilben", "ok": false, "warum": "Spätes Erkrankungsalter und 45 Jahre Rauchen sprechen nicht für ein allergisches Asthma."},
+            {"t": "Bronchoskopie mit Lavage", "ok": false, "warum": "Für die Diagnose nicht nötig; entscheidend ist die Lungenfunktion."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die Lungenfunktion zeigt eine schwere, nicht umkehrbare Obstruktion mit Überblähung und verminderter Diffusionskapazität. Was ist die wichtigste Maßnahme?",
+          "optionen": [
+            {"t": "Rauchstopp mit Unterstützung, dazu lang wirksame inhalative Bronchodilatatoren, Impfungen und Lungensport", "ok": true, "warum": "Nur der Rauchstopp bremst den Verlust der Lungenfunktion; die Inhalativa lindern die Atemnot."},
+            {"t": "Dauerhafte Kortisontabletten", "ok": false, "warum": "Systemisches Kortison ist bei stabiler Erkrankung nicht angezeigt und hat viele Nebenwirkungen."},
+            {"t": "Antibiotika-Dauertherapie", "ok": false, "warum": "Antibiotika gibt man nur bei bakteriellen Exazerbationen."},
+            {"t": "Sofortige Lungentransplantation", "ok": false, "warum": "Eine Transplantation kommt erst nach Ausschöpfen aller anderen Maßnahmen und nur bei Rauchfreiheit infrage."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "lungenfibrose",
+      "art": "krankheit",
+      "name": "Lungenfibrose",
+      "synonyme": ["Fibrose", "Fibrose der Lunge", "pulmonale Fibrose", "fibrosierende Lungenerkrankung", "pulmonary fibrosis"],
+      "teilrichtig": ["interstitielle Lungenerkrankung", "Lungengerüsterkrankung", "retikuläres Muster", "idiopathische Lungenfibrose"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo"],
+      "gruppe": "Chronische Lungenerkrankungen",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Grobe, netzartige (retikuläre) Zeichnungsvermehrung, meist basal und am Lungenrand betont, später mit kleinen Waben (Honigwaben) und Volumenverlust; Herz- und Zwerchfellränder wirken struppig.",
+      "merkmale": [
+        "Retikuläre (netzartige) Zeichnungsvermehrung beidseits",
+        "Betonung basal und subpleural (am Lungenrand), typisch für das UIP-Muster (gewöhnliche interstitielle Pneumonie)",
+        "Kleinzystische Aufhellungen (Honigwaben) im fortgeschrittenen Stadium",
+        "Unscharfe, „struppige“ Herz- und Zwerchfellkonturen",
+        "Volumenverlust: kleine Lungen, höher stehende Zwerchfelle"
+      ],
+      "pathophysiologie": "Bei der Lungenfibrose vernarbt das Lungengerüst (Interstitium) zwischen den Lungenbläschen. Wiederholte Schäden an der Alveolarwand – ohne bekannte Ursache (idiopathische Lungenfibrose), durch Staub (Asbest, Quarz), Medikamente (z. B. Amiodaron, Methotrexat, Bleomycin), Bestrahlung, Autoimmunerkrankungen oder Sarkoidose – führen zu überschießender Bindegewebsbildung. Die Lunge wird steif und schrumpft (Restriktion), und die verdickte Wand behindert den Übertritt von Sauerstoff ins Blut (Diffusionsstörung). Am Ende bleiben zystische Hohlräume (Honigwabenlunge).",
+      "ddx": [
+        {"name": "Lungenödem", "abgrenzung": "Das interstitielle Ödem ist akut, perihilär betont, mit Kerley-B-Linien, großem Herzen und Ergüssen und bessert sich rasch unter Diuretika; die Fibrose ist chronisch, basal-randständig und mit Volumenverlust."},
+        {"name": "Lungenemphysem", "abgrenzung": "Das Emphysem überbläht die Lunge (tiefe, flache Zwerchfelle, vermehrte Transparenz); die Fibrose schrumpft sie und vermehrt die Netzzeichnung."},
+        {"name": "Bronchiektasen", "abgrenzung": "Erweiterte Bronchien zeigen „Schienenstränge“ und Ringschatten mit dicken Wänden entlang der Bronchien, oft mit Sekret, statt einer Netzzeichnung am Lungenrand."},
+        {"name": "Sarkoidose", "abgrenzung": "Die Sarkoidose zeigt vergrößerte Lymphknoten an beiden Hili und Knötchen entlang der Lymphbahnen; vernarbt sie, sind eher Ober- und Mittelfelder betroffen."}
+      ],
+      "klinik": "Langsam zunehmende Atemnot bei Belastung und trockener Reizhusten. Bei der Auskultation feines Knistern am Ende der Einatmung über den Unterfeldern (Sklerophonie, klingt wie das Öffnen eines Klettverschlusses). Später Trommelschlegelfinger und Uhrglasnägel, Blaufärbung und Zeichen der Rechtsherzbelastung.",
+      "diagnostik": "Die HRCT (hochauflösende Computertomographie) ist die Schlüsseluntersuchung: Sie zeigt das Muster, z. B. UIP (gewöhnliche interstitielle Pneumonie) mit basaler, randständiger Netzzeichnung und Honigwaben. Lungenfunktion: Restriktion (TLC, totale Lungenkapazität, vermindert) und eingeschränkte DLCO (Diffusionskapazität). Dazu Labor auf Autoimmunerkrankungen, Berufs- und Medikamentenanamnese, ggf. BAL (bronchoalveoläre Lavage, Spülung der Bronchien) oder Biopsie. Die Diagnose stellt ein interdisziplinäres Team.",
+      "therapie": "Auslöser meiden (Staub, Medikamente, Rauchen). Bei idiopathischer und anderen fortschreitenden Fibrosen antifibrotische Medikamente (Pirfenidon, Nintedanib), die den Funktionsverlust verlangsamen. Bei entzündlicher Ursache, z. B. Autoimmunerkrankung, Immunsuppression. Dazu Lungensport, Impfungen, Sauerstoff bei Sauerstoffmangel und frühzeitige Prüfung einer Lungentransplantation.",
+      "pruefung": [
+        "Leitsymptome: Atemnot bei Belastung, trockener Husten, Sklerophonie (Knistern basal), Trommelschlegelfinger.",
+        "Lungenfunktion: restriktiv (TLC und VK, Vitalkapazität, vermindert), FEV1/FVC normal oder erhöht, DLCO vermindert.",
+        "Idiopathische Lungenfibrose = UIP-Muster im HRCT: basal, subpleural, Honigwaben; Therapie mit Pirfenidon oder Nintedanib.",
+        "Oberfeldbetont: Silikose, Sarkoidose, Tuberkulose, Bestrahlung; unterfeldbetont: idiopathische Lungenfibrose, Asbestose, Kollagenosen.",
+        "Medikamente als Auslöser: Amiodaron, Methotrexat, Bleomycin, Nitrofurantoin."
+      ],
+      "merksatz": "Klettverschluss beim Einatmen, Netz im Bild, Lunge zu klein – die Narbe zieht die Lunge zusammen.",
+      "fall": {
+        "leitsymptom": "Eine 68-jährige Frau bemerkt seit einem Jahr zunehmende Luftnot beim Treppensteigen und trockenen Husten.",
+        "anamnese": [
+          "frühere Raucherin, seit 15 Jahren rauchfrei",
+          "keine Medikamente außer einem Blutdruckmittel",
+          "keine Haustiere, keine Staubbelastung im Beruf"
+        ],
+        "befund": [
+          "feines Knistern am Ende der Einatmung über beiden Unterfeldern",
+          "Trommelschlegelfinger",
+          "SpO₂ (Sauerstoffsättigung) 95 % in Ruhe, nach Belastung 88 %",
+          "Lungenfunktion: Vitalkapazität 65 % des Solls, FEV1/FVC (Einsekundenkapazität im Verhältnis zur forcierten Vitalkapazität) 0,85, Diffusionskapazität deutlich vermindert"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "HRCT (hochauflösende Computertomographie) des Thorax", "ok": true, "warum": "Sie zeigt das Muster der Lungengerüsterkrankung und ist für Diagnose und Einteilung entscheidend."},
+            {"t": "Bronchodilatator-Test und Asthmatherapie", "ok": false, "warum": "Die Werte zeigen keine Obstruktion, sondern eine Restriktion mit Diffusionsstörung."},
+            {"t": "Herzkatheteruntersuchung", "ok": false, "warum": "Nichts spricht für eine koronare Herzkrankheit; Knistern, Restriktion und Diffusionsstörung zeigen auf die Lunge."},
+            {"t": "Röntgenkontrolle in zwei Jahren", "ok": false, "warum": "Eine fortschreitende Lungenerkrankung muss jetzt abgeklärt werden."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die HRCT zeigt eine basal und am Lungenrand betonte Netzzeichnung mit Honigwaben; Autoimmunerkrankung und andere Auslöser wurden ausgeschlossen. Wie behandelst du?",
+          "optionen": [
+            {"t": "Antifibrotische Therapie (Pirfenidon oder Nintedanib), Lungensport, Impfungen, Sauerstoff bei Bedarf", "ok": true, "warum": "Bei idiopathischer Lungenfibrose verlangsamen Antifibrotika den Verlust der Lungenfunktion."},
+            {"t": "Hochdosiertes Kortison als Dauertherapie", "ok": false, "warum": "Bei idiopathischer Fibrose bringt Kortison keinen Nutzen und kann schaden."},
+            {"t": "Inhalatives Asthmaspray als alleinige Therapie", "ok": false, "warum": "Es liegt keine Obstruktion vor; das Spray ändert an der Vernarbung nichts."},
+            {"t": "Antibiotika über drei Monate", "ok": false, "warum": "Die Vernarbung ist keine Infektion."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "kardiomegalie",
+      "art": "krankheit",
+      "name": "Kardiomegalie",
+      "synonyme": ["Herzvergrößerung", "vergrößertes Herz", "Herzverbreiterung", "verbreiterte Herzsilhouette", "Cardiomegaly"],
+      "teilrichtig": ["Herzinsuffizienz", "Kardiomyopathie", "Linksherzvergrößerung"],
+      "fach": "radio",
+      "faecher": ["radio", "kardio"],
+      "gruppe": "Herz und Gefäße",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Verbreiterte Herzsilhouette mit einem Herz-Thorax-Quotienten über 0,5 im stehenden p.a.-Bild; der Herzrand lädt nach links-unten oder nach beiden Seiten aus.",
+      "merkmale": [
+        "HTQ (Herz-Thorax-Quotient: größte Herzbreite geteilt durch größte innere Thoraxbreite) über 0,5 im p.a.-Bild",
+        "Linksbetonte Vergrößerung: gerundeter, nach links-unten ausladender Herzrand mit tiefer Herzspitze",
+        "Globale Vergrößerung: Herz lädt nach rechts und links aus",
+        "Mögliche Begleitzeichen: Lungenstauung, Ergüsse, Fremdmaterial nach Herzoperation",
+        "Im a.p.-Liegendbild wirkt das Herz projektionsbedingt größer"
+      ],
+      "pathophysiologie": "Kardiomegalie bedeutet, dass das Herz im Röntgenbild vergrößert erscheint. Ursachen sind eine Erweiterung der Kammern bei Herzschwäche, Klappenfehlern mit Volumenbelastung (z. B. Mitral- oder Aorteninsuffizienz) oder Kardiomyopathien (Herzmuskelerkrankungen), eine starke Wandverdickung bei Druckbelastung (Bluthochdruck, Aortenstenose) sowie ein Perikarderguss, der das Herz nur scheinbar vergrößert. Ein vergrößertes Herz arbeitet ungünstig: Wandspannung und Sauerstoffbedarf steigen, die Pumpleistung sinkt.",
+      "ddx": [
+        {"name": "Perikarderguss", "abgrenzung": "Ein großer Erguss macht die Silhouette rund und symmetrisch nach beiden Seiten breit („Bocksbeutelform“), oft bei klarer Lunge ohne Stauung; der Herzultraschall zeigt Flüssigkeit um das Herz."},
+        {"name": "Projektionseffekt", "abgrenzung": "Im a.p.-Liegendbild und bei flacher Einatmung wirkt das Herz größer; der Herz-Thorax-Quotient gilt nur für die p.a.-Aufnahme im Stehen bei guter Inspiration."},
+        {"name": "Perikardiales Fettpolster", "abgrenzung": "Ein Fettpolster an der Herzspitze ist weniger dicht als Herzmuskel, und die eigentliche Herzkontur bleibt dahinter erkennbar."},
+        {"name": "Mediastinaltumor", "abgrenzung": "Ein Tumor im vorderen Mediastinum verbreitert eher das obere Mittelfell oder bildet einen Buckel neben dem Herzen, statt die ganze Herzsilhouette gleichmäßig zu vergrößern."}
+      ],
+      "klinik": "Die Herzvergrößerung selbst macht keine Beschwerden; entscheidend ist die Grunderkrankung. Häufig bestehen Zeichen der Herzinsuffizienz: Atemnot bei Belastung oder im Liegen, nächtliches Wasserlassen, Beinödeme, Leistungsminderung. Bei der Untersuchung: nach links-unten verlagerter, verbreiterter Herzspitzenstoß, ggf. dritter Herzton oder Herzgeräusch bei Klappenfehlern.",
+      "diagnostik": "Die Echokardiographie (Herzultraschall) ist die Schlüsseluntersuchung: Sie unterscheidet Kammererweiterung, Wandverdickung, Klappenfehler und Perikarderguss und misst die Pumpfunktion. Dazu EKG (Elektrokardiogramm), NT-proBNP (Laborwert für Herzbelastung) und Blutdruck; zur Ursachensuche ggf. Herz-MRT (Magnetresonanztomographie) oder Herzkatheter.",
+      "therapie": "Behandelt wird die Ursache, meist die Herzinsuffizienz. Bei eingeschränkter Pumpfunktion nach Leitlinie: ARNI (Angiotensin-Rezeptor-Neprilysin-Inhibitor) bzw. ACE-Hemmer, Betablocker, MRA (Mineralokortikoid-Rezeptor-Antagonist) und SGLT2-Hemmer (Hemmer des Natrium-Glukose-Transporters 2), dazu Diuretika gegen Wassereinlagerung. Klappenfehler werden ggf. operiert oder per Katheter behandelt, ein Bluthochdruck wird konsequent eingestellt. Ein großer Perikarderguss mit Tamponade wird punktiert.",
+      "pruefung": [
+        "HTQ (Herz-Thorax-Quotient) > 0,5 im p.a.-Bild = Kardiomegalie; im a.p.-Liegendbild nicht sicher beurteilbar.",
+        "Beim Kleinkind ist ein HTQ bis etwa 0,6 noch normal.",
+        "Bocksbeutelform (symmetrisch nach beiden Seiten ausladend) → an einen Perikarderguss denken.",
+        "Vier Säulen bei Herzinsuffizienz mit reduzierter Pumpfunktion: ARNI bzw. ACE-Hemmer, Betablocker, MRA, SGLT2-Hemmer.",
+        "Linksventrikuläre Konfiguration: gerundeter, nach links-unten ausladender Herzrand (z. B. Bluthochdruck, Aortenklappenfehler)."
+      ],
+      "merksatz": "Mehr als halb so breit wie der Brustkorb? Dann ist das Herz zu groß – aber nur im Stehen und von hinten (p.a.) gemessen!",
+      "fall": {
+        "leitsymptom": "Ein 57-jähriger Mann bemerkt seit Monaten zunehmende Atemnot beim Gehen und schläft nachts nur noch mit zwei Kissen.",
+        "anamnese": [
+          "seit Jahren schlecht eingestellter Bluthochdruck",
+          "geschwollene Knöchel am Abend",
+          "nachts mehrfach Wasserlassen"
+        ],
+        "befund": [
+          "Blutdruck 165/95 mmHg, Puls 92/min",
+          "Herzspitzenstoß nach links-unten verlagert, beidseits basal feine Rasselgeräusche",
+          "Unterschenkelödeme beidseits",
+          "Röntgen-Thorax p.a.: Herz-Thorax-Quotient 0,6"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Echokardiographie (Herzultraschall), EKG (Elektrokardiogramm) und NT-proBNP", "ok": true, "warum": "Der Herzultraschall zeigt Kammergröße, Pumpfunktion, Klappen und einen möglichen Perikarderguss; NT-proBNP misst die Herzbelastung."},
+            {"t": "CT (Computertomographie) des Thorax als erste Untersuchung", "ok": false, "warum": "Pumpfunktion und Klappen beurteilt der Herzultraschall schneller, strahlenfrei und besser."},
+            {"t": "Sofortige Perikardpunktion", "ok": false, "warum": "Ohne nachgewiesenen Erguss mit Tamponade ist eine Punktion gefährlich und nicht angezeigt."},
+            {"t": "Lungenfunktionsprüfung als einzige Maßnahme", "ok": false, "warum": "Atemnot mit Ödemen, Orthopnoe und großem Herzschatten weist auf das Herz, nicht primär auf die Lunge."}
+          ]
+        },
+        "therapie": {
+          "frage": "Der Herzultraschall zeigt eine erweiterte linke Kammer mit einer Pumpfunktion (Ejektionsfraktion) von 30 %, keinen Perikarderguss. Wie behandelst du?",
+          "optionen": [
+            {"t": "Diuretikum gegen die Stauung und schrittweiser Aufbau von ARNI bzw. ACE-Hemmer, Betablocker, MRA und SGLT2-Hemmer", "ok": true, "warum": "Diese vier Medikamentengruppen verbessern bei eingeschränkter Pumpfunktion Beschwerden und Überleben; das Diuretikum lindert die Wassereinlagerung."},
+            {"t": "Nur ein Diuretikum, sonst nichts", "ok": false, "warum": "Diuretika lindern Symptome, verbessern aber allein nicht die Prognose."},
+            {"t": "Verapamil zur Frequenzsenkung", "ok": false, "warum": "Verapamil schwächt die Pumpkraft und ist bei reduzierter Pumpfunktion kontraindiziert."},
+            {"t": "Sofortige Herztransplantation", "ok": false, "warum": "Zuerst wird die leitliniengerechte medikamentöse und ggf. apparative Therapie ausgeschöpft."}
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "entities": [
+    {
+      "id": "neutrophiler-granulozyt-segmentkernig",
+      "art": "zelle",
+      "name": "Segmentkerniger neutrophiler Granulozyt",
+      "synonyme": ["Segmentkerniger Granulozyt", "Segmentkerniger Neutrophiler", "Segmentkerniger", "Segmentkernige", "Neutrophiler Granulozyt", "Neutrophiler", "Neutrophile", "Polymorphkerniger Granulozyt", "Segmented neutrophil", "Neutrophil"],
+      "teilrichtig": ["Granulozyt", "Leukozyt", "Weißes Blutkörperchen"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Granulozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Runde Zelle, etwa doppelt so groß wie ein Erythrozyt, mit blassrosa, fein granuliertem Zytoplasma und einem Kern aus 2–5 Segmenten, die durch dünne Chromatinfäden verbunden sind.",
+      "merkmale": [
+        "Kern in 2–5 Segmente gegliedert, verbunden durch dünne Chromatinbrücken",
+        "Dichtes, grobscholliges Chromatin",
+        "Blassrosa Zytoplasma mit feiner, staubartiger Granulation",
+        "Etwa 1,5- bis 2-facher Erythrozytendurchmesser"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Neutrophile sind die schnelle Eingreiftruppe der angeborenen Immunabwehr gegen Bakterien und Pilze. Sie wandern aus dem Blut ins Gewebe aus, phagozytieren (fressen) Erreger und töten sie mit Enzymen und Sauerstoffradikalen. Sie entstehen im Knochenmark und zirkulieren nur wenige Stunden im Blut. Eiter besteht vor allem aus abgestorbenen Neutrophilen.",
+      "ddx": [
+        {"name": "Stabkerniger neutrophiler Granulozyt", "abgrenzung": "Beim Stabkernigen ist der Kern gebogen, aber überall etwa gleich breit und nicht durch dünne Fäden in Segmente geteilt."},
+        {"name": "Eosinophiler Granulozyt", "abgrenzung": "Eosinophile haben grobe, orangerote Granula und meist nur zwei Kernlappen („Brillenkern“)."},
+        {"name": "Basophiler Granulozyt", "abgrenzung": "Basophile sind voll grober, schwarzvioletter Granula, die den Kern verdecken."},
+        {"name": "Hypersegmentierter neutrophiler Granulozyt", "abgrenzung": "Ab sechs Segmenten spricht man von Hypersegmentierung (Hinweis auf Vitamin-B12- oder Folsäuremangel); normal sind zwei bis fünf."}
+      ],
+      "klinik": "Eine Neutrophilie (Vermehrung) findet sich bei bakteriellen Infektionen, Entzündungen, Stress, bei Rauchern und unter Kortison. Eine Neutropenie (Verminderung) tritt z. B. nach Chemotherapie oder durch Medikamente auf; bei sehr niedrigen Werten (Agranulozytose) drohen schwere Infektionen. Hypersegmentierte Kerne weisen auf Vitamin-B12- oder Folsäuremangel hin.",
+      "diagnostik": "Neutrophile werden im Blutbild mit Differenzialblutbild (prozentuale Verteilung der Leukozyten) gezählt, meist maschinell. Bei Auffälligkeiten wird ein gefärbter Blutausstrich (May-Grünwald-Giemsa-Färbung) unter dem Mikroskop beurteilt.",
+      "therapie": "",
+      "pruefung": [
+        "Häufigste Leukozytenform beim Erwachsenen (etwa 50–70 %)",
+        "Normal 2–5 Segmente; ab 6 Segmenten Hypersegmentierung (Vitamin-B12- oder Folsäuremangel)",
+        "Linksverschiebung: vermehrt Stabkernige und Vorstufen; Rechtsverschiebung: vermehrt übersegmentierte Neutrophile",
+        "Pelger-Huët-Anomalie: angeboren nur zweilappige Kerne („Brillenform“), harmlos"
+      ],
+      "merksatz": "Segmente wie Perlen an der Kette – zwei bis fünf ist normal, ab sechs fehlt B12."
+    },
+    {
+      "id": "neutrophiler-granulozyt-stabkernig",
+      "art": "zelle",
+      "name": "Stabkerniger neutrophiler Granulozyt",
+      "synonyme": ["Stabkerniger Granulozyt", "Stabkerniger Neutrophiler", "Stabkerniger", "Stabkernige", "Band neutrophil", "Band cell"],
+      "teilrichtig": ["Neutrophiler Granulozyt", "Neutrophiler", "Granulozyt", "Leukozyt"],
+      "fach": "haema",
+      "faecher": ["haema", "histo", "infekt"],
+      "gruppe": "Granulozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Neutrophiler Granulozyt mit gebogenem, stab-, C- oder hufeisenförmigem Kern, der überall etwa gleich breit und nicht in Segmente unterteilt ist.",
+      "merkmale": [
+        "Kern band-, C- oder hufeisenförmig gebogen",
+        "Kern über die ganze Länge etwa gleich breit, ohne fadenförmige Einschnürungen",
+        "Dichtes, grobscholliges Chromatin",
+        "Blassrosa Zytoplasma mit feiner neutrophiler Granulation"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Der Stabkernige ist die letzte Reifungsstufe vor dem Segmentkernigen und bereits voll funktionsfähig. Normalerweise ist nur ein kleiner Teil der Leukozyten stabkernig. Bei bakterieller Infektion setzt das Knochenmark seine Reserve frei, sodass vermehrt Stabkernige und bei schweren Infekten auch frühere Vorstufen ins Blut gelangen (Linksverschiebung).",
+      "ddx": [
+        {"name": "Segmentkerniger neutrophiler Granulozyt", "abgrenzung": "Beim Segmentkernigen sind die Kernteile durch dünne, fadenförmige Chromatinbrücken verbunden."},
+        {"name": "Metamyelozyt", "abgrenzung": "Der Metamyelozyt hat einen plumpen, nieren- oder bohnenförmigen Kern mit nur flacher Einbuchtung statt eines langen, gebogenen Bandes."},
+        {"name": "Monozyt", "abgrenzung": "Der Monozyt ist größer, hat lockeres, netziges Chromatin und graublaues Zytoplasma ohne rosa Granulation."},
+        {"name": "Eosinophiler Granulozyt", "abgrenzung": "Auch Eosinophile können einen stabförmigen Kern haben, sind aber an groben, orangeroten Granula erkennbar."}
+      ],
+      "klinik": "Ein erhöhter Anteil an Stabkernigen (Linksverschiebung) spricht vor allem für eine bakterielle Infektion oder Sepsis. Eine Linksverschiebung kommt auch bei schweren Entzündungen, Gewebsuntergang und in der Schwangerschaft vor. Bei Sepsis ist sie oft mit toxischer Granulation (grobe, dunkle Granula in Neutrophilen) verbunden.",
+      "diagnostik": "Stabkernige werden im mikroskopischen Differenzialblutbild aus dem Blutausstrich gezählt; Zählautomaten unterscheiden sie meist nicht sicher von Segmentkernigen. Faustregel: Solange keine fadenförmige Chromatinbrücke zwischen Kernteilen besteht, gilt der Kern als stabkernig.",
+      "therapie": "",
+      "pruefung": [
+        "Normal nur wenige Prozent (bis etwa 5 %) der Leukozyten",
+        "Linksverschiebung (vermehrt Stabkernige und Vorstufen) ist typisch für bakterielle Infektionen",
+        "Reaktive Linksverschiebung reicht meist bis zum Metamyelozyten; Vorstufen bis zum Myeloblasten sprechen für eine Knochenmarkerkrankung",
+        "Abgrenzung: Metamyelozyt plump nierenförmig, Segmentkerniger mit dünnen Chromatinfäden"
+      ],
+      "merksatz": "Stab ohne Taille: Solange kein dünner Faden die Kernstücke verbindet, ist es noch ein Stab."
+    },
+    {
+      "id": "eosinophiler-granulozyt",
+      "art": "zelle",
+      "name": "Eosinophiler Granulozyt",
+      "synonyme": ["Eosinophiler", "Eosinophile", "Eosinophil", "Eosinophilic granulocyte"],
+      "teilrichtig": ["Granulozyt", "Leukozyt"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Granulozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Runde Zelle mit meist zweilappigem „Brillenkern“ und dicht gepackten, groben, orangeroten Granula im Zytoplasma.",
+      "merkmale": [
+        "Dichte, grobe, gleich große orangerote (eosinophile) Granula",
+        "Kern meist zweilappig („Brillenkern“), seltener dreilappig oder stabförmig",
+        "Kernlappen durch schmale Chromatinbrücke verbunden",
+        "Etwa 1,5- bis 2-facher Erythrozytendurchmesser"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Eosinophile bekämpfen vor allem Parasiten wie Würmer, die für Fresszellen zu groß sind, indem sie giftige Granulaproteine freisetzen. Außerdem sind sie an allergischen Reaktionen und Asthma beteiligt. Ihre Bildung wird vor allem durch Interleukin-5 (Botenstoff von T-Helferzellen) angeregt. Die Granula färben sich mit dem sauren Farbstoff Eosin orangerot.",
+      "ddx": [
+        {"name": "Segmentkerniger neutrophiler Granulozyt", "abgrenzung": "Neutrophile haben feine, blassrosa Granula und meist drei bis vier Segmente; auch toxische Granulation ist feiner und dunkler als eosinophile Granula."},
+        {"name": "Basophiler Granulozyt", "abgrenzung": "Basophile Granula sind schwarzviolett und verdecken den Kern, statt orangerot zu leuchten."},
+        {"name": "Stabkerniger neutrophiler Granulozyt", "abgrenzung": "Ein stabkerniger Neutrophiler hat dieselbe Kernform wie ein stabkerniger Eosinophiler, aber feine, blassrosa Granula."},
+        {"name": "Promyelozyt", "abgrenzung": "Der Promyelozyt ist größer, hat einen großen runden Kern mit lockerem Chromatin und violett-rote (azurophile) Granula."}
+      ],
+      "klinik": "Eine Eosinophilie (Vermehrung) findet sich bei Allergien und Asthma, Wurminfektionen, Arzneimittelreaktionen (z. B. DRESS, schwere Medikamentenreaktion mit Eosinophilie und Organbeteiligung), Nebennierenrindeninsuffizienz und Hodgkin-Lymphom. Sehr hohe, anhaltende Werte (hypereosinophiles Syndrom) können Organe wie das Herz schädigen. Unter Kortison sinkt die Zahl der Eosinophilen.",
+      "diagnostik": "Eosinophile werden im Differenzialblutbild gezählt und im Blutausstrich an den groben orangeroten Granula erkannt. Bei Eosinophilie sucht man gezielt nach der Ursache: Allergieanamnese, Medikamentenliste, Stuhluntersuchung und Antikörpertests auf Würmer, bei unklarer Ursache auch Knochenmarkuntersuchung.",
+      "therapie": "",
+      "pruefung": [
+        "Normalanteil etwa 1–4 % der Leukozyten",
+        "Erkennungszeichen: grobe orangerote Granula und zweilappiger „Brillenkern“",
+        "Eosinophilie-Ursachen: Allergie, Asthma, Würmer, Medikamente, Morbus Addison (Nebennierenrindeninsuffizienz), Hodgkin-Lymphom",
+        "Charcot-Leyden-Kristalle im Sputum bei Asthma stammen aus Eosinophilen",
+        "Glukokortikoide senken die Eosinophilenzahl"
+      ],
+      "merksatz": "Orange Brille, rote Kugeln – der Eosinophile jagt Würmer und Allergene."
+    },
+    {
+      "id": "basophiler-granulozyt",
+      "art": "zelle",
+      "name": "Basophiler Granulozyt",
+      "synonyme": ["Basophiler", "Basophile", "Basophil", "Basophilic granulocyte"],
+      "teilrichtig": ["Granulozyt", "Leukozyt"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Granulozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Kleine, runde Zelle, deren Kern und Zytoplasma von groben, schwarzvioletten Granula fast völlig verdeckt werden.",
+      "merkmale": [
+        "Grobe, dicht gelagerte, dunkelviolett-schwarze (basophile) Granula",
+        "Granula überdecken auch den Kern, die Kernform ist kaum abgrenzbar",
+        "Kontur durch randständige Granula leicht höckerig",
+        "Etwa 1,3- bis 1,5-facher Erythrozytendurchmesser"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Basophile sind die seltensten Leukozyten. Ihre Granula enthalten Histamin (erweitert Gefäße und macht sie durchlässig) und Heparin (hemmt die Gerinnung). Über IgE-Antikörper (Immunglobulin E) auf ihrer Oberfläche werden sie bei Allergien aktiviert und schütten ihre Granula aus. Funktionell sind sie mit den Mastzellen des Gewebes verwandt.",
+      "ddx": [
+        {"name": "Mastzelle", "abgrenzung": "Mastzellen sind größer, haben einen runden, zentralen Kern und kommen im Blut nur ausnahmsweise vor."},
+        {"name": "Eosinophiler Granulozyt", "abgrenzung": "Eosinophile Granula sind orangerot und lassen den zweilappigen Kern gut erkennen."},
+        {"name": "Neutrophiler Granulozyt mit toxischer Granulation", "abgrenzung": "Toxische Granula sind feiner, und die Kernsegmente bleiben gut sichtbar."},
+        {"name": "Promyelozyt", "abgrenzung": "Der Promyelozyt ist deutlich größer, und sein großer, runder Kern mit lockerem Chromatin ist trotz der violett-roten Granula gut sichtbar."}
+      ],
+      "klinik": "Eine Basophilie (Vermehrung) ist ein Warnzeichen für eine myeloproliferative Neoplasie (Knochenmarkerkrankung mit Überproduktion), vor allem für die chronische myeloische Leukämie (CML). Seltener kommt sie bei Allergien, Schilddrüsenunterfunktion oder chronischen Entzündungen vor. Bei der Anaphylaxie (schwere allergische Sofortreaktion) setzen Basophile und Mastzellen schlagartig Histamin frei.",
+      "diagnostik": "Basophile werden im Differenzialblutbild gezählt (normal unter 1 %) und im Ausstrich an den groben dunklen Granula erkannt. Weil die Granula wasserlöslich sind, können sie beim Färben teilweise herausgelöst werden; die Zelle wirkt dann blasser mit leeren Höfen. Bei anhaltender Basophilie wird nach dem BCR-ABL1-Fusionsgen (Philadelphia-Chromosom) gesucht.",
+      "therapie": "",
+      "pruefung": [
+        "Seltenste Leukozyten (unter 1 %)",
+        "Granula mit Histamin und Heparin verdecken typischerweise den Kern",
+        "Basophilie: an CML (chronische myeloische Leukämie) denken",
+        "Aktivierung über IgE (Immunglobulin E) bei der allergischen Sofortreaktion (Typ I)"
+      ],
+      "merksatz": "Schwarz wie Brombeeren, Kern versteckt – Basophile sind selten, aber verdächtig auf CML."
+    },
+    {
+      "id": "lymphozyt",
+      "art": "zelle",
+      "name": "Lymphozyt",
+      "synonyme": ["Kleiner Lymphozyt", "Großer Lymphozyt", "Lymphozyten", "Lymphocyte", "Small lymphocyte"],
+      "teilrichtig": ["Leukozyt", "Mononukleäre Zelle", "Agranulozyt", "Weißes Blutkörperchen"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Lymphozyten und Monozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Kleine, runde Zelle etwa von Erythrozytengröße mit großem, rundem, dichtem Kern und nur schmalem, hellblauem Zytoplasmasaum ohne Granula.",
+      "merkmale": [
+        "Runder Kern füllt fast die ganze Zelle (hohe Kern-Plasma-Relation)",
+        "Dichtes, schollig verklumptes Chromatin ohne sichtbare Nukleolen",
+        "Schmaler, hellblauer, agranulärer Zytoplasmasaum; beim großen Lymphozyten breiter",
+        "Kleine Lymphozyten etwa erythrozytengroß, große etwa 1,5-fach"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Lymphozyten sind die Zellen der erworbenen (adaptiven) Immunabwehr. B-Lymphozyten werden zu Plasmazellen und bilden Antikörper; T-Lymphozyten steuern die Abwehr (T-Helferzellen) oder töten infizierte Zellen (zytotoxische T-Zellen). NK-Zellen (natürliche Killerzellen) gehören zur angeborenen Abwehr. Im Ausstrich sehen B- und T-Zellen gleich aus; die meisten Lymphozyten sitzen nicht im Blut, sondern in lymphatischen Organen.",
+      "ddx": [
+        {"name": "Monozyt", "abgrenzung": "Der Monozyt ist größer, hat einen gefalteten, nierenförmigen Kern mit lockerem Chromatin und breites, graublaues, oft vakuolisiertes Zytoplasma."},
+        {"name": "Erythroblast", "abgrenzung": "Der Erythroblast hat einen sehr runden, homogen dichten oder radspeichenartigen Kern und grau-rosa bis graublaues Zytoplasma statt eines hellblauen Saums."},
+        {"name": "Reaktiver Lymphozyt", "abgrenzung": "Reaktive Lymphozyten sind deutlich größer und haben breites, tiefblau gesäumtes Zytoplasma, das benachbarte Erythrozyten umfließt."},
+        {"name": "Blast", "abgrenzung": "Blasten (unreife Leukämiezellen) sind größer, haben feines, lockeres Chromatin mit sichtbaren Nukleolen und meist basophiles Zytoplasma."}
+      ],
+      "klinik": "Eine Lymphozytose (Vermehrung) findet sich bei Virusinfekten (z. B. Pfeiffer-Drüsenfieber durch das Epstein-Barr-Virus), Keuchhusten und bei der chronischen lymphatischen Leukämie (CLL), dort oft mit Gumprecht-Kernschatten (beim Ausstreichen zerdrückte Zellen). Eine Lymphopenie (Verminderung) tritt z. B. unter Kortison, bei HIV-Infektion (humanes Immundefizienz-Virus) oder nach Chemotherapie auf. Bei Kindern ist ein höherer Lymphozytenanteil normal.",
+      "diagnostik": "Lymphozyten werden im Differenzialblutbild gezählt; Form und Reife beurteilt man im Ausstrich. Ob B-, T- oder NK-Zellen vermehrt sind und ob sie von einer einzigen Zelle abstammen (klonal), zeigt die Durchflusszytometrie (Immunphänotypisierung).",
+      "therapie": "",
+      "pruefung": [
+        "Kleiner Lymphozyt ≈ Erythrozytengröße – Größenmaßstab im Ausstrich",
+        "Normalanteil etwa 20–40 % der Leukozyten, bei Kindern höher",
+        "CLL (chronische lymphatische Leukämie): Lymphozytose mit Gumprecht-Kernschatten",
+        "Reaktive Lymphozyten (z. B. Pfeiffer-Drüsenfieber) sind groß mit breitem blauem Zytoplasma",
+        "B- und T-Lymphozyten sind lichtmikroskopisch nicht zu unterscheiden"
+      ],
+      "merksatz": "Großer Kopf, kleiner Mantel: Der Lymphozyt ist fast nur Kern."
+    },
+    {
+      "id": "monozyt",
+      "art": "zelle",
+      "name": "Monozyt",
+      "synonyme": ["Monozyten", "Monocyte"],
+      "teilrichtig": ["Leukozyt", "Mononukleäre Zelle", "Makrophage", "Agranulozyt"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Lymphozyten und Monozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Größte normale Blutzelle mit nieren- oder hufeisenförmig gefaltetem Kern, lockerem, netzigem Chromatin und breitem, graublauem „Milchglas“-Zytoplasma, oft mit Vakuolen.",
+      "merkmale": [
+        "Groß: etwa doppelter Erythrozytendurchmesser",
+        "Kern nieren- oder hufeisenförmig, gefaltet oder eingekerbt",
+        "Lockeres, netzig-strähniges Chromatin",
+        "Breites, graublaues, mattes Zytoplasma („Milchglas“) mit feinster Granulation",
+        "Häufig Vakuolen und eine unregelmäßige Kontur mit Ausläufern"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Monozyten zirkulieren ein bis drei Tage im Blut und wandern dann ins Gewebe aus, wo sie zu Makrophagen (Fresszellen) und dendritischen Zellen werden. Sie phagozytieren Erreger und Zelltrümmer, präsentieren Antigene den T-Lymphozyten und setzen Entzündungsbotenstoffe frei. Im Ausstrich breiten sie sich oft amöboid (wie eine Amöbe) aus; Vakuolen entstehen durch Phagozytose oder als Lagerungsartefakt.",
+      "ddx": [
+        {"name": "Lymphozyt", "abgrenzung": "Der Lymphozyt ist kleiner, hat einen runden, dichten Kern und nur einen schmalen, hellblauen Zytoplasmasaum."},
+        {"name": "Metamyelozyt", "abgrenzung": "Der Metamyelozyt hat ebenfalls einen nierenförmigen Kern, aber dichtes, grobscholliges Chromatin und rosa Zytoplasma mit neutrophiler Granulation."},
+        {"name": "Reaktiver Lymphozyt", "abgrenzung": "Reaktive Lymphozyten haben dichteres Chromatin und tiefblaues Zytoplasma, das zum Rand hin dunkler wird und Erythrozyten umfließt."},
+        {"name": "Blast", "abgrenzung": "Blasten haben einen runden Kern mit sehr feinem Chromatin und Nukleolen sowie meist schmaleres, basophiles Zytoplasma."}
+      ],
+      "klinik": "Eine Monozytose (Vermehrung) findet sich bei chronischen Infektionen (z. B. Tuberkulose, Endokarditis), in der Erholungsphase nach einer Agranulozytose (starker Mangel an Granulozyten), bei chronisch-entzündlichen Erkrankungen und bei der chronischen myelomonozytären Leukämie (CMML). Reaktive Lymphozyten beim Pfeiffer-Drüsenfieber werden oft mit Monozyten verwechselt.",
+      "diagnostik": "Monozyten werden im Differenzialblutbild gezählt (normal etwa 2–8 % der Leukozyten) und im Ausstrich beurteilt. Bei anhaltender Monozytose ohne erkennbare Ursache folgt eine hämatologische Abklärung mit Knochenmarkuntersuchung.",
+      "therapie": "",
+      "pruefung": [
+        "Größte normale Blutzelle",
+        "Nierenförmiger Kern, lockeres Chromatin, graublaues Milchglas-Zytoplasma",
+        "Im Gewebe werden Monozyten zu Makrophagen, z. B. Kupffer-Zellen der Leber, Alveolarmakrophagen der Lunge, Osteoklasten im Knochen",
+        "Monozytose: Tuberkulose, Endokarditis, Erholung nach Agranulozytose, CMML (chronische myelomonozytäre Leukämie)"
+      ],
+      "merksatz": "Die drei G des Monozyten: groß, graublau, gefalteter Kern."
+    },
+    {
+      "id": "thrombozyt",
+      "art": "zelle",
+      "name": "Thrombozyt",
+      "synonyme": ["Thrombozyten", "Blutplättchen", "Plättchen", "Platelet", "Platelets"],
+      "teilrichtig": ["Zellfragment"],
+      "fach": "haema",
+      "faecher": ["haema", "histo"],
+      "gruppe": "Thrombozyten",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Kleines, kernloses Zellfragment von etwa einem Drittel bis halber Erythrozytengröße mit violett granuliertem Zentrum und blassem Randsaum.",
+      "merkmale": [
+        "Kernlos und deutlich kleiner als ein Erythrozyt (etwa 2–4 µm)",
+        "Zentrales, dicht violett gekörntes Granulomer",
+        "Schmaler, blass bläulicher Randsaum (Hyalomer)",
+        "Rundlich, teils mit feinen fädigen Ausläufern"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Thrombozyten sind Abschnürungen der Megakaryozyten (Riesenzellen des Knochenmarks) und leben etwa 7–10 Tage. Bei einer Gefäßverletzung haften sie über den von-Willebrand-Faktor an freiliegendem Kollagen, werden aktiviert und verkleben miteinander zum Plättchenpfropf (primäre Blutstillung). Ihre Granula enthalten u. a. ADP (Adenosindiphosphat), Serotonin und Gerinnungsfaktoren, die weitere Plättchen anlocken.",
+      "ddx": [
+        {"name": "Plasmodien-Ringform (Malaria)", "abgrenzung": "Malariaringe liegen in der Ebene des Erythrozyten und zeigen einen dünnen blauen Ring mit Chromatinpunkt; ein aufliegender Thrombozyt ist körnig, oft von einem hellen Hof umgeben und liegt in anderer Fokusebene."},
+        {"name": "Howell-Jolly-Körperchen", "abgrenzung": "Howell-Jolly-Körperchen sind Kernreste im Erythrozyten: klein, glatt, rund und tiefdunkel, ohne Körnung und ohne blassen Randsaum."},
+        {"name": "Kleiner Lymphozyt", "abgrenzung": "Ein Lymphozyt hat einen Kern und ist mindestens so groß wie ein Erythrozyt."},
+        {"name": "Farbstoffniederschlag", "abgrenzung": "Farbniederschläge sind unregelmäßig, unscharf und zeigen keine Gliederung in körniges Zentrum und blassen Saum."}
+      ],
+      "klinik": "Eine Thrombozytopenie (zu wenige Plättchen) führt zu Petechien (punktförmigen Hautblutungen), Nasen- und Zahnfleischbluten, z. B. bei Immunthrombozytopenie (ITP), Knochenmarkversagen oder Heparin-induzierter Thrombozytopenie. Eine Thrombozytose (zu viele) tritt reaktiv bei Entzündung und Eisenmangel auf oder bei myeloproliferativen Neoplasien wie der essenziellen Thrombozythämie. Große Thrombozyten sprechen für einen gesteigerten Umsatz, z. B. bei ITP.",
+      "diagnostik": "Thrombozyten werden im kleinen Blutbild gezählt (normal etwa 150.000–400.000/µl). Bei niedriger Automatenzahl wird immer der Ausstrich auf Plättchenaggregate geprüft: Der Gerinnungshemmer EDTA (Ethylendiamintetraessigsäure) im Röhrchen kann eine Pseudothrombozytopenie vortäuschen, die sich in Citratblut nicht zeigt. Im Ausstrich entsprechen etwa 8–20 Thrombozyten pro Ölimmersionsfeld einer normalen Zahl.",
+      "therapie": "",
+      "pruefung": [
+        "Normwert etwa 150.000–400.000/µl, Lebensdauer etwa 7–10 Tage",
+        "EDTA-induzierte Pseudothrombozytopenie: Aggregate im Ausstrich, Kontrolle mit Citratblut",
+        "Aufliegende Thrombozyten können Malariaringe oder Howell-Jolly-Körperchen vortäuschen",
+        "Primäre Blutstillung: Adhäsion über von-Willebrand-Faktor → Aktivierung → Aggregation über Fibrinogen am Glykoprotein-IIb/IIIa-Rezeptor",
+        "ASS (Acetylsalicylsäure) hemmt die Cyclooxygenase der Thrombozyten irreversibel für deren ganze Lebensdauer"
+      ],
+      "merksatz": "Klein, kernlos, körnig in der Mitte – das Plättchen klebt die Wunde zu."
+    }
+  ]
+}

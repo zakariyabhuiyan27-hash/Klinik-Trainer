@@ -1,0 +1,252 @@
+{
+ "entities": [
+  {
+   "id": "kopf-basalganglien",
+   "art": "anatomie",
+   "name": "Axialer Kopfschnitt auf Höhe der Basalganglien",
+   "synonyme": ["Basalganglienebene", "Stammganglienebene", "Höhe der Basalganglien", "Höhe der Stammganglien", "Capsula-interna-Ebene", "Höhe der Capsula interna", "Kopf auf Höhe der Basalganglien"],
+   "teilrichtig": ["Kopf", "Gehirn", "Hirnschnitt", "axialer Hirnschnitt", "Großhirn"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "neuro", "radio"],
+   "gruppe": "Kopf und Hals",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Axialer Schnitt durch das Großhirn mit Nucleus caudatus, Putamen, Globus pallidus und Thalamus, dazwischen die V-förmige Capsula interna; in der Mitte der schlitzförmige III. Ventrikel.",
+   "merkmale": [
+    "Capsula interna (innere Kapsel, große Faserbahn) V-förmig mit Crus anterius (vorderer Schenkel), Knie (Genu) und Crus posterius (hinterer Schenkel)",
+    "Medial vorne der Nucleus caudatus (Schweifkern), medial hinten der Thalamus",
+    "Lateral der Nucleus lentiformis (Linsenkern) aus Putamen und Globus pallidus",
+    "Schlitzförmiger III. Ventrikel zwischen den Thalami, Vorder- und Hinterhörner der Seitenventrikel",
+    "Inselrinde und Fissura lateralis (seitliche Hirnfurche) außen"
+   ],
+   "pathophysiologie": "Bedeutung: In dieser Höhe liegen die Basalganglien (Kerngebiete, die Bewegungen steuern) und die Capsula interna, durch die fast alle Bahnen zwischen Hirnrinde und Hirnstamm auf engem Raum ziehen. Im Crus posterius verläuft die Pyramidenbahn (Bahn für Willkürbewegungen). Diese Schicht ist die klassische Orientierungsebene in CT und MRT des Kopfes.",
+   "ddx": [
+    {"name": "Axialer Schnitt auf Höhe der Cella media (Seitenventrikel)", "abgrenzung": "Liegt höher: große, schmetterlingsförmige Seitenventrikel und Balken, aber keine Basalganglien und kein III. Ventrikel."},
+    {"name": "Axialer Schnitt auf Höhe des Hirnstamms (Pons)", "abgrenzung": "Liegt tiefer: Pons (Brücke) und Kleinhirn in der hinteren Schädelgrube, seitlich die Felsenbeine – keine Basalganglien."},
+    {"name": "Koronarschnitt durch die Basalganglien", "abgrenzung": "Ein Frontalschnitt zeigt die Kerne von vorne, mit Seitenventrikeln oben und Schläfenlappen unten. Hier liegt ein Querschnitt vor, mit Stirnhöhle vorne und Hinterhörnern hinten."}
+   ],
+   "klinik": "Klinische Bedeutung: Lakunäre Infarkte (kleine Infarkte tiefer Arterien) und hypertensive Massenblutungen in Capsula interna und Putamen sind häufig. Schon kleine Läsionen im Crus posterius verursachen eine kontralaterale (gegenseitige), oft rein motorische Halbseitenlähmung. Auch Erkrankungen der Basalganglien, z. B. die Atrophie des Nucleus caudatus bei Chorea Huntington, beurteilt man in dieser Höhe.",
+   "diagnostik": "In CT und MRT ist diese Schicht die Standard-Orientierungshöhe: Seitenvergleich von Basalganglien, Capsula interna und Insel. Im CT erkennt man hier Infarkt-Frühzeichen (verwaschene Grenze von Inselrinde oder Linsenkern) und Blutungen (hell, hyperdens). In T2-gewichteten MRT-Bildern ist Liquor hell.",
+   "therapie": "",
+   "pruefung": [
+    "Capsula interna: Crus anterius, Genu, Crus posterius – Pyramidenbahn im hinteren Schenkel",
+    "Nucleus lentiformis = Putamen + Globus pallidus; Corpus striatum = Nucleus caudatus + Putamen",
+    "Läsion der Capsula interna → kontralaterale Hemiparese",
+    "Hypertensive Blutungen liegen typischerweise im Putamen bzw. in den Stammganglien"
+   ],
+   "merksatz": "Linse außen, Schweif und Thalamus innen – dazwischen das V, durch das die Bahnen rinnen."
+  },
+  {
+   "id": "hals-ringknorpel",
+   "art": "anatomie",
+   "name": "Axialer Halsschnitt auf Höhe des Ringknorpels (HWK 6)",
+   "synonyme": ["Ringknorpelebene", "Höhe des Ringknorpels", "Höhe HWK 6", "Höhe der Cartilago cricoidea", "Krikoidebene", "Hals auf Höhe des Ringknorpels"],
+   "teilrichtig": ["Hals", "Halsquerschnitt", "Kehlkopf", "Larynx"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "hno", "anaest", "radio"],
+   "gruppe": "Kopf und Hals",
+   "stufe": "vorklinik",
+   "relevanz": 2,
+   "kurzbild": "Querschnitt durch den unteren Hals: vorne der geschlossene Ringknorpel um das Atemwegslumen, seitlich die großen Halsgefäße unter den Mm. sternocleidomastoidei, hinten der Halswirbelkörper (etwa HWK 6) mit Rückenmark.",
+   "merkmale": [
+    "Ringknorpel (Cartilago cricoidea) als geschlossener Knorpelring um das Lumen",
+    "Seitlich die Gefäß-Nerven-Straße (A. carotis communis, V. jugularis interna, N. vagus) unter dem M. sternocleidomastoideus",
+    "Hinten der Halswirbelkörper mit Spinalkanal und Rückenmark, umgeben von tiefer Hals- und Nackenmuskulatur",
+    "Seitlich die Mm. trapezii, je nach Armhaltung bereits Anteile des Schultergürtels"
+   ],
+   "pathophysiologie": "Bedeutung: Der Ringknorpel ist der einzige vollständig geschlossene Knorpelring der Atemwege. Er markiert etwa die Höhe von HWK 6 (6. Halswirbelkörper) und den Übergang vom Kehlkopf zur Luftröhre sowie vom Rachen zur Speiseröhre. Direkt darüber spannt sich das Lig. cricothyroideum (Band zwischen Ring- und Schildknorpel).",
+   "ddx": [
+    {"name": "Halsschnitt auf Höhe des Schildknorpels", "abgrenzung": "Liegt höher: Der Schildknorpel ist hinten offen und vorne V-förmig (Adamsapfel), im Lumen liegen die Stimmlippen. Hier umgibt ein geschlossener Ring das Lumen."},
+    {"name": "Schnitt auf Höhe der oberen Thoraxapertur", "abgrenzung": "Liegt tiefer: Luftröhre mit hufeisenförmigen Knorpelspangen, Lungenspitzen und Schlüsselbeine im Bild."},
+    {"name": "Axialer Thoraxschnitt auf Höhe der Lungenhili", "abgrenzung": "Mediastinum mit großen Gefäßen und Hauptbronchien, beidseits Lungen – kein Kehlkopf."}
+   ],
+   "klinik": "Klinische Bedeutung: Bei einer Verlegung der oberen Atemwege, die sich anders nicht beheben lässt, ist die Koniotomie (Notfallschnitt durch das Lig. cricothyroideum direkt über dem Ringknorpel) die letzte Rettung. Ein Tracheostoma wird unterhalb des Ringknorpels angelegt. Der Druck auf den Ringknorpel bei der Narkoseeinleitung (Krikoiddruck) ist heute umstritten.",
+   "diagnostik": "Der Ringknorpel ist als fester Ring unterhalb des Schildknorpels tastbar, dazwischen liegt die Delle des Lig. cricothyroideum. Im CT ist der Ringknorpel je nach Alter verkalkt (hell) und darf nicht mit einem Fremdkörper verwechselt werden. Mit Ultraschall lässt sich die Membran vor einer Notfall-Koniotomie markieren.",
+   "therapie": "",
+   "pruefung": [
+    "Ringknorpel = einziger geschlossener Knorpelring der Atemwege, Höhe HWK 6",
+    "Koniotomie durch das Lig. cricothyroideum zwischen Schild- und Ringknorpel",
+    "Gefäß-Nerven-Straße: A. carotis communis medial, V. jugularis interna lateral, N. vagus hinten dazwischen"
+   ],
+   "merksatz": "Am Wirbel sechs schließt sich der Ring – darüber schneidest du im Notfall rein."
+  },
+  {
+   "id": "thorax-lungenhili",
+   "art": "anatomie",
+   "name": "Axialer Thoraxschnitt auf Höhe der Lungenhili",
+   "synonyme": ["Hilusebene", "Höhe der Lungenhili", "Lungenhilus-Ebene", "Thorax auf Hilushöhe", "Höhe der Hauptbronchien", "Höhe der Pulmonalarterien", "Thorax auf Höhe der Lungenhili"],
+   "teilrichtig": ["Thorax", "Thoraxquerschnitt", "Mediastinum", "Brustkorb"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "radio", "kardio", "pneumo"],
+   "gruppe": "Thorax",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Querschnitt durch den Brustkorb knapp unterhalb der Aufzweigung der Luftröhre: vorne Aorta ascendens und Truncus pulmonalis, dahinter Hauptbronchien bzw. linker Vorhof mit Lungenvenen, links neben der Wirbelsäule die Aorta descendens.",
+   "merkmale": [
+    "Aorta ascendens (aufsteigende Hauptschlagader) rund im vorderen Mediastinum, daneben die V. cava superior",
+    "Truncus pulmonalis (Lungenarterienstamm) bzw. Pulmonalarterien vorne links",
+    "Hauptbronchien bzw. linker Vorhof mit einmündenden Lungenvenen weiter hinten",
+    "Aorta descendens links neben der Wirbelsäule, Ösophagus vor der Wirbelsäule",
+    "Beidseits Lungen mit Hilus- und Segmentgefäßen"
+   ],
+   "pathophysiologie": "Bedeutung: Am Lungenhilus (Lungenwurzel) treten Bronchien, Lungenarterien und Lungenvenen in die Lunge ein und aus. Diese Höhe zeigt die wichtigsten Strukturen des Mediastinums (Mittelfellraum) auf einen Blick. Vorne liegen die großen Gefäße, hinten Bronchien, Ösophagus und absteigende Aorta.",
+   "ddx": [
+    {"name": "Axialer Thoraxschnitt auf Herzhöhe", "abgrenzung": "Liegt tiefer: Das Herz mit seinen Kammern füllt das vordere Mediastinum, Aorta ascendens und Truncus pulmonalis sind nicht mehr getrennt angeschnitten."},
+    {"name": "Schnitt auf Höhe des Aortenbogens", "abgrenzung": "Liegt höher: Die Aorta zieht als länglicher Bogen von vorne rechts nach hinten links, die Luftröhre ist noch ungeteilt."},
+    {"name": "Axialer Halsschnitt auf Höhe des Ringknorpels (HWK 6)", "abgrenzung": "Kehlkopf mit Ringknorpel und Halsgefäßen, keine Lungen und kein Mediastinum."}
+   ],
+   "klinik": "Klinische Bedeutung: In dieser Höhe sucht man im CT nach Lungenembolien in den zentralen Lungenarterien, nach vergrößerten Hiluslymphknoten (z. B. bei Sarkoidose oder Lungenkarzinom) und nach einer Erweiterung der Aorta ascendens (Aneurysma, Dissektion). Zentrale Lungentumoren liegen typischerweise am Hilus.",
+   "diagnostik": "CT des Thorax mit Kontrastmittel: Das Mediastinum im Weichteilfenster systematisch von vorne nach hinten durchgehen, die Lunge zusätzlich im Lungenfenster beurteilen. Im Kryoschnitt (Gefrierschnitt eines Körperspenders) sind die Lungen postmortal luftleer; im CT ohne Kontrastmittel haben Blut und Herzmuskel eine ähnliche Dichte, die Zuordnung gelingt über Form und Lage.",
+   "therapie": "",
+   "pruefung": [
+    "Von vorne nach hinten: Truncus pulmonalis/Aorta ascendens – linker Vorhof mit Lungenvenen bzw. Hauptbronchien – Ösophagus/Aorta descendens",
+    "Lungenembolie im CT: Kontrastmittelaussparung in den Pulmonalarterien",
+    "Vergrößerte Hiluslymphknoten beidseits → an Sarkoidose denken"
+   ],
+   "merksatz": "Vorne die Rohre fürs Blut, hinten die Rohre für Luft und Brot."
+  },
+  {
+   "id": "thorax-herzhoehe",
+   "art": "anatomie",
+   "name": "Axialer Thoraxschnitt auf Herzhöhe",
+   "synonyme": ["Herzebene", "Herzhöhe", "Thorax auf Herzhöhe", "Höhe des Herzens", "Höhe der Herzkammern", "Höhe der Herzbasis"],
+   "teilrichtig": ["Thorax", "Thoraxquerschnitt", "Herz", "Mediastinum"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "radio", "kardio"],
+   "gruppe": "Thorax",
+   "stufe": "vorklinik",
+   "relevanz": 2,
+   "kurzbild": "Querschnitt durch den mittleren bis unteren Thorax: Das Herz liegt linksbetont im vorderen Mediastinum, dahinter Ösophagus und links neben der Wirbelsäule die Aorta descendens; seitlich die Lungenlappen.",
+   "merkmale": [
+    "Herz linksbetont vorne im Mediastinum, kräftige Wand des linken Ventrikels",
+    "Je nach Höhe Herzbasis (Aortenwurzel, Vorhöfe) oder Herzkammern",
+    "Hinten der Ösophagus, links neben der Wirbelsäule die Aorta descendens",
+    "Rechts Mittel- und Unterlappen, links Lingula und Unterlappen",
+    "Brustwirbelkörper mit Rückenmark, Rippen und Brustwand"
+   ],
+   "pathophysiologie": "Bedeutung: Auf Herzhöhe sieht man Lage und Größe der Herzhöhlen und ihre Nachbarn. Der linke Vorhof liegt am weitesten hinten und grenzt direkt an den Ösophagus, der rechte Ventrikel liegt am weitesten vorne hinter dem Brustbein. Seitlich liegen rechts Mittel- und Unterlappen, links Lingula und Unterlappen nebeneinander – wichtig, um Befunde einem Lungenlappen zuzuordnen.",
+   "ddx": [
+    {"name": "Axialer Thoraxschnitt auf Höhe der Lungenhili", "abgrenzung": "Liegt höher: Aorta ascendens und Truncus pulmonalis sind getrennt angeschnitten, die Hauptbronchien sichtbar; die Herzkammern sind noch nicht im Bild."},
+    {"name": "Axialer Oberbauchschnitt auf Höhe des Pankreas", "abgrenzung": "Liegt tiefer: Leber, Milz, Magen und Pankreas statt Herz und Lungen."},
+    {"name": "Schnitt auf Höhe des Zwerchfells", "abgrenzung": "Liegt noch tiefer: Leberkuppel und Magengrund ragen in den Schnitt, vom Herzen ist nur noch die Spitze oder nichts mehr zu sehen."}
+   ],
+   "klinik": "Klinische Bedeutung: Auf dieser Höhe beurteilt man im CT Herzgröße, Perikarderguss (Flüssigkeit im Herzbeutel), Pleuraergüsse und Pneumonien nach Lungenlappen. Weil der linke Vorhof direkt am Ösophagus liegt, sieht man ihn mit der TEE (transösophageale Echokardiographie, Herzultraschall über die Speiseröhre) besonders gut, z. B. bei der Suche nach Vorhofthromben.",
+   "diagnostik": "CT des Thorax im Weichteilfenster (Herz, Herzbeutel, Mediastinum) und im Lungenfenster (Lappen und Lungengewebe). Echokardiographie und Herz-MRT zeigen die Herzhöhlen in Funktion. Im Kryoschnitt sind die Lungen postmortal luftleer und dunkel.",
+   "therapie": "",
+   "pruefung": [
+    "Linker Vorhof = am weitesten hinten gelegene Herzhöhle, grenzt an den Ösophagus (TEE)",
+    "Rechter Ventrikel liegt am weitesten vorne, direkt hinter dem Sternum",
+    "Auf Herzhöhe: rechts Mittel- und Unterlappen, links Lingula und Unterlappen"
+   ],
+   "merksatz": "Der linke Vorhof küsst die Speiseröhre – darum sieht ihn die TEE so gut."
+  },
+  {
+   "id": "oberbauch-pankreas",
+   "art": "anatomie",
+   "name": "Axialer Oberbauchschnitt auf Höhe des Pankreas",
+   "synonyme": ["Pankreasebene", "Pankreashöhe", "Höhe des Pankreas", "Oberbauch auf Höhe des Pankreas", "Oberbauch auf Pankreashöhe", "Höhe LWK 1"],
+   "teilrichtig": ["Oberbauch", "Abdomen", "Bauch", "Oberbauchquerschnitt"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "radio", "gastro", "chir"],
+   "gruppe": "Abdomen und Becken",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Querschnitt durch den Oberbauch (etwa LWK 1): rechts die Leber, links Milz und Magen, in der Mitte das bogenförmig zum Milzhilus ziehende Pankreas vor der V. lienalis, dahinter Aorta, V. cava inferior, Nebennieren und Nieren.",
+   "merkmale": [
+    "Leber rechts, Milz links hinten außen, Magen vorne links",
+    "Pankreas mit Korpus und Kauda (Schwanz) bogenförmig nach links zum Milzhilus",
+    "V. lienalis (Milzvene) an der Rückseite des Pankreas als Leitstruktur",
+    "Vor der Wirbelsäule Aorta (links) und V. cava inferior (rechts)",
+    "Nebennieren als schmale V- oder Y-förmige Strukturen, je nach Höhe obere Nierenpole"
+   ],
+   "pathophysiologie": "Bedeutung: Das Pankreas (Bauchspeicheldrüse) liegt hinter dem Bauchfell (retroperitoneal) quer vor der Wirbelsäule. Die V. lienalis verläuft an seiner Rückseite und ist die wichtigste Leitstruktur, um Korpus und Schwanz zu finden. Der Pankreaskopf liegt etwas tiefer im C-förmigen Duodenum; in derselben Höhe wie Korpus und Schwanz liegen die Nebennieren.",
+   "ddx": [
+    {"name": "Schnitt auf Höhe des Nierenhilus", "abgrenzung": "Liegt tiefer: Beide Nieren mit Hilus und Nierenbecken groß angeschnitten, statt Pankreasschwanz und Milz eher Pankreaskopf und Dünndarm."},
+    {"name": "Schnitt auf Höhe der Leberkuppel", "abgrenzung": "Liegt höher: Leber, Herzunterrand bzw. Lungenbasis – kein Pankreas, keine Nieren."},
+    {"name": "Axialer Beckenschnitt auf Höhe der Hüftköpfe", "abgrenzung": "Harnblase, Rektum und Hüftgelenke statt Leber, Milz und Pankreas."},
+    {"name": "Axialer Thoraxschnitt auf Herzhöhe", "abgrenzung": "Herz und Lungen statt Bauchorganen."}
+   ],
+   "klinik": "Klinische Bedeutung: In dieser Höhe sucht man nach Pankreatitis (geschwollenes Pankreas, Flüssigkeit um das Organ), Pankreaskarzinom (meist im Kopf), Nebennierenadenomen (oft Zufallsbefund, „Inzidentalom“) und Herden in Milz oder Leber. Ein Pankreaskarzinom kann die V. lienalis oder die V. mesenterica superior umwachsen und dadurch inoperabel werden.",
+   "diagnostik": "CT des Abdomens mit Kontrastmittel in portalvenöser Phase, für das Pankreas ggf. mehrphasig. Im Ultraschall ist das Pankreas wegen Darmgas oft schlecht einsehbar. Im Kryoschnitt erscheint gashaltiger Darm blau, im CT schwarz; im CT ohne Kontrastmittel ist das Pankreas nur über Lage und Form abzugrenzen.",
+   "therapie": "",
+   "pruefung": [
+    "V. lienalis an der Rückseite von Pankreaskorpus und -schwanz = Leitstruktur",
+    "Pankreas liegt sekundär retroperitoneal, der Schwanz reicht bis zum Milzhilus",
+    "Nebennieren: rechts hinter der V. cava inferior, links seitlich der Aorta",
+    "Pankreaskarzinom meist im Kopf: schmerzloser Ikterus, Courvoisier-Zeichen (tastbare, schmerzlose Gallenblase)"
+   ],
+   "merksatz": "Die Milzvene trägt das Pankreas auf dem Rücken – folg ihr, und du findest den Schwanz."
+  },
+  {
+   "id": "becken-hueftkoepfe",
+   "art": "anatomie",
+   "name": "Axialer Beckenschnitt auf Höhe der Hüftköpfe",
+   "synonyme": ["Hüftkopfebene", "Becken auf Höhe der Hüftköpfe", "Höhe der Hüftköpfe", "Höhe der Femurköpfe", "Höhe der Hüftgelenke", "Acetabulumebene"],
+   "teilrichtig": ["Becken", "kleines Becken", "Beckenquerschnitt", "Hüftgelenk"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "radio", "uro", "gyn", "ortho"],
+   "gruppe": "Abdomen und Becken",
+   "stufe": "vorklinik",
+   "relevanz": 3,
+   "kurzbild": "Querschnitt durch das kleine Becken: beidseits die Hüftköpfe in der Hüftpfanne (Acetabulum), in der Mitte von vorne nach hinten Harnblase – Prostata/Samenbläschen bzw. Uterus/Vagina – Rektum, dahinter das Steißbein.",
+   "merkmale": [
+    "Beidseits Femurkopf im Acetabulum (Hüftpfanne)",
+    "Vorne in der Mitte die flüssigkeitsgefüllte Harnblase",
+    "Dahinter beim Mann Prostatabasis und Samenbläschen, bei der Frau Zervix und Vagina",
+    "Hinten das Rektum mit Stuhl oder Luft und das Steißbein",
+    "Vorne der M. iliopsoas mit den Femoral- bzw. Iliakalgefäßen, hinten außen die Gesäßmuskulatur"
+   ],
+   "pathophysiologie": "Bedeutung: Die Hüftkopfebene ist die Standardebene der Beckenanatomie. Von vorne nach hinten liegen Harnblase, Geschlechtsorgane und Rektum hintereinander, seitlich die Hüftgelenke mit ihrer Muskulatur. Beim Mann liegen Prostata und Samenbläschen zwischen Blase und Rektum, bei der Frau Uterus, Zervix und Vagina.",
+   "ddx": [
+    {"name": "Axialer Oberbauchschnitt auf Höhe des Pankreas", "abgrenzung": "Leber, Milz, Magen und Pankreas statt Harnblase, Rektum und Hüftgelenken."},
+    {"name": "Schnitt auf Höhe der Beckenschaufeln", "abgrenzung": "Liegt höher: Die flügelartigen Darmbeinschaufeln und Dünndarmschlingen beherrschen das Bild, Hüftköpfe und Harnblase fehlen."},
+    {"name": "Axialer Knieschnitt auf Höhe der Femurkondylen", "abgrenzung": "Zwei getrennte Bein-Querschnitte mit Femurkondylen und Kniekehle, keine Beckenorgane."}
+   ],
+   "klinik": "Klinische Bedeutung: Hier beurteilt man Harnverhalt (prall gefüllte Blase), Rektum- und Prostatakarzinom, Befunde an Uterus und Zervix sowie Hüftkopfnekrose, Coxarthrose (Hüftgelenksverschleiß) und Beckenfrakturen. Die Femoralgefäße liegen vor dem Hüftgelenk – wichtig für Punktionen in der Leiste, z. B. für Herzkatheter.",
+   "diagnostik": "CT oder MRT des Beckens; für Prostata, Uterus und Rektum ist die MRT wegen des besseren Weichteilkontrasts überlegen. Harnblaseninhalt ist im CT wasserdicht (etwa 0–20 HU, Hounsfield-Einheiten). Hüftgelenke immer im Seitenvergleich betrachten: Gelenkspalt, Kopfform, Pfannendach.",
+   "therapie": "",
+   "pruefung": [
+    "Von vorne nach hinten: Harnblase – Prostata/Samenbläschen bzw. Uterus/Vagina – Rektum",
+    "Femoralgefäße liegen vor dem Hüftgelenk (Punktionsort in der Leiste)",
+    "Das weibliche kleine Becken ist weiter als das männliche",
+    "Douglas-Raum (Excavatio rectouterina) = tiefster Punkt der Bauchhöhle der Frau"
+   ],
+   "merksatz": "Vorne die Blase, hinten der Darm, dazwischen das Geschlecht – so liegt das Becken recht."
+  },
+  {
+   "id": "knie-femurkondylen",
+   "art": "anatomie",
+   "name": "Axialer Knieschnitt auf Höhe der Femurkondylen",
+   "synonyme": ["Femurkondylenebene", "Kondylenebene", "Höhe der Femurkondylen", "Knie auf Höhe der Femurkondylen", "Kniegelenk auf Höhe der Femurkondylen"],
+   "teilrichtig": ["Knie", "Kniegelenk", "Kniequerschnitt", "distaler Oberschenkel"],
+   "fach": "anatomie",
+   "faecher": ["anatomie", "ortho", "radio"],
+   "gruppe": "Untere Extremität",
+   "stufe": "vorklinik",
+   "relevanz": 2,
+   "kurzbild": "Querschnitt durch das Knie: mediale und laterale Femurkondyle mit Gelenkknorpel, dazwischen die Fossa intercondylaris mit den Kreuzbändern, hinten die Kniekehle mit Poplitealgefäßen und den Köpfen des Wadenmuskels.",
+   "merkmale": [
+    "Mediale und laterale Femurkondyle (Gelenkrollen des Oberschenkelknochens) mit Gelenkknorpel",
+    "Fossa intercondylaris (Grube zwischen den Kondylen) mit vorderem und hinterem Kreuzband",
+    "Kniekehle (Fossa poplitea) mit A. und V. poplitea direkt hinter dem Gelenk",
+    "Köpfe des M. gastrocnemius (Wadenmuskel) hinten, Streckapparat vorne",
+    "Je nach Höhe die Patella (Kniescheibe) angeschnitten"
+   ],
+   "pathophysiologie": "Bedeutung: Die Femurkondylen bilden mit dem Tibiaplateau (Schienbeinkopf) das Kniegelenk. In der Fossa intercondylaris verlaufen die Kreuzbänder, die das Knie gegen Verschieben nach vorne und hinten sichern. Die Poplitealgefäße liegen ohne schützendes Muskelpolster direkt hinter dem Gelenk.",
+   "ddx": [
+    {"name": "Schnitt auf Höhe des Tibiaplateaus", "abgrenzung": "Liegt tiefer: ein breites, flaches Schienbeinplateau mit Menisken statt zweier getrennter Kondylen mit Grube dazwischen."},
+    {"name": "Schnitt auf Höhe der Patella", "abgrenzung": "Liegt höher: Die Kniescheibe gegenüber der Gleitrinne des Oberschenkelknochens steht im Mittelpunkt, die Grube zwischen den Kondylen ist noch nicht offen."},
+    {"name": "Axialer Beckenschnitt auf Höhe der Hüftköpfe", "abgrenzung": "Ein Rumpfquerschnitt mit Beckenorganen und runden Hüftköpfen in ihren Pfannen; hier zwei getrennte Beine."}
+   ],
+   "klinik": "Klinische Bedeutung: Kreuzbandrisse (meist das vordere Kreuzband, z. B. beim Skifahren oder Fußball) werden mit der MRT dieser Region gesichert. Bei einer Knieluxation sind die Poplitealgefäße besonders gefährdet – deshalb immer Fußpulse und ggf. eine Gefäßdarstellung prüfen. Eine Baker-Zyste liegt in der Kniekehle zwischen medialem Gastrocnemiuskopf und der Sehne des M. semimembranosus.",
+   "diagnostik": "Die MRT ist Methode der Wahl für Bänder, Menisken und Knorpel, das CT im Knochenfenster für Frakturen (z. B. Tibiakopffraktur). Im Weichteilfenster wird der Knochen überstrahlt. Unterschiede in der Lagerung (Beugung, Drehung) verändern die Anschnitte im Seitenvergleich.",
+   "therapie": "",
+   "pruefung": [
+    "Kreuzbänder liegen in der Fossa intercondylaris; das vordere Kreuzband reißt am häufigsten",
+    "Knieluxation → A. poplitea gefährdet, Pulse prüfen",
+    "Baker-Zyste: zwischen medialem Gastrocnemiuskopf und M. semimembranosus"
+   ],
+   "merksatz": "Zwischen den Rollen kreuzt das Band – hinten liegen die Gefäße direkt an der Wand."
+  }
+ ]
+}

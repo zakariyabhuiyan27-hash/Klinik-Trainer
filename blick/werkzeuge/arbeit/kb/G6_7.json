@@ -1,0 +1,186 @@
+{
+"entities": [
+{
+ "id": "normalbefund-roentgen-becken",
+ "art": "normalbefund",
+ "name": "Normalbefund Beckenübersicht",
+ "synonyme": ["Normalbefund", "Normale Beckenübersicht", "Unauffälliges Becken", "Unauffälliger Befund", "Keine Fraktur", "Kein Frakturnachweis", "Ohne pathologischen Befund", "o. p. B.", "Regelrechter Befund"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Geschlossener Beckenring mit glatten Konturen, symmetrische Hüftgelenke und durchgehende Kortikalis von Schenkelhals und Trochanteren.",
+ "merkmale": [
+  "Beckenring (Darmbein, Scham- und Sitzbeinäste, Linea terminalis) ohne Unterbrechung",
+  "Symphyse und Iliosakralgelenke regelrecht weit",
+  "Hüftgelenkspalt erhalten, Femurkopf zentriert in der Pfanne",
+  "Schenkelhals und Trochanteren glatt konturiert, Shenton-Ménard-Linie harmonisch",
+  "Darmgasüberlagerungen sind normal und kein Befund"
+ ],
+ "pathophysiologie": "Bedeutung: Die Beckenübersicht ist die Basisaufnahme nach Sturz oder Unfall und zeigt Beckenring, beide Hüftgelenke und die oberen Oberschenkel zugleich. Wer den Normalbefund kennt, erkennt Frakturen im Seitenvergleich: Jede Asymmetrie der Konturen ist verdächtig. Die Shenton-Ménard-Linie (Bogen vom Unterrand des Schambeinasts zum Innenrand des Schenkelhalses) ist bei Schenkelhalsfraktur oder Hüftluxation unterbrochen.",
+ "ddx": [
+  {"name": "Pertrochantäre Femurfraktur", "abgrenzung": "Unterbrochene Kortikalis in der Rollhügelregion, oft mit verkürztem, nach oben verschobenem Schaft. Beim Normalbefund sind Trochanteren und Schaft glatt und seitengleich."},
+  {"name": "Schenkelhalsfraktur", "abgrenzung": "Bruchlinie oder Verdichtungsband im Schenkelhals, oft unterbrochene Shenton-Ménard-Linie. Beim Normalbefund ist der Schenkelhals glatt und die Linie harmonisch."},
+  {"name": "Beckenringfraktur", "abgrenzung": "Unterbrochener Scham- oder Sitzbeinast, Darmbeinfraktur oder erweiterte Symphyse oder Iliosakralfuge. Beim Normalbefund ist der Ring geschlossen."}
+ ],
+ "klinik": "Typischer Anlass: Hüft- oder Leistenschmerz nach Sturz, vor allem bei älteren Menschen. Ein unauffälliges Röntgen schließt eine Fraktur nicht sicher aus: Kann der Patient weiter nicht belasten, an eine okkulte (verborgene) Schenkelhalsfraktur denken.",
+ "diagnostik": "Systematik der Beckenübersicht: Beckenring (Linea terminalis, Foramina obturatoria, Symphyse, Iliosakralgelenke), Hüftgelenke, Schenkelhals und Trochanteren im Seitenvergleich, Shenton-Ménard-Linie. Bei Verdacht auf Hüftfraktur zusätzlich axiale Aufnahme; bei unauffälligem Bild und anhaltender Belastungsunfähigkeit CT oder MRT (Magnetresonanztomographie).",
+ "therapie": "",
+ "pruefung": [
+  "Beckenübersicht immer im Seitenvergleich lesen",
+  "Shenton-Ménard-Linie unterbrochen bei Schenkelhalsfraktur und Hüftluxation",
+  "Ein unauffälliges Röntgen schließt eine okkulte Schenkelhalsfraktur nicht aus – bei Belastungsunfähigkeit MRT oder CT",
+  "Darmgas über dem Becken nicht mit Knochenveränderungen verwechseln"
+ ],
+ "merksatz": "Ring, Gelenk, Hals, Rollhügel – und immer beide Seiten vergleichen."
+},
+{
+ "id": "normalbefund-roentgen-schulter",
+ "art": "normalbefund",
+ "name": "Normalbefund Schulter",
+ "synonyme": ["Normalbefund", "Normale Schulter", "Unauffällige Schulter", "Unauffälliger Befund", "Keine Fraktur", "Kein Frakturnachweis", "Keine Luxation", "Ohne pathologischen Befund", "o. p. B.", "Regelrechter Befund"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Humeruskopf zentriert in der Pfanne, glatte Konturen von Collum chirurgicum und Tubercula, durchgehende Klavikula und bündiges Schultereckgelenk.",
+ "merkmale": [
+  "Humeruskopf zentriert in der Glenoidpfanne (Schulterpfanne)",
+  "Collum chirurgicum und Tubercula glatt konturiert",
+  "Klavikula durchgehend, AC-Gelenk (Akromioklavikulargelenk, Schultereckgelenk) ohne Stufe",
+  "Skapula und Akromion ohne Bruchlinie"
+ ],
+ "pathophysiologie": "Bedeutung: Die Schulter-a.p.-Aufnahme ist die Basisaufnahme nach Sturz auf Arm oder Schulter. Wer die normale Stellung von Kopf und Pfanne und die glatten Konturen von Oberarmkopf, Klavikula und AC-Gelenk kennt, erkennt Frakturen und Luxationen. Weil eine hintere Schulterluxation im a.p.-Bild fast normal aussehen kann, gehört immer eine zweite Ebene dazu.",
+ "ddx": [
+  {"name": "Proximale Humerusfraktur", "abgrenzung": "Unterbrochene Kortikalis im chirurgischen Hals, versetzter oder eingestauchter Schaft. Beim Normalbefund sind Hals und Tubercula glatt."},
+  {"name": "Schulterluxation", "abgrenzung": "Der Humeruskopf steht außerhalb der Pfanne, meist vorne unten. Beim Normalbefund steht er zentriert."},
+  {"name": "Klavikulafraktur", "abgrenzung": "Unterbrechung des Schlüsselbeins, meist im mittleren Drittel. Beim Normalbefund ist es durchgehend."},
+  {"name": "Schultereckgelenksprengung", "abgrenzung": "Stufe zwischen Klavikula und Akromion mit hochstehendem Klavikulaende. Beim Normalbefund schließen beide bündig ab."}
+ ],
+ "klinik": "Typischer Anlass: Schulterschmerz nach Sturz oder eingeschränkte Beweglichkeit. Ist das Röntgen unauffällig und der Arm trotzdem nicht aktiv hebbar, an Weichteilverletzungen wie einen Riss der Rotatorenmanschette denken.",
+ "diagnostik": "Systematik: Stellung von Humeruskopf und Pfanne, Collum chirurgicum, Tubercula, Klavikula, AC-Gelenk, Skapula und sichtbare Rippen. Immer eine zweite Ebene (Y-Aufnahme oder axial), um eine hintere Luxation nicht zu übersehen. Für Sehnen und Weichteile Ultraschall oder MRT (Magnetresonanztomographie).",
+ "therapie": "",
+ "pruefung": [
+  "Schulter immer in zwei Ebenen: Die hintere Luxation ist im a.p.-Bild leicht zu übersehen",
+  "Systematik: Kopf und Pfanne, Hals, Tubercula, Klavikula, AC-Gelenk, Skapula",
+  "Streifenartefakte (Streustrahlenraster) und Schmuck nicht mit Befunden verwechseln"
+ ],
+ "merksatz": "Kopf in der Pfanne, Hals glatt, Schlüsselbein ganz – und nie ohne zweite Ebene."
+},
+{
+ "id": "normalbefund-roentgen-unterarm-handgelenk",
+ "art": "normalbefund",
+ "name": "Normalbefund Unterarm und Handgelenk",
+ "synonyme": ["Normalbefund", "Normaler Unterarm", "Normales Handgelenk", "Unauffälliger Befund", "Keine Fraktur", "Kein Frakturnachweis", "Ohne pathologischen Befund", "o. p. B.", "Regelrechter Befund"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Radius und Ulna glatt und gerade, Gelenke kongruent: Die Radiusachse zeigt auf das Capitulum humeri, im seitlichen Handgelenk stehen Radius, Lunatum und Kapitatum in einer Linie.",
+ "merkmale": [
+  "Radius und Ulna über die ganze Länge glatt, ohne Stufe oder Achsknick",
+  "Radiusachse zeigt in jeder Ebene auf das Capitulum humeri (radiokapitelläre Linie)",
+  "Seitlich: Radius, Os lunatum (Mondbein), Os capitatum (Kopfbein) und Mittelhandknochen III in einer Linie",
+  "Wachstumsfugen beim Erwachsenen geschlossen",
+  "Weichteile schlank, Fettstreifen schmal"
+ ],
+ "pathophysiologie": "Bedeutung: Unterarm und Handgelenk gehören nach Stürzen auf die Hand zu den häufigsten Röntgenaufnahmen. Der Unterarm bildet mit Ellenbogen und Handgelenk einen Ring: Ist ein Knochen verschoben, muss ein anderer gebrochen oder ein Gelenk ausgerenkt sein. Deshalb gehören beide Nachbargelenke aufs Bild, und Hilfslinien wie die radiokapitelläre Linie helfen, Luxationen zu erkennen.",
+ "ddx": [
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Verdichtungsband oder Bruchlinie wenige Zentimeter über dem Handgelenk, seitlich oft nach dorsal abgekippte Gelenkfläche. Beim Normalbefund ist die Gelenkfläche leicht nach palmar geneigt."},
+  {"name": "Unterarmschaftfraktur", "abgrenzung": "Bruchlinien und Achsknick im Schaft von Radius und Ulna. Beim Normalbefund verlaufen beide Schäfte glatt."},
+  {"name": "Perilunäre Luxation", "abgrenzung": "Im seitlichen Bild steht das Kapitatum nicht mehr auf dem Lunatum, die Linie ist unterbrochen. Beim Normalbefund stehen Radius, Lunatum und Kapitatum in einer Achse."},
+  {"name": "Monteggia-Fraktur", "abgrenzung": "Ulnafraktur mit Luxation des Radiusköpfchens: Die Radiusachse zeigt am Capitulum vorbei. Beim Normalbefund trifft sie das Capitulum."}
+ ],
+ "klinik": "Typischer Anlass: Schmerz nach Sturz auf die ausgestreckte Hand. Ein unauffälliges Röntgen schließt eine Kahnbeinfraktur nicht aus: Bei Druckschmerz in der Tabatière (Grube an der Daumenseite) ruhigstellen und weiter abklären.",
+ "diagnostik": "Handgelenk und Unterarm immer in zwei Ebenen, bei Unterarmverletzung mit Ellenbogen und Handgelenk. Systematik: Kortikalis aller Knochen, Gelenkflächen, Achsen (radiokapitelläre Linie, Radius-Lunatum-Kapitatum-Linie), Weichteile und Fettstreifen. Bei Verdacht auf Kahnbeinfraktur Spezialaufnahmen, CT oder MRT.",
+ "therapie": "",
+ "pruefung": [
+  "Die Radiusachse muss in jeder Ebene auf das Capitulum humeri zeigen",
+  "Seitliches Handgelenk: Radius, Lunatum, Kapitatum und Mittelhandknochen III in einer Linie",
+  "Die Radiusgelenkfläche ist normal leicht nach palmar geneigt",
+  "Ein unauffälliges Röntgen schließt eine Kahnbeinfraktur nicht aus"
+ ],
+ "merksatz": "Der Radius zeigt immer aufs Köpfchen – und seitlich stapeln sich Radius, Mond und Kopf wie Tassen übereinander."
+},
+{
+ "id": "normalbefund-roentgen-sprunggelenk-fuss",
+ "art": "normalbefund",
+ "name": "Normalbefund Sprunggelenk und Fuß",
+ "synonyme": ["Normalbefund", "Normales Sprunggelenk", "Normaler Fuß", "Unauffälliger Befund", "Keine Fraktur", "Kein Frakturnachweis", "Ohne pathologischen Befund", "o. p. B.", "Regelrechter Befund"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 2,
+ "kurzbild": "Talus kongruent unter der Tibia, Knöchel und Fußknochen mit durchgehender Kortikalis, Gelenkspalten gleichmäßig weit.",
+ "merkmale": [
+  "Talus (Sprungbein) steht kongruent unter der distalen Tibia, Gelenkspalt gleichmäßig",
+  "Tibia und Fibula ohne Kortikalisunterbrechung, Tibiahinterkante glatt",
+  "Kalkaneus (Fersenbein) mit regelrechter Kontur, Böhler-Winkel etwa 20–40°",
+  "Fußwurzel- und Mittelfußknochen ohne Bruchlinie, Basis des Metatarsale V glatt",
+  "Weichteile an Ferse und Achillessehne schlank"
+ ],
+ "pathophysiologie": "Bedeutung: Nach Umknicken gehört das Sprunggelenk zu den häufigsten Röntgenaufnahmen. Im normalen Bild sind Knöchelgabel, Talus, Kalkaneus und Mittelfuß glatt und kongruent; die Schrägaufnahme des Fußes zeigt Fußwurzel und Mittelfuß mit wenig Überlagerung. Die Ottawa-Regeln helfen, unnötige Aufnahmen zu vermeiden.",
+ "ddx": [
+  {"name": "Außenknöchelfraktur", "abgrenzung": "Schräge oder quere Bruchlinie in der distalen Fibula, oft mit Stufe. Beim Normalbefund ist die Fibula glatt."},
+  {"name": "Basisfraktur des Metatarsale V", "abgrenzung": "Bruchlinie quer durch die Basis des fünften Mittelfußknochens. Beim Normalbefund ist die Basis glatt; beim Kind ist hier eine längs verlaufende Apophysenfuge normal."},
+  {"name": "Kalkaneusfraktur", "abgrenzung": "Abgeflachter Böhler-Winkel unter etwa 20° und unterbrochene Kontur des Fersenbeins. Beim Normalbefund liegt der Winkel bei etwa 20–40°."},
+  {"name": "Volkmann-Fraktur", "abgrenzung": "Abbruch der Tibiahinterkante (Volkmann-Dreieck), am besten seitlich sichtbar. Beim Normalbefund ist die Hinterkante glatt."}
+ ],
+ "klinik": "Typischer Anlass: Umknicktrauma mit Schwellung am Außenknöchel. Viele dieser Verletzungen sind reine Bandverletzungen mit unauffälligem Röntgen.",
+ "diagnostik": "Ottawa-Regeln: Röntgen bei Druckschmerz an Hinterkante oder Spitze eines Knöchels, an der Basis des Metatarsale V oder am Os naviculare (Kahnbein des Fußes) oder wenn der Patient nicht 4 Schritte gehen kann. Sprunggelenk in zwei Ebenen, Fuß a.p. und schräg. Systematik: Knöchelgabel, Talus, Tibiahinterkante, Kalkaneus mit Böhler-Winkel, Basis Metatarsale V.",
+ "therapie": "",
+ "pruefung": [
+  "Ottawa-Regeln entscheiden, ob nach Umknicken geröntgt wird",
+  "Böhler-Winkel normal etwa 20–40°, abgeflacht bei Kalkaneusfraktur",
+  "Seitlich immer Tibiahinterkante (Volkmann-Dreieck) und Basis Metatarsale V mitbeurteilen",
+  "Die Schrägaufnahme zeigt Mittelfuß und Fußwurzel mit wenig Überlagerung"
+ ],
+ "merksatz": "Ottawa fragt: Hinterkante, Spitze, Fünfer-Basis, Kahnbein – und schaffst du 4 Schritte?"
+},
+{
+ "id": "normalbefund-roentgen-handgelenk-kind",
+ "art": "normalbefund",
+ "name": "Normalbefund kindliches Handgelenk",
+ "synonyme": ["Normalbefund", "Normales kindliches Handgelenk", "Unauffälliges kindliches Handgelenk", "Offene Wachstumsfugen ohne Fraktur", "Unauffälliger Befund", "Keine Fraktur", "Kein Frakturnachweis", "Ohne pathologischen Befund", "o. p. B.", "Regelrechter Befund"],
+ "teilrichtig": [],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "notfall"],
+ "gruppe": "Normalbefunde und Grenzbefunde",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Offene Wachstumsfugen als glatt begrenzte, gleichmäßig breite Aufhellungsbänder, altersentsprechend verknöcherte Knochenkerne und überall glatte Kortikalis ohne Wulst oder Stufe.",
+ "merkmale": [
+  "Wachstumsfugen von Radius und Ulna glatt begrenzt und gleichmäßig breit",
+  "Epiphyse sitzt der Metaphyse ohne Stufe auf",
+  "Handwurzelknochen altersentsprechend verknöchert, beim jüngeren Kind noch rundlich",
+  "Kortikalis der Metaphyse glatt, ohne Wulst oder Knick",
+  "Seitlich schmaler, gerader Pronator-quadratus-Fettstreifen und schlanke Weichteile"
+ ],
+ "pathophysiologie": "Bedeutung: Beim Kind wachsen die Knochen an den Wachstumsfugen (Physen) aus Knorpel, die im Röntgen als dunkle Aufhellungsbänder erscheinen. Die Handwurzelknochen verknöchern in einer festen Reihenfolge, deshalb verrät das Bild das Skelettalter. Mit der Pubertät werden die Fugen schmaler und schließen sich, danach gleicht das Bild dem des Erwachsenen. Wer normale Fugen und Knochenkerne kennt, verwechselt sie nicht mit Frakturen.",
+ "ddx": [
+  {"name": "Wulstfraktur", "abgrenzung": "Kleine Vorwölbung oder Knick der metaphysären Kortikalis. Beim Normalbefund ist die Kortikalis glatt und gleichmäßig geschwungen."},
+  {"name": "Salter-Harris-II-Fraktur", "abgrenzung": "Verschobene Epiphyse und dreieckiges Metaphysenfragment, die Fuge ist einseitig erweitert. Beim Normalbefund ist die Fuge überall gleich breit."},
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Unregelmäßige Bruchlinie oder Verdichtungsband in der Metaphyse, eventuell Abkippung. Die normale Fuge ist dagegen glatt begrenzt und liegt direkt unter der Epiphyse."},
+  {"name": "Weichteilschwellung ohne Frakturnachweis", "abgrenzung": "Umschrieben verbreiterte, vorgewölbte Weichteile. Beim Normalbefund sind die Weichteile schlank."}
+ ],
+ "klinik": "Typischer Anlass: Handgelenkschmerz nach Sturz beim Kind. Ist das Röntgen unauffällig, besteht aber Druckschmerz direkt über der Fuge oder in der Tabatière, an eine okkulte Fraktur denken und nach 7–10 Tagen kontrollieren.",
+ "diagnostik": "Immer zwei Ebenen. Systematik: Fugen (glatt, gleich breit?), Epiphysen (verschoben?), Kortikalis der Metaphyse (Wulst, Knick?), Achse von Radius, Lunatum und Kapitatum, Weichteile und Pronator-quadratus-Fettstreifen. Im Zweifel Seitenvergleich mit der gesunden Hand oder ein Skelettalter-Atlas.",
+ "therapie": "",
+ "pruefung": [
+  "Offene Fugen sind glatt begrenzte, gleichmäßig breite Aufhellungsbänder – Frakturen sind unregelmäßig",
+  "Seitlich ist der Pronator-quadratus-Fettstreifen schmal und gerade; seine Vorwölbung ist ein indirektes Frakturzeichen",
+  "Mit zunehmendem Alter werden die Fugen schmaler und schließen sich, bei Mädchen früher als bei Jungen",
+  "Im Zweifel Seitenvergleich oder Skelettalter-Atlas"
+ ],
+ "merksatz": "Die Fuge ist glatt und gleich breit – der Bruch ist zackig und schief."
+}
+]
+}

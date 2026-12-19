@@ -1,0 +1,211 @@
+{
+  "entities": [
+    {
+      "id": "pneumomediastinum",
+      "art": "krankheit",
+      "name": "Pneumomediastinum",
+      "synonyme": ["Mediastinalemphysem", "Luft im Mediastinum", "spontanes Pneumomediastinum", "mediastinales Emphysem"],
+      "teilrichtig": ["Pneumoperikard", "freie Luft im Thorax", "extraalveoläre Luft"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "notfall", "paed", "anaest", "chir"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "vertiefung",
+      "relevanz": 2,
+      "kurzbild": "Schmale schwarze Luftstreifen und Bläschen im Mediastinum (Mittelfellraum), die Trachea, Ösophagus, Gefäße und Herz umsäumen; beim Neugeborenen hebt die Luft die Thymuslappen an („Spinnaker-Segel“).",
+      "merkmale": [
+        "Streifige oder bläschenförmige Luft um Trachea, Ösophagus (Speiseröhre) und große Gefäße",
+        "Feine Luftlinie entlang der Herz- und Mediastinalkontur",
+        "Luft steigt in die Halsweichteile auf (begleitendes Weichteilemphysem)",
+        "Neugeborene: Thymuslappen durch Luft angehoben und nach außen geklappt („Spinnaker-Segel-Zeichen“)",
+        "In der CT: schwarze Luft zwischen den mediastinalen Strukturen, Lunge selbst ohne Pneumothorax"
+      ],
+      "pathophysiologie": "Meist platzen bei hohem Druck in der Lunge Lungenbläschen (Alveolen). Die Luft wandert entlang der Bindegewebshüllen von Gefäßen und Bronchien zum Hilus und ins Mediastinum (Macklin-Effekt) und von dort weiter in die Halsweichteile. Auslöser sind Valsalva-Manöver (Pressen gegen die geschlossene Stimmritze, z. B. bei Erbrechen, Husten, Sport, Drogeninhalation), Asthma und Beatmung mit hohem Druck (Barotrauma). Seltener gelangt Luft durch einen Riss in Ösophagus oder Trachea ins Mediastinum.",
+      "ddx": [
+        {"name": "Pneumothorax", "abgrenzung": "Beim Pneumothorax liegt die Luft im Pleuraspalt an der Lungenoberfläche (feine Pleuralinie, peripher keine Gefäße), nicht zwischen den Strukturen in der Mitte des Thorax."},
+        {"name": "Pneumoperikard", "abgrenzung": "Luft im Herzbeutel umgibt nur das Herz und endet oben an der Umschlagfalte des Perikards in Höhe der großen Gefäße; mediastinale Luft steigt weiter in den Hals auf."},
+        {"name": "Boerhaave-Syndrom", "abgrenzung": "Bei der spontanen Ösophagusruptur nach heftigem Erbrechen kommt meist ein linksseitiger Pleuraerguss hinzu, oft mit Kontrastmittelaustritt; die Betroffenen sind schwer krank (Sepsis, Schock)."},
+        {"name": "Weichteilemphysem", "abgrenzung": "Beim isolierten Weichteilemphysem liegt die Luft nur in Haut und Muskulatur von Brustwand und Hals; das Mediastinum selbst ist frei."}
+      ],
+      "klinik": "Typisch ist ein plötzlicher retrosternaler (hinter dem Brustbein gelegener) Schmerz mit Ausstrahlung in Hals und Rücken, dazu Halsschmerzen, Schluckbeschwerden und eine veränderte, nasale Stimme. Beim Tasten knistert die Haut am Hals (Hautemphysem). Manchmal hört man ein herzschlagsynchrones Knistern (Hamman-Zeichen). Beim beatmeten Neugeborenen fällt eine plötzliche Verschlechterung der Sauerstoffsättigung auf.",
+      "diagnostik": "Der Röntgen-Thorax zeigt die Luftstreifen; die CT (Computertomographie) ist empfindlicher und zeigt die Ausdehnung. Entscheidend ist der Ausschluss einer Ösophagusruptur: bei heftigem Erbrechen, Fieber oder Erguss Darstellung der Speiseröhre mit wasserlöslichem Kontrastmittel bzw. CT mit oralem Kontrastmittel, ggf. Endoskopie.",
+      "therapie": "Das spontane Pneumomediastinum heilt meist von selbst: Ruhe, Schmerzmittel, ggf. Sauerstoff, Vermeiden von Pressen und Husten, kurze Überwachung. Den Auslöser behandeln (z. B. Asthma). Bei Beatmung Druck und Volumen senken. Eine Ruptur von Ösophagus oder Trachea erfordert dagegen sofortige chirurgische oder endoskopische Versorgung und Antibiotika.",
+      "pruefung": [
+        "Spontanes Pneumomediastinum: junge Männer, Asthma, Erbrechen, Drogeninhalation, Sport – meist harmlos.",
+        "Hamman-Zeichen: herzschlagsynchrones Knistern bei der Auskultation.",
+        "Wichtigste gefährliche Differenzialdiagnose: Boerhaave-Syndrom (spontane Ösophagusruptur nach Erbrechen).",
+        "Neugeborenes: „Spinnaker-Segel-Zeichen“ = durch Luft angehobene Thymuslappen.",
+        "Macklin-Effekt: Luft aus geplatzten Alveolen wandert entlang der Gefäß-Bronchus-Scheiden ins Mediastinum."
+      ],
+      "merksatz": "Luft im Mittelfell steigt nach oben schnell: knistert am Hals, brennt hinterm Brustbein – und beim Baby hisst der Thymus sein Spinnaker-Segel.",
+      "fall": {
+        "leitsymptom": "Ein 19-jähriger Mann stellt sich mit plötzlichem Druckschmerz hinter dem Brustbein und Halsschmerzen in der Notaufnahme vor.",
+        "anamnese": [
+          "Beschwerden begannen nach einer Partynacht mit wiederholtem Erbrechen",
+          "bekanntes leichtes Asthma",
+          "die Stimme klingt seitdem nasal"
+        ],
+        "befund": [
+          "Knistern beim Tasten der Haut über beiden Halsseiten",
+          "herzschlagsynchrones Knistern bei der Auskultation",
+          "Blutdruck 130/75 mmHg, Puls 98/min, Temperatur 37,2 °C, SpO₂ (Sauerstoffsättigung) 97 %"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax und CT (Computertomographie) des Thorax, wegen des Erbrechens mit oralem wasserlöslichem Kontrastmittel", "ok": true, "warum": "Die Bildgebung zeigt die Luftverteilung, und das Kontrastmittel schließt einen Riss der Speiseröhre aus."},
+            {"t": "Sofortige Koronarangiographie", "ok": false, "warum": "Junger Patient, Knistern am Hals und Auslöser Erbrechen sprechen nicht für einen Herzinfarkt."},
+            {"t": "Gastroskopie mit Luftinsufflation als erste Maßnahme", "ok": false, "warum": "Bei möglichem Ösophagusriss kann Luft unter Druck den Schaden vergrößern; zuerst die Schnittbildgebung."},
+            {"t": "Lumbalpunktion", "ok": false, "warum": "Es gibt keinen Hinweis auf eine Hirnhautentzündung; die Beschwerden kommen aus Thorax und Hals."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die CT zeigt Luft im oberen Mediastinum und am Hals; die Speiseröhre ist dicht, kein Erguss, kein Pneumothorax. Wie behandelst du?",
+          "optionen": [
+            {"t": "Konservativ: Schmerzmittel, Ruhe, ggf. Sauerstoff, kurze stationäre Überwachung", "ok": true, "warum": "Ohne Ruptur ist der Verlauf gutartig; die Luft wird in Tagen resorbiert."},
+            {"t": "Notfallthorakotomie", "ok": false, "warum": "Eine Operation ist nur bei Ösophagus- oder Trachealverletzung nötig – die wurde ausgeschlossen."},
+            {"t": "Beidseitige Thoraxdrainagen", "ok": false, "warum": "Drainagen behandeln Luft im Pleuraspalt; ein Pneumothorax liegt nicht vor."},
+            {"t": "Breitband-Antibiotika für drei Wochen", "ok": false, "warum": "Ohne Perforation gibt es keine Infektion, die behandelt werden müsste."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "weichteilemphysem",
+      "art": "krankheit",
+      "name": "Weichteilemphysem",
+      "synonyme": ["Hautemphysem", "subkutanes Emphysem", "Subkutanemphysem", "Luft in den Weichteilen", "subcutaneous emphysema"],
+      "teilrichtig": ["Luftansammlung", "Weichteilluft"],
+      "fach": "radio",
+      "faecher": ["radio", "chir", "notfall", "pneumo"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Streifige, gefiederte schwarze Luftbänder in Haut und Muskulatur der Brustwand, die die Muskelfasern nachzeichnen – oft neben einer Thoraxdrainage oder nach Verletzung.",
+      "merkmale": [
+        "Streifige, fiederartige Aufhellungen in den Weichteilen außerhalb des Rippenkäfigs",
+        "Luft zeichnet die Muskelfasern nach (z. B. am großen Brustmuskel)",
+        "Ausbreitung in Achsel, Grube über dem Schlüsselbein und Hals",
+        "Häufig sichtbare Ursache: Thoraxdrainage, Rippenbrüche, Pneumothorax",
+        "Kann einen darunterliegenden Pneumothorax verdecken"
+      ],
+      "pathophysiologie": "Luft dringt aus dem Pleuraraum, der Lunge oder den Atemwegen – selten von außen – in das lockere Unterhautgewebe und zwischen die Muskelschichten. Häufige Ursachen sind ein Pneumothorax mit Verletzung des Rippenfells (Trauma, Rippenbruch), eine Thoraxdrainage mit Luftleck oder herausgerutschten Seitenlöchern sowie Überdruckbeatmung. Die Luft breitet sich entlang der Gewebeschichten aus und kann bis zu Hals, Gesicht und Bauch wandern.",
+      "ddx": [
+        {"name": "Lungenemphysem", "abgrenzung": "Das Lungenemphysem ist eine Überblähung innerhalb der Lunge mit tiefen, flachen Zwerchfellen und schmalem Herzen – die Weichteile der Brustwand bleiben dabei luftfrei."},
+        {"name": "Pneumothorax", "abgrenzung": "Beim Pneumothorax liegt die Luft innerhalb des Brustkorbs zwischen Lunge und Brustwand, begrenzt von einer feinen Pleuralinie; Weichteilluft liegt außerhalb der Rippen und ist streifig gefiedert."},
+        {"name": "Pneumomediastinum", "abgrenzung": "Mediastinale Luft umsäumt Trachea, Gefäße und Herz in der Thoraxmitte; reine Weichteilluft liegt seitlich in Brustwand und Achsel."},
+        {"name": "Hautfalte", "abgrenzung": "Eine Hautfalte ist eine einzelne glatte Kante, keine Vielzahl gefiederter Luftstreifen entlang der Muskulatur."}
+      ],
+      "klinik": "Schwellung von Brustwand, Hals oder Gesicht mit typischem Knistern beim Tasten (wie Schneeknirschen). Meist schmerzarm und an sich harmlos. Gefährlich ist die Ursache, z. B. ein Spannungspneumothorax, oder eine massive Ausbreitung, die Hals und Atemwege einengt.",
+      "diagnostik": "Die Diagnose ist klinisch (Knistern). Der Röntgen-Thorax zeigt Ausmaß und Ursache, z. B. Pneumothorax, Rippenbrüche oder Drainagelage. Die CT (Computertomographie) findet versteckte Pneumothoraces und Verletzungen von Atemwegen oder Speiseröhre. Bei liegender Drainage Lage, Seitenlöcher und Sog prüfen.",
+      "therapie": "Die Ursache wird behandelt: Pneumothorax drainieren, eine fehlliegende Drainage korrigieren oder neu anlegen, das Leck abdichten. Die Luft in den Weichteilen wird danach meist innerhalb von Tagen resorbiert. Bei massiver Ausbreitung mit Atemwegseinengung selten Entlastungsschnitte oder Drainagen unter die Haut.",
+      "pruefung": [
+        "Leitsymptom: Knistern beim Tasten („Schneeballknirschen“).",
+        "Häufigste Ursache auf Station: Thoraxdrainage mit Luftleck oder Seitenlöchern außerhalb des Pleuraraums.",
+        "Im Röntgen kann Weichteilluft einen Pneumothorax verdecken – im Zweifel CT.",
+        "Nicht mit dem Lungenemphysem verwechseln: Weichteilluft liegt außerhalb des Rippenkäfigs."
+      ],
+      "merksatz": "Knistert die Haut wie frischer Schnee, such das Leck: Pneu, Drainage oder Trauma-Weh.",
+      "fall": {
+        "leitsymptom": "Ein 20-jähriger Mann mit liegender Thoraxdrainage links bemerkt am Tag nach der Anlage eine zunehmende Schwellung an Brustwand und Hals.",
+        "anamnese": [
+          "Drainage wurde gestern wegen eines Spontanpneumothorax links gelegt",
+          "Schwellung hat über Nacht zugenommen",
+          "leichte Schmerzen, keine Atemnot"
+        ],
+        "befund": [
+          "Knistern beim Tasten über linker Brustwand, Achsel und Grube über dem Schlüsselbein",
+          "SpO₂ (Sauerstoffsättigung) 96 %, Kreislauf stabil",
+          "Fixierung der Drainage gelockert, Schlauch einige Zentimeter herausgerutscht"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax zur Kontrolle von Drainagelage und Lunge", "ok": true, "warum": "Das Bild zeigt, ob die Seitenlöcher noch im Pleuraraum liegen und ob sich die Lunge entfaltet hat."},
+            {"t": "Notfall-Tracheotomie", "ok": false, "warum": "Es gibt keine Atemwegsbedrohung; die Atmung ist unbeeinträchtigt."},
+            {"t": "Duplexsonographie der Halsvenen", "ok": false, "warum": "Eine Thrombose verursacht kein Knistern; die Schwellung ist Luft im Gewebe."},
+            {"t": "Abwarten ohne Bildgebung, da harmlos", "ok": false, "warum": "Die Ursache – eine fehlliegende Drainage oder ein erneuter Pneumothorax – muss gefunden werden."}
+          ]
+        },
+        "therapie": {
+          "frage": "Im Röntgenbild liegt ein Seitenloch der Drainage außerhalb des Thorax in der Brustwand; die Lunge ist weitgehend entfaltet. Was tust du?",
+          "optionen": [
+            {"t": "Drainage korrigieren bzw. neu anlegen, sodass alle Seitenlöcher im Pleuraraum liegen", "ok": true, "warum": "Dann tritt keine Luft mehr ins Gewebe aus, und die vorhandene Luft wird in den nächsten Tagen resorbiert."},
+            {"t": "Großflächige Hautschnitte zur Entlüftung", "ok": false, "warum": "Entlastungsschnitte sind nur bei massiver, atemwegsbedrohender Ausbreitung nötig."},
+            {"t": "Drainage abklemmen und den Patienten entlassen", "ok": false, "warum": "Bei undichter, fehlliegender Drainage droht ein erneuter Pneumothorax."},
+            {"t": "Antibiotika gegen die Schwellung", "ok": false, "warum": "Die Schwellung ist Luft, keine Infektion."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "hiatushernie",
+      "art": "krankheit",
+      "name": "Hiatushernie",
+      "synonyme": ["Hiatus hernia", "Hiatal hernia", "Zwerchfellbruch am Hiatus", "Hiatusbruch"],
+      "teilrichtig": ["Zwerchfellhernie", "Zwerchfellbruch"],
+      "fach": "radio",
+      "faecher": ["radio", "gastro", "chir"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Rundliche Struktur hinter dem Herzen über der unteren Brustwirbelsäule, oft mit Luftblase und waagerechtem Luft-Flüssigkeits-Spiegel.",
+      "merkmale": [
+        "Retrokardiale (hinter dem Herzen gelegene) Luftblase, häufig mit Luft-Flüssigkeits-Spiegel",
+        "Ovale Weichteilverdichtung hinter dem Herzen mit Doppelkontur",
+        "Lage in Projektion auf die untere Brustwirbelsäule",
+        "Im Seitbild im hinteren Mediastinum oberhalb des Zwerchfells",
+        "Typisch bei älteren Menschen, oft mit Rundrücken (Kyphose)"
+      ],
+      "pathophysiologie": "Der Hiatus oesophageus (Speiseröhrenschlitz) ist die Öffnung im Zwerchfell, durch die die Speiseröhre in den Bauch zieht. Ist er erweitert und das Haltegewebe erschlafft (Alter, Übergewicht, hoher Bauchdruck, Kyphose), rutscht ein Teil des Magens in den Brustkorb. Bei der häufigen axialen Gleithernie verschiebt sich der Mageneingang (Kardia) nach oben – das begünstigt Reflux. Bei der paraösophagealen Hernie bleibt die Kardia an Ort und Stelle, und der Magenfundus schiebt sich neben der Speiseröhre hoch; im Extremfall liegt der ganze Magen im Thorax (Upside-down-Magen).",
+      "ddx": [
+        {"name": "Lungenabszess", "abgrenzung": "Ein Abszess liegt in der Lunge, meist mit dicker, unregelmäßiger Wand und Infektzeichen; die Hernie liegt median hinter dem Herzen über der Wirbelsäule und zeigt im Breischluck Magenschleimhaut."},
+        {"name": "Ösophagusdivertikel", "abgrenzung": "Ein epiphrenisches Divertikel ist eine kleine Aussackung direkt über dem Zwerchfell mit Hals zur Speiseröhre; bei der Hernie liegen Magenfalten oberhalb des Hiatus."},
+        {"name": "Achalasie", "abgrenzung": "Bei der Achalasie ist die ganze Speiseröhre erweitert und verbreitert das Mediastinum rechts; die Magenblase fehlt oft, im Breischluck zeigt sich die „Sektglasform“."},
+        {"name": "Aortenaneurysma", "abgrenzung": "Ein Aneurysma der Aorta descendens liegt links neben der Wirbelsäule, enthält keine Luft und hat oft Wandverkalkungen; die CT zeigt ein kontrastiertes Gefäß."},
+        {"name": "Mediastinaltumor", "abgrenzung": "Tumoren des hinteren Mediastinums (z. B. neurogene Tumoren) sind luftfrei, liegen neben der Wirbelsäule und verändern ihre Form nicht mit Lage oder Füllung."}
+      ],
+      "klinik": "Kleine Gleithernien bleiben oft ohne Beschwerden. Typisch sind Refluxbeschwerden: Sodbrennen, saures Aufstoßen, Druck hinter dem Brustbein, besonders nach dem Essen und im Liegen. Große paraösophageale Hernien verursachen Völlegefühl, Schluckbeschwerden, Atemnot nach dem Essen und Blutarmut durch kleine Schleimhautgeschwüre im Bruchsack (Cameron-Läsionen). Gefürchtet ist die Einklemmung (Inkarzeration) mit starken Schmerzen und Erbrechen.",
+      "diagnostik": "Häufig Zufallsbefund im Röntgen-Thorax (Luft oder Spiegel hinter dem Herzen). Die ÖGD (Ösophago-Gastro-Duodenoskopie, Spiegelung von Speiseröhre, Magen und Zwölffingerdarm) zeigt Hernie und Refluxschäden. Breischluck (Röntgen mit Kontrastmittel) oder CT (Computertomographie) zeigen Typ und Größe, besonders vor einer Operation; vor einer Antirefluxoperation folgt eine Manometrie (Druckmessung der Speiseröhre).",
+      "therapie": "Beschwerdefreie Gleithernien brauchen keine Therapie. Bei Reflux: Allgemeinmaßnahmen (Gewicht senken, späte Mahlzeiten meiden, Oberkörper hochlagern) und PPI (Protonenpumpenhemmer, Säureblocker). Paraösophageale und große, symptomatische Hernien werden wegen der Einklemmungsgefahr operiert: Rückverlagerung des Magens, Einengen des Hiatus (Hiatoplastik) und ggf. Fundoplicatio (Manschette aus dem Magenfundus um die Speiseröhre).",
+      "pruefung": [
+        "Axiale Gleithernie (ca. 90 %): Kardia im Thorax, Reflux typisch.",
+        "Paraösophageale Hernie: Kardia an normaler Stelle, Fundus daneben im Thorax – Einklemmungsgefahr, daher meist OP-Indikation.",
+        "Röntgen-Thorax: retrokardiale Luftblase mit Spiegel ist das klassische Zeichen.",
+        "Upside-down-Magen = Extremform der paraösophagealen Hernie.",
+        "Cameron-Läsionen im Bruchsack können eine Eisenmangelanämie verursachen."
+      ],
+      "merksatz": "Spiegel hinterm Herz? Da macht der Magen Urlaub im Thorax!",
+      "fall": {
+        "leitsymptom": "Eine 78-jährige Frau berichtet über Druckgefühl hinter dem Brustbein und frühes Völlegefühl nach dem Essen.",
+        "anamnese": [
+          "seit Monaten saures Aufstoßen, nachts schlimmer",
+          "seit Jahren zunehmender Rundrücken",
+          "zuletzt müde und blass, Hb (Hämoglobin, roter Blutfarbstoff) 10,1 g/dl"
+        ],
+        "befund": [
+          "Bauch weich, kein Druckschmerz",
+          "EKG (Elektrokardiogramm) und Troponin unauffällig",
+          "Röntgen-Thorax: rundliche Luftstruktur mit Spiegel hinter dem Herzen"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "ÖGD (Spiegelung von Speiseröhre, Magen und Zwölffingerdarm)", "ok": true, "warum": "Sie zeigt den Bruch, Refluxschäden und mögliche Blutungsquellen für die Anämie."},
+            {"t": "Bronchoskopie wegen Verdacht auf Lungenabszess", "ok": false, "warum": "Die Luftstruktur liegt median hinter dem Herzen, es gibt keine Infektzeichen – ein Abszess ist unwahrscheinlich."},
+            {"t": "Koronarangiographie", "ok": false, "warum": "EKG und Troponin sind unauffällig; die Beschwerden hängen mit dem Essen zusammen."},
+            {"t": "CT-gesteuerte Punktion der Luftstruktur", "ok": false, "warum": "Eine Punktion des Magens durch den Thorax wäre gefährlich und ohne Nutzen."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die Spiegelung zeigt einen großen, teils neben der Speiseröhre gelegenen Bruch mit Refluxentzündung und kleinen Schleimhautgeschwüren. Was ist sinnvoll?",
+          "optionen": [
+            {"t": "PPI (Protonenpumpenhemmer), Eisenersatz und Vorstellung zur operativen Versorgung", "ok": true, "warum": "Säureblockade heilt die Schleimhaut, Eisen behebt die Anämie; große paraösophageale Brüche werden wegen der Einklemmungsgefahr operiert."},
+            {"t": "Notfall-Laparotomie noch heute", "ok": false, "warum": "Es gibt keine Einklemmung; die Operation kann geplant erfolgen."},
+            {"t": "Antibiotika gegen Helicobacter als alleinige Therapie", "ok": false, "warum": "Eine Eradikation behebt weder den Bruch noch den Reflux."},
+            {"t": "Nur Antazida bei Bedarf, keine Kontrolle", "ok": false, "warum": "Anämie und großer Bruch verlangen eine konsequente Therapie und Nachsorge."}
+          ]
+        }
+      }
+    }
+  ]
+}

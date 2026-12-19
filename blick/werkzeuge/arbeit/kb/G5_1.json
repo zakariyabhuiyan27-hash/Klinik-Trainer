@@ -1,0 +1,158 @@
+{"entities": [
+{
+"id": "normalbefund-ekg",
+"art": "normalbefund",
+"name": "Normales EKG mit Sinusrhythmus",
+"synonyme": ["Normalbefund", "normales EKG", "Sinusrhythmus", "normaler Sinusrhythmus", "Normal-EKG", "unauffälliges EKG", "normal ECG", "normal sinus rhythm"],
+"teilrichtig": [],
+"fach": "kardio",
+"faecher": ["kardio", "physio"],
+"gruppe": "Normalbefund und Sinusrhythmen",
+"stufe": "vorklinik",
+"relevanz": 3,
+"kurzbild": "Regelmäßiger Rhythmus mit 60–100/min, vor jedem schmalen QRS-Komplex eine in II positive P-Welle, normale Zeiten und isoelektrische ST-Strecken.",
+"merkmale": ["Vor jedem QRS-Komplex eine P-Welle, P positiv in I und II", "Frequenz 60–100/min mit regelmäßigen RR-Abständen", "PQ-Zeit 120–200 ms, QRS schmal (unter 120 ms), QTc normal", "Regelrechte R-Progression in V1–V6, isoelektrische ST-Strecken", "T-Wellen positiv (negativ in aVR ist normal)"],
+"pathophysiologie": "Bedeutung/Funktion: Der Sinusknoten (natürlicher Taktgeber im rechten Vorhof) startet jede Erregung. Sie läuft über die Vorhöfe (P-Welle), wird im AV-Knoten (Atrioventrikularknoten, Verbindung zwischen Vorhof und Kammer) kurz verzögert (PQ-Strecke) und erreicht über His-Bündel und Tawara-Schenkel schnell beide Kammern (schmaler QRS-Komplex). Die T-Welle zeigt die Erregungsrückbildung der Kammern. Das normale EKG ist die Referenz, an der jede Abweichung gemessen wird.",
+"ddx": [
+{"name": "Sinusbradykardie", "abgrenzung": "Gleiche Kurvenform, aber Frequenz unter 60/min (RR-Abstand länger als 5 große Kästchen)."},
+{"name": "AV-Block I. Grades", "abgrenzung": "Jede P-Welle wird übergeleitet, aber die PQ-Zeit ist über 200 ms verlängert (mehr als ein großes Kästchen)."},
+{"name": "Periphere Niedervoltage", "abgrenzung": "QRS-Ausschläge in allen Extremitätenableitungen unter 0,5 mV; beim Normalbefund sind sie größer."},
+{"name": "Vorhofflimmern", "abgrenzung": "Unregelmäßige RR-Abstände und keine P-Wellen; beim Normalbefund regelmäßiger Rhythmus mit P vor jedem QRS."},
+{"name": "EKG-Artefakte", "abgrenzung": "Muskelzittern oder Bewegungen machen die Grundlinie unruhig; sie sind kein Befund, der Grundrhythmus bleibt dahinter erkennbar."}
+],
+"klinik": "Ein normales Ruhe-EKG schließt viele Herzerkrankungen nicht aus: Ein Infarkt im sehr frühen Stadium, eine KHK (koronare Herzkrankheit, verengte Herzkranzgefäße) in Ruhe oder anfallsartige Rhythmusstörungen können unauffällig sein. Normvarianten sind häufig: Junge, schlanke Menschen haben oft einen Steiltyp, Ältere eher einen Linkstyp, Sportler oft eine niedrige Frequenz.",
+"diagnostik": "Systematisch befunden: Rhythmus, Frequenz, Lagetyp, Zeiten (PQ, QRS, QT), R-Progression, ST-Strecken, T-Wellen. Frequenz-Faustregel bei 25 mm/s: 300 geteilt durch die Zahl der großen Kästchen zwischen zwei R-Zacken, im Rhythmusstreifen auch Zahl der QRS-Komplexe in 10 s mal 6. Bei Beschwerden ergänzen Langzeit-EKG (24-Stunden-Aufzeichnung), Belastungs-EKG oder Echokardiografie (Herzultraschall).",
+"therapie": "",
+"pruefung": ["Sinusrhythmus: P vor jedem QRS, P positiv in I und II, Frequenz 60–100/min", "Normwerte: PQ 120–200 ms, QRS unter 120 ms, QTc bei Männern bis etwa 450 ms, bei Frauen bis etwa 460 ms", "Negatives T in aVR ist immer normal, flache oder negative T-Wellen in III und V1 oft auch", "Der Lagetyp ist altersabhängig: jung eher Steiltyp, alt eher Linkstyp", "Frequenz: 300 geteilt durch die großen Kästchen zwischen zwei R-Zacken"],
+"merksatz": "Rhythmus, Rate, Richtung, Zeiten, ST-T – so liest man jedes EKG."
+},
+{
+"id": "sinusbradykardie",
+"art": "krankheit",
+"name": "Sinusbradykardie",
+"synonyme": ["sinus bradycardia", "bradykarder Sinusrhythmus"],
+"teilrichtig": ["Bradykardie", "Sinusrhythmus"],
+"fach": "kardio",
+"faecher": ["kardio", "physio"],
+"gruppe": "Normalbefund und Sinusrhythmen",
+"stufe": "klinik",
+"relevanz": 2,
+"kurzbild": "Regelmäßiger Sinusrhythmus mit normaler Kurvenform, aber einer Frequenz unter 60/min – die RR-Abstände sind lang.",
+"merkmale": ["Frequenz unter 60/min (RR-Abstand länger als 5 große Kästchen)", "Vor jedem QRS eine normale, in II positive P-Welle", "Konstante, normale PQ-Zeit ohne ausgefallene Schläge", "Schmale QRS-Komplexe", "Absolute QT-Zeit lang, frequenzkorrigiert (QTc) aber normal"],
+"pathophysiologie": "Der Sinusknoten feuert langsamer als 60-mal pro Minute. Häufigste Ursache ist ein hoher Vagotonus (Ruhenerv des Herzens), z. B. bei Ausdauersportlern oder im Schlaf – das ist physiologisch. Krankhaft wird es durch Medikamente (Betablocker, Digitalis, Verapamil), Hypothyreose (Schilddrüsenunterfunktion), Hypothermie (Unterkühlung), erhöhten Hirndruck oder eine Erkrankung des Sinusknotens selbst (Sick-Sinus-Syndrom).",
+"ddx": [
+{"name": "AV-Block II. Grades", "abgrenzung": "Bei 2:1-Überleitung ist die Kammerfrequenz ebenfalls niedrig, aber zwischen zwei QRS-Komplexen steht eine zusätzliche, nicht übergeleitete P-Welle; bei der Sinusbradykardie folgt jeder P-Welle ein QRS."},
+{"name": "AV-Block III. Grades", "abgrenzung": "P-Wellen und QRS-Komplexe laufen völlig unabhängig, die PQ-Zeit wechselt ständig, die Ersatzkomplexe sind oft breit; bei der Sinusbradykardie ist die PQ-Zeit konstant."},
+{"name": "Sinuatrialer Block", "abgrenzung": "Plötzliche Pausen, in denen P und QRS gemeinsam fehlen, oft als Vielfaches des normalen PP-Abstands; bei der Sinusbradykardie sind alle Abstände gleichmäßig lang."},
+{"name": "Vorhofflimmern", "abgrenzung": "Bei langsamer Kammerantwort ebenfalls niedrige Frequenz, aber ohne P-Wellen und mit unregelmäßigen RR-Abständen."}
+],
+"klinik": "Meist beschwerdefrei, besonders bei Sportlern. Bei zu niedriger Frequenz drohen Schwindel, Müdigkeit, Leistungsminderung, Belastungsdyspnoe (Luftnot bei Anstrengung) und Synkopen (kurze Bewusstlosigkeit). Entscheidend ist, ob Beschwerden und Frequenz zusammenpassen.",
+"diagnostik": "Im 12-Kanal-EKG (Elektrokardiogramm) Frequenz unter 60/min bei normalem P vor jedem QRS. Medikamentenliste prüfen, TSH (Thyreoidea-stimulierendes Hormon, Schilddrüsenwert) und Elektrolyte bestimmen. Bei Beschwerden Langzeit-EKG zur Suche nach Pausen und Belastungs-EKG: Ein gesunder Sinusknoten steigert die Frequenz unter Belastung ausreichend.",
+"therapie": "Ohne Beschwerden keine Therapie. Auslösende Medikamente reduzieren oder absetzen, Ursachen wie eine Hypothyreose behandeln. Bei symptomatischer Bradykardie akut Atropin 0,5 mg i. v. (intravenös), wiederholbar bis 3 mg, sonst Adrenalin-Infusion oder transkutanes Pacing (Stimulation über Klebeelektroden); bei dauerhaft symptomatischer Sinusknotenerkrankung Herzschrittmacher.",
+"pruefung": ["Sinusbradykardie = Sinusrhythmus unter 60/min", "Bei Sportlern und im Schlaf oft physiologisch (hoher Vagotonus)", "Medikamente als Ursache: Betablocker, Digitalis, Verapamil/Diltiazem, Amiodaron", "Weitere Ursachen: Hypothyreose, Hypothermie, erhöhter Hirndruck (Cushing-Reflex)", "Akuttherapie der symptomatischen Bradykardie: Atropin 0,5 mg i. v."],
+"merksatz": "Langsam, aber regelrecht: Jedes P bekommt sein QRS – nur der Taktgeber ist müde.",
+"fall": {
+"leitsymptom": "Ein 68-jähriger Mann berichtet über zunehmende Müdigkeit und Schwindel beim Treppensteigen.",
+"anamnese": ["Arterielle Hypertonie, seit 3 Wochen ein neues Medikament gegen Bluthochdruck und Herzklopfen", "Keine Synkope, kein Brustschmerz", "Kein Ausdauersport"],
+"befund": ["Puls regelmäßig 44/min, Blutdruck 118/70 mmHg", "Haut warm, keine Ödeme", "EKG: regelmäßig, vor jedem schmalen QRS eine positive P-Welle, PQ konstant 160 ms"],
+"diagnostik": {"frage": "Was ist der sinnvollste nächste Schritt?", "optionen": [
+{"t": "Medikamentenplan prüfen (z. B. neu angesetzter Betablocker) sowie Elektrolyte und TSH bestimmen", "ok": true, "warum": "Medikamente sind die häufigste behebbare Ursache eines langsamen Sinusrhythmus mit Beschwerden; Elektrolyte und Schilddrüse gehören zur Basisabklärung."},
+{"t": "Sofortige Koronarangiografie", "ok": false, "warum": "Es gibt weder Brustschmerz noch Ischämiezeichen; ein Herzkatheter ist hier nicht der nächste Schritt."},
+{"t": "CT des Schädels", "ok": false, "warum": "Ohne neurologische Ausfälle oder Hinweise auf Hirndruck ist eine Bildgebung des Kopfes nicht gezielt."},
+{"t": "Sofortige Implantation eines Herzschrittmachers", "ok": false, "warum": "Zuerst müssen reversible Ursachen wie Medikamente ausgeschlossen werden; ein Schrittmacher kommt erst bei bleibender symptomatischer Bradykardie infrage."}
+]},
+"therapie": {"frage": "Wie gehst du vor?", "optionen": [
+{"t": "Betablocker reduzieren bzw. absetzen, Blutdruck anders einstellen und Frequenz kontrollieren", "ok": true, "warum": "Bei medikamentös bedingter Bradykardie bessert sich die Frequenz nach Dosisreduktion meist rasch."},
+{"t": "Dauerhaft Atropin-Tabletten", "ok": false, "warum": "Atropin ist ein Notfallmedikament für die akute Bradykardie und keine Dauertherapie."},
+{"t": "Zusätzlich Verapamil zur Blutdrucksenkung", "ok": false, "warum": "Verapamil bremst Sinus- und AV-Knoten zusätzlich und würde die Bradykardie verstärken."},
+{"t": "Elektrische Kardioversion", "ok": false, "warum": "Die Kardioversion behandelt schnelle Rhythmusstörungen; bei einem langsamen Sinusrhythmus ist sie wirkungslos."}
+]}
+}
+},
+{
+"id": "sinustachykardie",
+"art": "krankheit",
+"name": "Sinustachykardie",
+"synonyme": ["sinus tachycardia", "tachykarder Sinusrhythmus"],
+"teilrichtig": ["Tachykardie", "Schmalkomplextachykardie", "Sinusrhythmus"],
+"fach": "kardio",
+"faecher": ["kardio", "physio", "notfall"],
+"gruppe": "Normalbefund und Sinusrhythmen",
+"stufe": "klinik",
+"relevanz": 2,
+"kurzbild": "Regelmäßige Schmalkomplextachykardie über 100/min, vor jedem QRS eine normale, in II positive P-Welle, die dicht an die vorangehende T-Welle heranrückt.",
+"merkmale": ["Frequenz über 100/min, regelmäßig", "Vor jedem QRS eine in II und aVF positive P-Welle (Sinus-P)", "P-Welle rückt nah an die vorangehende T-Welle", "Schmale QRS-Komplexe, PQ normal oder leicht verkürzt", "Allmählicher Beginn und allmähliches Ende"],
+"pathophysiologie": "Der Sinusknoten feuert schneller, meist als normale Antwort des Sympathikus (Stressnerv) auf einen erhöhten Bedarf: Fieber, Schmerz, Angst, Volumenmangel, Anämie (Blutarmut), Hypoxie (Sauerstoffmangel), Hyperthyreose (Schilddrüsenüberfunktion) oder Lungenembolie. Die Tachykardie ist damit fast immer ein Symptom und keine eigene Krankheit. Selten besteht eine inadäquate Sinustachykardie ohne erkennbare Ursache.",
+"ddx": [
+{"name": "Vorhofflattern", "abgrenzung": "Bei 2:1-Überleitung regelmäßig um 130–150/min, aber statt Sinus-P sieht man Sägezahnwellen (II, III, aVF); eine zweite Flatterwelle versteckt sich im QRS oder T, und die Frequenz bleibt starr."},
+{"name": "Paroxysmale supraventrikuläre Tachykardie", "abgrenzung": "Beginnt und endet schlagartig, meist 150–220/min; P-Wellen fehlen vor dem QRS oder liegen kurz dahinter."},
+{"name": "Atriale Tachykardie", "abgrenzung": "P-Wellen vor jedem QRS, aber mit abweichender Form oder Achse (z. B. negativ in II) und plötzlichem Beginn."},
+{"name": "Vorhofflimmern", "abgrenzung": "Unregelmäßige RR-Abstände ohne P-Wellen; die Sinustachykardie ist regelmäßig mit P vor jedem QRS."}
+],
+"klinik": "Betroffene spüren Herzklopfen (Palpitationen); dazu kommen die Zeichen der Ursache: Fieber, Schmerz, Blässe bei Anämie, Wärmeintoleranz und Gewichtsverlust bei Hyperthyreose, Luftnot und Brustschmerz bei Lungenembolie. Die Frequenz steigt und fällt allmählich mit dem Auslöser.",
+"diagnostik": "Im 12-Kanal-EKG (Elektrokardiogramm) bei jeder Schmalkomplextachykardie zuerst nach einer normalen P-Welle vor jedem QRS suchen. Danach die Ursache klären: Temperatur, Blutbild, TSH (Thyreoidea-stimulierendes Hormon), Sauerstoffsättigung bzw. Blutgasanalyse, Volumenstatus, bei Verdacht auf Lungenembolie D-Dimere und CT-Angiografie.",
+"therapie": "Die Ursache behandeln: Fieber senken, Schmerzen lindern, Volumen geben, Anämie oder Hyperthyreose therapieren. Die Frequenz selbst wird meist nicht medikamentös gebremst, weil sie eine notwendige Kompensation ist – ein Betablocker kann z. B. bei Volumenmangel einen Schock auslösen. Nur bei inadäquater Sinustachykardie oder Hyperthyreose kommen Betablocker (bzw. Ivabradin) infrage.",
+"pruefung": ["Sinustachykardie = Sinusrhythmus über 100/min", "Fast immer reaktiv: Ursache suchen statt Frequenz senken", "Klassische Ursachen: Fieber, Schmerz, Angst, Hypovolämie, Anämie, Hyperthyreose, Lungenembolie", "Bei Lungenembolie ist die Sinustachykardie der häufigste EKG-Befund", "Allmählicher Beginn – anders als die schlagartig beginnende paroxysmale supraventrikuläre Tachykardie"],
+"merksatz": "Die Sinustachykardie ist der Bote, nicht der Feind: Behandle die Ursache, nicht den Boten.",
+"fall": {
+"leitsymptom": "Eine 26-jährige Frau stellt sich mit Herzklopfen, Schwitzen und Zittern seit einigen Wochen vor.",
+"anamnese": ["Ungewollter Gewichtsverlust von 5 kg trotz guten Appetits", "Wärmeintoleranz, häufiger Stuhlgang", "Keine Vorerkrankungen, keine Medikamente"],
+"befund": ["Puls regelmäßig 135/min, Blutdruck 140/70 mmHg, Temperatur 37,4 °C", "Warme, feuchte Haut, feinschlägiges Fingerzittern, vergrößerte Schilddrüse (Struma)", "EKG: regelmäßige Schmalkomplextachykardie, vor jedem QRS eine in II positive P-Welle"],
+"diagnostik": {"frage": "Welche Untersuchung klärt am ehesten die Ursache?", "optionen": [
+{"t": "TSH (Thyreoidea-stimulierendes Hormon) sowie freies T3 und T4 bestimmen", "ok": true, "warum": "Gewichtsverlust, Wärmeintoleranz, Zittern und Struma sprechen für eine Hyperthyreose; die Schilddrüsenwerte sichern die Ursache des schnellen Pulses."},
+{"t": "Elektrophysiologische Untersuchung", "ok": false, "warum": "Die Katheteruntersuchung der Reizleitung ist bei unklaren anfallsartigen Tachykardien sinnvoll, nicht bei einer offensichtlich reaktiven Tachykardie."},
+{"t": "Koronarangiografie", "ok": false, "warum": "Es gibt keinen Hinweis auf eine koronare Herzkrankheit; der Herzkatheter beantwortet die Frage nach der Ursache nicht."},
+{"t": "Adenosin-Bolus zur Demaskierung", "ok": false, "warum": "Adenosin ist bei Reentry-Tachykardien sinnvoll; hier sind normale P-Wellen vor jedem QRS bereits sichtbar."}
+]},
+"therapie": {"frage": "Wie behandelst du?", "optionen": [
+{"t": "Ursache behandeln: Thyreostatikum, bis zur Wirkung symptomatisch ein Betablocker (z. B. Propranolol)", "ok": true, "warum": "Die Schilddrüsenüberfunktion ist der Auslöser; ein Betablocker lindert Herzklopfen und Zittern, Propranolol hemmt zusätzlich die Umwandlung von T4 in T3."},
+{"t": "Elektrische Kardioversion", "ok": false, "warum": "Ein schneller Sinusrhythmus lässt sich nicht kardiovertieren; der Sinusknoten feuert danach sofort wieder schnell."},
+{"t": "Adenosin 6 mg als schneller Bolus", "ok": false, "warum": "Adenosin bremst den AV-Knoten nur für Sekunden und beeinflusst die Ursache nicht."},
+{"t": "Katheterablation am Sinusknoten", "ok": false, "warum": "Die Tachykardie ist reaktiv; eine Ablation wäre ein unnötiger und riskanter Eingriff."}
+]}
+}
+},
+{
+"id": "vorhofflimmern",
+"art": "krankheit",
+"name": "Vorhofflimmern",
+"synonyme": ["VHF", "Absolute Arrhythmie", "Arrhythmia absoluta", "Tachyarrhythmia absoluta", "atrial fibrillation", "AF", "AFib"],
+"teilrichtig": ["Arrhythmie", "supraventrikuläre Rhythmusstörung"],
+"fach": "kardio",
+"faecher": ["kardio", "notfall"],
+"gruppe": "Supraventrikuläre Rhythmusstörungen",
+"stufe": "klinik",
+"relevanz": 3,
+"kurzbild": "Völlig unregelmäßige RR-Abstände ohne P-Wellen, stattdessen feine, unruhige Flimmerwellen der Grundlinie bei meist schmalen QRS-Komplexen.",
+"merkmale": ["Unregelmäßig unregelmäßige RR-Abstände", "Keine abgrenzbaren P-Wellen", "Flimmerwellen (f-Wellen) als unruhige Grundlinie, am besten in V1 und II", "Meist schmale QRS-Komplexe", "Kammerfrequenz brady-, normo- oder tachykard"],
+"pathophysiologie": "In den Vorhöfen kreisen viele kleine, chaotische Erregungswellen mit 350–600/min, sodass sich die Vorhöfe nicht mehr geordnet zusammenziehen. Auslöser sind meist schnelle Impulse aus den Lungenvenen-Mündungen im linken Vorhof; Dehnung und Umbau der Vorhöfe (Hypertonie, Klappenfehler, Herzinsuffizienz, Alter) halten das Flimmern aufrecht. Der AV-Knoten (Verbindung zwischen Vorhof und Kammer) lässt nur einen Teil der Impulse zufällig durch – daher die unregelmäßige Kammerfrequenz. Im stillstehenden Vorhofohr bilden sich Thromben (Blutgerinnsel), die Schlaganfälle verursachen können.",
+"ddx": [
+{"name": "Vorhofflattern", "abgrenzung": "Regelmäßige Sägezahnwellen (II, III, aVF) mit fester Überleitung (2:1, 4:1) und daher meist regelmäßigen RR-Abständen."},
+{"name": "Sinusrhythmus mit Extrasystolen", "abgrenzung": "Die Unregelmäßigkeit entsteht nur durch einzelne vorzeitige Schläge; vor den übrigen Schlägen sieht man normale P-Wellen."},
+{"name": "Multifokale atriale Tachykardie", "abgrenzung": "Ebenfalls unregelmäßig, aber vor jedem QRS steht eine P-Welle – in mindestens drei verschiedenen Formen."},
+{"name": "EKG-Artefakte", "abgrenzung": "Muskelzittern kann Flimmerwellen vortäuschen; die RR-Abstände bleiben dann aber regelmäßig und P-Wellen sind erkennbar."}
+],
+"klinik": "Häufigste anhaltende Herzrhythmusstörung, vor allem im Alter. Viele Betroffene haben keine Beschwerden; andere spüren Herzstolpern oder Herzrasen, Luftnot, Schwindel und eine verminderte Belastbarkeit. Bei dauerhaft schneller Kammerfrequenz droht eine Herzinsuffizienz (Herzschwäche), die gefährlichste Folge ist der Schlaganfall durch verschleppte Vorhofthromben. Typisch ist ein unregelmäßiger Puls mit Pulsdefizit (am Herzen mehr Schläge hörbar als am Handgelenk tastbar).",
+"diagnostik": "Diagnose im EKG (Elektrokardiogramm): 12-Kanal-EKG oder mindestens 30 Sekunden Rhythmusstreifen mit unregelmäßigen RR-Abständen ohne P-Wellen. Danach das Schlaganfallrisiko mit dem CHA2DS2-VA-Score abschätzen (Herzinsuffizienz, Hypertonie, Alter, Diabetes, früherer Schlaganfall, Gefäßerkrankung). Ergänzend Echokardiografie (Herzultraschall: Klappen, Pumpfunktion, Vorhofgröße), TSH (Thyreoidea-stimulierendes Hormon), Elektrolyte und Nierenfunktion.",
+"therapie": "Antikoagulation (Hemmung der Blutgerinnung) meist mit einem DOAK (direktes orales Antikoagulans) ab CHA2DS2-VA-Score 2, ab 1 zu erwägen. Frequenzkontrolle mit Betablocker, bei erhaltener Pumpfunktion auch Verapamil oder Diltiazem, ggf. Digitalis. Rhythmuskontrolle durch Kardioversion (elektrisch oder medikamentös) und Katheterablation (Pulmonalvenenisolation); vor einer Kardioversion bei Dauer über 24 Stunden Thrombusausschluss per TEE (transösophageale Echokardiografie, Schluckecho) oder mindestens 3 Wochen Antikoagulation. Bei instabilem Kreislauf sofortige elektrische Kardioversion.",
+"pruefung": ["Leitbefund: absolute Arrhythmie ohne P-Wellen", "Häufigste anhaltende Rhythmusstörung; Hauptkomplikation ist der Schlaganfall", "Schlaganfallrisiko: CHA2DS2-VA-Score (ESC 2024, früher CHA2DS2-VASc)", "Antikoagulation bevorzugt mit DOAK; bei mechanischer Herzklappe oder mittel- bis hochgradiger Mitralstenose Vitamin-K-Antagonist", "Pulsdefizit: Herzfrequenz auskultatorisch höher als der tastbare Puls"],
+"merksatz": "Kein P, kein Takt – unregelmäßig unregelmäßig heißt Flimmern.",
+"fall": {
+"leitsymptom": "Ein 72-jähriger Mann bemerkt seit zwei Tagen Herzstolpern und Luftnot beim Treppensteigen.",
+"anamnese": ["Arterielle Hypertonie und Diabetes mellitus Typ 2", "Kein Brustschmerz, keine Synkope", "Medikamente: Ramipril, Metformin"],
+"befund": ["Puls unregelmäßig, 112/min; am Herzen auskultiert 130/min", "Blutdruck 135/85 mmHg, Sauerstoffsättigung 96 %", "EKG: unregelmäßige RR-Abstände, keine P-Wellen, schmale QRS-Komplexe"],
+"diagnostik": {"frage": "Welche Einschätzung ist nach dem EKG für die weitere Therapie entscheidend?", "optionen": [
+{"t": "Schlaganfallrisiko mit dem CHA2DS2-VA-Score bestimmen", "ok": true, "warum": "Der Score (hier 3 Punkte: Alter 65–74, Hypertonie, Diabetes) entscheidet über die Antikoagulation – die wichtigste prognostische Maßnahme."},
+{"t": "Erst den Troponin-Verlauf abwarten, bevor etwas entschieden wird", "ok": false, "warum": "Ohne Brustschmerz und Ischämiezeichen ist ein Infarkt nicht die Kernfrage; die Gerinnungsentscheidung hängt nicht vom Troponin ab."},
+{"t": "Kipptischuntersuchung", "ok": false, "warum": "Der Kipptisch dient der Abklärung von Reflexsynkopen und hilft hier nicht weiter."},
+{"t": "Sofortige Koronarangiografie", "ok": false, "warum": "Es gibt keinen Hinweis auf ein akutes Koronarsyndrom; ein Herzkatheter ist nicht indiziert."}
+]},
+"therapie": {"frage": "Welche Behandlung ist richtig?", "optionen": [
+{"t": "DOAK zur Antikoagulation plus Betablocker zur Frequenzkontrolle", "ok": true, "warum": "Bei einem Score von 3 ist eine Antikoagulation klar empfohlen; der Betablocker senkt die Kammerfrequenz und lindert die Luftnot."},
+{"t": "Sofortige elektrische Kardioversion ohne Thrombusausschluss oder Antikoagulation", "ok": false, "warum": "Der Patient ist stabil und die Rhythmusstörung besteht seit über 24 Stunden – ohne TEE oder 3 Wochen Antikoagulation droht ein Schlaganfall durch losgelöste Vorhofthromben."},
+{"t": "Nur ASS (Acetylsalicylsäure) zur Schlaganfallprophylaxe", "ok": false, "warum": "ASS schützt hier nicht ausreichend vor Schlaganfällen und wird dafür nicht empfohlen."},
+{"t": "Keine Therapie, weil die Rhythmusstörung oft von selbst endet", "ok": false, "warum": "Auch bei spontanem Ende bleibt das Schlaganfallrisiko bestehen; Frequenz- und Gerinnungstherapie sind nötig."}
+]}
+}
+}
+]}

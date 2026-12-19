@@ -1,0 +1,279 @@
+{
+  "images": [
+    {
+      "kt": "KT-0001",
+      "entity": "pneumothorax",
+      "neben": ["Pigtail-Drainage rechts", "Metallclips rechts paramediastinal/hilär nach Voroperation", "flaue Transparenzminderung rechts basal"],
+      "schwierigkeit": 2,
+      "befund": "Rechts an der Lungenspitze ist die Lunge etwas von der Brustwand zurückgewichen: Eine feine Linie trennt die Lunge von einem schwarzen, gefäßfreien Saum. Eine dünne Pigtail-Drainage liegt bereits.",
+      "merkmale": [
+        "Feine bogige Pleuralinie rechts apikal",
+        "Peripher davon vermehrte Transparenz ohne Gefäßzeichnung",
+        "Befund im apikalen und lateralen rechten Oberfeld",
+        "Pigtail-Drainage mit eingerollter Spitze rechts als Hinweis auf laufende Therapie"
+      ],
+      "hinweise": [
+        "Schau dir beide Lungenspitzen im Seitenvergleich an.",
+        "Rechts oben fehlt am Rand die Gefäßzeichnung.",
+        "Eine feine weiße Linie trennt die Lunge von einem schwarzen, gefäßfreien Saum."
+      ],
+      "beschreibung": {
+        "lokalisation": "Rechts apikal und laterales rechtes Oberfeld",
+        "morphologie": "Feine bogige Pleuralinie, peripher strahlentransparenter, gefäßfreier Saum",
+        "verteilung": "Einseitig rechts, apikal",
+        "groesse": "Klein (schmaler apikaler Saum)",
+        "besonderheiten": "Pigtail-Drainage rechts, Clips nach Voroperation, keine Mediastinalverlagerung"
+      }
+    },
+    {
+      "kt": "KT-0528",
+      "entity": "pneumothorax",
+      "neben": ["dünnlumige Drainage (Pigtail) links", "gasgefüllte Darmschlingen im linken Oberbauch"],
+      "schwierigkeit": 1,
+      "befund": "Die linke Lunge ist fast vollständig zum Hilus hin zusammengefallen; der übrige linke Brustkorb ist schwarz und ohne Lungengefäße. Eine dünne Drainage liegt, das Mediastinum steht mittig.",
+      "merkmale": [
+        "Linke Lunge weitgehend zum Hilus kollabiert",
+        "Linker Hemithorax lateral und apikal vermehrt transparent, ohne Gefäßzeichnung",
+        "Bogige Linie der zurückgewichenen Lungenoberfläche parahilär",
+        "Mediastinum mittelständig – kein Hinweis auf Spannung"
+      ],
+      "hinweise": [
+        "Vergleiche die Schwärzung beider Thoraxhälften.",
+        "Links fehlen in großen Teilen die Lungengefäße.",
+        "Die linke Lunge liegt als kleiner Weichteilschatten am Hilus, ringsum nur Luft."
+      ],
+      "beschreibung": {
+        "lokalisation": "Linker Hemithorax",
+        "morphologie": "Kollabierte Lunge als Weichteilschatten am Hilus, peripher gefäßfreie Luft",
+        "verteilung": "Einseitig links, lateral und apikal",
+        "groesse": "Ausgedehnt (Lunge bis zum Hilus kollabiert)",
+        "besonderheiten": "Dünnlumige Drainage, Mediastinum mittelständig (keine Spannungszeichen)"
+      }
+    },
+    {
+      "kt": "KT-0529",
+      "entity": "pneumothorax",
+      "neben": ["flaue Verschattung links basal mit verwaschener Zwerchfellkontur (Erguss, Atelektase oder Infiltrat möglich)", "Metallclips in der rechten Axilla"],
+      "schwierigkeit": 3,
+      "befund": "Links an der Lungenspitze, betont neben dem Mediastinum, liegt ein schmaler Saum ohne Lungenzeichnung, begrenzt vom bogigen Rand der zurückgewichenen Lunge. Zusätzlich ist das linke Unterfeld flau verschattet.",
+      "merkmale": [
+        "Strahlentransparente Zone ohne Lungenzeichnung links apikal-paramediastinal",
+        "Bogiger Rand der zurückgewichenen Lunge nach kaudal-lateral",
+        "Asymmetrie der Lungenspitzen im Seitenvergleich",
+        "Begleitende flaue Verschattung links basal"
+      ],
+      "hinweise": [
+        "Schau gezielt auf die linke Lungenspitze, auch direkt neben dem Mediastinum.",
+        "Dort fehlt im Seitenvergleich die Lungenzeichnung.",
+        "Ein bogiger Lungenrand grenzt einen gefäßfreien Luftsaum ab."
+      ],
+      "beschreibung": {
+        "lokalisation": "Links apikal, paramediastinal betont; zusätzlich linkes Unterfeld",
+        "morphologie": "Gefäßfreie, strahlentransparente Zone mit bogigem Lungenrand; basal flaue, unscharfe Verschattung",
+        "verteilung": "Einseitig links",
+        "groesse": "Klein, auf die Spitze begrenzt",
+        "besonderheiten": "Bei gleichzeitiger Flüssigkeit an einen Hydropneumothorax denken (waagerechter Spiegel?); Clips rechts axillär"
+      }
+    },
+    {
+      "kt": "KT-0003",
+      "entity": "pleuraerguss",
+      "neben": ["Portkatheter-System links", "wellige Oberkante als Hinweis auf teilweise Kammerung"],
+      "schwierigkeit": 1,
+      "befund": "Die rechte Thoraxhälfte ist im Unter- und Mittelfeld homogen weiß; die Oberkante steigt nach lateral bogig an. Zwerchfell, Randwinkel und rechter Herzrand sind darin verschwunden.",
+      "merkmale": [
+        "Homogene Verschattung des rechten Unter- und Mittelfelds",
+        "Nach lateral ansteigende, bogig-wellige Oberkante (Meniskus)",
+        "Rechte Zwerchfellkontur, Randwinkel und rechter Herzrand ausgelöscht (Silhouettenzeichen)",
+        "Schmaler pleuraler Saum entlang der lateralen Thoraxwand bis apikal"
+      ],
+      "hinweise": [
+        "Vergleiche die Unterfelder: Eine Seite ist deutlich weißer.",
+        "Die Verschattung ist homogen, und ihre Oberkante steigt zur Seite hin an.",
+        "Randwinkel, Zwerchfell und rechter Herzrand sind im Weiß verschwunden – ein typischer Meniskus."
+      ],
+      "beschreibung": {
+        "lokalisation": "Rechtes Unter- und Mittelfeld, lateraler Pleurasaum bis apikal",
+        "morphologie": "Homogene Verschattung mit nach lateral ansteigender, welliger Oberkante (Meniskus)",
+        "verteilung": "Einseitig rechts, basal betont",
+        "groesse": "Groß (bis ins Mittelfeld)",
+        "besonderheiten": "Wellige Begrenzung spricht für teilweise Kammerung; Port links; linker Randwinkel spitz"
+      }
+    },
+    {
+      "kt": "KT-0531",
+      "entity": "pleuraerguss",
+      "neben": ["streifige Begleitatelektase links basal"],
+      "schwierigkeit": 2,
+      "befund": "Links unten ist der seitliche Randwinkel verstrichen, und eine homogene Verschattung steigt nach lateral leicht an. Darüber liegt eine streifige Minderbelüftung.",
+      "merkmale": [
+        "Verstrichener linker lateraler Randwinkel",
+        "Homogene basale Verschattung, die nach lateral leicht ansteigt",
+        "Linke Zwerchfellkontur ausgelöscht",
+        "Streifige Verdichtung darüber (Begleitatelektase)"
+      ],
+      "hinweise": [
+        "Prüfe beide Randwinkel im Seitenvergleich.",
+        "Links ist der Winkel zwischen Zwerchfell und Brustwand nicht mehr spitz.",
+        "Eine homogene Verschattung steigt seitlich leicht an – ein schmaler Meniskus."
+      ],
+      "beschreibung": {
+        "lokalisation": "Links basal, lateraler Randwinkel",
+        "morphologie": "Homogene Verschattung mit leicht ansteigender Oberkante; darüber streifige Verdichtung",
+        "verteilung": "Einseitig links",
+        "groesse": "Klein (Randwinkel und Zwerchfell betroffen)",
+        "besonderheiten": "Begleitatelektase; rechter Randwinkel spitz; Herz normal groß"
+      }
+    },
+    {
+      "kt": "KT-0029",
+      "entity": "pleuraschwarte",
+      "neben": ["Drahtcerclagen nach Sternotomie", "Herzklappenprothese bzw. Klappenring"],
+      "schwierigkeit": 2,
+      "befund": "Die rechte Lunge wird von einer breiten, gewellten Weichteilschicht entlang der ganzen seitlichen Brustwand umgeben und nach innen gedrängt; die rechte Thoraxhälfte ist kleiner. Sternalcerclagen und Klappenmaterial zeigen eine frühere Herzoperation.",
+      "merkmale": [
+        "Breite, lobulierte pleurale Verdichtung entlang der lateralen Thoraxwand von apikal bis basal",
+        "Rechte Thoraxhälfte volumengemindert",
+        "Belüftete Lunge nach medial gedrängt, rechtes Unterfeld ausgefüllt",
+        "Keine Meniskusform"
+      ],
+      "hinweise": [
+        "Schau an den seitlichen Rand der rechten Thoraxhälfte – innen an den Rippen.",
+        "Ein breites, gewelltes Weichteilband zieht von der Spitze bis zum Zwerchfell.",
+        "Die rechte Seite ist kleiner (Volumenminderung) – das spricht gegen frei fließende Flüssigkeit."
+      ],
+      "beschreibung": {
+        "lokalisation": "Rechte laterale Thoraxwand von apikal bis basal, rechtes Unterfeld",
+        "morphologie": "Breite, lobulierte, nicht lageabhängige pleurale Weichteilverdichtung",
+        "verteilung": "Einseitig rechts, mantelartig",
+        "groesse": "Ausgedehnt",
+        "besonderheiten": "Volumenminderung rechts; Sternalcerclagen und Klappenprothese nach Herzoperation; linker Randwinkel spitz"
+      }
+    },
+    {
+      "kt": "KT-0030",
+      "entity": "pleuraschwarte",
+      "neben": ["Metallclips in rechter Axilla und lateraler Thoraxwand", "Portkatheter links infraklavikulär", "etwas vermehrte Zeichnung rechts perihilär"],
+      "schwierigkeit": 3,
+      "befund": "Entlang der rechten seitlichen Brustwand zieht ein glattes bis leicht welliges Weichteilband von der Spitze bis zum Zwerchfell; der rechte Randwinkel ist stumpf. Clips in der Achsel weisen auf eine frühere Operation hin.",
+      "merkmale": [
+        "Glatte bis leicht wellige pleurale Verdichtung rechts lateral",
+        "Ausdehnung von apikal bis zum Zwerchfell",
+        "Stumpfer rechter Randwinkel",
+        "Operationsclips in Axilla und Thoraxwand als möglicher Hinweis auf die Ursache"
+      ],
+      "hinweise": [
+        "Fahre mit dem Blick die Innenseite der rechten Rippen entlang.",
+        "Dort liegt ein schmales Weichteilband zwischen Rippen und Lunge.",
+        "Das Band reicht von der Spitze bis zum stumpfen Randwinkel und ist nicht lageabhängig."
+      ],
+      "beschreibung": {
+        "lokalisation": "Rechte laterale Thoraxwand, apikal bis Zwerchfell",
+        "morphologie": "Glattes bis leicht welliges pleurales Weichteilband",
+        "verteilung": "Einseitig rechts",
+        "groesse": "Schmal, aber langstreckig",
+        "besonderheiten": "Stumpfer rechter Randwinkel; Clips nach Operation in der Achsel; Port links"
+      }
+    },
+    {
+      "kt": "KT-0551",
+      "entity": "pleuraschwarte",
+      "neben": ["fleckige Verdichtungen und Aufhellungen in der rechten Lunge"],
+      "schwierigkeit": 2,
+      "befund": "Die rechte Lunge ist kleiner und wird lateral und apikal mantelartig von einer dicken, unregelmäßigen Pleuraschicht umgeben. Die Lunge selbst ist fleckig, die linke Lunge frei.",
+      "merkmale": [
+        "Ausgedehnte, unregelmäßige pleurale Verdickung lateral und apikal rechts",
+        "Mantelartige Umscheidung der rechten Lunge",
+        "Volumenminderung der rechten Thoraxhälfte",
+        "Inhomogene rechte Lunge mit fleckigen Verdichtungen und Aufhellungen"
+      ],
+      "hinweise": [
+        "Vergleiche die Größe beider Thoraxhälften.",
+        "Rechts umgibt ein dicker, unregelmäßiger Weichteilmantel die Lunge.",
+        "Mantel plus Volumenminderung ohne Meniskus – die Lunge ist narbig gefesselt."
+      ],
+      "beschreibung": {
+        "lokalisation": "Rechts lateral und apikal",
+        "morphologie": "Dicke, unregelmäßige pleurale Weichteilschicht, mantelartig",
+        "verteilung": "Einseitig rechts",
+        "groesse": "Ausgedehnt",
+        "besonderheiten": "Volumenminderung rechts; inhomogene Lunge; Unterkiefer am oberen Bildrand angeschnitten"
+      }
+    },
+    {
+      "kt": "KT-0641",
+      "entity": "pneumomediastinum",
+      "neben": ["geringes Pneumoperikard (laut Bildlegende)"],
+      "schwierigkeit": 3,
+      "befund": "Axiale CT des oberen Thorax im Lungenfenster: Schmale schwarze Luftstreifen und Bläschen liegen im oberen Mediastinum zwischen den großen Gefäßen und um Trachea und Ösophagus. Beide Lungen sind ohne Pneumothorax.",
+      "merkmale": [
+        "Streifige und bläschenförmige Luft im oberen Mediastinum",
+        "Luft zwischen den supraaortalen Gefäßen sowie um Trachea und Ösophagus",
+        "Betonung im linken oberen Mediastinum (Pfeil der Originalabbildung)",
+        "Lungen ohne Pneumothorax und ohne Infiltrate"
+      ],
+      "hinweise": [
+        "Schau nicht in die Lunge, sondern in die Mitte zwischen die großen Gefäße.",
+        "Dort liegen schwarze Streifen und Bläschen, wo eigentlich Fett und Gewebe sein sollten.",
+        "Freie Gasstreifen umsäumen Trachea, Ösophagus und große Gefäße."
+      ],
+      "beschreibung": {
+        "lokalisation": "Oberes Mediastinum, links betont",
+        "morphologie": "Streifige und bläschenförmige Gasansammlungen",
+        "verteilung": "Um Trachea, Ösophagus und supraaortale Gefäße",
+        "groesse": "Schmal (wenige Millimeter breite Streifen)",
+        "besonderheiten": "CT im Lungenfenster; kein Pneumothorax; laut Legende geringes Pneumoperikard"
+      }
+    },
+    {
+      "kt": "KT-0652",
+      "entity": "pneumomediastinum",
+      "neben": ["Pneumoperikard (Luftsichel um das Herz)", "Grunderkrankung laut Legende: Pulmonalatresie, beatmetes Neugeborenes"],
+      "schwierigkeit": 4,
+      "befund": "Zweiteilige Abbildung eines 3 Tage alten, beatmeten Mädchens: Im Röntgenbild sind beide Thymuslappen durch Luft vom Herzen abgehoben und nach oben-außen geklappt („Spinnaker-Segel“), zusätzlich umgibt eine Luftsichel das Herz. Die koronare CT bestätigt Luft um den Thymus und im Herzbeutel.",
+      "merkmale": [
+        "Thymuslappen beidseits durch Luft angehoben und nach lateral-kranial verlagert („Spinnaker-Segel-Zeichen“)",
+        "Mediastinale Luft (Pfeile) um den Thymus",
+        "Luftsichel direkt um das Herz (Pneumoperikard)",
+        "Koronare CT bestätigt die Luftverteilung"
+      ],
+      "hinweise": [
+        "Schau auf das obere Mediastinum dieses Neugeborenen.",
+        "Die Thymuslappen sind wie Segel vom Herzen abgehoben.",
+        "Luft hebt den Thymus an – das „Spinnaker-Segel-Zeichen“."
+      ],
+      "beschreibung": {
+        "lokalisation": "Oberes und mittleres Mediastinum, Herzbeutel",
+        "morphologie": "Luftsäume, die die Thymuslappen segelartig abheben; Luftsichel um das Herz",
+        "verteilung": "Beidseits mediastinal und perikardial",
+        "groesse": "Ausgedehnt",
+        "besonderheiten": "Neugeborenes unter Beatmung (Barotrauma); a.p.-Liegendaufnahme plus koronare CT"
+      }
+    },
+    {
+      "kt": "KT-0549",
+      "entity": "weichteilemphysem",
+      "neben": ["Thoraxdrainage links bis in die Lungenspitze", "EKG-Kabel mit Elektrode links basal"],
+      "schwierigkeit": 2,
+      "befund": "In den Weichteilen der linken Brustwand, der Achsel und über dem Schlüsselbein ziehen streifige schwarze Luftbänder, die die Muskelfasern nachzeichnen. Eine Thoraxdrainage liegt links, die Lunge ist weitgehend entfaltet.",
+      "merkmale": [
+        "Streifige und fleckige Luftansammlungen in der linken lateralen Thoraxwand",
+        "Ausbreitung in Axilla und Supraklavikularregion",
+        "Luft zeichnet die Muskelfasern nach",
+        "Thoraxdrainage links als wahrscheinliche Ursache"
+      ],
+      "hinweise": [
+        "Schau außerhalb der Rippen in die linke Brustwand und Achsel.",
+        "Dort liegen schwarze Streifen zwischen den Muskelfasern.",
+        "Gefiederte Gasstreifen in Muskulatur und Unterhaut neben einer Drainage."
+      ],
+      "beschreibung": {
+        "lokalisation": "Linke laterale Thoraxwand, Axilla, supraklavikulär",
+        "morphologie": "Streifige, gefiederte Aufhellungen entlang der Muskelfasern",
+        "verteilung": "Einseitig links, außerhalb des Rippenkäfigs",
+        "groesse": "Ausgedehnt von der Brustwand bis zum Hals",
+        "besonderheiten": "Kein Lungenemphysem; Thoraxdrainage liegt; kleiner Restpneumothorax nicht sicher abgrenzbar"
+      }
+    }
+  ]
+}

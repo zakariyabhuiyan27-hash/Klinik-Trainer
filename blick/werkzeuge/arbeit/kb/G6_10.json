@@ -1,0 +1,215 @@
+{
+"images": [
+{
+ "kt": "KT-0287",
+ "entity": "normalbefund-roentgen-handgelenk-kind",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Seitliche Aufnahme desselben unauffälligen Handgelenks der 9-Jährigen: Die distale Radiusepiphyse sitzt der Metaphyse ohne Verschiebung auf, Radius, Lunatum und Kapitatum stehen in einer Achse, dorsale und palmare Kortikalis sind glatt und die Weichteile schlank.",
+ "merkmale": [
+  "Radiusepiphyse ohne Verschiebung, Wachstumsfuge gleichmäßig breit",
+  "Radius, Os lunatum und Os capitatum in einer Achse",
+  "Dorsale und palmare Kortikalis der Metaphyse glatt, ohne Wulst",
+  "Schlanke Weichteile ohne Schwellung"
+ ],
+ "hinweise": [
+  "Prüfe in der Seitaufnahme, ob das Knochenende der Speiche gerade auf dem Schaft sitzt.",
+  "Kontrolliere die Achse Speiche – Mondbein – Kopfbein und die Kortikalis vorne und hinten.",
+  "Achse gerade, Kortikalis glatt, Weichteile schlank."
+ ],
+ "beschreibung": {"lokalisation": "Rechtes Handgelenk mit distalem Unterarm, seitlich (Kind)", "morphologie": "Glatte Kortikalis, unverschobene Epiphyse", "verteilung": "—", "groesse": "—", "besonderheiten": "Gleiche Untersuchung wie die a.p.-Aufnahme der 9-Jährigen; Radius und Ulna überlagern sich"}
+},
+{
+ "kt": "KT-0555",
+ "entity": "humerusschaftfraktur",
+ "neben": ["Zirkulärer Oberarmgips", "Wirbelsäule, Rippen und Becken des Kindes mit abgebildet"],
+ "schwierigkeit": 2,
+ "befund": "Seitliche Aufnahme des Oberarms eines Kindes im Gips: Im Humerusschaft verläuft eine schräge Fraktur mit leichter Stufe und geringer Achsabweichung. Der körnige Gipsmantel überlagert den Knochen; Osteosynthesematerial ist nicht vorhanden.",
+ "merkmale": [
+  "Schräg verlaufende Frakturlinie im Humerusschaft",
+  "Leichte Stufenbildung der Fragmente",
+  "Geringe Achsabweichung",
+  "Breiter, körniger Gipsmantel um den Oberarm, kein Osteosynthesematerial"
+ ],
+ "hinweise": [
+  "Schau durch den Gipsmantel hindurch auf den Oberarmknochen.",
+  "In der Mitte des Oberarmknochens ist die Kortikalis schräg unterbrochen.",
+  "Ein schräger Bruch mit kleiner Stufe im mittleren Knochenabschnitt, konservativ im Gips versorgt."
+ ],
+ "beschreibung": {"lokalisation": "Humerusschaft (Kind)", "morphologie": "Schräge Fraktur mit leichter Stufe", "verteilung": "Einzelne Fraktur", "groesse": "Geringe Achsabweichung", "besonderheiten": "Im zirkulären Gips; Rumpf des Kindes mit abgebildet"}
+},
+{
+ "kt": "KT-0557",
+ "entity": "wulstfraktur",
+ "schwierigkeit": 4,
+ "befund": "Seitliche Aufnahme des Arms eines Kleinkindes: Kurz oberhalb der Wachstumsfuge am distalen Unterarm ist die Kortikalis der Metaphyse diskret vorgewölbt bzw. geknickt – typisch für einen Stauchungsbruch des kindlichen Knochens. Nur wenige kleine Handwurzelkerne sind angelegt.",
+ "merkmale": [
+  "Diskrete Vorwölbung bzw. Knickbildung der metaphysären Kortikalis am distalen Unterarm",
+  "Lage kurz proximal der Wachstumsfuge",
+  "Keine Gelenkbeteiligung erkennbar",
+  "Offene Fugen, nur wenige kleine rundliche Handwurzelkerne (junges Kind)"
+ ],
+ "hinweise": [
+  "Schau auf den Unterarm kurz oberhalb der Wachstumsfugen.",
+  "Die sonst glatt geschwungene Kortikalis der Metaphyse hat dort eine winzige Unebenheit.",
+  "Eine diskrete Vorwölbung oder Knickstelle der Kortikalis ohne durchgehende Bruchlinie."
+ ],
+ "beschreibung": {"lokalisation": "Distale Unterarmmetaphyse (Kleinkind)", "morphologie": "Diskrete Vorwölbung bzw. Knickbildung der Kortikalis", "verteilung": "Umschrieben, kurz proximal der Fuge", "groesse": "Sehr klein", "besonderheiten": "Wenige Handwurzelkerne als Altershinweis; Übergang zur Biegungsfraktur möglich"}
+},
+{
+ "kt": "KT-0559",
+ "entity": "aussenknoechelfraktur",
+ "neben": ["Punktförmige helle Artefakte überwiegend außerhalb des Beins"],
+ "schwierigkeit": 3,
+ "befund": "Seitliche Aufnahme des Sprunggelenks eines Erwachsenen: Oberhalb des oberen Sprunggelenks zieht über dem hinteren Anteil der Unterschenkelknochen eine lange, schräge Frakturlinie mit kleiner Stufe an der Hinterkante – am ehesten eine schräge Fraktur der distalen Fibula. Talus und Gelenkspalt sind regelrecht.",
+ "merkmale": [
+  "Lange, schräge Frakturlinie oberhalb des oberen Sprunggelenks",
+  "Lage über dem dorsalen Anteil der distalen Unterschenkelknochen (Projektion der Fibula)",
+  "Kleine Stufe an der Hinterkante",
+  "Talus und Kalkaneus regelrecht, Gelenkspalt erhalten"
+ ],
+ "hinweise": [
+  "Schau seitlich auf die hinteren Anteile der Knochen knapp oberhalb des Sprunggelenks.",
+  "Dort zieht eine lange schräge Linie durch den hinteren Knochen, mit einer kleinen Stufe.",
+  "Der schräge Bruch betrifft das untere Ende des Wadenbeins – der Talus steht regelrecht."
+ ],
+ "beschreibung": {"lokalisation": "Distale Fibula oberhalb des oberen Sprunggelenks", "morphologie": "Lange schräge Frakturlinie mit kleiner dorsaler Stufe", "verteilung": "Einzelne Frakturlinie, Talus regelrecht", "groesse": "Lang gestreckt, geringe Stufe", "besonderheiten": "Nur seitliche Projektion: Höhe zur Syndesmose erst im a.p.-Bild sicher beurteilbar; punktförmige Artefakte"}
+},
+{
+ "kt": "KT-0657",
+ "entity": "tibiaschaftfraktur",
+ "frage": "Welche Fraktur wurde hier versorgt?",
+ "neben": ["Tibiamarknagel", "Schräge, leicht verschobene Fibulaschaftfraktur auf ähnlicher Höhe"],
+ "schwierigkeit": 2,
+ "befund": "Unterschenkel seitlich mit einem Marknagel in der Tibia: Entlang des Nagels im distalen Tibiaschaft liegen unregelmäßige Frakturlinien mit kleinen Kortikalisfragmenten, in der Fibula auf ähnlicher Höhe ein schräger, leicht verschobener Bruch. Das obere Sprunggelenk ist regelrecht.",
+ "merkmale": [
+  "Marknagel in der Tibia, distales Ende oberhalb des Sprunggelenks",
+  "Unregelmäßige Frakturlinien mit kleinen Kortikalisfragmenten im distalen Tibiaschaft",
+  "Schräge Fibulafraktur auf ähnlicher Höhe mit leichter Verschiebung",
+  "Oberes Sprunggelenk und Rückfuß regelrecht"
+ ],
+ "hinweise": [
+  "Verfolge den Metallstab im Schienbein und schau, wo die Kortikalis daneben unterbrochen ist.",
+  "Im unteren Schaftdrittel liegen unregelmäßige Bruchlinien mit kleinen Knochensplittern.",
+  "Auch das Wadenbein ist auf ähnlicher Höhe schräg unterbrochen und leicht verschoben."
+ ],
+ "beschreibung": {"lokalisation": "Distaler Tibiaschaft und Fibulaschaft", "morphologie": "Unregelmäßige Frakturlinien mit Kortikalisfragmenten (Tibia), schräge Fraktur (Fibula)", "verteilung": "Beide Unterschenkelknochen auf ähnlicher Höhe", "groesse": "Kleine Fragmente, leichte Verschiebung der Fibula", "besonderheiten": "Intramedullärer Tibianagel; Fibula nicht eigens versorgt"}
+},
+{
+ "kt": "KT-0659",
+ "entity": "normalbefund-roentgen-unterarm-handgelenk",
+ "frage": "Wie lautet dein Befund?",
+ "neben": ["Heller Streifen am oberen Bildrand"],
+ "schwierigkeit": 2,
+ "befund": "Unauffälliges Handgelenk mit Hand seitlich bei einem Erwachsenen: Radius und Ulna projizieren sich übereinander, Handwurzel, Mittelhand und Finger überlagern sich projektionsbedingt. Keine Frakturlinie und keine Fehlstellung, Weichteile unauffällig.",
+ "merkmale": [
+  "Radius und Ulna weitgehend übereinander projiziert, ohne Stufe",
+  "Handwurzel-, Mittelhand- und Fingerknochen ohne Frakturlinie",
+  "Keine Fehlstellung im Handgelenk",
+  "Weichteile unauffällig, Wachstumsfugen geschlossen"
+ ],
+ "hinweise": [
+  "Überlagerungen sind in der Seitaufnahme normal – lass dich davon nicht verwirren.",
+  "Prüfe, ob Speiche, Mondbein, Kopfbein und drittes Mittelhandbein in einer Linie stehen.",
+  "Keine Bruchlinie, keine Stufe, schlanke Weichteile."
+ ],
+ "beschreibung": {"lokalisation": "Distaler Unterarm, Handgelenk und Hand seitlich (Erwachsener)", "morphologie": "Glatte Kortikalis, keine Fehlstellung", "verteilung": "—", "groesse": "—", "besonderheiten": "Projektionsbedingte Überlagerungen; heller Streifen am oberen Bildrand"}
+},
+{
+ "kt": "KT-0660",
+ "entity": "normalbefund-roentgen-sprunggelenk-fuss",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Unauffälliger Fuß mit Sprunggelenk in Schrägaufnahme: Die Mittelfußknochen sind fächerförmig nebeneinander dargestellt; distaler Unterschenkel, Talus, Kalkaneus, Fußwurzel, Mittelfuß und Zehen zeigen keine Bruchlinie oder Fehlstellung, die Gelenkspalten sind regelrecht.",
+ "merkmale": [
+  "Mittelfußknochen fächerförmig und überlagerungsarm dargestellt",
+  "Fußwurzel, Mittelfuß und Zehen ohne Frakturlinie",
+  "Talus und Kalkaneus ohne Auffälligkeit",
+  "Gelenkspalten regelrecht, keine Fehlstellung"
+ ],
+ "hinweise": [
+  "In der Schrägaufnahme liegen die Mittelfußknochen nebeneinander wie ein Fächer – nutze das.",
+  "Verfolge jeden Mittelfußknochen von der Basis bis zum Köpfchen und die Gelenklinie zur Fußwurzel.",
+  "Überall glatte Konturen und gleichmäßige Gelenkspalten."
+ ],
+ "beschreibung": {"lokalisation": "Fuß und Sprunggelenk in Schrägprojektion (Erwachsener)", "morphologie": "Glatte Kortikalis, regelrechte Gelenkspalten", "verteilung": "—", "groesse": "—", "besonderheiten": "Die Schrägaufnahme zeigt Mittelfuß und Fußwurzel mit wenig Überlagerung"}
+},
+{
+ "kt": "KT-0661",
+ "entity": "distale-radiusfraktur",
+ "neben": ["Inkomplette metaphysäre Ulnafraktur", "Pronator-quadratus-Zeichen", "Weichteilschwellung"],
+ "schwierigkeit": 1,
+ "befund": "Seitliche Aufnahme des Handgelenks eines 11-jährigen Jungen: Die distale Radiusmetaphyse ist komplett gebrochen, das distale Fragment ist gegen den Schaft verschoben und die Fragmentenden überlappen mit spitzem Kortikalissporn. Die Ulna ist auf ähnlicher Höhe inkomplett gebrochen; dazu Pronator-quadratus-Zeichen und Weichteilschwellung.",
+ "merkmale": [
+  "Komplette Fraktur der distalen Radiusmetaphyse",
+  "Distales Fragment gegenüber dem Schaft verschoben, Fragmentenden überlappen",
+  "Spitzer Kortikalissporn an der Bruchstelle",
+  "Inkomplette metaphysäre Ulnafraktur auf ähnlicher Höhe",
+  "Palmarer Fettstreifen vorgewölbt bzw. verstrichen, Weichteile geschwollen"
+ ],
+ "hinweise": [
+  "Schau seitlich auf das Speichenende oberhalb der offenen Fuge.",
+  "Die beiden Knochenenden der Speiche sind gegeneinander verschoben und überlappen.",
+  "Ein spitzer Kortikalissporn, eine mitbeteiligte Elle und ein vorgewölbter palmarer Fettstreifen."
+ ],
+ "beschreibung": {"lokalisation": "Rechte distale Radius- und Ulnametaphyse (Kind)", "morphologie": "Komplette verschobene Radiusfraktur mit Fragmentüberlappung, inkomplette Ulnafraktur", "verteilung": "Radius und Ulna auf ähnlicher Höhe", "groesse": "Deutlich verschoben", "besonderheiten": "Pronator-quadratus-Zeichen und Weichteilschwellung als indirekte Zeichen; offene Wachstumsfugen"}
+},
+{
+ "kt": "KT-0663",
+ "entity": "gruenholzfraktur",
+ "schwierigkeit": 2,
+ "befund": "Seitliche Aufnahme des Handgelenks eines 4-jährigen Jungen: Etwa 1 cm oberhalb der Wachstumsfugen sind Radius und Ulna gemeinsam abgeknickt. Die Kortikalis zeigt eine scharfe Knick- bzw. Stauchungsstelle ohne komplette Durchtrennung, die distalen Abschnitte stehen leicht abgewinkelt.",
+ "merkmale": [
+  "Gemeinsamer Achsknick von distaler Radius- und Ulnametaphyse",
+  "Scharfe Knickbildung bzw. Stauchung der Kortikalis ohne komplette Durchtrennung",
+  "Distale Abschnitte leicht abgewinkelt",
+  "Lage etwa 1 cm proximal der Wachstumsfugen",
+  "Kleine rundliche Epiphysenkerne, breit offene Fugen (Kleinkind)"
+ ],
+ "hinweise": [
+  "Lege gedanklich ein Lineal an Speiche und Elle an: Verlaufen sie gerade?",
+  "Knapp oberhalb der Fugen knicken beide Knochen gemeinsam ab.",
+  "Die Kortikalis ist scharf eingeknickt, aber nicht ganz durchtrennt – der Knochen ist abgewinkelt."
+ ],
+ "beschreibung": {"lokalisation": "Linke distale Radius- und Ulnametaphyse (Kleinkind)", "morphologie": "Scharfe Knickbildung der Kortikalis ohne komplette Durchtrennung", "verteilung": "Radius und Ulna gemeinsam auf gleicher Höhe", "groesse": "Leichter Achsknick, etwa 1 cm proximal der Fugen", "besonderheiten": "Jüngstes Kind der Handgelenkserie; laut Datensatz Übergang zur Wulstfraktur"}
+},
+{
+ "kt": "KT-0665",
+ "entity": "normalbefund-roentgen-handgelenk-kind",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Unauffälliges Handgelenk einer 16-Jährigen a.p.: Die distalen Wachstumsfugen von Radius und Ulna sind nur noch als schmale Linien abgrenzbar und weitgehend verknöchert, alle Handwurzelknochen sind vollständig ausgebildet. Keine Frakturlinie, keine Kortikalisunterbrechung.",
+ "merkmale": [
+  "Distale Fugen von Radius und Ulna nur noch als schmale Linien, weitgehend verknöchert",
+  "Alle Handwurzelknochen vollständig ausgebildet",
+  "Gelenkspalten gleichmäßig weit",
+  "Kortikalis durchgehend, Weichteile unauffällig"
+ ],
+ "hinweise": [
+  "Die schmalen Linien am Speichen- und Ellenende sind Reste der Wachstumsfugen.",
+  "Sie verlaufen glatt und gleichmäßig – genau dort, wo Fugen liegen.",
+  "Keine weitere Linie, Stufe oder Vorwölbung an der Kortikalis."
+ ],
+ "beschreibung": {"lokalisation": "Linkes Handgelenk mit distalem Unterarm (Jugendliche)", "morphologie": "Glatte Kortikalis, schmale, fast geschlossene Fugen", "verteilung": "—", "groesse": "—", "besonderheiten": "16-Jährige kurz vor dem Fugenschluss; das Bild nähert sich dem des Erwachsenen"}
+},
+{
+ "kt": "KT-0666",
+ "entity": "normalbefund-roentgen-handgelenk-kind",
+ "frage": "Wie lautet dein Befund?",
+ "schwierigkeit": 2,
+ "befund": "Unauffälliges Handgelenk einer 12-Jährigen seitlich: Radius und Ulna projizieren sich übereinander, die distale Radiusfuge ist offen und regelrecht weit. Die Kortikalis ist glatt, der Pronator-Fettstreifen nicht vorgewölbt und die Weichteile sind nicht geschwollen.",
+ "merkmale": [
+  "Distale Radiusfuge offen und regelrecht weit",
+  "Kortikalis glatt, ohne Wulst oder Stufe",
+  "Pronator-quadratus-Fettstreifen nicht vorgewölbt",
+  "Keine Weichteilschwellung"
+ ],
+ "hinweise": [
+  "Achte in der Seitaufnahme auf die Fuge, die Kortikalis und die Weichteile an der Hohlhandseite.",
+  "Die Fuge ist gleichmäßig weit, das Knochenende sitzt gerade.",
+  "Der palmare Fettstreifen ist schmal und gerade, die Weichteile sind schlank."
+ ],
+ "beschreibung": {"lokalisation": "Rechtes Handgelenk mit distalem Unterarm, seitlich (Kind)", "morphologie": "Glatte Kortikalis, offene regelrechte Fuge", "verteilung": "—", "groesse": "—", "besonderheiten": "12-jährige Patientin; Handwurzel und Mittelhand überlagern sich projektionsbedingt"}
+}
+]
+}

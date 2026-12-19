@@ -1,0 +1,93 @@
+{
+"vergleiche": [
+{
+ "id": "wulst-vs-gruenholz-vs-komplett",
+ "titel": "Wulst, Grünholz oder kompletter Bruch?",
+ "entities": ["wulstfraktur", "gruenholzfraktur", "distale-radiusfraktur"],
+ "merkmale": [
+  {"merkmal": "Kortikalis", "werte": {"wulstfraktur": "Nur gestaucht und vorgewölbt, nirgends durchtrennt", "gruenholzfraktur": "Auf einer Seite eingeknickt oder gebrochen, Gegenseite verbogen, aber verbunden", "distale-radiusfraktur": "Ringsum durchtrennt"}},
+  {"merkmal": "Achsknick", "werte": {"wulstfraktur": "Keiner oder kaum", "gruenholzfraktur": "Typisch vorhanden", "distale-radiusfraktur": "Oft Abkippung und Verschiebung der Fragmente"}},
+  {"merkmal": "Bruchlinie", "werte": {"wulstfraktur": "Keine durchgehende Linie, nur Stufe oder Delle", "gruenholzfraktur": "Umschriebene Knickstelle, nicht durchgehend", "distale-radiusfraktur": "Durchgehende Linie oder Verdichtungsband"}},
+  {"merkmal": "Stabilität", "werte": {"wulstfraktur": "Stabil", "gruenholzfraktur": "Kann nach der Reposition zurückfedern", "distale-radiusfraktur": "Oft instabil, kann im Gips abrutschen"}},
+  {"merkmal": "Typische Patienten", "werte": {"wulstfraktur": "Kinder mit elastischem, wachsendem Knochen", "gruenholzfraktur": "Kinder, besonders jüngere", "distale-radiusfraktur": "Kinder, Jugendliche und ältere Erwachsene mit Osteoporose"}},
+  {"merkmal": "Behandlung", "werte": {"wulstfraktur": "Etwa 3 Wochen Schiene oder Gips", "gruenholzfraktur": "Gips, bei deutlichem Knick Reposition und Röntgenkontrolle", "distale-radiusfraktur": "Gips; bei Verschiebung Reposition, beim Kind Drähte, beim Erwachsenen oft Platte"}}
+ ],
+ "fazit": "Entscheidend sind Kortikalis und Achse: Delle ohne Knick ist eine Wulstfraktur, Knick mit erhaltener Gegenseite eine Grünholzfraktur, Durchtrennung ringsum eine komplette Fraktur."
+},
+{
+ "id": "weichteilschwellung-vs-wulst-vs-normal",
+ "titel": "Nur Schwellung, Wulst oder normal?",
+ "entities": ["weichteilschwellung-ohne-fraktur", "wulstfraktur", "normalbefund-roentgen-handgelenk-kind"],
+ "merkmale": [
+  {"merkmal": "Kortikalis", "werte": {"weichteilschwellung-ohne-fraktur": "Überall glatt", "wulstfraktur": "Kleine Vorwölbung oder Knick", "normalbefund-roentgen-handgelenk-kind": "Glatt und gleichmäßig geschwungen"}},
+  {"merkmal": "Weichteile", "werte": {"weichteilschwellung-ohne-fraktur": "Umschrieben verbreitert und vorgewölbt", "wulstfraktur": "Oft nur gering geschwollen", "normalbefund-roentgen-handgelenk-kind": "Schlank"}},
+  {"merkmal": "Wachstumsfuge", "werte": {"weichteilschwellung-ohne-fraktur": "Gleichmäßig weit", "wulstfraktur": "Unverändert, die Stauchung liegt in der Metaphyse oberhalb", "normalbefund-roentgen-handgelenk-kind": "Glatt begrenzt und gleich breit"}},
+  {"merkmal": "Bedeutung", "werte": {"weichteilschwellung-ohne-fraktur": "Prellung oder okkulte Fraktur", "wulstfraktur": "Stabile Fraktur", "normalbefund-roentgen-handgelenk-kind": "Keine sichtbare Verletzung"}},
+  {"merkmal": "Vorgehen", "werte": {"weichteilschwellung-ohne-fraktur": "Bei Knochendruckschmerz ruhigstellen und nach 7–10 Tagen kontrollieren", "wulstfraktur": "Etwa 3 Wochen ruhigstellen", "normalbefund-roentgen-handgelenk-kind": "Nach Beschwerden behandeln; bei Druckschmerz über der Fuge trotzdem an okkulte Fraktur denken"}}
+ ],
+ "fazit": "Erst die Kortikalis lückenlos nachfahren, dann die Weichteile ansehen: Eine Schwellung ohne Knochenbefund ist kein Freispruch, sondern ein Grund zur Kontrolle."
+},
+{
+ "id": "fugenverletzung-vs-metaphysaerer-bruch",
+ "titel": "Fugenverletzung oder metaphysärer Bruch?",
+ "entities": ["salter-harris-ii-fraktur", "distale-radiusfraktur"],
+ "merkmale": [
+  {"merkmal": "Verlauf der Bruchlinie", "werte": {"salter-harris-ii-fraktur": "Durch die Wachstumsfuge, Austritt durch die Metaphyse", "distale-radiusfraktur": "Quer durch die Metaphyse oberhalb der Fuge"}},
+  {"merkmal": "Wachstumsfuge", "werte": {"salter-harris-ii-fraktur": "Epiphyse gleitet in der Fuge gegen die Metaphyse, Fuge einseitig erweitert", "distale-radiusfraktur": "Intakt; Epiphyse, Fuge und unteres Metaphysenstück bewegen sich gemeinsam"}},
+  {"merkmal": "Typisches Zusatzzeichen", "werte": {"salter-harris-ii-fraktur": "Dreieckiger Metaphysenkeil (Thurston-Holland-Fragment)", "distale-radiusfraktur": "Verdichtungsband a.p., seitlich dorsale Abkippung und Pronator-quadratus-Zeichen"}},
+  {"merkmal": "Risiko einer Wachstumsstörung", "werte": {"salter-harris-ii-fraktur": "Gering, aber vorhanden – Verlaufskontrollen", "distale-radiusfraktur": "Gering, die Fuge ist nicht verletzt"}},
+  {"merkmal": "AO-Kinderklassifikation", "werte": {"salter-harris-ii-fraktur": "E (epiphysär), z. B. 23r-E/2.1", "distale-radiusfraktur": "M (metaphysär), z. B. 23r-M/3.1"}},
+  {"merkmal": "Reposition", "werte": {"salter-harris-ii-fraktur": "Früh und schonend, keine späten oder wiederholten Versuche", "distale-radiusfraktur": "Geschlossen; bei Instabilität Drähte beim Kind, Platte beim Erwachsenen"}}
+ ],
+ "fazit": "Frage immer: Läuft der Bruch durch die Fuge (Epiphyse verschoben, Metaphysenkeil) oder oberhalb davon quer durch die Metaphyse?"
+},
+{
+ "id": "heilung-vs-heilungsstoerung",
+ "titel": "Heilung oder Heilungsstörung?",
+ "entities": ["fraktur-in-heilung", "implantatversagen"],
+ "merkmale": [
+  {"merkmal": "Kallus", "werte": {"fraktur-in-heilung": "Feine Periostreaktion oder Kallus, der den Spalt zunehmend überbrückt", "implantatversagen": "Oft viel wolkiger Kallus, aber ohne Brücke"}},
+  {"merkmal": "Frakturspalt", "werte": {"fraktur-in-heilung": "Wird schmaler, die Ränder verdichten sich", "implantatversagen": "Bleibt über Monate offen"}},
+  {"merkmal": "Implantat", "werte": {"fraktur-in-heilung": "Intakt, falls vorhanden", "implantatversagen": "Gebrochen, gelockert oder gewandert"}},
+  {"merkmal": "Zeitpunkt", "werte": {"fraktur-in-heilung": "Wochen nach dem Unfall, beim Kind schneller als beim Erwachsenen", "implantatversagen": "Meist Monate nach der Operation"}},
+  {"merkmal": "Klinik", "werte": {"fraktur-in-heilung": "Abnehmende Schmerzen, Bruch zunehmend fest", "implantatversagen": "Neue oder zunehmende Belastungsschmerzen, eventuell Fehlstellung"}},
+  {"merkmal": "Konsequenz", "werte": {"fraktur-in-heilung": "Weiter wie geplant, Ruhigstellung beenden, wenn durchbaut", "implantatversagen": "Revision mit stabilerer Versorgung, Infektion ausschließen"}}
+ ],
+ "fazit": "Kallus allein ist kein Erfolg: Entscheidend ist, ob er den Spalt überbrückt – viel Kallus ohne Brücke plus gebrochenes Implantat bedeutet gestörte Heilung."
+}
+],
+"reihen": [
+{
+ "id": "kindliches-handgelenk-schweregrad",
+ "titel": "Kindliches Handgelenk: von der Schwellung bis zum kompletten Bruch",
+ "frage": "Ordne die Bilder nach der Schwere der Knochenverletzung, von leicht nach schwer. Die Bilder stammen von verschiedenen Kindern.",
+ "schritte": [
+  {"kt": "KT-0281", "label": "Weichteilschwellung ohne Frakturnachweis", "text": "Nur die Weichteile am Handrücken sind verbreitert, Kortikalis und Fugen sind intakt – keine sichtbare Knochenverletzung (9-jähriges Mädchen)."},
+  {"kt": "KT-0275", "label": "Wulstfraktur", "text": "Kleine Vorwölbung der Kortikalis ohne durchgehende Bruchlinie und ohne Achsknick – stabil (10-jähriges Mädchen, anderes Kind)."},
+  {"kt": "KT-0663", "label": "Grünholz- bzw. Biegungsfraktur", "text": "Radius und Ulna sind abgeknickt, die Kortikalis ist eingeknickt, aber nicht ganz durchtrennt – mit Achsknick (4-jähriger Junge)."},
+  {"kt": "KT-0661", "label": "Komplette verschobene Fraktur", "text": "Der Radius ist ganz durchgebrochen, die Fragmente sind verschoben und überlappen, dazu Pronator-quadratus-Zeichen und Schwellung (11-jähriger Junge)."}
+ ]
+},
+{
+ "id": "frakturheilung-verlauf",
+ "titel": "Frakturheilung: vom frischen Bruch zum Kallus",
+ "frage": "Ordne die Aufnahmen nach dem Heilungsverlauf, vom frischen Bruch bis zur sichtbaren Knochenneubildung. Die Aufnahmen stammen von verschiedenen Patienten.",
+ "schritte": [
+  {"kt": "KT-0271", "label": "Frischer Bruch (Erstuntersuchung)", "text": "Frakturzone mit Verdichtungsband durch eingestauchte Fragmente, noch ohne verdichtete Ränder und ohne neuen Knochen (15-Jähriger, Erstuntersuchung)."},
+  {"kt": "KT-0283", "label": "Ruhigstellung im Gips", "text": "Achsengerechte Stellung im Gips, die Bruchlinie ist fein und noch sichtbar; die Kontrolle soll eine erneute Verschiebung ausschließen (16-Jähriger, dritte Untersuchung)."},
+  {"kt": "KT-0279", "label": "Periostreaktion und Kallus", "text": "Verdichtete Bruchränder und eine feine neue Knochenschicht entlang der Kortikalis zeigen die laufende Heilung (8-Jähriger, vierte Untersuchung)."}
+ ]
+},
+{
+ "id": "skelettreife-handgelenk",
+ "titel": "Skelettreife: Wachstumsfugen nach Alter ordnen",
+ "frage": "Ordne die Bilder nach dem Skelettalter, vom jüngsten zum ältesten Patienten. Es sind verschiedene Patienten.",
+ "schritte": [
+  {"kt": "KT-0663", "label": "Kleinkind (4 Jahre)", "text": "Kleine, rundliche Epiphysenkerne und breit offene Fugen."},
+  {"kt": "KT-0286", "label": "Schulkind (9 Jahre)", "text": "Fugen offen, glatt und gleichmäßig breit; Handwurzelknochen altersentsprechend verknöchert, aber noch rundlich."},
+  {"kt": "KT-0665", "label": "Jugendliche (16 Jahre)", "text": "Fugen nur noch als schmale Linien, weitgehend verknöchert; alle Handwurzelknochen vollständig ausgebildet."},
+  {"kt": "KT-0054", "label": "Erwachsener", "text": "Wachstumsfugen geschlossen – an den Knochenenden ist kein Aufhellungsband mehr zu sehen."}
+ ]
+}
+]
+}

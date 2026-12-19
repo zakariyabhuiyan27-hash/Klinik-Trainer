@@ -1,0 +1,212 @@
+{
+  "entities": [
+    {
+      "id": "pneumothorax",
+      "art": "krankheit",
+      "name": "Pneumothorax",
+      "synonyme": ["Pneu", "PTX", "Spontanpneumothorax", "Lungenkollaps", "pneumothorax"],
+      "teilrichtig": ["Luft im Pleuraraum", "freie Luft im Thorax"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "notfall", "chir"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Feine weiße Linie der zurückgewichenen Lungenoberfläche (viszerale Pleura), dahinter ein schwarzer Saum ganz ohne Lungengefäße – im Stehen meist an der Lungenspitze.",
+      "merkmale": [
+        "Feine, bogige Pleuralinie (Rand der zurückgewichenen Lunge)",
+        "Peripher der Linie vermehrte Transparenz ohne jede Gefäßzeichnung",
+        "Im Stehen sammelt sich die Luft apikal, im Liegen vorn-basal (tiefer, spitzer Randwinkel = „deep sulcus sign“)",
+        "Großer Befund: Lunge liegt als kollabierter Weichteilschatten am Hilus",
+        "Spannungszeichen: Mediastinum zur Gegenseite verlagert, Zwerchfell tief und abgeflacht"
+      ],
+      "pathophysiologie": "Normalerweise hält ein Unterdruck im Pleuraspalt (Spalt zwischen Lungenfell und Rippenfell) die Lunge an der Brustwand. Gelangt Luft hinein – durch geplatzte Bläschen an der Lungenspitze (Blebs, Bullae), durch Verletzung oder ärztliche Eingriffe –, geht der Unterdruck verloren und die Lunge zieht sich durch ihre Eigenelastizität zum Hilus zurück. Wirkt das Leck wie ein Ventil, steigt der Druck mit jedem Atemzug (Spannungspneumothorax): Mediastinum und Hohlvenen werden abgedrückt, der Kreislauf bricht zusammen.",
+      "ddx": [
+        {"name": "Hautfalte", "abgrenzung": "Eine Hautfalte ist eher ein breiter Dichtesprung als eine feine weiße Linie, läuft oft über die Thoraxgrenze hinaus, und jenseits davon sind weiterhin Lungengefäße sichtbar."},
+        {"name": "Bulla", "abgrenzung": "Eine Emphysemblase (Bulla) ist rund und zur Brustwand hin konkav begrenzt, oft mit feinen Septen; die Pleuralinie eines Pneumothorax verläuft dagegen parallel zur Brustwand."},
+        {"name": "Skapularand", "abgrenzung": "Der Schulterblattrand lässt sich bis außerhalb des Thorax in das Schulterblatt verfolgen, und die Lungengefäße reichen über ihn hinaus."},
+        {"name": "Lungenemphysem", "abgrenzung": "Beim Emphysem sind beide Lungen gleichmäßig überbläht; die Gefäße sind spärlich, aber bis in die Peripherie vorhanden, und eine abgrenzbare Pleuralinie fehlt."}
+      ],
+      "klinik": "Plötzlicher, einseitiger, stechender Brustschmerz mit Atemnot, oft in Ruhe. Auf der betroffenen Seite abgeschwächtes Atemgeräusch und hypersonorer (überlauter) Klopfschall. Beim Spannungspneumothorax kommen niedriger Blutdruck, Herzrasen, gestaute Halsvenen und zunehmende Zyanose (Blaufärbung von Haut und Lippen) hinzu.",
+      "diagnostik": "Standard ist der Röntgen-Thorax p.a. (posterior-anterior, von hinten nach vorn durchstrahlt) im Stehen; Exspirationsaufnahmen sind nicht nötig. Am Krankenbett und im Schockraum ist die Sonographie sehr empfindlich: Fehlendes Lungengleiten und der „Lungenpunkt“ beweisen den Befund. Die CT (Computertomographie) zeigt kleine Befunde und Ursachen wie Bullae. Ein Spannungspneumothorax ist eine klinische Diagnose – nicht auf das Bild warten.",
+      "therapie": "Kleiner, beschwerdearmer Erstbefund: Beobachtung, ggf. Sauerstoff und Röntgenkontrolle. Bei Atemnot oder großem Befund: Nadelaspiration oder Thoraxdrainage (dünnlumige oder Bülau-Drainage). Spannungspneumothorax: sofortige Entlastung durch Nadeldekompression oder Fingerthorakostomie, danach Drainage. Bei Rezidiv oder anhaltendem Luftleck: VATS (videoassistierte Thorakoskopie, Schlüssellochoperation) mit Entfernung der Bullae und Pleurodese (Verkleben der Pleurablätter).",
+      "pruefung": [
+        "Primärer Spontanpneumothorax: typisch junge, große, schlanke Männer, oft Raucher.",
+        "Sekundärer Pneumothorax bei Lungenerkrankung wie COPD (chronisch obstruktive Lungenerkrankung) oder Mukoviszidose – auch kleine Befunde sind hier gefährlich.",
+        "Spannungspneumothorax = klinische Diagnose, sofort entlasten: 2. ICR (Interkostalraum, Zwischenrippenraum) medioklavikulär oder 4./5. ICR vordere bis mittlere Axillarlinie.",
+        "Bülau-Drainage: 4./5. ICR in der mittleren Axillarlinie, am Oberrand der Rippe (Gefäß-Nerven-Bündel liegt am Unterrand).",
+        "Im Liegen (Schockraum, Intensiv) sammelt sich die Luft vorn-basal: „deep sulcus sign“."
+      ],
+      "merksatz": "Weiße Linie, dahinter leer – da fehlt die Lunge, die Luft kam her. Gefäße hinter der Linie? Dann ist es nur die Hautfalten-Mine.",
+      "fall": {
+        "leitsymptom": "Ein 22-jähriger, großer, schlanker Mann kommt mit plötzlich aufgetretenen, stechenden Schmerzen in der rechten Brustseite und Luftnot in die Notaufnahme.",
+        "anamnese": [
+          "Beschwerden begannen in Ruhe auf dem Sofa",
+          "raucht etwa 10 Zigaretten am Tag",
+          "keine Vorerkrankungen, kein Unfall"
+        ],
+        "befund": [
+          "Atemfrequenz 22/min, SpO₂ (Sauerstoffsättigung) 94 % bei Raumluft",
+          "Blutdruck 125/80 mmHg, Puls 96/min",
+          "rechts abgeschwächtes Atemgeräusch und hypersonorer Klopfschall",
+          "Halsvenen nicht gestaut, Trachea mittelständig"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Röntgen-Thorax p.a. im Stehen (alternativ Thoraxsonographie)", "ok": true, "warum": "Der Patient ist kreislaufstabil – das Bild sichert die Diagnose und zeigt die Größe. Die Sonographie (fehlendes Lungengleiten) ist eine schnelle Alternative."},
+            {"t": "Sofortige Nadeldekompression ohne Bildgebung", "ok": false, "warum": "Nur bei Spannungszeichen mit Kreislaufinstabilität nötig; Blutdruck, Halsvenen und Trachealage sind hier unauffällig."},
+            {"t": "CT-Angiographie (Computertomographie mit Kontrastmittel) der Lungenarterien", "ok": false, "warum": "Sie sucht eine Lungenembolie; der einseitig hypersonore Klopfschall beim jungen, schlanken Raucher passt viel besser zu Luft im Pleuraspalt."},
+            {"t": "Belastungs-EKG (Elektrokardiogramm unter Belastung)", "ok": false, "warum": "Ein Belastungstest bei akuter Luftnot ist gefährlich und beantwortet die Frage nicht."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild bestätigt den Verdacht: großer Befund rechts, der Patient bleibt luftnötig. Wie behandelst du?",
+          "optionen": [
+            {"t": "Nadelaspiration oder dünnlumige Thoraxdrainage", "ok": true, "warum": "Bei großem, symptomatischem Erstereignis wird die Luft abgeleitet, damit sich die Lunge wieder entfaltet."},
+            {"t": "Nur Beobachtung und Entlassung nach Hause", "ok": false, "warum": "Abwarten passt nur zu kleinen, beschwerdearmen Befunden – dieser Patient ist luftnötig."},
+            {"t": "Sofortige Talkum-Pleurodese als Ersttherapie", "ok": false, "warum": "Die Pleurodese (Verkleben der Pleurablätter) dient der Rezidivvorbeugung, nicht der Akuttherapie beim ersten Ereignis."},
+            {"t": "Hochdosierte Diuretika (entwässernde Medikamente)", "ok": false, "warum": "Diuretika entfernen Flüssigkeit, aber keine Luft aus dem Pleuraspalt."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "pleuraerguss",
+      "art": "krankheit",
+      "name": "Pleuraerguss",
+      "synonyme": ["Erguss", "Pleuraeffusion", "pleural effusion"],
+      "teilrichtig": ["Flüssigkeit im Thorax", "basale Verschattung"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "kardio", "onko"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Homogene Verschattung von unten mit nach lateral bogig ansteigender Oberkante (Meniskus) und verstrichenem Randwinkel.",
+      "merkmale": [
+        "Verstrichener (stumpfer) Randwinkel – frühestes Zeichen im p.a.-Bild",
+        "Homogene, lageabhängige Verschattung von basal",
+        "Meniskus: Oberkante steigt an der seitlichen Brustwand bogig an",
+        "Zwerchfell- und ggf. Herzkontur ausgelöscht (Silhouettenzeichen)",
+        "Großer Befund: Mediastinum zur Gegenseite verdrängt"
+      ],
+      "pathophysiologie": "Im Pleuraspalt befinden sich normalerweise nur wenige Milliliter Flüssigkeit. Ein Erguss entsteht, wenn mehr Flüssigkeit gebildet als abtransportiert wird: durch erhöhten Venendruck (Herzinsuffizienz) oder zu wenig Eiweiß im Blut (Leberzirrhose, nephrotisches Syndrom) – das ergibt ein eiweißarmes Transsudat – oder durch Entzündung bzw. Tumorbefall der Pleura mit undichten Gefäßen und gestörtem Lymphabfluss – das ergibt ein eiweißreiches Exsudat. Die Flüssigkeit folgt der Schwerkraft nach unten und steigt seitlich an der Brustwand hoch (Meniskus).",
+      "ddx": [
+        {"name": "Atelektase", "abgrenzung": "Eine Atelektase (luftleere, zusammengefallene Lunge) zieht Mediastinum und Zwerchfell zur kranken Seite (Volumenminderung) und hat keinen nach lateral ansteigenden Meniskus."},
+        {"name": "Pneumonie", "abgrenzung": "Eine Pneumonie ist fleckig bis flächig, oft mit Aerobronchogramm (luftgefüllte Bronchien in der Verdichtung), ohne glatte, lageabhängige Oberkante; der Randwinkel kann frei bleiben."},
+        {"name": "Pleuraschwarte", "abgrenzung": "Eine Pleuraschwarte (narbige Verdickung) ist nicht lageabhängig, folgt als Band der Brustwand und vermindert das Volumen; die Sonographie zeigt festes Gewebe statt Flüssigkeit."},
+        {"name": "Zwerchfellhochstand", "abgrenzung": "Beim Zwerchfellhochstand bleibt die Zwerchfellkuppel als glatte, scharfe Kontur sichtbar und der Randwinkel spitz."}
+      ],
+      "klinik": "Kleine Ergüsse machen oft keine Beschwerden. Größere führen zu Atemnot, manchmal zu Reizhusten und atemabhängigem Schmerz. Bei der Untersuchung: gedämpfter Klopfschall, abgeschwächtes Atemgeräusch und abgeschwächter Stimmfremitus (Vibrieren beim Sprechen) über der Flüssigkeit. Begleitsymptome verraten die Ursache: Beinödeme bei Herzinsuffizienz, Fieber bei Pneumonie, Gewichtsverlust bei Tumor.",
+      "diagnostik": "Die Sonographie ist am empfindlichsten (ab ca. 20 ml), zeigt Kammerungen und steuert die Punktion. Im Röntgen-Thorax p.a. (posterior-anterior, von hinten nach vorn durchstrahlt) ab ca. 200–300 ml sichtbar, im Seitbild früher. Bei unklarer Ursache diagnostische Punktion: Light-Kriterien trennen Transsudat und Exsudat; dazu Zellzahl, pH-Wert (Säuregrad), Glukose, Mikrobiologie und Zytologie (Suche nach Tumorzellen). Die CT (Computertomographie) zeigt Pleuraknoten und Tumoren.",
+      "therapie": "Ursache behandeln, z. B. Diuretika (entwässernde Medikamente) bei Herzinsuffizienz, Antibiotika bei Pneumonie. Große, belastende Ergüsse werden entlastend punktiert – höchstens ca. 1–1,5 l auf einmal wegen der Gefahr eines Reexpansionsödems. Kompliziert parapneumonischer Erguss oder Empyem (Eiter im Pleuraraum): Thoraxdrainage, ggf. Spülung oder Operation. Bösartiger, immer wiederkehrender Erguss: Pleurodese (Verkleben der Pleurablätter) oder dauerhaft liegender Pleurakatheter.",
+      "pruefung": [
+        "Light-Kriterien: Exsudat, wenn Eiweiß Erguss/Serum > 0,5 oder LDH (Laktatdehydrogenase) Erguss/Serum > 0,6 oder Erguss-LDH > 2/3 der oberen Serum-Normgrenze.",
+        "Häufigste Ursache eines Transsudats: Herzinsuffizienz (oft beidseits, rechts betont).",
+        "Nachweisgrenze: Sonographie ab ca. 20 ml, Röntgen-Seitbild ab ca. 50–75 ml, p.a.-Bild ab ca. 200 ml.",
+        "Entlastungspunktion: maximal ca. 1–1,5 l pro Sitzung (Reexpansionsödem).",
+        "Großer Erguss verdrängt das Mediastinum zur Gegenseite, eine Atelektase zieht es zur kranken Seite."
+      ],
+      "merksatz": "Wie Wasser im Glas: Am Rand kriecht es hoch – der Meniskus verrät den Erguss.",
+      "fall": {
+        "leitsymptom": "Ein 66-jähriger Mann bemerkt seit drei Wochen zunehmende Luftnot beim Treppensteigen.",
+        "anamnese": [
+          "früher starker Raucher, ca. 40 Packungsjahre",
+          "ungewollter Gewichtsverlust von 6 kg in 3 Monaten",
+          "trockener Reizhusten, kein Fieber"
+        ],
+        "befund": [
+          "rechts basal gedämpfter Klopfschall bis zur Mitte des Schulterblatts",
+          "dort abgeschwächtes Atemgeräusch und abgeschwächter Stimmfremitus",
+          "SpO₂ (Sauerstoffsättigung) 93 %, Temperatur 36,9 °C"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Thoraxsonographie und diagnostische Pleurapunktion", "ok": true, "warum": "Die Sonographie bestätigt Flüssigkeit und zeigt Kammerungen; die Punktion klärt Transsudat oder Exsudat und sucht Tumorzellen."},
+            {"t": "Sofortige Bronchoskopie ohne weitere Bildgebung", "ok": false, "warum": "Zuerst wird die Verschattung charakterisiert; die Spiegelung der Bronchien kommt später, wenn ein zentraler Tumor vermutet wird."},
+            {"t": "Antibiotikum und Kontrolle in zwei Wochen", "ok": false, "warum": "Es gibt keine Infektzeichen; Abwarten verzögert die Abklärung eines möglichen Tumors."},
+            {"t": "Echokardiographie als einzige Maßnahme", "ok": false, "warum": "Sinnvoll bei Verdacht auf Herzinsuffizienz, aber Gewichtsverlust und einseitiger Befund beim Raucher verlangen eine Punktion."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die Punktion ergibt ein blutiges Exsudat mit Tumorzellen; nach Entlastung kommt die Flüssigkeit rasch wieder. Was ist sinnvoll?",
+          "optionen": [
+            {"t": "Pleurodese oder dauerhaft liegender Pleurakatheter, dazu Tumortherapie", "ok": true, "warum": "Bei bösartigem, rasch nachlaufendem Erguss verhindert die Verklebung der Pleura oder ein Dauerkatheter wiederholte Punktionen und lindert die Luftnot."},
+            {"t": "Hochdosierte Diuretika", "ok": false, "warum": "Diuretika wirken bei Transsudaten durch Herzinsuffizienz, nicht bei einem tumorbedingten Exsudat."},
+            {"t": "Antibiotika über sechs Wochen", "ok": false, "warum": "Es liegt kein Empyem vor; Antibiotika ändern an einem malignen Erguss nichts."},
+            {"t": "Einmalige Punktion von 4 Litern", "ok": false, "warum": "Mehr als ca. 1–1,5 l auf einmal riskieren ein Reexpansionsödem, und das Nachlaufen wird nicht verhindert."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "pleuraschwarte",
+      "art": "krankheit",
+      "name": "Pleuraschwarte",
+      "synonyme": ["Pleuraverdickung", "Pleurafibrose", "Fibrothorax", "Pleuraschwiele", "pleural thickening"],
+      "teilrichtig": ["Pleuraveränderung", "Pleuranarbe"],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "chir"],
+      "gruppe": "Pleura und Mediastinum",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Band- oder mantelartige, nicht lageabhängige Verdichtung entlang der Brustwand, oft mit stumpfem Randwinkel und kleinerer (volumengeminderter) Thoraxhälfte.",
+      "merkmale": [
+        "Glattes bis welliges Weichteilband entlang der seitlichen Thoraxwand",
+        "Nicht lageabhängig, keine Meniskusform",
+        "Stumpfer, ausgefüllter Randwinkel",
+        "Ausgedehnte Form: Lunge mantelartig umschlossen, Thoraxhälfte volumengemindert",
+        "Oft Hinweise auf die Ursache: Operationsmaterial, Clips, Verkalkungen"
+      ],
+      "pathophysiologie": "Nach Entzündung oder Blutung im Pleuraraum (Empyem, Hämatothorax, Tuberkulose) oder nach Operation und Bestrahlung bildet sich Narbengewebe zwischen Lungenfell und Rippenfell. Dieses Bindegewebe verdickt und verklebt die Pleurablätter. Ausgedehnte Schwarten umschließen die Lunge wie ein Panzer (Fibrothorax); sie kann sich nicht mehr ausdehnen, und es entsteht eine restriktive Ventilationsstörung (die Lunge ist „gefesselt“).",
+      "ddx": [
+        {"name": "Pleuraerguss", "abgrenzung": "Ein Erguss ist lageabhängig, steigt mit Meniskus nach lateral an und kann das Mediastinum verdrängen; die Sonographie zeigt echofreie Flüssigkeit statt festem Gewebe."},
+        {"name": "Pleuramesotheliom", "abgrenzung": "Das Mesotheliom (bösartiger Pleuratumor, meist nach Asbestkontakt) ist knotig, oft dicker als 1 cm, umgreift die Lunge ringförmig einschließlich der mediastinalen Pleura und wächst im Verlauf."},
+        {"name": "Pleurakarzinose", "abgrenzung": "Pleurametastasen zeigen knotige Verdickungen, meist mit Erguss, bei bekanntem Tumorleiden."},
+        {"name": "Pleuraplaques", "abgrenzung": "Asbest-Plaques sind umschriebene, oft verkalkte Platten an Zwerchfell und hinterer seitlicher Brustwand, meist beidseits, und lassen den Randwinkel in der Regel frei."}
+      ],
+      "klinik": "Kleine Schwarten machen keine Beschwerden und sind Zufallsbefunde. Ausgedehnte Schwarten führen zu Atemnot bei Belastung, weil sich die Lunge nicht mehr ausdehnen kann. Bei der Untersuchung: gedämpfter Klopfschall, abgeschwächtes Atemgeräusch und eine eingezogene, bei der Atmung nachschleppende Thoraxhälfte.",
+      "diagnostik": "Röntgen-Thorax als Erstbefund. Die Sonographie unterscheidet festes Gewebe von Flüssigkeit. Die CT (Computertomographie) zeigt Dicke, Ausdehnung, Verkalkungen und Warnzeichen eines Tumors (knotig, dicker als 1 cm, ringförmig, mediastinale Pleura beteiligt). Die Lungenfunktion misst die Restriktion; bei Tumorverdacht folgt eine Biopsie.",
+      "therapie": "Kleine Schwarten brauchen keine Therapie, ggf. nur Verlaufskontrolle. Atemphysiotherapie erhält die Beweglichkeit des Brustkorbs. Bei ausgeprägter Restriktion kann eine Dekortikation (operatives Abschälen der Schwarte) die Lunge wieder entfalten. Vorbeugen lässt sich durch frühe und vollständige Drainage von Empyemen und Hämatothoraces.",
+      "pruefung": [
+        "Häufige Ursachen: Empyem, Hämatothorax, Tuberkulose, Thoraxoperation, Bestrahlung, Asbest.",
+        "Ausgedehnte Schwarte (Fibrothorax) → restriktive Ventilationsstörung: VK (Vitalkapazität) und TLC (totale Lungenkapazität) vermindert.",
+        "Warnzeichen für Bösartigkeit in der CT: knotig, dicker als 1 cm, ringförmig, mediastinale Pleura beteiligt.",
+        "Pleuraplaques sind gutartige Marker einer Asbestbelastung; Asbestose und Mesotheliom sind anerkannte Berufskrankheiten.",
+        "Therapie der Wahl bei relevanter Restriktion: Dekortikation."
+      ],
+      "merksatz": "Erguss fließt, Schwarte bleibt: Die Schwarte ist ein Panzer, in dem die Lunge nicht mehr atmen kann.",
+      "fall": {
+        "leitsymptom": "Ein 58-jähriger Mann klagt über langsam zunehmende Atemnot beim Bergaufgehen.",
+        "anamnese": [
+          "vor zwei Jahren schwere Pneumonie rechts mit eitrigem Pleurainfekt, damals erst spät drainiert",
+          "seitdem nie mehr ganz beschwerdefrei",
+          "Nichtraucher, kein Gewichtsverlust"
+        ],
+        "befund": [
+          "rechte Thoraxhälfte flacher und bei der Atmung nachschleppend",
+          "rechts basal gedämpfter Klopfschall und abgeschwächtes Atemgeräusch",
+          "Lungenfunktion: Vitalkapazität 62 % des Solls, FEV1/FVC (Einsekundenkapazität im Verhältnis zur forcierten Vitalkapazität) normal"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "CT (Computertomographie) des Thorax", "ok": true, "warum": "Die CT zeigt Ausdehnung, Dicke und Verkalkung der Pleuraveränderung sowie mögliche Tumorzeichen – Grundlage für die Therapieplanung."},
+            {"t": "Sofortige Pleurapunktion ohne weitere Bildgebung", "ok": false, "warum": "Eine Punktion setzt Flüssigkeit voraus; nach Vorgeschichte und Befund ist eher narbiges Gewebe zu erwarten. Erst Sonographie bzw. CT."},
+            {"t": "Bronchospasmolyse-Test bei Verdacht auf Asthma", "ok": false, "warum": "FEV1/FVC ist normal – es liegt eine restriktive, keine obstruktive Störung vor."},
+            {"t": "Herzkatheteruntersuchung", "ok": false, "warum": "Nichts spricht für eine koronare Herzkrankheit; die Ursache der Atemnot liegt an der Pleura."}
+          ]
+        },
+        "therapie": {
+          "frage": "Die CT zeigt eine ausgedehnte, narbige Verdickung, die die rechte Lunge einmauert; kein Tumorhinweis. Wie behandelst du?",
+          "optionen": [
+            {"t": "Dekortikation (operatives Entfernen der Schwarte) und Atemphysiotherapie", "ok": true, "warum": "Bei relevanter Restriktion kann sich die Lunge nur wieder entfalten, wenn der narbige Panzer entfernt wird."},
+            {"t": "Langzeit-Antibiotikatherapie", "ok": false, "warum": "Die Infektion ist ausgeheilt; Antibiotika lösen keine Narbe."},
+            {"t": "Pleurodese mit Talkum", "ok": false, "warum": "Die Pleurodese verklebt die Pleurablätter zusätzlich – das Gegenteil dessen, was die gefesselte Lunge braucht."},
+            {"t": "Hochdosierte Diuretika", "ok": false, "warum": "Es gibt keine Flüssigkeit auszuschwemmen; die Verdichtung ist festes Narbengewebe."}
+          ]
+        }
+      }
+    }
+  ]
+}

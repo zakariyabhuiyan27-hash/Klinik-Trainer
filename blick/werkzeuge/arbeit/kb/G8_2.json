@@ -1,0 +1,262 @@
+{
+  "entities": [
+    {
+      "id": "normale-kolonschleimhaut",
+      "art": "gewebe",
+      "name": "Normale Kolonschleimhaut",
+      "synonyme": ["Normale Dickdarmschleimhaut", "Normale Kolonmukosa", "Kolonmukosa", "Kolonschleimhaut", "Dickdarmschleimhaut", "Dickdarmmukosa", "Dickdarmkrypten", "Normal colon mucosa"],
+      "teilrichtig": ["Darmschleimhaut", "Schleimhaut", "Drüsengewebe", "Krypten", "Becherzellen"],
+      "fach": "histo",
+      "faecher": ["histo", "patho", "gastro"],
+      "gruppe": "Schleimhaut und lymphatisches Gewebe",
+      "stufe": "vorklinik",
+      "relevanz": 3,
+      "kurzbild": "Regelmäßige, schlauchförmige Krypten voller Becherzellen mit kleinen, basal aufgereihten Kernen; dazwischen Lamina propria mit Lymphozyten und Plasmazellen.",
+      "merkmale": [
+        "Regelmäßige Krypten (schlauchförmige Drüsen), im Querschnitt rosettenartig um ein kleines Lumen",
+        "Sehr viele Becherzellen mit großen, blass grau-blauen Schleimvakuolen",
+        "Kleine, gleichförmige Kerne am basalen Zellpol (erhaltene Kernpolarität)",
+        "Lamina propria (Bindegewebsschicht der Schleimhaut) mit Lymphozyten, Plasmazellen und einzelnen eosinophilen Granulozyten",
+        "Keine Zotten, anders als im Dünndarm"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Die Dickdarmschleimhaut entzieht dem Stuhl Wasser und Salze und bildet Schleim, der den Stuhl gleitfähig macht und die Oberfläche schützt. Dafür hat sie keine Zotten, sondern tiefe, gerade Krypten mit resorbierenden Saumzellen und sehr vielen Becherzellen (schleimbildende Zellen). Stammzellen am Kryptengrund erneuern das Epithel innerhalb weniger Tage.",
+      "ddx": [
+        {"name": "Kolorektales Adenokarzinom", "abgrenzung": "Tumordrüsen haben große, längliche, mehrreihig gestapelte Kerne bis zur Zelloberfläche, deutliche Nukleolen und kaum Becherzellen; die Kernpolarität ist aufgehoben."},
+        {"name": "Tubuläres Adenom", "abgrenzung": "Im Adenom sind die Kerne vergrößert, länglich und bleistiftartig gestapelt, und die Becherzellen sind vermindert; in normaler Schleimhaut liegen kleine runde Kerne an der Basis."},
+        {"name": "Colitis ulcerosa", "abgrenzung": "Bei chronisch-entzündlicher Darmerkrankung sind die Krypten verzweigt und unregelmäßig, es gibt eine basale Plasmozytose (Plasmazellen bis zum Kryptengrund), Kryptenabszesse und Becherzellverlust."},
+        {"name": "Extrazellulärer Schleim (Muzin)", "abgrenzung": "Extrazellulärer Schleim liegt frei im Gewebe ohne Epithel; in normaler Schleimhaut liegt der Schleim innerhalb der Becherzellen einer geordneten Krypte."},
+        {"name": "Dünndarmschleimhaut", "abgrenzung": "Der Dünndarm hat Zotten (fingerförmige Ausstülpungen), weniger Becherzellen und Paneth-Zellen mit roten Granula am Kryptengrund."}
+      ],
+      "klinik": "Eine normale Schleimhautbiopsie schließt an dieser Stelle eine Entzündung und eine Neoplasie (Neubildung) aus. Bei chronischem wässrigem Durchfall wird trotz normaler Darmspiegelung biopsiert, weil eine mikroskopische Kolitis nur unter dem Mikroskop sichtbar ist.",
+      "diagnostik": "Schleimhaut wird bei der Koloskopie (Darmspiegelung) biopsiert. In der HE-Färbung (Hämatoxylin-Eosin-Färbung) beurteilt man Kryptenarchitektur, Becherzellgehalt und Entzündungszellen; Schleim lässt sich mit PAS (Perjodsäure-Schiff-Reaktion) oder Alcianblau zusätzlich anfärben.",
+      "therapie": "",
+      "pruefung": [
+        "Dickdarm: Krypten ohne Zotten; Dünndarm: Zotten und Krypten",
+        "Becherzellen nehmen vom Dünndarm zum Rektum hin zu",
+        "Lymphozyten, Plasmazellen und einzelne Eosinophile in der Lamina propria sind normal",
+        "Basale Plasmozytose und Kryptenarchitekturstörung sprechen für eine chronisch-entzündliche Darmerkrankung",
+        "Im Adenom und Karzinom gehen Becherzellen verloren, die Kerne werden groß, länglich und mehrreihig"
+      ],
+      "merksatz": "Im Dickdarm keine Zotten – nur Krypten wie Reagenzgläser im Ständer, gefüllt mit Becherzellen."
+    },
+    {
+      "id": "glatte-muskulatur",
+      "art": "gewebe",
+      "name": "Glatte Muskulatur",
+      "synonyme": ["Glattes Muskelgewebe", "Glatte Muskelzellen", "Muscularis propria", "Tunica muscularis", "Leiomyozyten", "Smooth muscle"],
+      "teilrichtig": ["Muskulatur", "Muskelgewebe"],
+      "fach": "histo",
+      "faecher": ["histo", "patho"],
+      "gruppe": "Binde-, Fett- und Muskelgewebe",
+      "stufe": "vorklinik",
+      "relevanz": 2,
+      "kurzbild": "Bündel spindelförmiger, kräftig rosa Zellen mit je einem zentralen, zigarrenförmigen Kern mit abgerundeten Enden, ohne Querstreifung.",
+      "merkmale": [
+        "Spindelförmige Zellen in Bündeln, parallel oder sich durchflechtend",
+        "Kräftig eosinophiles (rosa), fein fibrilläres (faseriges) Zytoplasma",
+        "Ein zentraler, länglicher, zigarrenförmiger Kern mit abgerundeten Enden",
+        "Im Querschnitt runde Kerne, teils mit hellem Hof um den Kern",
+        "Keine Querstreifung"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Glatte Muskulatur arbeitet unwillkürlich, gesteuert vom vegetativen Nervensystem. Im Darm sorgt die Muscularis propria (eigentliche Muskelschicht der Darmwand) aus innerer Ring- und äußerer Längsschicht für die Peristaltik (wellenförmige Bewegung, die den Inhalt weiterschiebt). Ihre Aktin- und Myosinfilamente liegen nicht in geordneten Sarkomeren (kleinsten Muskeleinheiten), deshalb fehlt die Querstreifung und sie kontrahiert langsam und ausdauernd.",
+      "ddx": [
+        {"name": "Tumorassoziiertes (desmoplastisches) Stroma", "abgrenzung": "Im Tumorstroma liegen ungeordnete, gewellte Kollagenfasern mit schmalen, spitzen, welligen Fibroblastenkernen und hellen Spalten; zigarrenförmige Kerne mit runden Enden fehlen."},
+        {"name": "Skelettmuskulatur", "abgrenzung": "Skelettmuskelfasern sind sehr breit, quergestreift und haben viele Kerne am Rand der Faser statt eines zentralen Kerns."},
+        {"name": "Herzmuskulatur", "abgrenzung": "Herzmuskelzellen sind verzweigt, quergestreift und durch Glanzstreifen (Zell-Zell-Verbindungen) verbunden."},
+        {"name": "Peripherer Nerv", "abgrenzung": "Nervengewebe ist blasser rosa, locker gewellt und hat schmale, S-förmig gewellte, spitze Kerne von Schwann-Zellen."}
+      ],
+      "klinik": "Beim kolorektalen Karzinom entspricht die Infiltration der Muscularis propria der Kategorie pT2. Gutartige Tumoren der glatten Muskulatur heißen Leiomyome (z. B. Myome der Gebärmutter), bösartige Leiomyosarkome. Störungen der Darmmuskulatur zeigen sich als Motilitätsstörungen (Bewegungsstörungen) wie Verstopfung.",
+      "diagnostik": "In der HE-Färbung (Hämatoxylin-Eosin) erkennt man glatte Muskulatur an Bündeln mit zigarrenförmigen Kernen. Immunhistochemisch sind die Zellen positiv für Desmin und Aktin der glatten Muskulatur; in der Elastica-van-Gieson-Färbung erscheint Muskulatur gelb und Kollagen rot.",
+      "therapie": "",
+      "pruefung": [
+        "Glatte Muskelzelle: ein zentraler, zigarrenförmiger Kern, keine Querstreifung",
+        "Die Schnittrichtung bestimmt das Kernbild: längs zigarrenförmig, quer rund",
+        "Muscularis propria: innere Ring- und äußere Längsschicht, dazwischen der Plexus myentericus (Auerbach-Plexus, Nervengeflecht für die Peristaltik)",
+        "Infiltration der Muscularis propria = pT2 beim kolorektalen Karzinom"
+      ],
+      "merksatz": "Glatt, rosa, Zigarre in der Mitte – so raucht der Darmmuskel."
+    },
+    {
+      "id": "fettgewebe",
+      "art": "gewebe",
+      "name": "Fettgewebe",
+      "synonyme": ["Weißes Fettgewebe", "Univakuoläres Fettgewebe", "Adipozyten", "Fettzellen", "Perikolisches Fettgewebe", "Mesenteriales Fettgewebe", "Adipose tissue"],
+      "teilrichtig": ["Bindegewebe"],
+      "fach": "histo",
+      "faecher": ["histo", "patho"],
+      "gruppe": "Binde-, Fett- und Muskelgewebe",
+      "stufe": "vorklinik",
+      "relevanz": 2,
+      "kurzbild": "Große, optisch leere, polygonale Zellen mit dünnen rosa Membranen und an den Rand gedrückten, flachen Kernen – wie ein Netz aus Seifenblasen.",
+      "merkmale": [
+        "Große, rundlich-polygonale, optisch leere (weiße) Zellen",
+        "Dünne, scharf gezeichnete, eosinophile Zellmembranen",
+        "Kerne flach an den Rand gedrängt, nur vereinzelt sichtbar",
+        "Zarte Bindegewebssepten mit Kapillaren und Erythrozyten"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Weißes (univakuoläres) Fettgewebe speichert Energie als Triglyzeride (Neutralfette) in einer einzigen großen Fettvakuole pro Zelle, polstert Organe und isoliert gegen Wärmeverlust. Es ist zudem ein Hormonorgan, z. B. für Leptin (Sättigungshormon). Im HE-Präparat (Hämatoxylin-Eosin) erscheinen die Zellen leer, weil Alkohol und Xylol bei der Paraffineinbettung das Fett herauslösen.",
+      "ddx": [
+        {"name": "Extrazellulärer Schleim (Muzin)", "abgrenzung": "Schleim ist blass blau-violettes, fädig-netziges Material ohne scharfe Zellmembranen und ohne randständige Kerne."},
+        {"name": "Hintergrund ohne Gewebe", "abgrenzung": "Auf leerem Glas fehlen die feinen rosa Membranen, die beim Fettgewebe ein Wabenmuster bilden."},
+        {"name": "Braunes Fettgewebe", "abgrenzung": "Braunes (plurivakuoläres) Fett hat viele kleine Fetttröpfchen pro Zelle, einen zentralen Kern und kräftig rosa Zytoplasma."},
+        {"name": "Siegelringzellkarzinom", "abgrenzung": "Siegelringzellen sind viel kleiner als Fettzellen, liegen einzeln im Gewebe und haben einen atypischen, halbmondförmig an den Rand gedrückten Kern."}
+      ],
+      "klinik": "Fettgewebe ist bei der Tumorausbreitung wichtig: Wächst ein kolorektales Karzinom durch die Muskulatur ins perikolische Fettgewebe (Fett um den Dickdarm), entspricht das pT3. Vermehrtes Bauchfett erhöht das Risiko für Stoffwechselerkrankungen. Gutartige Fettgewebstumoren heißen Lipome.",
+      "diagnostik": "Im HE-Schnitt (Hämatoxylin-Eosin) ist Fett an den leeren Zellen mit Randkernen erkennbar. Will man das Fett selbst darstellen, braucht man Gefrierschnitte mit Fettfärbungen wie Sudan III oder Oil Red O, weil die Paraffineinbettung das Fett herauslöst.",
+      "therapie": "",
+      "pruefung": [
+        "Univakuolär (weiß): eine große Fettvakuole, Kern randständig; plurivakuolär (braun): viele kleine Vakuolen, Kern zentral, Wärmebildung",
+        "Leere Räume im HE-Schnitt sind ein Einbettungsartefakt; Fettnachweis nur am Gefrierschnitt (Sudan III, Oil Red O)",
+        "Infiltration des perikolischen Fettgewebes = pT3 beim kolorektalen Karzinom",
+        "Fettgewebe ist reich an Kapillaren"
+      ],
+      "merksatz": "Fett weg, Rahmen bleibt: Im HE-Schnitt sieht man nur noch die leeren Bilderrahmen."
+    },
+    {
+      "id": "lymphatisches-gewebe",
+      "art": "gewebe",
+      "name": "Lymphatisches Gewebe (Lymphozyteninfiltrat)",
+      "synonyme": ["Lymphatisches Gewebe", "Lymphozyteninfiltrat", "Lymphozytäres Infiltrat", "Lymphozyten", "Lymphoides Gewebe", "Lymphozytenaggregat", "Rundzellinfiltrat", "Lymphocytes"],
+      "teilrichtig": ["Entzündungsinfiltrat", "Entzündliches Infiltrat", "Lymphfollikel", "Entzündung"],
+      "fach": "histo",
+      "faecher": ["histo", "patho", "onko"],
+      "gruppe": "Schleimhaut und lymphatisches Gewebe",
+      "stufe": "vorklinik",
+      "relevanz": 2,
+      "kurzbild": "Dichter Rasen kleiner, runder Zellen mit dunklen, runden Kernen und kaum Zytoplasma – das Bild wirkt in der Übersicht tiefblau.",
+      "merkmale": [
+        "Flächenhaft dicht gelagerte kleine, runde Zellen",
+        "Runde, kräftig basophile (dunkelblaue) Kerne etwa von Erythrozytengröße",
+        "Grobscholliges Chromatin, nur ein schmaler Zytoplasmasaum",
+        "Sehr gleichförmige Zellen ohne kohäsive Zellverbände",
+        "Möglich: eingestreute größere helle Zellen (Histiozyten, Gewebsmakrophagen) und kleine Gefäße"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: In lymphatischem Gewebe erkennen Lymphozyten Antigene (Fremdstoffe) und vermehren sich. Im Darm bildet es das GALT (darmassoziiertes lymphatisches Gewebe) mit Lymphfollikeln in der Schleimhaut. Lymphozyten wandern über Venolen mit hohem Endothel aus dem Blut ein. Dichte Lymphozyteninfiltrate im und am Tumor zeigen eine Immunantwort gegen den Tumor an.",
+      "ddx": [
+        {"name": "Malignes Lymphom", "abgrenzung": "Lymphomzellen sind oft größer oder atypisch geformt, sehr monoton und zerstören die normale Architektur; die sichere Abgrenzung gelingt erst mit Immunhistochemie und Klonalitätsnachweis."},
+        {"name": "Kleinzelliges Karzinom", "abgrenzung": "Kleinzellige Karzinomzellen sind größer als Lymphozyten, haben feines „Salz-und-Pfeffer“-Chromatin, drücken sich gegenseitig ein und zeigen Nekrosen; Zytokeratin ist positiv."},
+        {"name": "Nekrose", "abgrenzung": "In der Nekrose liegen Kernbruchstücke in einer kernlosen rosa Masse; intakte runde Zellen mit erhaltenem Zytoplasma fehlen."},
+        {"name": "Kolorektales Adenokarzinom", "abgrenzung": "Solide Tumorverbände bestehen aus viel größeren Zellen mit bläschenförmigen Kernen, Nukleolen und eosinophilem Zytoplasma."}
+      ],
+      "klinik": "Dichte tumorinfiltrierende Lymphozyten gelten beim kolorektalen Karzinom als prognostisch günstig und sind häufig bei Tumoren mit Mikrosatelliteninstabilität (MSI, Defekt der DNA-Reparatur). Lymphozytenreiche Infiltrate finden sich auch bei chronischen Entzündungen. Eine monotone, architekturzerstörende Vermehrung kann auf ein Lymphom hinweisen.",
+      "diagnostik": "In der HE-Färbung (Hämatoxylin-Eosin) erkennt man Lymphozyten an kleinen, runden, dunklen Kernen. Die Immunhistochemie unterscheidet T-Zellen (CD3) und B-Zellen (CD20); CD steht für Oberflächenmerkmale der Zellen (cluster of differentiation). Beim kolorektalen Karzinom kann die Dichte der T-Zellen als Immunscore angegeben werden.",
+      "therapie": "",
+      "pruefung": [
+        "Kleiner Lymphozyt als Größenmaßstab: Kern etwa so groß wie ein Erythrozyt (ca. 7 µm)",
+        "Tumorinfiltrierende Lymphozyten beim kolorektalen Karzinom: prognostisch günstig, häufig bei MSI-hohen Tumoren",
+        "GALT (darmassoziiertes lymphatisches Gewebe), z. B. Peyer-Plaques im Ileum",
+        "Lymphozyten treten über hochendotheliale Venolen in lymphatisches Gewebe ein"
+      ],
+      "merksatz": "Blaue Punkte dicht an dicht, jeder so groß wie ein Erythrozyt – die Polizei des Darms ist im Einsatz."
+    },
+    {
+      "id": "extrazellulaerer-schleim",
+      "art": "befundmuster",
+      "name": "Extrazellulärer Schleim (Muzin)",
+      "synonyme": ["Extrazellulärer Schleim", "Extrazelluläres Muzin", "Muzin", "Schleim", "Schleimsee", "Schleimseen", "Mucus", "Mucin"],
+      "teilrichtig": ["Sekret"],
+      "fach": "patho",
+      "faecher": ["patho", "onko", "gastro"],
+      "gruppe": "Tumorbegleitende Befunde",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Blass blau-violettes bis grauweißes, fädig-netziges Material ohne Gewebearchitektur, oft mit Vakuolen und einzelnen darin schwimmenden Zellen.",
+      "merkmale": [
+        "Blass basophiles (bläulich-graues) bis weißliches, fein fädiges Material",
+        "Lockeres Maschenwerk mit runden, optisch leeren Räumen (Vakuolen)",
+        "Keine Gewebearchitektur und keine scharfen Zellmembranen",
+        "Dünne Bindegewebssepten können große Seen unterteilen",
+        "Einzelne darin schwimmende Zellen oder Zellreste"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Muzin ist ein stark mit Zuckerketten besetztes Eiweiß, das Becherzellen und manche Tumorzellen bilden. Normalerweise wird es ins Darmlumen abgegeben. Beim muzinösen Adenokarzinom produzieren die Tumorzellen so viel Schleim, dass er ins Gewebe austritt und Seen bildet, in denen Tumorzellen schwimmen. Zellfreie Schleimseen gibt es auch ohne Tumorzellen, z. B. nach Platzen schleimgefüllter Drüsen oder nach Vorbehandlung eines Tumors.",
+      "ddx": [
+        {"name": "Fettgewebe", "abgrenzung": "Fettzellen sind optisch leer und durch dünne, scharfe rosa Membranen begrenzt; ihnen fehlt das fädige, bläuliche Material."},
+        {"name": "Normale Kolonschleimhaut", "abgrenzung": "In normaler Schleimhaut liegt der Schleim in den Becherzellen geordneter Krypten, nicht frei im Gewebe."},
+        {"name": "Myxoides (ödematöses) Stroma", "abgrenzung": "Myxoides Stroma enthält Fibroblasten, Kollagenfasern und Gefäße in einer lockeren, bläulichen Grundsubstanz; reine Schleimseen sind fast zellfrei."},
+        {"name": "Hintergrund ohne Gewebe", "abgrenzung": "Leeres Glas ist homogen ohne Fäden und Maschen."}
+      ],
+      "klinik": "Viel extrazellulärer Schleim spricht für ein muzinöses Adenokarzinom (mehr als 50 % des Tumors bestehen aus extrazellulärem Schleim). Diese Tumoren liegen häufiger im rechten Kolon und sind oft mikrosatelliteninstabil (MSI, Defekt der DNA-Reparatur). Schleimseen allein beweisen kein Karzinom; entscheidend ist der Nachweis von Tumorepithel.",
+      "diagnostik": "In der HE-Färbung (Hämatoxylin-Eosin) ist Schleim blass bläulich-grau. Spezialfärbungen machen ihn deutlich: PAS (Perjodsäure-Schiff-Reaktion, magentarot) und Alcianblau (blau für saure Muzine). In Schleimseen muss gezielt nach schwimmenden Tumorzellen gesucht werden, z. B. nach Siegelringzellen.",
+      "therapie": "",
+      "pruefung": [
+        "Muzinöses Adenokarzinom: mehr als 50 % extrazellulärer Schleim",
+        "Schleim färbt sich mit PAS (magentarot) und Alcianblau (blau) an",
+        "Siegelringzellen: Schleimvakuole drückt den Kern an den Rand – im Schleim gezielt danach suchen",
+        "Abgrenzung zu Fett: Fett ist leer mit scharfen Membranen, Schleim fädig-netzig und bläulich"
+      ],
+      "merksatz": "Fett ist leer wie ein Luftballon, Schleim ist fädig wie Spinnweben."
+    },
+    {
+      "id": "nekrose",
+      "art": "befundmuster",
+      "name": "Nekrose",
+      "synonyme": ["Tumornekrose", "Detritus", "Zelldetritus", "Nekrotischer Detritus", "Koagulationsnekrose", "Schmutzige Nekrose", "Dirty necrosis", "Zelltrümmer", "Necrosis", "Debris"],
+      "teilrichtig": ["Zelluntergang", "Zelltod"],
+      "fach": "patho",
+      "faecher": ["patho", "onko"],
+      "gruppe": "Tumorbegleitende Befunde",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Kernlose, rosa, körnige Masse ohne Gewebearchitektur, durchsetzt von dunkelblauen Kernbruchstücken oder mit nur noch schattenhaften Zellumrissen.",
+      "merkmale": [
+        "Amorphe (formlose), eosinophile, feinkörnige Masse ohne erhaltene Architektur",
+        "Kernstaub: unregelmäßige, tiefblaue Kernbruchstücke (Karyorrhexis, Kernzerfall)",
+        "Zellschatten: Zellumrisse erhalten, Kerne verschwunden (Karyolyse, Kernauflösung)",
+        "Keine intakten Zellen mit Kern und Zytoplasma",
+        "Möglich: tief basophile (dunkelblau-violette), splittrige Verkalkungen"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Nekrose ist der ungeordnete Zelltod ganzer Zellverbände, meist durch Sauerstoffmangel. Wächst ein Tumor schneller als seine Blutgefäße, sterben die am schlechtesten versorgten Zellen ab. Die Zellen schwellen, die Membranen platzen, und die Kerne zeigen typische Veränderungen: Pyknose (Verdichtung), Karyorrhexis (Zerfall) und Karyolyse (Auflösung). Bei der Koagulationsnekrose (Gerinnungsnekrose) bleiben die Zellumrisse zunächst als Zellschatten erhalten; alte Nekrosen können dystroph verkalken.",
+      "ddx": [
+        {"name": "Apoptose", "abgrenzung": "Apoptose betrifft einzelne Zellen, die schrumpfen und als kleine, rosa Körperchen mit dichtem Kern ohne Entzündung liegen; flächige kernlose Massen fehlen."},
+        {"name": "Extrazellulärer Schleim (Muzin)", "abgrenzung": "Schleim ist blass bläulich und fädig-netzig, ohne Kernstaub und ohne körnige rosa Masse."},
+        {"name": "Lymphatisches Gewebe", "abgrenzung": "Lymphatisches Gewebe besteht aus intakten, runden Zellen mit erhaltenem Kern und schmalem Zytoplasmasaum, nicht aus Kernbruchstücken."},
+        {"name": "Fibrin (Blutgerinnsel)", "abgrenzung": "Fibrin bildet streifige, leuchtend rosa Netze mit eingeschlossenen Erythrozyten und Leukozyten statt einer körnigen Masse mit Kernstaub."}
+      ],
+      "klinik": "Ausgedehnte Tumornekrosen sprechen für schnelles Wachstum und sind bei vielen Tumoren ein ungünstiges Zeichen. Beim kolorektalen Karzinom ist „schmutzige Nekrose“ (Kernstaub in Drüsenlichtungen) so typisch, dass sie bei Lebermetastasen unbekannter Herkunft an den Darm denken lässt. In der Bildgebung erscheinen Nekrosen als Areale ohne Kontrastmittelaufnahme.",
+      "diagnostik": "Histologisch erkennt man Nekrose in der HE-Färbung (Hämatoxylin-Eosin) an kernloser eosinophiler Masse mit Kernstaub oder Zellschatten. Wichtig ist, am Rand nach erhaltenem Tumorgewebe zu suchen, denn eine Biopsie nur aus Nekrose ist nicht beurteilbar. Verkalkungen lassen sich mit der Von-Kossa-Färbung bestätigen.",
+      "therapie": "",
+      "pruefung": [
+        "Kernveränderungen der Nekrose: Pyknose → Karyorrhexis → Karyolyse",
+        "Koagulationsnekrose mit Zellschatten z. B. beim Herzinfarkt; Kolliquationsnekrose (Verflüssigung) z. B. beim Hirninfarkt oder Abszess",
+        "„Schmutzige Nekrose“ in Drüsenlumina ist typisch für das kolorektale Adenokarzinom",
+        "Nekrose: Zellschwellung und Entzündung; Apoptose: programmierter Einzelzelltod mit Schrumpfung, ohne Entzündung",
+        "Alte Nekrosen können dystroph verkalken"
+      ],
+      "merksatz": "Pyknose, Rhexis, Lyse – der Kern stirbt in drei Akten: erst schrumpfen, dann zerbrechen, dann verschwinden."
+    },
+    {
+      "id": "objekttraeger-hintergrund",
+      "art": "befundmuster",
+      "name": "Hintergrund ohne Gewebe",
+      "synonyme": ["Kein Gewebe", "Objektträger-Hintergrund", "Objektträger ohne Gewebe", "Leerfläche", "Bildhintergrund", "Hintergrund", "Background"],
+      "teilrichtig": ["Artefakt", "Präparationsartefakt"],
+      "fach": "patho",
+      "faecher": ["patho"],
+      "gruppe": "Präparat und Artefakte",
+      "stufe": "vorklinik",
+      "relevanz": 1,
+      "kurzbild": "Gleichmäßig blasse, fast farblose Fläche ohne Zellen und ohne Gewebestruktur, höchstens mit kleinen Partikeln oder Farbniederschlägen.",
+      "merkmale": [
+        "Homogene, sehr blasse rosa bis grau-violette Fläche",
+        "Keine Zellkerne, kein Zytoplasma, keine Gewebearchitektur",
+        "Höchstens kleine Partikel oder Farbstoffkörnchen ohne Kern-Zytoplasma-Gliederung",
+        "Eventuell feines Blockmuster durch Bildkompression beim Scannen"
+      ],
+      "pathophysiologie": "Bedeutung/Funktion: Jeder Gewebeschnitt bedeckt nur einen Teil des Objektträgers; der Rest ist Glas mit Eindeckmittel. In der digitalen Pathologie werden ganze Objektträger eingescannt, deshalb enthält jedes Bild auch Leerflächen. Für Computerprogramme mit künstlicher Intelligenz ist der Hintergrund eine eigene Klasse, damit sie Gewebe sicher von Glas trennen. Auf dem Glas können Staub, Farbstoffniederschläge oder Luftblasen liegen.",
+      "ddx": [
+        {"name": "Fettgewebe", "abgrenzung": "Fettgewebe zeigt ein Wabenmuster aus dünnen, scharfen rosa Membranen mit randständigen Kernen; leeres Glas hat keine Membranen."},
+        {"name": "Extrazellulärer Schleim (Muzin)", "abgrenzung": "Schleim ist fädig-netzig und bläulich mit Maschen und Vakuolen, nicht homogen leer."},
+        {"name": "Bakterien oder Pilze", "abgrenzung": "Echte Erreger haben eine regelmäßige Form und Größe (Kokken, Stäbchen, Hyphen) und liegen im Gewebe oder Exsudat; Farbniederschläge sind unregelmäßig, unscharf und liegen oft in einer anderen Fokusebene."}
+      ],
+      "klinik": "Der Hintergrund ist kein Befund. Wichtig ist, Artefakte wie Farbniederschläge (z. B. Hämatoxylin-Präzipitat), Staub oder Verunreinigungen nicht als Zellen oder Erreger zu deuten. Viel leere Fläche in einer Biopsie kann auf zu wenig oder schlecht angeschnittenes Material hinweisen.",
+      "diagnostik": "Leerflächen erkennt man am fehlenden Kern-Zytoplasma-Muster. Bei unklaren Partikeln hilft es, die Fokusebene zu wechseln: Auflagerungen liegen oft über oder unter dem Gewebe. Bei zu wenig Gewebe wird der Block tiefer angeschnitten oder neues Material angefordert.",
+      "therapie": "",
+      "pruefung": [
+        "Artefakt-Hinweise: fehlende Kern-Zytoplasma-Gliederung, unscharfe Grenzen, Lage außerhalb des Gewebes, andere Fokusebene",
+        "Hämatoxylin-Präzipitat (Farbniederschlag) nicht mit Bakterien oder Pilzen verwechseln",
+        "In Datensätzen für künstliche Intelligenz ist der Glashintergrund eine eigene Klasse"
+      ],
+      "merksatz": "Kein Kern, keine Struktur, nur Glas – hier gibt es nichts zu diagnostizieren."
+    }
+  ]
+}

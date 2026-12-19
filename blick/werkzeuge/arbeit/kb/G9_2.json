@@ -1,0 +1,178 @@
+{
+ "entities": [
+  {
+   "id": "vierkammerblick-fetal",
+   "art": "befundmuster",
+   "name": "Vierkammerblick (fetales Herz)",
+   "synonyme": ["Vierkammerblick", "4-Kammer-Blick", "Vierkammerschnitt", "four-chamber view", "Vierkammer-Ebene", "fetaler Vierkammerblick", "Thorax-Standardebene"],
+   "teilrichtig": ["fetales Herz", "Herz", "fetaler Thorax", "Thoraxquerschnitt"],
+   "fach": "gyn",
+   "faecher": ["gyn", "kardio", "paed", "radio"],
+   "gruppe": "Fetales Organscreening",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Querschnitt durch den fetalen Thorax: Das Herz füllt etwa ein Drittel des Brustkorbs, zeigt mit der Spitze nach links und hat zwei Vorhöfe und zwei Kammern, getrennt durch Septum und AV-Klappenebene.",
+   "merkmale": [
+    "Thoraxquerschnitt mit Rippen und Wirbelsäule im Fernfeld",
+    "Herz nimmt etwa ein Drittel der Thoraxfläche ein, Herzachse etwa 45° nach links",
+    "Zwei Vorhöfe und zwei Kammern als echofreie Höhlen, ungefähr gleich groß",
+    "Kammerseptum und AV-Klappenebene (Ebene der Klappen zwischen Vorhöfen und Kammern) bilden ein Kreuz",
+    "Umgebendes, mäßig echoreiches Lungengewebe"
+   ],
+   "pathophysiologie": "Bedeutung: Der Vierkammerblick ist die Basisebene der fetalen Herzuntersuchung. Er zeigt Größe, Lage und Achse des Herzens, die Symmetrie der Herzhöhlen, das Septum und die AV-Klappen (Atrioventrikularklappen, Klappen zwischen Vorhof und Kammer). Viele schwere Herzfehler verändern dieses Bild deutlich.",
+   "ddx": [
+    {"name": "Abdomenumfang-Ebene", "abgrenzung": "Liegt tiefer: Magenblase und Nabelvene in der Leber statt eines Herzens mit vier Höhlen."},
+    {"name": "Hypoplastisches Linksherz", "abgrenzung": "Die linke Kammer ist winzig oder nicht abgrenzbar, das Herz wirkt asymmetrisch. Beim normalen Vierkammerblick sind beide Kammern etwa gleich groß."},
+    {"name": "AV-Kanal (atrioventrikulärer Septumdefekt)", "abgrenzung": "In der Herzmitte klafft ein Defekt mit einer gemeinsamen Klappe, das typische Kreuz aus Septum und Klappenebene fehlt. Beim normalen Vierkammerblick ist das Kreuz erhalten."}
+   ],
+   "klinik": "Klinische Bedeutung: Angeborene Herzfehler sind die häufigsten Fehlbildungen (etwa 1 % der Neugeborenen). Im Vierkammerblick fallen z. B. ein hypoplastisches Linksherz, ein AV-Kanal (häufig bei Trisomie 21), große Kammerseptumdefekte oder eine Ebstein-Anomalie auf. Eine vorgeburtliche Diagnose ermöglicht die Entbindung in einem Zentrum mit Kinderkardiologie.",
+   "diagnostik": "Thoraxquerschnitt knapp oberhalb des Zwerchfells. Zuerst die Lage prüfen (Magen und Herz links), dann Größe, Achse, Symmetrie, Septum und Klappen. Zum Organscreening gehören zusätzlich die Ausflusstrakte (Aorta und Truncus pulmonalis). Bei Auffälligkeiten: fetale Echokardiographie durch Spezialisten.",
+   "therapie": "",
+   "pruefung": [
+    "Herz = etwa 1/3 des Thorax, Achse etwa 45° nach links",
+    "Häufigste angeborene Fehlbildung: Herzfehler (etwa 1 % der Neugeborenen)",
+    "AV-Kanal → an Trisomie 21 denken"
+   ],
+   "merksatz": "Ein Drittel Platz, 45 Grad nach links, vier Kammern im Kreuz – so sieht ein gesundes Herz aus."
+  },
+  {
+   "id": "zervixlaengenmessung",
+   "art": "befundmuster",
+   "name": "Zervixlängenmessung (transvaginal)",
+   "synonyme": ["Zervixlänge", "Zervixlängenmessung", "Zervixsonographie", "transvaginale Zervixmessung", "Zervix-Standardebene", "mütterliche Zervix", "Cervix uteri", "Gebärmutterhals", "cervical length"],
+   "teilrichtig": ["Zervix", "Uterus", "Transvaginalsonographie"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio"],
+   "gruppe": "Zervix und Frühgeburtsrisiko",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Transvaginaler Längsschnitt: oben die halbkreisförmige Schallkopfspitze, darunter das Gewebe des Gebärmutterhalses mit der echoreichen Linie des Zervikalkanals zwischen innerem und äußerem Muttermund.",
+   "merkmale": [
+    "Halbkreisförmige Schallkopfspitze am oberen Bildrand (vaginal eingeführte Sonde)",
+    "Homogen echogenes Zervixgewebe im sagittalen Längsschnitt",
+    "Echoreiche Linie entlang des Zervikalkanals",
+    "Benachbarte echofreie Räume (Fruchtblase oder Harnblase)"
+   ],
+   "pathophysiologie": "Bedeutung: Die Zervix (Gebärmutterhals) hält die Schwangerschaft verschlossen. Verkürzt sie sich und öffnet sich vorzeitig, steigt das Risiko einer Frühgeburt. Die transvaginale Messung vom inneren zum äußeren Muttermund ist der beste Ultraschallparameter, um dieses Risiko abzuschätzen.",
+   "ddx": [
+    {"name": "Trichterbildung (Funneling)", "abgrenzung": "Der innere Muttermund ist V- oder U-förmig eröffnet, Fruchtwasser ragt in den Kanal hinein. Das ist ein Befund innerhalb dieser Ebene, keine eigene Ebene – man muss ihn gezielt suchen."},
+    {"name": "Plazenta praevia", "abgrenzung": "Dann läge echoreiches, homogenes Plazentagewebe direkt auf dem inneren Muttermund. In der Zervix-Ebene steht der Gebärmutterhals selbst mit seinem Kanal im Mittelpunkt."},
+    {"name": "Femur-Messebene (Femurlänge)", "abgrenzung": "Ein fetaler Knochen mit Schallschatten im Fruchtwasser, aufgenommen von außen über den Bauch. Hier liegt mütterliches Gewebe direkt vor einer vaginal eingeführten Sonde."}
+   ],
+   "klinik": "Klinische Bedeutung: Eine Zervixlänge unter 25 mm vor 24 SSW (Schwangerschaftswochen) gilt als Risikomarker für eine Frühgeburt. Eine Zervixinsuffizienz (vorzeitige, oft schmerzlose Öffnung des Muttermunds) zeigt sich als Verkürzung und Trichterbildung. Bei kurzer Zervix senkt vaginal angewendetes Progesteron (Gelbkörperhormon) das Frühgeburtsrisiko. Ovula Nabothi (kleine Schleimretentionszysten) sind harmlose Normvarianten.",
+   "diagnostik": "Transvaginale Sonographie mit leerer Harnblase, sagittaler Längsschnitt der ganzen Zervix ohne Druck mit der Sonde. Gemessen wird entlang des Zervikalkanals vom inneren zum äußeren Muttermund; von mehreren Messungen wird die kürzeste dokumentiert. Trichterbildung am inneren Muttermund wird mitbeurteilt.",
+   "therapie": "",
+   "pruefung": [
+    "Zervixlänge < 25 mm vor 24 SSW → erhöhtes Frühgeburtsrisiko",
+    "Messung transvaginal vom inneren zum äußeren Muttermund",
+    "Kurze Zervix: vaginales Progesteron senkt das Frühgeburtsrisiko",
+    "Ovula Nabothi = harmlose Retentionszysten der Zervix"
+   ],
+   "merksatz": "Unter 25 vor 24 – dann wird die Frühgeburt zum Risiko hier."
+  },
+  {
+   "id": "fetale-wirbelsaeule-laengsschnitt",
+   "art": "befundmuster",
+   "name": "Fetale Wirbelsäule im Längsschnitt",
+   "synonyme": ["fetale Wirbelsäule", "Wirbelsäule", "Wirbelsäule längs", "Wirbelsäulenlängsschnitt", "sagittaler Wirbelsäulenschnitt", "Wirbelsäule sagittal", "fetal spine"],
+   "teilrichtig": ["fetaler Rumpf", "Rücken", "Sonstige Ebene"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio", "paed", "neuro"],
+   "gruppe": "Fetales Organscreening",
+   "stufe": "klinik",
+   "relevanz": 2,
+   "kurzbild": "Sagittaler Längsschnitt durch den fetalen Rumpf: Die Verknöcherungskerne der Wirbelkörper bilden eine perlschnurartige, leicht gebogene Reihe echoreicher Punkte, davor liegen die Rumpforgane.",
+   "merkmale": [
+    "Perlschnurartige Reihe echoreicher Ossifikationszentren (Verknöcherungskerne) der Wirbelkörper",
+    "Leicht gebogener Verlauf entsprechend der Körperhaltung",
+    "Vor der Reihe (ventral) die Organe des Rumpfes",
+    "Haut und Weichteile über dem Rücken – wichtig für die Suche nach einer Spina bifida"
+   ],
+   "pathophysiologie": "Bedeutung: Die Wirbelsäule wird im Organscreening (um 20 SSW, Schwangerschaftswochen) längs und quer durchgemustert. Gesucht wird vor allem eine Spina bifida (offener Wirbelbogen mit Vorwölbung von Rückenmarkshäuten). Diese Ansicht ist keine Biometrie-Messebene, aber eine Standardansicht der Fehlbildungsdiagnostik.",
+   "ddx": [
+    {"name": "Femur-Messebene (Femurlänge)", "abgrenzung": "Ein einzelner, gerader, langer Röhrenknochen mit Schallschatten statt einer Kette vieler kleiner Wirbelkörper."},
+    {"name": "Spina bifida", "abgrenzung": "Die Wirbelreihe und die Haut darüber sind unterbrochen, am Rücken wölbt sich oft eine zystische Struktur (Meningomyelozele) vor. Bei der normalen Darstellung verläuft die Reihe gleichmäßig unter geschlossener Haut."},
+    {"name": "Rippen im Anschnitt", "abgrenzung": "Rippen sind dünne, gebogene Einzelspangen an der Thoraxwand über Lunge und Herz, keine durchgehende Kette entlang des Rückens."}
+   ],
+   "klinik": "Klinische Bedeutung: Die offene Spina bifida ist der häufigste Neuralrohrdefekt. Hinweise sind eine Unterbrechung der Wirbelreihe und der Haut, eine zystische Vorwölbung am Rücken und indirekte Zeichen am Kopf (Lemon-Sign und Banana-Sign). Folsäure vor und in der Frühschwangerschaft senkt das Risiko deutlich.",
+   "diagnostik": "Darstellung im Längs- und Querschnitt über die ganze Länge von der Halswirbelsäule bis zum Kreuzbein. Im Querschnitt bilden die drei Verknöcherungskerne eines Wirbels ein geschlossenes Dreieck. Bei Verdacht auf Spina bifida: spezialisierter Ultraschall, fetale MRT und Beratung zu Geburtsplanung und ggf. vorgeburtlicher Operation.",
+   "therapie": "",
+   "pruefung": [
+    "Spina bifida: Lemon-Sign (Stirnbein) + Banana-Sign (Kleinhirn) als indirekte Zeichen",
+    "Prophylaxe: Folsäure 0,4 mg/Tag ab mindestens 4 Wochen vor der Empfängnis",
+    "Offene Neuralrohrdefekte: erhöhtes AFP (Alpha-Fetoprotein) im mütterlichen Serum"
+   ],
+   "merksatz": "Perlen auf der Schnur, die Haut darüber zu – dann hat der Rücken Ruh'."
+  },
+  {
+   "id": "extremitaet-sonstige-ebene",
+   "art": "befundmuster",
+   "name": "Extremitätenanschnitt (keine Standard-Messebene)",
+   "synonyme": ["Extremitätenanschnitt", "fetale Extremität", "Extremität", "Sonstige Ebene", "keine Standardebene", "keine Messebene", "Extremitätenebene", "Other"],
+   "teilrichtig": ["Röhrenknochen", "langer Knochen", "Knochen"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio"],
+   "gruppe": "Fetales Organscreening",
+   "stufe": "vertiefung",
+   "relevanz": 1,
+   "kurzbild": "Anschnitt einer fetalen Gliedmaße mit langem, echoreichem Röhrenknochen und weiteren Knochen- oder Gelenkanteilen – kein einzelner, sauber längs eingestellter Femurschaft für die Messung.",
+   "merkmale": [
+    "Langer, echoreicher Röhrenknochen mit Schallschatten",
+    "Zusätzliche Knochenanteile oder Gelenkanteile im Bild",
+    "Umgebende Weichteile und Fruchtwasser",
+    "Keine eindeutig zugeordnete, vollständig längs eingestellte Femur-Messebene"
+   ],
+   "pathophysiologie": "Bedeutung: Im Organscreening werden alle Gliedmaßen mit Knochen, Gelenken, Händen und Füßen angesehen. Solche Bilder sind keine Biometrie-Messebenen. Für die Femurlänge braucht man einen eindeutig zugeordneten, vollständig längs getroffenen Oberschenkelknochen – jeder andere Anschnitt liefert falsche Werte.",
+   "ddx": [
+    {"name": "Femur-Messebene (Femurlänge)", "abgrenzung": "Dort ein einzelner, gerader, vollständig längs getroffener Oberschenkelknochen, möglichst waagrecht. Hier liegen zusätzliche Knochen- oder Gelenkanteile im Bild – die Ebene ist nicht als Messebene eingestellt."},
+    {"name": "Fetale Wirbelsäule im Längsschnitt", "abgrenzung": "Eine perlschnurartige Kette kleiner Wirbelkörper statt eines langen Röhrenknochens."},
+    {"name": "Rippen im Anschnitt", "abgrenzung": "Rippen sind dünn, gebogen und liegen an der Thoraxwand über Lunge und Herz; ein langer gerader Röhrenknochen in Weichteilen spricht für eine Gliedmaße."}
+   ],
+   "klinik": "Klinische Bedeutung: Beim Durchmustern der Gliedmaßen sucht man fehlende oder verkürzte Gliedmaßen, Klumpfüße und Fehlstellungen der Hände. Verkürzte, gebogene Röhrenknochen sprechen für eine Skelettdysplasie. Für Wachstumskurven zählt dagegen nur korrekt eingestellte Biometrie.",
+   "diagnostik": "Gliedmaßen systematisch vom Rumpf aus verfolgen (Oberarm – Unterarm – Hand, Oberschenkel – Unterschenkel – Fuß) und die Knochen jedes Abschnitts zählen. Für die Femurlänge den Knochen vollständig längs und waagrecht einstellen. Die Verbindung zum Becken unterscheidet den Femur sicher vom Oberarmknochen.",
+   "therapie": "",
+   "pruefung": [
+    "Nicht jeder lange Knochen ist eine Femur-Messebene – erst zuordnen, dann messen",
+    "Organscreening um 20 SSW: alle vier Gliedmaßen mit Händen und Füßen ansehen",
+    "Verkürzte, gebogene Röhrenknochen → an Skelettdysplasie denken"
+   ],
+   "merksatz": "Erst zuordnen, dann messen – wer den Femur nicht findet, misst Unsinn."
+  },
+  {
+   "id": "fetaler-kopfumfang",
+   "art": "befundmuster",
+   "name": "Kopfumfang (fetale Kopfbiometrie)",
+   "synonyme": ["Kopfumfang", "KU", "HC", "head circumference", "Kopfumfangmessung", "Kopfumfang-Messung", "Kopfbiometrie", "fetale Kopfbiometrie", "biparietaler Durchmesser", "BPD"],
+   "teilrichtig": ["Biometrie", "fetale Biometrie", "transthalamische Ebene", "fetaler Kopf"],
+   "fach": "gyn",
+   "faecher": ["gyn", "radio", "paed"],
+   "gruppe": "Fetale Biometrie",
+   "stufe": "klinik",
+   "relevanz": 3,
+   "kurzbild": "Axialer Ultraschallschnitt des fetalen Kopfes mit ovaler, glatter Schädelkontur und Mittellinie; an die äußere Schädelkontur wird eine Ellipse für den Kopfumfang gelegt.",
+   "merkmale": [
+    "Ovale, möglichst vollständige Schädelellipse",
+    "Durchgehendes Mittellinienecho",
+    "Messebene transthalamisch: Thalami und Cavum septi pellucidi sichtbar, Kleinhirn nicht",
+    "Mit fortschreitender Schwangerschaft größerer Kopf und stärker verknöcherte Kalotte (Schädeldach)"
+   ],
+   "pathophysiologie": "Bedeutung: Kopfumfang (KU, englisch HC) und biparietaler Durchmesser (BPD, Querdurchmesser) werden in derselben transthalamischen Ebene gemessen. Der KU wird als Ellipse an der äußeren Schädelkontur bestimmt und hängt weniger von der Kopfform ab als der BPD. Er dient der Wachstumsbeurteilung und – zusammen mit Abdomenumfang und Femurlänge – der Gewichtsschätzung.",
+   "ddx": [
+    {"name": "Abdomenumfang-Ebene", "abgrenzung": "Auch eine Umfangsmessung, aber am Bauch: Magen und Nabelvene in der Leber statt Schädelknochen und Mittellinie."},
+    {"name": "Femur-Messebene (Femurlänge)", "abgrenzung": "Eine Längenmessung an einem geraden Röhrenknochen, nicht an einem runden Schädelquerschnitt."},
+    {"name": "Scheitel-Steiß-Länge", "abgrenzung": "Wird im ersten Trimenon am ganzen Embryo bzw. Fetus im Längsschnitt gemessen (vom Scheitel bis zum Steiß), nicht an einem Kopfquerschnitt."},
+    {"name": "Transzerebelläre Ebene", "abgrenzung": "Gekippter Kopfschnitt mit Kleinhirn in der hinteren Schädelgrube; dort misst man den Kleinhirndurchmesser, nicht den Kopfumfang."}
+   ],
+   "klinik": "Klinische Bedeutung: Ein KU unter der 3. Perzentile weckt den Verdacht auf eine Mikrozephalie, z. B. nach Infektionen (Zytomegalie, Zika-Virus) oder bei Chromosomenstörungen. Ein zu großer KU kann auf einen Hydrozephalus oder eine Makrosomie hinweisen. Ist der Kopf im Verhältnis zum Bauch groß, spricht das für eine Wachstumsrestriktion, bei der das Gehirn bevorzugt versorgt wird („brain sparing“).",
+   "diagnostik": "Transthalamische Ebene einstellen, Ellipse an die äußere Kontur des Schädelknochens legen und den Wert in Perzentilenkurven eintragen. Im ersten Trimenon wird das Schwangerschaftsalter besser über die Scheitel-Steiß-Länge (SSL) bestimmt. Wiederholte Messungen zeigen den Wachstumsverlauf.",
+   "therapie": "",
+   "pruefung": [
+    "KU und BPD werden in der transthalamischen Ebene gemessen",
+    "KU < 3. Perzentile → Mikrozephalie abklären (Infektionen, Chromosomenstörungen)",
+    "Datierung der Schwangerschaft: am genauesten im 1. Trimenon über die Scheitel-Steiß-Länge",
+    "Kopf normal, Bauch zu klein → Wachstumsrestriktion mit „brain sparing“"
+   ],
+   "merksatz": "Ellipse um den Schädelrand – so wird das Kopfwachstum bekannt."
+  }
+ ]
+}

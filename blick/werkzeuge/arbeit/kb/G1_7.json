@@ -1,0 +1,218 @@
+{
+  "entities": [
+    {
+      "id": "normalbefund-roentgen-thorax",
+      "art": "normalbefund",
+      "name": "Normalbefund Röntgen-Thorax",
+      "synonyme": ["Normalbefund", "unauffälliger Röntgen-Thorax", "unauffällig", "kein pathologischer Befund", "ohne pathologischen Befund", "o. B.", "normal", "regelrechter Befund", "normal chest X-ray"],
+      "teilrichtig": [],
+      "fach": "radio",
+      "faecher": ["radio", "pneumo", "anatomie"],
+      "gruppe": "Normalbefunde",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Seitengleich belüftete Lungen mit zur Peripherie abnehmender Gefäßzeichnung, schlankes Mediastinum, Herz weniger als halb so breit wie der Thorax, glatte Zwerchfelle und spitze Randwinkel.",
+      "merkmale": [
+        "Lungen seitengleich belüftet, Gefäße werden zur Peripherie hin zarter",
+        "Herz-Thorax-Quotient unter 0,5 im p.a.-Bild, schlankes Mediastinum, Trachea mittig",
+        "Hili beidseits regelrecht, der linke steht meist etwas höher als der rechte",
+        "Zwerchfelle glatt gewölbt (rechts meist etwas höher), Randwinkel spitz, Magenblase links",
+        "Normale Überlagerungen: Mammaschatten, Mamillen, Schulterblattränder, Rippenknorpel"
+      ],
+      "pathophysiologie": "Bedeutung: Der Normalbefund ist die Vergleichsgrundlage jeder Befundung – nur wer das unauffällige Thoraxbild kennt, erkennt Abweichungen sicher. Hilfreich ist eine feste Reihenfolge, z. B. „ABCDE“: Atemwege (Trachea), Breathing (Lungen und Pleura), Cardiac (Herz und Mediastinum), Diaphragma (Zwerchfell, Randwinkel, Luft darunter), Everything else (Knochen, Weichteile, Fremdmaterial). Vorher die Technik prüfen: Projektion, Rotation, Einatmungstiefe und Belichtung.",
+      "ddx": [
+        {"name": "Pneumonie", "abgrenzung": "Symmetrische Mammaschatten verdichten beide Unterfelder gleichmäßig und enden an der Brustkontur; ein Infiltrat ist einseitig oder fleckig und verwischt Gefäß-, Herz- oder Zwerchfellkonturen."},
+        {"name": "Pulmonaler Rundherd", "abgrenzung": "Mamillen (Brustwarzen) erscheinen meist symmetrisch in Höhe der Unterfelder und sind nach außen unscharf; ein echter Herd ist ringsum scharf und auch im Seitbild sichtbar."},
+        {"name": "Kardiomegalie", "abgrenzung": "Im stehenden p.a.-Bild ist das Herz hier weniger als halb so breit wie der Thorax; nur Liegendaufnahmen oder flache Einatmung lassen es größer wirken."},
+        {"name": "Pneumothorax", "abgrenzung": "Hautfalten und Schulterblattränder erzeugen Linien, aber jenseits davon sind Lungengefäße sichtbar, und die Linie setzt sich außerhalb des Thorax fort."},
+        {"name": "Lungenemphysem", "abgrenzung": "Bei tiefer Einatmung stehen die Zwerchfelle tief, bleiben aber gewölbt, und die Gefäßzeichnung reicht bis in die Peripherie – keine Überblähung."}
+      ],
+      "klinik": "Ein unauffälliges Röntgenbild schließt viele, aber nicht alle Erkrankungen aus: frühe Pneumonien, kleine Rundherde, eine Lungenembolie, frühe Lungengerüsterkrankungen oder Asthma zeigen sich oft nicht. Das Bild muss deshalb immer zur Klinik passen.",
+      "diagnostik": "Standard ist die Aufnahme p.a. (posterior-anterior, von hinten nach vorn durchstrahlt) im Stehen in tiefer Einatmung, ergänzt durch das Seitbild. Zeichen guter Technik: Dornfortsätze mittig zwischen den Schlüsselbeinenden (keine Rotation), etwa 9–10 hintere Rippen über dem Zwerchfell (gute Einatmung), Brustwirbel hinter dem Herzen gerade noch erkennbar (passende Belichtung).",
+      "therapie": "",
+      "pruefung": [
+        "Befundungsreihenfolge z. B. ABCDE: Atemwege, Lunge und Pleura, Herz und Mediastinum, Zwerchfell, Knochen, Weichteile und Fremdmaterial.",
+        "Herz-Thorax-Quotient im p.a.-Bild normal unter 0,5.",
+        "Die rechte Zwerchfellkuppel steht meist etwas höher als die linke, der linke Hilus etwas höher als der rechte.",
+        "Gute Einatmung: 9–10 hintere Rippen über dem Zwerchfell; keine Rotation: Dornfortsätze mittig zwischen den Schlüsselbeinenden.",
+        "Symmetrische Mammaschatten und Mamillen sind kein Infiltrat und kein Rundherd."
+      ],
+      "merksatz": "Erst die Technik, dann ABCDE – wer das Gesunde kennt, sieht das Kranke eh."
+    },
+    {
+      "id": "bakterielle-pneumonie-kind",
+      "art": "krankheit",
+      "name": "Bakterielle Pneumonie im Kindesalter",
+      "synonyme": ["Bakterielle Pneumonie", "bakterielle Lungenentzündung", "Lobärpneumonie", "Pneumokokkenpneumonie", "bacterial pneumonia"],
+      "teilrichtig": ["Pneumonie", "Lungenentzündung", "Konsolidierung", "Infiltrat"],
+      "fach": "radio",
+      "faecher": ["radio", "paed", "infekt", "pneumo"],
+      "gruppe": "Kinderradiologie",
+      "stufe": "klinik",
+      "relevanz": 3,
+      "kurzbild": "Dichte, homogene, oft lappenbegrenzte Verschattung einer Lunge mit scharfer Grenze am Lappenspalt, Silhouettenzeichen und ggf. Aerobronchogramm.",
+      "merkmale": [
+        "Dichte, homogene Konsolidierung, oft auf einen Lappen oder ein Segment begrenzt",
+        "Scharfe Grenze entlang eines Lappenspalts möglich",
+        "Silhouettenzeichen: angrenzende Herz- oder Zwerchfellkontur verschwindet",
+        "Aerobronchogramm (luftgefüllte Bronchien in der Verschattung)",
+        "Meist einseitig betont; ggf. parapneumonischer Erguss"
+      ],
+      "pathophysiologie": "Bakterien – am häufigsten Streptococcus pneumoniae (Pneumokokken), seltener Haemophilus influenzae, Staphylococcus aureus oder Streptokokken der Gruppe A – vermehren sich in den Lungenbläschen. Die eitrige Entzündung füllt die Alveolen eines ganzen Lappens oder Segments mit Exsudat, die Luft wird verdrängt: Es entsteht eine dichte, scharf begrenzte Konsolidierung. Bei Kleinkindern sind die Verbindungsporen zwischen den Alveolen noch wenig entwickelt, deshalb entstehen manchmal kugelige Herde („Rundpneumonie“). Komplikationen sind parapneumonischer Erguss, Empyem und Abszess.",
+      "ddx": [
+        {"name": "Virale Pneumonie im Kindesalter", "abgrenzung": "Virale Infekte zeigen beidseitige, streifige perihiläre Verdichtungen entlang der Bronchien mit Überblähung; Herz- und Zwerchfellkonturen bleiben meist scharf, eine dichte Lappenverschattung fehlt."},
+        {"name": "Atelektase", "abgrenzung": "Eine Atelektase zieht Mediastinum, Lappenspalt und Zwerchfell zur kranken Seite (Volumenminderung); bei der Pneumonie bleibt das Volumen erhalten."},
+        {"name": "Pleuraerguss", "abgrenzung": "Ein Erguss ist lageabhängig mit Meniskus an der seitlichen Brustwand und verdrängt bei großer Menge das Mediastinum; die Sonographie zeigt Flüssigkeit statt verdichteter Lunge."},
+        {"name": "Thymus", "abgrenzung": "Der normale Thymus des Kleinkinds verbreitert das obere Mediastinum mit welligem Rand („Segelzeichen“) und reicht nicht in die Lungenperipherie."}
+      ],
+      "klinik": "Akuter Beginn mit hohem Fieber, schneller Atmung, Husten, oft Bauch- oder Brustschmerzen und deutlich reduziertem Allgemeinzustand. Zeichen der Atemnot: Nasenflügeln, Einziehungen, Stöhnen. Über dem betroffenen Lappen abgeschwächtes Atemgeräusch, Bronchialatmen und feinblasige Rasselgeräusche; Giemen ist selten.",
+      "diagnostik": "Bei typischer Klinik wird die Diagnose vor allem klinisch gestellt; die Atemfrequenz ist das wichtigste Zeichen. Ein Röntgen-Thorax ist bei unkomplizierter ambulant erworbener Pneumonie nicht routinemäßig nötig – sinnvoll bei schwerem Verlauf, unklarer Diagnose, Therapieversagen oder Verdacht auf Komplikationen. Die Sonographie zeigt Konsolidierung und Erguss ohne Strahlung. Pulsoxymetrie bei allen; Labor (Blutbild, CRP, C-reaktives Protein) und Blutkultur bei stationärer Aufnahme.",
+      "therapie": "Antibiotikum der ersten Wahl ist Amoxicillin oral, bei schwerem Verlauf Ampicillin intravenös, meist für etwa 5 Tage. Sauerstoff bei einer Sättigung unter ca. 92 %, ausreichend Flüssigkeit und Fiebersenkung. Stationäre Aufnahme bei Sauerstoffbedarf, Trinkschwäche, sehr jungem Alter oder schlechtem Allgemeinzustand. Ein großer parapneumonischer Erguss oder ein Empyem wird drainiert. Vorbeugung: Pneumokokken- und Haemophilus-Impfung.",
+      "pruefung": [
+        "Häufigster bakterieller Erreger der kindlichen Pneumonie: Streptococcus pneumoniae (Pneumokokken).",
+        "Erste Wahl bei ambulant erworbener Pneumonie im Kindesalter: Amoxicillin.",
+        "Tachypnoe (beschleunigte Atmung) ist das empfindlichste klinische Zeichen; Grenzwert z. B. über 40/min bei 1- bis 5-Jährigen.",
+        "Röntgen: dichte Lappenkonsolidierung spricht eher für bakteriell, beidseits streifige perihiläre Verdichtung eher für viral – die Unterscheidung bleibt aber unsicher.",
+        "Eine Rundpneumonie beim Kleinkind kann einen Tumor vortäuschen – Verlaufskontrolle."
+      ],
+      "merksatz": "Bakterien bauen Blöcke (dichter Lappen), Viren malen Streifen (perihilär, beidseits).",
+      "fall": {
+        "leitsymptom": "Ein 3-jähriges Mädchen hat seit zwei Tagen hohes Fieber bis 40 °C, hustet und atmet schnell; heute klagt es über Bauchschmerzen.",
+        "anamnese": [
+          "vorher gesund, Impfungen laut Impfpass vollständig",
+          "trinkt seit gestern deutlich weniger",
+          "kein Schnupfen, kein pfeifendes Atemgeräusch"
+        ],
+        "befund": [
+          "Atemfrequenz 48/min, Nasenflügeln, leichte Einziehungen, SpO₂ (Sauerstoffsättigung) 91 %",
+          "rechts basal abgeschwächtes Atemgeräusch, Bronchialatmen und feinblasige Rasselgeräusche",
+          "Temperatur 39,8 °C, CRP (C-reaktives Protein) 160 mg/l"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Stationäre Aufnahme mit Pulsoxymetrie; wegen des Sauerstoffbedarfs Röntgen-Thorax bzw. Lungensonographie, Blutbild und Blutkultur", "ok": true, "warum": "Sauerstoffbedarf und Trinkschwäche verlangen eine stationäre Behandlung; die Bildgebung bestätigt die Verdichtung und sucht einen Erguss."},
+            {"t": "CT (Computertomographie) des Thorax als Standard", "ok": false, "warum": "Unnötige Strahlenbelastung; Sonographie und ggf. Röntgen reichen."},
+            {"t": "Nur Fiebersaft und Wiedervorstellung in einer Woche", "ok": false, "warum": "Das Kind braucht Sauerstoff und trinkt schlecht – das ist zu gefährlich."},
+            {"t": "Inhalation mit Salbutamol als einzige Maßnahme", "ok": false, "warum": "Es gibt kein Giemen; ein Bronchienerweiterer behandelt keine bakterielle Infektion."}
+          ]
+        },
+        "therapie": {
+          "frage": "Das Bild zeigt eine dichte, lappenbegrenzte Verschattung im rechten Unterfeld ohne größeren Erguss. Wie behandelst du?",
+          "optionen": [
+            {"t": "Sauerstoff, Flüssigkeit und Antibiotikum (Ampicillin intravenös bzw. Amoxicillin)", "ok": true, "warum": "Aminopenicilline erfassen Pneumokokken, den häufigsten Erreger; Sauerstoff und Flüssigkeit stabilisieren das Kind."},
+            {"t": "Abwarten ohne Antibiotikum, da meist viral", "ok": false, "warum": "Hohes Fieber, hohes CRP und lappenbegrenzte Verschattung sprechen für eine bakterielle Ursache."},
+            {"t": "Thoraxdrainage", "ok": false, "warum": "Ohne relevanten Erguss oder Empyem ist eine Drainage nicht nötig."},
+            {"t": "Ciprofloxacin als erste Wahl", "ok": false, "warum": "Fluorchinolone sind bei Kindern Reservemittel und erfassen Pneumokokken schlechter."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "virale-pneumonie-kind",
+      "art": "krankheit",
+      "name": "Virale Pneumonie im Kindesalter",
+      "synonyme": ["Virale Pneumonie", "Viruspneumonie", "virale Lungenentzündung", "viral pneumonia"],
+      "teilrichtig": ["Pneumonie", "Lungenentzündung", "interstitielle Pneumonie", "Bronchiolitis"],
+      "fach": "radio",
+      "faecher": ["radio", "paed", "infekt"],
+      "gruppe": "Kinderradiologie",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Beidseitige, streifige und fleckige Verdichtungen, die strahlenförmig von den Hili ausgehen, mit verdickten Bronchialwänden und Überblähung – ohne dichte Lappenverschattung.",
+      "merkmale": [
+        "Beidseits perihiläre, streifig-fleckige Verdichtungen",
+        "Peribronchiale Verdickung (Bronchialwände verdickt und unscharf)",
+        "Überblähung: tiefstehende, abgeflachte Zwerchfelle",
+        "Keine lappenbegrenzte Konsolidierung; Herz- und Zwerchfellkonturen meist erhalten",
+        "Kleine fleckige Minderbelüftungen möglich"
+      ],
+      "pathophysiologie": "Viren – im Kleinkindalter vor allem RSV (Respiratorisches Synzytial-Virus), außerdem humanes Metapneumovirus, Rhino-, Parainfluenza-, Influenza- und Adenoviren – befallen die Schleimhaut der kleinen Atemwege und das Lungengerüst. Entzündung, Schleimhautschwellung und Schleim verengen die Bronchiolen: Luft wird beim Ausatmen gefangen (Überblähung), einzelne Abschnitte fallen zusammen. Im Röntgen entstehen daher streifige Verdichtungen entlang der Bronchien statt der dichten Lappenverschattung der bakteriellen Pneumonie.",
+      "ddx": [
+        {"name": "Bakterielle Pneumonie im Kindesalter", "abgrenzung": "Die bakterielle Pneumonie zeigt meist eine dichte, homogene, lappenbegrenzte Verschattung mit Silhouettenzeichen, oft einseitig – keine beidseits streifigen perihilären Verdichtungen."},
+        {"name": "Asthma bronchiale", "abgrenzung": "Beim Asthmaanfall ist die Lunge ebenfalls überbläht, aber ohne Infektzeichen; typisch sind wiederkehrendes Giemen und rasches Ansprechen auf Bronchienerweiterer."},
+        {"name": "Fremdkörperaspiration", "abgrenzung": "Ein eingeatmeter Fremdkörper führt zu einseitiger Überblähung oder Atelektase, plötzlich nach Hustenanfall beim Essen oder Spielen, anfangs ohne Fieber."},
+        {"name": "Normalbefund Röntgen-Thorax (Kind)", "abgrenzung": "Beim gesunden Kind sind die Hili schlank und die Gefäße zart, ohne streifige Verdichtungen oder verdickte Bronchialwände."}
+      ],
+      "klinik": "Meist allmählicher Beginn mit Schnupfen, mäßigem Fieber und Husten, dann schnelle Atmung. Bei Säuglingen und Kleinkindern oft Giemen, verlängerte Ausatmung, Einziehungen und Trinkschwäche. Über beiden Lungen feine Rasselgeräusche und Giemen. Häufig sind Geschwister oder Kontaktpersonen gleichzeitig erkrankt, typisch in der Wintersaison.",
+      "diagnostik": "Die Diagnose ist klinisch; ein Röntgenbild ist bei unkompliziertem Verlauf nicht nötig. Wichtig ist die Pulsoxymetrie. Ein Virusnachweis aus dem Nasen-Rachen-Abstrich (PCR, Polymerase-Kettenreaktion, oder Schnelltest) hilft bei stationären Kindern für Hygiene und gemeinsame Unterbringung. CRP (C-reaktives Protein) und Leukozyten sind meist nur mäßig erhöht. Das Röntgenbild kann virale und bakterielle Pneumonien nicht sicher trennen.",
+      "therapie": "Unterstützende Behandlung: Flüssigkeit, Fiebersenkung, Nasentropfen, Sauerstoff bei einer Sättigung unter ca. 92 %, bei Trinkschwäche Ernährung über Magensonde oder Infusion. Antibiotika helfen nicht, solange keine bakterielle Zusatzinfektion vorliegt. Bei Influenza mit Risikofaktoren antivirale Therapie (Neuraminidasehemmer). Vorbeugung: Händehygiene, Grippeimpfung und RSV-Prophylaxe für Säuglinge.",
+      "pruefung": [
+        "Häufigster Erreger viraler unterer Atemwegsinfekte im Säuglings- und Kleinkindalter: RSV (Respiratorisches Synzytial-Virus).",
+        "Röntgenmuster viral: beidseits perihilär, peribronchial, Überblähung, keine Lappenkonsolidierung.",
+        "Antibiotika sind bei rein viraler Pneumonie nicht angezeigt.",
+        "Das Röntgenbild trennt viral und bakteriell nicht sicher – Klinik und Verlauf entscheiden.",
+        "Die STIKO (Ständige Impfkommission) empfiehlt für alle Säuglinge in ihrer ersten RSV-Saison eine Prophylaxe mit dem Antikörper Nirsevimab."
+      ],
+      "merksatz": "Viren malen Streifen um den Hilus und blähen auf – Bakterien bauen einen dichten Lappen-Block.",
+      "fall": {
+        "leitsymptom": "Ein 3-jähriger Junge hat seit vier Tagen Schnupfen, Husten und mäßiges Fieber; seit gestern atmet er schnell und trinkt schlecht.",
+        "anamnese": [
+          "große Schwester hatte letzte Woche eine Erkältung",
+          "Temperatur bis 38,5 °C",
+          "keine Vorerkrankungen"
+        ],
+        "befund": [
+          "Atemfrequenz 44/min, leichte Einziehungen, verlängerte Ausatmung",
+          "beidseits feine Rasselgeräusche und vereinzelt Giemen",
+          "SpO₂ (Sauerstoffsättigung) 91 %, CRP (C-reaktives Protein) 12 mg/l"
+        ],
+        "diagnostik": {
+          "frage": "Was veranlasst du als Nächstes?",
+          "optionen": [
+            {"t": "Stationäre Überwachung mit Pulsoxymetrie und Virusnachweis aus dem Nasen-Rachen-Abstrich", "ok": true, "warum": "Sauerstoffbedarf und Trinkschwäche verlangen Überwachung; der Virusnachweis hilft bei Hygiene und Unterbringung."},
+            {"t": "CT (Computertomographie) des Thorax", "ok": false, "warum": "Unnötige Strahlenbelastung ohne Konsequenz für die Behandlung."},
+            {"t": "Bronchoskopie", "ok": false, "warum": "Es gibt keinen Hinweis auf einen Fremdkörper; eine invasive Untersuchung ist nicht nötig."},
+            {"t": "Schweißtest als Notfalluntersuchung", "ok": false, "warum": "Ein Mukoviszidose-Test gehört nicht in die Akutsituation eines ersten Infekts."}
+          ]
+        },
+        "therapie": {
+          "frage": "Der Abstrich ist RSV-positiv; das Röntgenbild zeigt beidseits streifige perihiläre Verdichtungen mit Überblähung ohne Lappenverschattung. Wie behandelst du?",
+          "optionen": [
+            {"t": "Sauerstoff, Nasentropfen, Flüssigkeit bzw. Ernährung über Magensonde und Monitoring", "ok": true, "warum": "Die Behandlung ist unterstützend; der Infekt heilt meist innerhalb von ein bis zwei Wochen aus."},
+            {"t": "Amoxicillin für sieben Tage", "ok": false, "warum": "Antibiotika wirken nicht gegen Viren; das niedrige CRP spricht gegen eine bakterielle Zusatzinfektion."},
+            {"t": "Systemisches Kortison", "ok": false, "warum": "Bei RSV-Infekten von Kleinkindern ohne Asthma bringt Kortison keinen Nutzen."},
+            {"t": "Thoraxdrainage", "ok": false, "warum": "Es gibt weder Erguss noch Pneumothorax."}
+          ]
+        }
+      }
+    },
+    {
+      "id": "normalbefund-roentgen-thorax-kind",
+      "art": "normalbefund",
+      "name": "Normalbefund Röntgen-Thorax (Kind)",
+      "synonyme": ["Normalbefund", "unauffälliger Kinder-Röntgen-Thorax", "unauffällig", "kein pathologischer Befund", "ohne pathologischen Befund", "o. B.", "normal", "regelrechter Befund"],
+      "teilrichtig": [],
+      "fach": "radio",
+      "faecher": ["radio", "paed"],
+      "gruppe": "Kinderradiologie",
+      "stufe": "klinik",
+      "relevanz": 2,
+      "kurzbild": "Seitengleich belüftete Lungen mit zarter, zur Peripherie abnehmender Gefäßzeichnung, scharfe Herz- und Zwerchfellkonturen und freie Randwinkel – mit kindlichen Proportionen (relativ großes Herz, ggf. breiter Thymus).",
+      "merkmale": [
+        "Lungen seitengleich belüftet, zarte Gefäßzeichnung ohne Verdichtungen",
+        "Herz- und Zwerchfellkonturen scharf (kein Silhouettenzeichen)",
+        "Randwinkel spitz und frei, Magenblase links",
+        "Herz-Thorax-Quotient bis etwa 0,6 beim Kleinkind noch normal",
+        "Thymus kann das obere Mediastinum verbreitern („Segelzeichen“)"
+      ],
+      "pathophysiologie": "Bedeutung: Der kindliche Normalbefund ist die Vergleichsbasis für Kinderaufnahmen, die sich vom Erwachsenen unterscheiden. Das Herz ist relativ größer, der Thymus füllt beim Säugling und Kleinkind oft das obere Mediastinum aus, und die Aufnahmen entstehen häufig a.p. (von vorn nach hinten) im Liegen oder Sitzen, was das Herz zusätzlich breiter wirken lässt. Drehung und flache Einatmung beim unruhigen Kind können Verdichtungen vortäuschen; deshalb zuerst die Technik prüfen.",
+      "ddx": [
+        {"name": "Bakterielle Pneumonie im Kindesalter", "abgrenzung": "Eine bakterielle Pneumonie zeigt eine dichte, oft lappenbegrenzte Verschattung, die Herz- oder Zwerchfellkontur auslöscht; hier sind alle Konturen scharf."},
+        {"name": "Virale Pneumonie im Kindesalter", "abgrenzung": "Virale Infekte zeigen streifige, peribronchiale Verdichtungen um die Hili und Überblähung; hier sind die Hili schlank und die Gefäße zart."},
+        {"name": "Mediastinaltumor", "abgrenzung": "Der Thymus ist weich, wellig begrenzt und verdrängt die Trachea nicht; ein Tumor ist rundlich, drückt auf Trachea oder Gefäße und wächst."},
+        {"name": "Kardiomegalie", "abgrenzung": "Beim Kleinkind ist ein Herz-Thorax-Quotient bis etwa 0,6 normal; im a.p.-Bild wirkt das Herz zusätzlich größer."}
+      ],
+      "klinik": "Ein unauffälliges Röntgenbild schließt beim Kind einen frühen Infekt, eine Bronchiolitis, ein Asthma oder einen nicht schattengebenden Fremdkörper nicht aus. Die Indikation zur Strahlenbelastung wird beim Kind besonders streng gestellt.",
+      "diagnostik": "Beim Kind gilt das ALARA-Prinzip (as low as reasonably achievable: so wenig Strahlung wie vernünftig möglich). Meist genügt eine a.p.-Aufnahme, ein Seitbild nur bei gezielter Frage. Qualitätszeichen: symmetrische Schlüsselbeine (keine Drehung), ausreichende Einatmung (Zwerchfell etwa in Höhe der 8.–9. hinteren Rippe oder tiefer), Arme aus dem Bildfeld. Die Lungensonographie ist eine strahlenfreie Alternative bei Pneumonie- oder Ergussfrage.",
+      "therapie": "",
+      "pruefung": [
+        "Kleinkind: Herz-Thorax-Quotient bis etwa 0,6 normal.",
+        "Thymus verbreitert beim Säugling und Kleinkind das obere Mediastinum („Segelzeichen“, wellige Kontur durch Rippenabdrücke) – kein Tumor.",
+        "Strahlenschutz beim Kind: ALARA-Prinzip, Röntgen nur bei klarer Fragestellung.",
+        "Eine unkomplizierte ambulant erworbene Pneumonie beim Kind braucht nicht routinemäßig ein Röntgenbild."
+      ],
+      "merksatz": "Kinder sind keine kleinen Erwachsenen: großes Herz und Thymussegel sind erlaubt – scharfe Konturen sind das Gütesiegel."
+    }
+  ]
+}

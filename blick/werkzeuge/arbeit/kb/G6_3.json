@@ -1,0 +1,114 @@
+{
+"entities": [
+{
+ "id": "distale-radiusfraktur",
+ "art": "krankheit",
+ "name": "Distale Radiusfraktur",
+ "synonyme": ["Radiusfraktur loco typico", "Fractura radii loco typico", "Distaler Radiusbruch", "Handgelenksnahe Radiusfraktur", "Distale Unterarmfraktur", "Colles-Fraktur", "Extensionsfraktur", "Distal radius fracture"],
+ "teilrichtig": ["Radiusfraktur", "Speichenbruch", "Handgelenksfraktur", "Handgelenksbruch", "Unterarmfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Frakturen der oberen Extremität",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch der Speiche wenige Zentimeter oberhalb des Handgelenks: in der a.p.-Aufnahme oft nur ein queres Verdichtungsband, in der Seitaufnahme meist ein nach dorsal (handrückenwärts) abgekipptes Gelenkfragment.",
+ "merkmale": [
+  "Quere Frakturzone in der distalen Radiusmetaphyse, wenige Zentimeter oberhalb der Gelenkfläche",
+  "a.p.: Verdichtungsband durch eingestauchte oder überlagerte Fragmente",
+  "Seitlich: Gelenkfragment nach dorsal verschoben und abgekippt (Extensionsfraktur, Colles-Typ), palmar vorspringende Bruchkante",
+  "Pronator-quadratus-Zeichen: palmarer Fettstreifen vorgewölbt oder ausgelöscht",
+  "Häufig Abriss des Processus styloideus ulnae (Griffelfortsatz der Elle)"
+ ],
+ "pathophysiologie": "Meist Sturz auf die ausgestreckte, nach hinten gebeugte Hand (Extensionsfraktur, Colles-Typ). Die Metaphyse ist der Übergang vom festen Schaft zum bälkchenreichen Gelenkende und bricht dort zuerst. Zwei Altersgipfel: Kinder und Jugendliche sowie ältere Frauen mit Osteoporose. Der Bluterguss am Bruch drückt den palmaren Fettstreifen über dem M. pronator quadratus (quadratischer Einwärtsdreher) nach vorne – das Pronator-quadratus-Zeichen.",
+ "ddx": [
+  {"name": "Smith-Fraktur", "abgrenzung": "Flexionsfraktur nach Sturz auf die gebeugte Hand: Das Gelenkfragment ist nach palmar (hohlhandwärts) verschoben. Beim typischen Extensionsbruch kippt es nach dorsal."},
+  {"name": "Kahnbeinfraktur", "abgrenzung": "Bruch in der Handwurzel (Os scaphoideum), Druckschmerz in der Tabatière (Grube an der Daumenseite); der Radius ist intakt. Bei der Radiusfraktur liegt der Bruch oberhalb der Handwurzel in der Speiche."},
+  {"name": "Wulstfraktur", "abgrenzung": "Beim Kind nur eine kleine Vorwölbung der Kortikalis ohne durchgehende Bruchlinie und ohne Verschiebung. Bei der kompletten Radiusfraktur ist der Knochen ganz durchtrennt, oft mit Verschiebung."},
+  {"name": "Salter-Harris-II-Fraktur", "abgrenzung": "Der Bruch läuft durch die Wachstumsfuge und tritt mit einem dreieckigen Keil durch die Metaphyse aus; die Epiphyse ist verschoben. Bei der metaphysären Radiusfraktur liegt die Bruchlinie oberhalb der Fuge, die Epiphyse sitzt der Fuge normal auf."},
+  {"name": "Normalbefund kindliches Handgelenk", "abgrenzung": "Offene Wachstumsfugen sind glatt begrenzte, gleichmäßig breite Aufhellungsbänder. Eine Fraktur ist unregelmäßig, unterbricht die Kortikalis oder zeigt Stufe, Verdichtungsband und Abkippung."}
+ ],
+ "klinik": "Schmerzen, Schwellung und Bewegungseinschränkung am Handgelenk nach Sturz. Bei Verschiebung typische Fehlstellungen: Bajonettstellung (Versatz zur Daumenseite, von oben gesehen) und Fourchette-Stellung (Gabelrücken-Form, von der Seite gesehen). Immer den N. medianus (Mittelnerv) prüfen: Kribbeln in Daumen bis Mittelfinger weist auf einen Druckschaden hin.",
+ "diagnostik": "Röntgen des Handgelenks in zwei Ebenen (a.p. und seitlich); erst die Seitaufnahme zeigt die Abkippung. Beurteilt werden Gelenkbeteiligung, Verkürzung des Radius, Neigung der Gelenkfläche und der Processus styloideus ulnae. Bei Gelenkbeteiligung CT (Computertomographie) zur OP-Planung; beim Kind auf Wachstumsfuge und indirekte Zeichen achten.",
+ "therapie": "Stabile, nicht oder wenig verschobene Brüche: Unterarmgips (anfangs gespalten) für einige Wochen mit Röntgenkontrolle. Verschobene Brüche: geschlossene Reposition (Aushängen im Mädchenfänger, Zug an den Fingern) und Gips; beim Kind instabile Brüche zusätzlich mit Kirschner-Drähten fixieren. Instabile oder gelenkbeteiligte Brüche bei Erwachsenen und Jugendlichen mit geschlossenen Fugen: palmare winkelstabile Plattenosteosynthese.",
+ "pruefung": [
+  "Häufigste Fraktur des Menschen; Gipfel bei Kindern und bei älteren Frauen mit Osteoporose",
+  "Colles-Fraktur = Extensionsfraktur (Fragment nach dorsal), Smith-Fraktur = Flexionsfraktur (Fragment nach palmar)",
+  "Die Seitaufnahme entscheidet: Normal ist die Radiusgelenkfläche leicht nach palmar geneigt (etwa 10°)",
+  "Pronator-quadratus-Zeichen als indirektes Frakturzeichen",
+  "Komplikationen: Medianusschaden, Abrutschen im Gips, Riss der langen Daumenstrecksehne, CRPS (komplexes regionales Schmerzsyndrom, früher Morbus Sudeck)"
+ ],
+ "merksatz": "Colles kippt nach hinten, Smith nach vorn – und erst die zweite Ebene verrät es.",
+ "fall": {
+  "leitsymptom": "Eine 68-jährige Frau stellt sich nach einem Sturz auf glattem Boden mit einem schmerzhaften, geschwollenen rechten Handgelenk vor.",
+  "anamnese": ["Mit der ausgestreckten Hand abgefangen", "Bekannte Osteopenie (verminderte Knochendichte), sonst gesund", "Rechtshänderin"],
+  "befund": ["Handgelenk geschwollen, von der Seite gabelrückenförmig deformiert", "Druckschmerz über dem handgelenknahen Speichenende, Tabatière frei", "Finger gut durchblutet, leichtes Kribbeln in Daumen und Zeigefinger", "Fingerbewegung schmerzhaft, aber möglich"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Handgelenk in zwei Ebenen (a.p. und seitlich)", "ok": true, "warum": "Standard: zeigt Bruchverlauf, Gelenkbeteiligung und in der Seitaufnahme die therapieentscheidende Abkippung."},
+   {"t": "Nur eine a.p.-Aufnahme", "ok": false, "warum": "Die Abkippung des Fragments sieht man erst in der Seitaufnahme."},
+   {"t": "MRT des Handgelenks", "ok": false, "warum": "Bei sichtbarer Fehlstellung reicht das Röntgen; die MRT ist für unklare Fälle wie eine okkulte Kahnbeinfraktur da."},
+   {"t": "Nervenleitungsmessung des N. medianus vor jeder Bildgebung", "ok": false, "warum": "Das Kribbeln wird klinisch dokumentiert und nach der Reposition kontrolliert; eine Messung verzögert nur die Behandlung."}
+  ]},
+  "therapie": {"frage": "Das Röntgen zeigt eine dorsal abgekippte, verschobene Fraktur ohne Gelenkbeteiligung, die nach Reposition wieder abrutscht. Wie behandelst du?", "optionen": [
+   {"t": "Palmare winkelstabile Plattenosteosynthese", "ok": true, "warum": "Instabile Brüche des Erwachsenen werden operativ stabilisiert; die Platte erlaubt frühe Bewegung."},
+   {"t": "Unterarmgips für 6 Wochen ohne Kontrolle", "ok": false, "warum": "Ein instabiler Bruch rutscht im Gips ab und heilt ohne Kontrolle in Fehlstellung."},
+   {"t": "Elastische Binde und Schonung", "ok": false, "warum": "Ein verschobener Bruch muss eingerichtet und ruhiggestellt oder stabilisiert werden."},
+   {"t": "Kirschner-Drähte als Methode der Wahl wie beim Kind", "ok": false, "warum": "Drähte sind beim Kind Standard; beim Erwachsenen mit Osteoporose hält die winkelstabile Platte meist besser und erlaubt frühe Bewegung."}
+  ]}
+ }
+},
+{
+ "id": "salter-harris-ii-fraktur",
+ "art": "krankheit",
+ "name": "Salter-Harris-II-Fraktur",
+ "synonyme": ["Salter-Harris II", "SH-II-Fraktur", "Salter-Harris-Typ-II-Fraktur", "Epiphysenfraktur Salter-Harris II", "Aitken-I-Fraktur", "Aitken I", "Epiphysenlösung mit metaphysärem Keil", "Epiphysenlösung mit metaphysärem Fragment", "Salter-Harris type II fracture"],
+ "teilrichtig": ["Salter-Harris-Fraktur", "Epiphysenlösung", "Epiphysenfraktur", "Fugenverletzung", "Wachstumsfugenverletzung", "Epiphysenfugenverletzung", "Distale Radiusfraktur"],
+ "fach": "ortho",
+ "faecher": ["ortho", "radio", "paed", "chir", "notfall"],
+ "gruppe": "Kindliche Frakturen",
+ "stufe": "klinik",
+ "relevanz": 3,
+ "kurzbild": "Bruch durch die Wachstumsfuge, der auf einer Seite durch die Metaphyse austritt: Die Epiphyse ist samt Fuge verschoben und nimmt einen dreieckigen Knochenkeil aus der Metaphyse (Thurston-Holland-Fragment) mit.",
+ "merkmale": [
+  "Epiphyse (Knochenende) samt Wachstumsfuge gegenüber der Metaphyse verschoben oder abgekippt",
+  "Dreieckiges metaphysäres Fragment (Thurston-Holland-Fragment) hängt an der Epiphyse",
+  "Der Keil liegt auf der Seite, zu der die Epiphyse verschoben ist",
+  "Epiphyse und Gelenkfläche selbst sind nicht durchgebrochen"
+ ],
+ "pathophysiologie": "Die Wachstumsfuge (Physe) aus Knorpel ist beim Kind die schwächste Stelle des Knochens, schwächer als Bänder und Gelenkkapsel. Scher- und Biegekräfte, etwa beim Sturz auf die Hand, lösen die Epiphyse in der Fuge ab; auf einer Seite bricht dabei ein Keil aus der Metaphyse. Die Wachstumsschicht bleibt meist mit der Epiphyse verbunden, deshalb ist die Prognose meist gut. Es ist die häufigste Fugenverletzung, typisch bei älteren Kindern und Jugendlichen.",
+ "ddx": [
+  {"name": "Distale Radiusfraktur", "abgrenzung": "Bei der metaphysären Fraktur liegt die Bruchlinie oberhalb der Fuge, die Epiphyse sitzt der Fuge unverschoben auf. Bei der Salter-Harris-II-Verletzung läuft der Bruch durch die Fuge und die Epiphyse ist gegen die Metaphyse verschoben."},
+  {"name": "Epiphysenlösung ohne Keil (Salter-Harris I)", "abgrenzung": "Reine Lösung in der Fuge ohne metaphysären Keil; im Röntgen oft nur eine verbreiterte oder leicht verschobene Fuge. Bei Typ II hängt zusätzlich ein dreieckiges Metaphysenfragment an der Epiphyse."},
+  {"name": "Epiphysenfraktur Salter-Harris III oder IV", "abgrenzung": "Der Bruch läuft durch die Epiphyse bis in die Gelenkfläche (III) oder durch Metaphyse, Fuge und Epiphyse (IV). Bei Typ II bleiben Epiphyse und Gelenkfläche ganz."},
+  {"name": "Normalbefund kindliches Handgelenk", "abgrenzung": "Eine normale Fuge ist gleichmäßig breit und glatt, die Epiphyse sitzt der Metaphyse ohne Stufe auf. Bei der Fugenverletzung ist die Epiphyse verschoben und ein Knochenkeil abgesprengt."}
+ ],
+ "klinik": "Schmerz, Schwellung und oft Fehlstellung am gelenknahen Knochenende nach Sturz; am Handgelenk ähnlich einer verschobenen Radiusfraktur. Durchblutung und Nerven prüfen, am Handgelenk besonders den N. medianus (Mittelnerv).",
+ "diagnostik": "Röntgen in zwei Ebenen; Verschiebung der Epiphyse und Keil sind oft erst in der Seitaufnahme gut zu sehen. Einteilung nach Salter-Harris (I bis V) oder nach Aitken. Bei unklarer Gelenk- oder Fugenbeteiligung CT oder MRT (Magnetresonanztomographie, ohne Strahlen, zeigt auch den Knorpel der Fuge).",
+ "therapie": "Nicht verschobene Verletzungen: Gips. Verschobene: frühe, schonende geschlossene Reposition in Narkose, dann Gips; bei Instabilität Fixierung mit glatten Kirschner-Drähten, die die Fuge kreuzen dürfen. Späte oder wiederholte grobe Repositionsversuche vermeiden, weil sie die Fuge schädigen. Im Verlauf auf vorzeitigen Fugenschluss (Längen- oder Achsfehler) kontrollieren.",
+ "pruefung": [
+  "Salter-Harris: I Lösung in der Fuge, II Fuge plus metaphysärer Keil, III Fuge plus Epiphyse (Gelenk), IV durch Metaphyse, Fuge und Epiphyse, V Stauchung der Fuge",
+  "Typ II ist die häufigste Fugenverletzung",
+  "Aitken I entspricht Salter-Harris II",
+  "Je höher der Typ, desto größer das Risiko einer Wachstumsstörung; III und IV sind Gelenkbrüche und werden oft operiert",
+  "Thurston-Holland-Fragment = metaphysärer Keil bei Salter-Harris II"
+ ],
+ "merksatz": "SALTR: Slipped (I, gerutscht), Above (II, Keil oberhalb in der Metaphyse), Lower (III, unterhalb durch die Epiphyse), Through (IV, durch alles), Rammed (V, gestaucht).",
+ "fall": {
+  "leitsymptom": "Ein 13-jähriger Junge kommt nach einem Sturz mit dem Skateboard mit Schmerzen und Fehlstellung am linken Handgelenk.",
+  "anamnese": ["Mit der ausgestreckten Hand abgefangen", "Keine Vorerkrankungen", "Letzte Mahlzeit vor 4 Stunden"],
+  "befund": ["Handgelenk geschwollen, von der Seite stufenförmig deformiert", "Druckschmerz direkt über dem handgelenknahen Speichenende", "Finger warm, Gefühl intakt, Fingerbewegung schmerzhaft möglich", "Keine offene Wunde"],
+  "diagnostik": {"frage": "Was veranlasst du als Nächstes?", "optionen": [
+   {"t": "Röntgen Handgelenk in zwei Ebenen", "ok": true, "warum": "Zeigt den Verlauf der Bruchlinie zur Wachstumsfuge und, besonders seitlich, die Verschiebung."},
+   {"t": "Sofortige MRT in Narkose", "ok": false, "warum": "Für die Erstdiagnose reicht das Röntgen; die MRT ist nur bei unklarer Fugen- oder Gelenkbeteiligung nötig."},
+   {"t": "Nur Ultraschall, um Strahlen zu sparen", "ok": false, "warum": "Ultraschall kann einfache Wulstbrüche zeigen, ersetzt bei sichtbarer Fehlstellung aber nicht das Röntgen zur Planung der Reposition."},
+   {"t": "Zuerst Vergleichsaufnahme der gesunden Seite", "ok": false, "warum": "Seitenvergleiche sind nur in Zweifelsfällen nötig; zuerst wird die verletzte Seite in zwei Ebenen geröntgt."}
+  ]},
+  "therapie": {"frage": "Die Seitaufnahme zeigt eine nach dorsal verschobene Epiphyse mit einem dreieckigen Keil aus der Metaphyse. Wie behandelst du?", "optionen": [
+   {"t": "Frühe, schonende geschlossene Reposition in Narkose, Gips, bei Instabilität glatte Kirschner-Drähte", "ok": true, "warum": "Schonende frühe Reposition schützt die Fuge; glatte Drähte dürfen die Fuge kreuzen."},
+   {"t": "Mehrere kräftige Repositionsversuche ohne Narkose", "ok": false, "warum": "Grobe und wiederholte Manöver schädigen die Wachstumsfuge und sind sehr schmerzhaft."},
+   {"t": "Keine Reposition, das Wachstum korrigiert alles", "ok": false, "warum": "Eine deutliche Verschiebung beim fast ausgewachsenen Jugendlichen gleicht sich nicht mehr sicher aus."},
+   {"t": "Winkelstabile Platte über die offene Fuge", "ok": false, "warum": "Eine Platte über die offene Fuge würde das Wachstum blockieren; glatte Drähte sind hier Mittel der Wahl."}
+  ]}
+ }
+}
+]
+}
