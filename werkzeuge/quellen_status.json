@@ -166,7 +166,7 @@
   },
   "TCIA (The Cancer Imaging Archive)": {
     "ergebnis": "genutzt (Lizenz je Serie geprüft)",
-    "begruendung": "Lizenz jeder Bildserie über den NCI-IDC-Index (Feld „license_short_name“) beim Rendern geprüft: 18 × CC BY 4.0, 7 × CC BY 3.0; Sammlungen mit NC-Lizenz ausgeschlossen. 25 Bilder aus mehreren Sammlungen (u. a. Leberzellkarzinom, Lymphom-PET).",
+    "begruendung": "Lizenz jeder Bildserie über den NCI-IDC-Index (Feld „license_short_name“) beim Rendern geprüft: 18 × CC BY 4.0, 7 × CC BY 3.0; Sammlungen mit NC-Lizenz ausgeschlossen. 25 Bilder aus mehreren Sammlungen (u. a. Leberzellkarzinom, Lymphom-PET). Nachtrag 19.12.2026 (Lizenz je Serie im IDC-Index): NSCLC Radiogenomics (CC BY 3.0), UPENN-GBM (CC BY 4.0), CMMD-Mammografie (CC BY 4.0), PROSTATEx (CC BY 3.0), CPTAC-CCRCC (CC BY 4.0); NC-Sammlungen (z. B. NSCLC-Radiomics, Duke-Breast-Cancer-MRI) ausgeschlossen.",
     "quelle_key": "TCIA"
   },
   "TotalSegmentator CT-Datensatz": {
@@ -181,7 +181,7 @@
   },
   "Medical Segmentation Decathlon": {
     "ergebnis": "genutzt",
-    "begruendung": "CC BY-SA 4.0 laut dataset.json jeder Task („licence“: „CC-BY-SA 4.0“). Bearbeitete Fassungen (Schichtbilder, Markierungen) müssen wieder unter CC BY-SA 4.0 stehen. 34 Bilder (Hirntumor, Leber, Lunge, Pankreas, Lebergefäße, Kolon u. a.), mehrere Patienten je Task.",
+    "begruendung": "CC BY-SA 4.0 laut dataset.json jeder Task („licence“: „CC-BY-SA 4.0“). Bearbeitete Fassungen (Schichtbilder, Markierungen) müssen wieder unter CC BY-SA 4.0 stehen. 34 Bilder (Hirntumor, Leber, Lunge, Pankreas, Lebergefäße, Kolon u. a.), mehrere Patienten je Task. Nachtrag 19.12.2026: Vergleichsfälle Herz, Prostata, Milz und Hippocampus (Task02/04/05/09, ebenfalls CC BY-SA 4.0 laut dataset.json).",
     "quelle_key": "MSD"
   },
   "FETAL_PLANES_DB": {
