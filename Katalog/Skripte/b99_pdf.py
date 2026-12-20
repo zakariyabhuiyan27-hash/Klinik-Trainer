@@ -27,7 +27,7 @@ GROUPS = [('Echte Patientenfälle', ['F01', 'F02', 'B31']), ('Röntgen, CT, MRT'
  ('Ultraschall', ['B06', 'B07', 'B36', 'B37']), ('Haut (Dermatologie)', ['B09', 'B10', 'B11', 'B08']), ('Pathologie und Blut', ['B12', 'B13', 'B14']),
  ('Endoskopie', ['B15']), ('Augenheilkunde', ['B05', 'B35']), ('Biosignale: EKG, EEG, Herztöne', ['B16', 'B41', 'B17', 'B18', 'B19', 'B28']),
  ('Infektionen, klinische Fotos, Sammlungen', ['B24', 'B25']), ('Illustrationen und Anatomie', ['B21', 'B22', 'B23', 'B20']),
- ('Fachartikel', ['B30', 'B34', 'B33']), ('Weitere Datensätze', ['B40'])]
+ ('Fachartikel', ['B30', 'B42', 'B34', 'B33']), ('Weitere Datensätze', ['B40'])]
 tot_img = sum(by[k]['anzahl'] or 0 for k in by if k.startswith('B') and k not in ('B26', 'B28', 'B40'))
 n_files = sum(1 for r in rows if r.get('datei'))
 H = [f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>

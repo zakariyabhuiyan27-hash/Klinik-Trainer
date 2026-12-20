@@ -399,7 +399,7 @@
   "pflichten": "Lizenz jeder Datei prüfen, Urheber nennen. Bei CC BY-SA bearbeitete Fassung wieder unter CC BY-SA.",
   "link": "https://commons.wikimedia.org",
   "datei": "Bilder/B25_Wikimedia-Commons-Medizin.xlsx",
-  "anzahl": 5747,
+  "anzahl": 6356,
   "einheit": "Dateien",
   "status": "Teilstand",
   "hinweis": "Wikimedia begrenzt automatische Abfragen; Fortsetzung mit dem Skript möglich."
@@ -628,6 +628,21 @@
   "einheit": "EKG- und Herzton-Aufnahmen",
   "status": "jedes Bild/jeder Eintrag einzeln",
   "hinweis": null
+ },
+ {
+  "kid": "B42",
+  "fach": "Alle Fächer (Fallberichte)",
+  "name": "PMC – Bilder aus Fallberichten ab 2024",
+  "nutzbar": "Ja (nur nutzbare Lizenzen übernommen)",
+  "inhalt": "Jede Abbildung aus frei nutzbaren Fallberichten 2024–2026 mit Bildunterschrift, Titel, Zeitschrift und Direktlink (ergänzt MultiCaRe bis 2023)",
+  "lizenz": "Je Artikel; hier nur CC0, CC BY, CC BY-SA, CC BY-ND",
+  "pflichten": null,
+  "link": "https://pmc.ncbi.nlm.nih.gov/",
+  "datei": "Bilder/B42_2024…2026_Fallbericht-Bilder-PMC-….xlsx (eine Datei je Jahr)",
+  "anzahl": 281134,
+  "einheit": "Abbildungen",
+  "status": "jede Abbildung einzeln",
+  "hinweis": "Eine Datei je Jahr (B42_2024, B42_2025, B42_2026)."
  },
  {
   "kid": "N01",

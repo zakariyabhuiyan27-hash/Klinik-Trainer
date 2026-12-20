@@ -6,6 +6,7 @@ src = openpyxl.load_workbook(os.path.join(REPO, 'Klinik Trainer – Frei nutzbar
 orig = [r for r in src['Datenbanken'].iter_rows(min_row=4, values_only=True) if r and len(r) > 1 and r[1] and r[1] != 'Datenbank']
 lizenzen = [tuple(list(r) + [None] * 4)[:4] for r in src['Lizenzen erklärt'].iter_rows(min_row=3, values_only=True) if r and r[0]]
 def datei(kid):
+    if kid == 'B42': return 'Bilder/B42_2024…2026_Fallbericht-Bilder-PMC-….xlsx (eine Datei je Jahr)' if glob.glob(os.path.join(kat.KAT, 'Bilder', 'B42_*.xlsx')) else None
     if kid == 'F02': return 'Faelle/F02a…F02f_Fallberichte-EuropePMC-….xlsx (6 Dateien nach Jahren)' if glob.glob(os.path.join(kat.KAT, 'Faelle', 'F02*_*.xlsx')) else None
     f = sorted(glob.glob(os.path.join(kat.KAT, 'Bilder', kid + '_*.xlsx')) + glob.glob(os.path.join(kat.KAT, 'Faelle', kid + '_*.xlsx')))
     return os.path.relpath(f[0], kat.KAT) if f else None
@@ -37,7 +38,7 @@ for r in rows:
     r['status'], r['hinweis'] = st
     if r['link'] and not str(r['link']).startswith('http'): r['link'] = 'https://' + str(r['link'])
 rows.sort(key=lambda r: (r['kid'][0] != 'F', r['kid'][0] == 'N', r['kid']))
-rows = [r for r in rows if not (r['kid'] == 'F02' and not r['datei'])]
+rows = [r for r in rows if not (r['kid'] in ('F02', 'B42') and not r['datei'])]
 json.dump(rows, open(os.path.join(kat.KAT, 'Skripte', 'uebersicht.json'), 'w'), ensure_ascii=False, indent=1)
 DB = pd.DataFrame({'Katalog-ID': [r['kid'] for r in rows], 'Datenbank': [r['name'] for r in rows], 'Fachgebiet': [r['fach'] for r in rows],
  'Inhalt': [r['inhalt'] for r in rows], 'Für Klinik Trainer nutzbar': [r['nutzbar'] for r in rows], 'Lizenz': [r['lizenz'] for r in rows],
@@ -62,6 +63,7 @@ def rx(terms):
         else: parts.append(r'\b' + re.escape(t))
     return re.compile('|'.join(parts), re.I)
 FREI['F02'] = ['Titel des Fallberichts', 'MeSH-Begriffe', 'Schlüsselwörter']
+FREI['B42'] = ['Bildunterschrift (aus dem Artikel)', 'Titel des Fallberichts']
 for kid, cols in FREI.items():
     fl = dateien(kid); f = fn.get(kid)
     if not fl: continue

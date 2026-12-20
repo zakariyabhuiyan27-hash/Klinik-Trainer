@@ -36,6 +36,12 @@ null
 null
 ],
 [
+"Radiology",
+253,
+"Gefunden in Kategorie",
+null
+],
+[
 "Histopathology",
 223,
 "Gefunden in Kategorie",
@@ -50,6 +56,12 @@ null
 [
 "Nuclear medicine",
 215,
+"Gefunden in Kategorie",
+null
+],
+[
+"Medical ultrasound",
+180,
 "Gefunden in Kategorie",
 null
 ],
@@ -91,6 +103,12 @@ null
 ],
 [
 "Mammography",
+86,
+"Gefunden in Kategorie",
+null
+],
+[
+"Optical imaging",
 86,
 "Gefunden in Kategorie",
 null
@@ -162,6 +180,18 @@ null
 null
 ],
 [
+"Single-photon emission computed tomography",
+48,
+"Gefunden in Kategorie",
+null
+],
+[
+"Positron emission tomography",
+46,
+"Gefunden in Kategorie",
+null
+],
+[
 "Radiography",
 45,
 "Gefunden in Kategorie",
@@ -218,12 +248,6 @@ null
 [
 "Hematology",
 34,
-"Gefunden in Kategorie",
-null
-],
-[
-"Optical imaging",
-33,
 "Gefunden in Kategorie",
 null
 ],
@@ -366,6 +390,12 @@ null
 null
 ],
 [
+"PET images",
+10,
+"Gefunden in Kategorie",
+null
+],
+[
 "Malformations in fungi",
 9,
 "Gefunden in Kategorie",
@@ -403,6 +433,12 @@ null
 ],
 [
 "Human diseases and disorders",
+8,
+"Gefunden in Kategorie",
+null
+],
+[
+"Patient images",
 8,
 "Gefunden in Kategorie",
 null
@@ -457,6 +493,12 @@ null
 ],
 [
 "Comorbidity",
+6,
+"Gefunden in Kategorie",
+null
+],
+[
+"Medical thermography",
 6,
 "Gefunden in Kategorie",
 null
@@ -534,6 +576,12 @@ null
 null
 ],
 [
+"PET/CT imaging",
+3,
+"Gefunden in Kategorie",
+null
+],
+[
 "Books about dermatology",
 2,
 "Gefunden in Kategorie",
@@ -571,6 +619,12 @@ null
 ],
 [
 "Elastography",
+2,
+"Gefunden in Kategorie",
+null
+],
+[
+"Tomosynthesis",
 2,
 "Gefunden in Kategorie",
 null
